@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kamus Bahasa Indonesia – Kata Benda, Direktori Satu</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(135deg, #0a0a0a 0%, #0d1a0f 100%);
+            color: #00ff88;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .wadah { max-width: 1200px; margin: 0 auto; }
+        header {
+            text-align: center;
+            padding: 30px 0;
+            border-bottom: 2px solid #00ff88;
+            margin-bottom: 30px;
+        }
+        h1 { font-size: 2em; text-shadow: 0 0 15px #00ff88; }
+        .jejak_navigasi { color: #888; margin-top: 10px; }
+        .kisi_kata {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+        .kartu_kata {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid #00ff88;
+            padding: 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        .kartu_kata:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0, 255, 136, 0.3);
+        }
+        .judul_kata { font-size: 1.3em; margin-bottom: 10px; color: #00ccff; }
+        .kode_biner {
+            background: #000;
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            word-break: break-all;
+        }
+        .digit {
+            display: inline-block;
+            padding: 2px 5px;
+            margin: 1px;
+            border-radius: 2px;
+        }
+        .digit[data-value="7"] { background: #00ff88; color: #000; font-weight: bold; }
+        .digit[data-value] { background: #1a1a2e; color: #00ff88; }
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 10px 20px;
+            background: #00ff88;
+            color: #000;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .back-link:hover { background: #00ccff; }
+    </style>
+</head>
+<body>
+    <div class="wadah">
+        <header>
+            <h1>📚 Kamus Indonesia - Kata Benda</h1>
+            <p class="jejak_navigasi">Direktori Satu | Sistem Kamus Biner</p>
+        </header>
+
+        <div class="kisi_kata" id="kisiKata">
+            <!-- Words will be loaded here -->
+        </div>
+
+        <a href="/index.html" class="back-link">← Kembali ke Pusat</a>
+    </div>
+
+    <script>
+        const words = [
+            "rumah", "mobil", "buku", "meja", "kursi",
+            "komputer", "telepon", "jendela", "pintu", "lampu",
+            "air", "api", "tanah", "batu", "kayu",
+            "emas", "perak", "besi", "kaca", "kertas"
+        ];
+
+        function kataKeBiner(word) {
+            let binary = "";
+            for (let i = 0; i < word.length; i++) {
+                const charCode = word.charCodeAt(i);
+                const digit = charCode % 10;
+                binary += digit;
+                if (i < word.length - 1) binary += "-";
+            }
+            return binary;
+        }
+
+        function sorotBilangan(binaryStr) {
+            return binaryStr.split('').map(d => 
+                `<span class="digit" data-value="${d}">${d}</span>`
+            ).join('');
+        }
+
+        function muatKata() {
+            const grid = document.getElementById('kisiKata');
+            words.forEach(word => {
+                const card = document.createElement('div');
+                card.className = 'kartu_kata';
+                card.innerHTML = `
+                    <div class="judul_kata">${word}</div>
+                    <div class="kode_biner">${sorotBilangan(kataKeBiner(word))}</div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        window.onload = muatKata;
+    </script>
+</body>
+</html>

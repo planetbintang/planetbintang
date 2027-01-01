@@ -7,7 +7,7 @@
   "use strict";
 
   const versi = "1.0.0";
-  const nama = "Protokol Situs dan Aplikasi URL";
+  const nama = "Protokol Website Aplikasi URL";
   const kelompok = {
     identitas: {
       nama: "Identitas",
@@ -19,14 +19,14 @@
     },
     arsitektur: {
       nama: "Arsitektur",
-      fungsi: ["peladen", "antarmuka pengguna", "basis data", "lingkungan jalan", "antarmuka"],
+      fungsi: ["backend", "frontend", "basis data", "runtime", "antarmuka"],
       status() {
         return { tersedia: true, lingkungan: typeof window === "undefined" ? "peladen" : "peramban" };
       }
     },
     pengelolaan: {
       nama: "Pengelolaan",
-      fungsi: ["berkas", "direktori", "proses", "pengguna", "konfigurasi"],
+      fungsi: ["berkas", "folder", "proses", "pengguna", "konfigurasi"],
       proses: new Map(),
       mulai(kunci, tugas) {
         if (typeof tugas !== "function") throw new TypeError("Tugas harus berupa fungsi.");
@@ -92,13 +92,13 @@
     },
     publikasi: {
       nama: "Publikasi",
-      fungsi: ["GitHub", "cabang", "GitHub Pages", "ranah", "DNS", "penerapan"],
+      fungsi: ["GitHub", "cabang", "GitHub Pages", "domain", "DNS", "deployment"],
       alamat(alamat) {
         const hasil = new URL(String(alamat));
         if (!["http:", "https:"].includes(hasil.protocol)) throw new Error("Alamat publikasi harus menggunakan HTTP atau HTTPS.");
         return hasil.href;
       },
-      periksa() { return { siap: true, tindakan: "Pemeriksaan lokal; publikasi memerlukan kredensial dan persetujuan terpisah." }; }
+      periksa() { return { siap: true, tindakan: "Pemeriksaan lokal; penerbitan memerlukan kredensial dan persetujuan terpisah." }; }
     },
     data: {
       nama: "Data dan Penyimpanan",

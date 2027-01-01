@@ -1,3 +1,3 @@
-# planetbintang
+# Direktori PlanetBintang
 
-Direktori planetbintang di dalam struktur √ repositori PlanetBintang.
+Direktori identitas dan berkas inti sistem PlanetBintang.
