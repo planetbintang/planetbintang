@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusCore - Dashboard Utama</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --bg-panel: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --accent: #3b82f6;
+            --accent-glow: rgba(59, 130, 246, 0.5);
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --border: #334155;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        body { background-color: var(--bg-dark); color: var(--text-main); overflow-x: hidden; }
+
+        /* Top Navigation */
+        .top-nav {
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 0.8rem 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--accent); text-transform: uppercase; letter-spacing: 2px; display: flex; align-items: center; gap: 10px; }
+        .logo span { color: var(--text-main); }
+
+        .nav-links { display: flex; gap: 20px; }
+        .nav-item { position: relative; }
+        .nav-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        .nav-btn:hover, .nav-btn.active { background: var(--accent); color: white; border-color: var(--accent); box-shadow: 0 0 15px var(--accent-glow); }
+
+        /* Dropdown */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            min-width: 200px;
+            display: none;
+            flex-direction: column;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            z-index: 1001;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .nav-item:hover .dropdown-menu { display: flex; }
+        .dropdown-item {
+            padding: 10px 15px;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: 0.2s;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.85rem;
+        }
+        .dropdown-item:hover { background: rgba(59, 130, 246, 0.1); color: var(--accent); }
+        .dropdown-item:last-child { border-bottom: none; }
+
+        /* Main Layout */
+        .container { display: grid; grid-template-columns: 250px 1fr; gap: 20px; padding: 20px; height: calc(100vh - 70px); }
+        
+        /* Sidebar Controls */
+        .sidebar {
+            background: var(--bg-panel);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            overflow-y: auto;
+        }
+        .panel-title { font-size: 1.1rem; color: var(--text-main); margin-bottom: 10px; border-bottom: 2px solid var(--accent); padding-bottom: 5px; }
+        
+        .control-group { margin-bottom: 15px; }
+        .control-label { display: block; color: var(--text-muted); font-size: 0.85rem; margin-bottom: 5px; }
+        .custom-select {
+            width: 100%;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 8px;
+            border-radius: 6px;
+            outline: none;
+        }
+        .custom-select:focus { border-color: var(--accent); }
+
+        .btn-action {
+            width: 100%;
+            padding: 10px;
+            background: linear-gradient(45deg, var(--accent), #2563eb);
+            border: none;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: transform 0.2s;
+        }
+        .btn-action:hover { transform: translateY(-2px); box-shadow: 0 5px 15px var(--accent-glow); }
+        .btn-danger { background: linear-gradient(45deg, var(--danger), #b91c1c); }
+
+        /* Monitoring Dashboard */
+        .monitor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .metric-card {
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 4px; height: 100%;
+            background: var(--accent);
+        }
+        .metric-card.warning::before { background: var(--warning); }
+        .metric-card.danger::before { background: var(--danger); }
+
+        .metric-title { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; }
+        .metric-value { font-size: 1.8rem; font-weight: bold; margin: 10px 0; }
+        .metric-bar { height: 6px; background: var(--bg-dark); border-radius: 3px; overflow: hidden; }
+        .metric-fill { height: 100%; background: var(--accent); width: 0%; transition: width 1s ease-in-out; }
+
+        /* Content Area */
+        .content-area {
+            background: var(--bg-panel);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            padding: 20px;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .page-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 15px;
+        }
+
+        .page-card {
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 120px;
+        }
+        .page-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .page-icon { font-size: 2rem; margin-bottom: 10px; }
+        .page-name { font-size: 0.9rem; font-weight: 600; }
+        .page-status { font-size: 0.7rem; color: var(--success); margin-top: 5px; }
+
+        /* System Log Console */
+        .console-log {
+            background: #000;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+            color: #10b981;
+            height: 200px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+        .log-entry { margin-bottom: 5px; border-bottom: 1px solid #111; padding-bottom: 2px; }
+        .log-time { color: #666; margin-right: 10px; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container { grid-template-columns: 1fr; }
+            .sidebar { display: none; }
+            .top-nav { flex-direction: column; gap: 10px; }
+            .nav-links { flex-wrap: wrap; justify-content: center; }
+        }
+    </style>
+<style id="pb-tampilan-bersama">#pb-tampilan-bersama{font-family:Arial,sans-serif;background:linear-gradient(135deg,#edf5ff,#fff);color:#102b59;padding:24px;border-bottom:3px solid #0646b8}#pb-tampilan-bersama *{box-sizing:border-box}#pb-tampilan-bersama .pb-kepala{display:flex;align-items:center;gap:16px;margin:0 auto 22px;max-width:1500px}#pb-tampilan-bersama .pb-merek{display:flex;align-items:center;gap:12px}#pb-tampilan-bersama .pb-logo{display:grid;place-items:center;width:54px;height:54px;background:#0646b8;color:white;font-size:42px;font-weight:900;border-radius:8px}#pb-tampilan-bersama h1{font-size:clamp(20px,3vw,34px);margin:0;color:#07377f}#pb-tampilan-bersama .pb-slogan{font-size:11px;font-weight:800;letter-spacing:1.2px;margin-top:5px;color:#1760bd}#pb-tampilan-bersama .pb-judul{font-weight:900;color:#07377f;border-left:5px solid #0646b8;padding:8px 14px;margin:0 auto 16px;max-width:1500px}#pb-tampilan-bersama .pb-kisi{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;max-width:1500px;margin:auto}#pb-tampilan-bersama .pb-kartu{min-height:88px;border:1px solid #9dc3f5;border-radius:9px;background:#fff;box-shadow:0 3px 12px #063b8612;padding:16px 12px;display:flex;align-items:center;gap:10px;color:#07377f;font-weight:850}#pb-tampilan-bersama .pb-simbol{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;background:#e4efff;border:1px solid #9dc3f5;border-radius:7px;color:#0646b8;font-size:19px;font-weight:900}#pb-tampilan-bersama .pb-bawah{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin:18px auto 0;max-width:1500px;color:#07377f;font-weight:900}#pb-tampilan-bersama .pb-bendera{width:48px;height:30px;border:1px solid #ccd7e8;background:linear-gradient(to bottom,#ed1c24 50%,#fff 50%)}@media(max-width:900px){#pb-tampilan-bersama .pb-kisi{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){#pb-tampilan-bersama{padding:12px}#pb-tampilan-bersama .pb-kisi{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#pb-tampilan-bersama .pb-kartu{padding:10px 7px;font-size:12px;min-height:70px}#pb-tampilan-bersama .pb-simbol{flex-basis:30px;width:30px;height:30px}#pb-tampilan-bersama .pb-logo{width:44px;height:44px;font-size:34px}}</style></head>
+<body><section id="pb-tampilan-bersama" aria-label="Tampilan utama PlanetBintang"><header class="pb-kepala"><div class="pb-merek"><div class="pb-logo">√</div><div><h1>PLANETBINTANG</h1><div class="pb-slogan">PUTIH BIRU · INOVASI · TEKNOLOGI</div></div></div></header><h2 class="pb-judul">SISTEM DAN LAYANAN PLANETBINTANG</h2><div class="pb-kisi"><div class="pb-kartu"><span class="pb-simbol">√</span><span>√OS</span></div><div class="pb-kartu"><span class="pb-simbol">EL</span><span>EL</span></div><div class="pb-kartu"><span class="pb-simbol">03</span><span>RILE Manager</span></div><div class="pb-kartu"><span class="pb-simbol">√</span><span>√PB</span></div><div class="pb-kartu"><span class="pb-simbol">05</span><span>PB Dokumentasi</span></div><div class="pb-kartu"><span class="pb-simbol">06</span><span>PB Pencarian</span></div><div class="pb-kartu"><span class="pb-simbol">07</span><span>Baca Berita</span></div><div class="pb-kartu"><span class="pb-simbol">08</span><span>ChatGPT App</span></div><div class="pb-kartu"><span class="pb-simbol">09</span><span>Aplikasi Web</span></div><div class="pb-kartu"><span class="pb-simbol">10</span><span>VendorDomain</span></div><div class="pb-kartu"><span class="pb-simbol">11</span><span>PB Server</span></div><div class="pb-kartu"><span class="pb-simbol">12</span><span>PB Security</span></div><div class="pb-kartu"><span class="pb-simbol">13</span><span>PB Database</span></div><div class="pb-kartu"><span class="pb-simbol">14</span><span>PB Network</span></div><div class="pb-kartu"><span class="pb-simbol">15</span><span>PB Cloud</span></div><div class="pb-kartu"><span class="pb-simbol">16</span><span>PB Multimedia</span></div><div class="pb-kartu"><span class="pb-simbol">17</span><span>PB Office</span></div><div class="pb-kartu"><span class="pb-simbol">18</span><span>PB Pendidikan</span></div><div class="pb-kartu"><span class="pb-simbol">19</span><span>PB Bisnis</span></div><div class="pb-kartu"><span class="pb-simbol">20</span><span>PB Pemerintahan</span></div><div class="pb-kartu"><span class="pb-simbol">21</span><span>PB Keuangan</span></div><div class="pb-kartu"><span class="pb-simbol">22</span><span>PB Perusahaan</span></div><div class="pb-kartu"><span class="pb-simbol">23</span><span>PB Kesehatan</span></div><div class="pb-kartu"><span class="pb-simbol">24</span><span>PB Lingkungan</span></div><div class="pb-kartu"><span class="pb-simbol">25</span><span>PB Masa Depan</span></div></div><footer class="pb-bawah"><span>Dirilis 2027</span><span class="pb-bendera" role="img" aria-label="Bendera Indonesia"></span></footer></section>
+
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="logo">🌌 Nexus<span>Core</span></div>
+        <div class="nav-links">
+            <div class="nav-item">
+                <button class="nav-btn active">Dashboard</button>
+            </div>
+            <div class="nav-item">
+                <button class="nav-btn">Manajemen Halaman ▼</button>
+                <div class="dropdown-menu" id="nav-dropdown-pages">
+                    <a href="#" class="dropdown-item">Memuat daftar...</a>
+                </div>
+            </div>
+            <div class="nav-item">
+                <button class="nav-btn">Konfigurasi Sistem ▼</button>
+                <div class="dropdown-menu">
+                    <a href="#" class="dropdown-item">Pengaturan Jaringan</a>
+                    <a href="#" class="dropdown-item">Keamanan & Firewall</a>
+                    <a href="#" class="dropdown-item">Manajemen Pengguna</a>
+                    <a href="#" class="dropdown-item">Backup Otomatis</a>
+                    <a href="#" class="dropdown-item">API Keys</a>
+                </div>
+            </div>
+            <div class="nav-item">
+                <button class="nav-btn">Bantuan ▼</button>
+                <div class="dropdown-menu">
+                    <a href="#" class="dropdown-item">Dokumentasi</a>
+                    <a href="#" class="dropdown-item">Status Server</a>
+                    <a href="#" class="dropdown-item">Tentang NexusCore</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Sidebar Control Panel -->
+        <aside class="sidebar">
+            <div>
+                <h3 class="panel-title">Kontrol Cepat</h3>
+                <div class="control-group">
+                    <label class="control-label">Filter Kategori</label>
+                    <select class="custom-select" id="category-filter">
+                        <option value="all">Semua Kategori</option>
+                        <option value="github">GitHub Resources</option>
+                        <option value="gitlab">GitLab Resources</option>
+                        <option value="npm">NPM Registry</option>
+                        <option value="docker">Docker Hub</option>
+                        <option value="docs">Dokumentasi</option>
+                        <option value="tools">Developer Tools</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label class="control-label">Urutkan Berdasarkan</label>
+                    <select class="custom-select" id="sort-order">
+                        <option value="name">Nama (A-Z)</option>
+                        <option value="id">ID Halaman</option>
+                        <option value="status">Status Aktivitas</option>
+                    </select>
+                </div>
+                <button class="btn-action" onclick="refreshMetrics()">🔄 Refresh Metrics</button>
+                <button class="btn-action btn-danger" onclick="clearLogs()">🗑️ Clear Logs</button>
+            </div>
+
+            <div>
+                <h3 class="panel-title">Statistik Global</h3>
+                <div style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
+                    Total Halaman: <strong style="color: var(--text-main)">500</strong><br>
+                    Sandbox Aktif: <strong style="color: var(--success)">500</strong><br>
+                    Uptime: <strong style="color: var(--accent)" id="uptime-display">00:00:00</strong>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content-area">
+            <h2 style="margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px;">
+                📊 Monitoring Sistem & Navigasi Halaman
+            </h2>
+
+            <!-- Metrics Grid -->
+            <div class="monitor-grid">
+                <div class="metric-card" id="card-cpu">
+                    <div class="metric-title">CPU Load (Simulasi)</div>
+                    <div class="metric-value" id="val-cpu">0%</div>
+                    <div class="metric-bar"><div class="metric-fill" id="bar-cpu"></div></div>
+                </div>
+                <div class="metric-card" id="card-ram">
+                    <div class="metric-title">Memory Usage</div>
+                    <div class="metric-value" id="val-ram">0 GB</div>
+                    <div class="metric-bar"><div class="metric-fill" id="bar-ram"></div></div>
+                </div>
+                <div class="metric-card" id="card-net">
+                    <div class="metric-title">Network I/O</div>
+                    <div class="metric-value" id="val-net">0 MB/s</div>
+                    <div class="metric-bar"><div class="metric-fill" id="bar-net"></div></div>
+                </div>
+                <div class="metric-card" id="card-disk">
+                    <div class="metric-title">Disk Space</div>
+                    <div class="metric-value" id="val-disk">0%</div>
+                    <div class="metric-bar"><div class="metric-fill" id="bar-disk"></div></div>
+                </div>
+            </div>
+
+            <!-- Page Grid -->
+            <h3 style="margin: 20px 0 15px 0; font-size: 1.2rem;">Daftar 500 Halaman Kontainer</h3>
+            <div class="page-grid" id="page-container">
+                <!-- Pages will be injected here -->
+            </div>
+
+            <!-- System Console -->
+            <div class="console-log" id="system-console">
+                <div class="log-entry"><span class="log-time">[SYSTEM]</span> NexusCore initialized successfully.</div>
+                <div class="log-entry"><span class="log-time">[SYSTEM]</span> Waiting for page generation...</div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Configuration
+        const TOTAL_PAGES = 500;
+        const CATEGORIES = ['github', 'gitlab', 'npm', 'docker', 'docs', 'tools'];
+        const ICONS = ['🐙', '🦊', '📦', '🐳', '📚', '🛠️'];
+        
+        let startTime = Date.now();
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            generatePageLinks();
+            startMonitoring();
+            logMessage("SYSTEM", "Dashboard loaded. Ready to manage 500 containers.");
+        });
+
+        function generatePageLinks() {
+            const container = document.getElementById('page-container');
+            const navDropdown = document.getElementById('nav-dropdown-pages');
+            
+            container.innerHTML = '';
+            navDropdown.innerHTML = '';
+
+            for (let i = 1; i <= TOTAL_PAGES; i++) {
+                const catIndex = (i - 1) % CATEGORIES.length;
+                const category = CATEGORIES[catIndex];
+                const icon = ICONS[catIndex];
+                const fileName = `page_${i.toString().padStart(3, '0')}.html`;
+                
+                // Create Card in Grid
+                const card = document.createElement('a');
+                card.href = fileName;
+                card.className = 'page-card';
+                card.innerHTML = `
+                    <div class="page-icon">${icon}</div>
+                    <div class="page-name">Container #${i}</div>
+                    <div class="page-status">● Online</div>
+                `;
+                container.appendChild(card);
+
+                // Create Dropdown Item (Limit to first 50 in dropdown to prevent lag, add "View All" logic if needed)
+                if (i <= 50) {
+                    const link = document.createElement('a');
+                    link.href = fileName;
+                    link.className = 'dropdown-item';
+                    link.textContent = `Halaman ${i} (${category})`;
+                    navDropdown.appendChild(link);
+                } else if (i === 51) {
+                    const sep = document.createElement('div');
+                    sep.style.padding = "5px";
+                    sep.style.fontSize = "0.7rem";
+                    sep.style.color = "#666";
+                    sep.textContent = "... dan 449 halaman lainnya di grid bawah";
+                    navDropdown.appendChild(sep);
+                }
+            }
+            logMessage("GENERATOR", `Successfully mapped ${TOTAL_PAGES} pages.`);
+        }
+
+        function startMonitoring() {
+            // Uptime Timer
+            setInterval(() => {
+                const now = Date.now();
+                const diff = now - startTime;
+                const hours = Math.floor(diff / 3600000);
+                const mins = Math.floor((diff % 3600000) / 60000);
+                const secs = Math.floor((diff % 60000) / 1000);
+                document.getElementById('uptime-display').textContent = 
+                    `${hours.toString().padStart(2,'0')}:${mins.toString().padStart(2,'0')}:${secs.toString().padStart(2,'0')}`;
+            }, 1000);
+
+            // Simulate Metrics
+            refreshMetrics();
+            setInterval(refreshMetrics, 3000);
+        }
+
+        function refreshMetrics() {
+            const cpu = Math.floor(Math.random() * 40) + 10; // 10-50%
+            const ram = (Math.random() * 8 + 4).toFixed(1); // 4-12GB
+            const net = (Math.random() * 100).toFixed(1); // 0-100 MB/s
+            const disk = Math.floor(Math.random() * 20) + 30; // 30-50%
+
+            updateMetric('cpu', cpu, '%', 100);
+            updateMetric('ram', ram, ' GB', 16);
+            updateMetric('net', net, ' MB/s', 1000);
+            updateMetric('disk', disk, '%', 100);
+
+            logMessage("MONITOR", `Metrics updated: CPU ${cpu}%, RAM ${ram}GB`);
+        }
+
+        function updateMetric(id, value, unit, max) {
+            const valEl = document.getElementById(`val-${id}`);
+            const barEl = document.getElementById(`bar-${id}`);
+            const cardEl = document.getElementById(`card-${id}`);
+            
+            valEl.textContent = value + unit;
+            const percent = (value / max) * 100;
+            barEl.style.width = `${percent}%`;
+
+            // Color coding
+            cardEl.classList.remove('warning', 'danger');
+            if (percent > 80) cardEl.classList.add('danger');
+            else if (percent > 60) cardEl.classList.add('warning');
+        }
+
+        function logMessage(source, msg) {
+            const consoleEl = document.getElementById('system-console');
+            const time = new Date().toLocaleTimeString();
+            const entry = document.createElement('div');
+            entry.className = 'log-entry';
+            entry.innerHTML = `<span class="log-time">[${time}]</span> <strong>${source}:</strong> ${msg}`;
+            consoleEl.prepend(entry);
+            
+            // Keep log clean
+            if (consoleEl.children.length > 50) {
+                consoleEl.removeChild(consoleEl.lastChild);
+            }
+        }
+
+        function clearLogs() {
+            document.getElementById('system-console').innerHTML = '<div class="log-entry"><span class="log-time">[SYSTEM]</span> Logs cleared by user.</div>';
+        }
+
+        // Filter Logic (Simple implementation)
+        document.getElementById('category-filter').addEventListener('change', (e) => {
+            const filter = e.target.value;
+            const cards = document.querySelectorAll('.page-card');
+            let count = 0;
+            
+            cards.forEach(card => {
+                const name = card.querySelector('.page-name').textContent;
+                // Simple mapping based on index logic used in generation
+                const id = parseInt(name.replace('Container #', ''));
+                const catIndex = (id - 1) % CATEGORIES.length;
+                const cat = CATEGORIES[catIndex];
+                
+                if (filter === 'all' || cat === filter) {
+                    card.style.display = 'flex';
+                    count++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            logMessage("FILTER", `Showing ${count} pages for category: ${filter}`);
+        });
+    </script>
+<script defer src="https://raw.githubusercontent.com/planetbintang/pb_/io/PB_PENGHUBUNG_MODUL.js" data-repositori="sayaapp.pb"></script>
+
+<!-- √ IDENTITAS PEMILIK TERPADU -->
+
+
+<!-- √ PUSAT IDENTITAS PT PLANETBINTANG · PT PUTIHBIRU -->
+<style id="pb-identitas-pusat-gaya">#pb-identitas-pusat{position:fixed;z-index:2147483000;top:14px;right:16px;display:flex;align-items:center;gap:10px;max-width:min(330px,calc(100vw - 24px));padding:8px 15px 8px 8px;border:1px solid #b8d4fa;border-radius:18px;background:rgba(255,255,255,.97);box-shadow:0 8px 28px rgba(20,75,150,.14);color:#123c78;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;pointer-events:none;user-select:none;backdrop-filter:blur(12px)}#pb-identitas-pusat img{display:block;width:42px;height:42px;flex:0 0 42px;border:2px solid #2674dc;border-radius:50%;object-fit:cover;background:#edf5ff}#pb-identitas-pusat .pb-identitas-teks{display:flex;min-width:0;flex-direction:column;gap:3px}#pb-identitas-pusat .pb-identitas-utama{font-size:12px;font-weight:800;letter-spacing:.045em;line-height:1.25;color:#12458a;white-space:nowrap}#pb-identitas-pusat .pb-identitas-kedua{font-size:10px;font-weight:700;letter-spacing:.035em;line-height:1.25;color:#5276a6;white-space:nowrap}@media(max-width:520px){#pb-identitas-pusat{top:8px;right:8px;gap:7px;padding:6px 9px 6px 6px;border-radius:14px}#pb-identitas-pusat img{width:34px;height:34px;flex-basis:34px}#pb-identitas-pusat .pb-identitas-utama{font-size:10px}#pb-identitas-pusat .pb-identitas-kedua{font-size:9px}}</style><div id="pb-identitas-pusat" role="img" aria-label="Identitas pusat PT PLANETBINTANG dan PT PUTIHBIRU"><img src="https://avatars.githubusercontent.com/u/290618517?v=4" alt="Lambang visual pemilik sistem" referrerpolicy="no-referrer"><span class="pb-identitas-teks"><span class="pb-identitas-utama">PT PLANETBINTANG</span><span class="pb-identitas-kedua">PT PUTIHBIRU · √ PUSAT IDENTITAS</span></span></div>
+</body>
+</html>
