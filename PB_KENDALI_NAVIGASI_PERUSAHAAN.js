@@ -36,14 +36,14 @@ PBSISTEMOPERASI:{
 }
 };
 const slugFolder=teks=>teks.toUpperCase().replace(/[^A-Z0-9]+/g,"_").replace(/^_+|_+$/g,"")||"BAGIAN";
-const buatTautan=(nama,kategori,induk)=>{const a=document.createElement("a");const dasar="PB_SISTEM/"+kategori+"/";a.href=induk?dasar+slugFolder(induk)+"/"+slugFolder(nama)+"/PB_"+slugFolder(nama)+".html":dasar+slugFolder(nama)+"/PB_"+slugFolder(nama)+".html";a.textContent="|√ "+nama;a.setAttribute("aria-label",nama+" pada "+kategori);return a};
+const buatTautan=(nama,kategori,induk)=>{const a=document.createElement("a");const dasar="PB_PRODUKSI/"+kategori+"/PB_"+kategori+".html";a.href=dasar+"#"+(induk?slugFolder(induk)+"_"+slugFolder(nama):slugFolder(nama));a.textContent="|√ "+nama;a.setAttribute("aria-label",nama+" pada "+kategori);return a};
 function daftarSubSubMenu(nama,item){
  const khusus=SUBMENU_MENU[nama]&&SUBMENU_MENU[nama][item];
  if(khusus)return khusus;
  return ["Pusat "+item,"Informasi "+item,"Panduan "+item,"Pengaturan "+item,"Dokumentasi "+item,"Bantuan "+item];
 }
 function bangunBagianHierarki(item,nama,kelas){
- const bagian=document.createElement("section");bagian.className=kelas;
+ const bagian=document.createElement("section");bagian.className=kelas;bagian.id=slugFolder(nama)+"_"+slugFolder(item);
  const judul=document.createElement("h3");judul.textContent=item;bagian.append(judul);
  const daftarAnak=document.createElement("div");daftarAnak.className="daftar-submenu";
  daftarSubSubMenu(nama,item).forEach(sub=>daftarAnak.append(buatTautan(sub,nama,item)));
