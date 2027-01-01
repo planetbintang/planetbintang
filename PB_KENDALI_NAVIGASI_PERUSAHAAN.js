@@ -55,8 +55,8 @@ PBAEQ:["Pusat AEQ","Evaluasi","Pengukuran","Analisis Kinerja","Standar Evaluasi"
 PBATQ:["Pusat ATQ","Pengujian Teknologi","Pengukuran Teknis","Kontrol Mutu","Validasi Teknis","Laporan Uji","Dokumentasi","Pusat Bantuan"],
 PBBOARD:["Papan Utama","Papan Kendali","Papan Informasi","Papan Proyek","Papan Status","Papan Analitik","Pengaturan","Dokumentasi"],
 PBKRYBOARD:["Papan Ketik","Tata Letak","Tombol dan Pintasan","Bahasa Masukan","Pengaturan Papan Ketik","Aksesibilitas","Panduan","Dukungan"],
-PBLAYAR:["Layar Utama","Tampilan Sistem","Resolusi","Tema Visual","Tampilan Perangkat","Aksesibilitas Layar","Pengaturan","Panduan"]
-PBAI:["Pusat AI","Asisten Digital","Model AI","Mesin Penalaran","Otomatisasi AI","Pengolahan Bahasa","Visi Komputer","Pencarian Cerdas"]
+PBLAYAR:["Layar Utama","Tampilan Sistem","Resolusi","Tema Visual","Tampilan Perangkat","Aksesibilitas Layar","Pengaturan","Panduan"],
+PBAI:["Pusat AI","Asisten Digital","Model AI","Mesin Penalaran","Otomatisasi AI","Pengolahan Bahasa","Visi Komputer","Pencarian Cerdas"],
 PBWEB:["Portal Web","Website Perusahaan","Website Produk","Website Layanan","Website Informasi","Pengembangan Web","Komponen Web","Dokumentasi Web"]
 };const SUBMENU_MENU={
 PBSISTEM:{
