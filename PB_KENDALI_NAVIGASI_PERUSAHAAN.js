@@ -65,7 +65,8 @@ PBSISTEMOPERASI:{
 }
 };
 const slugFolder=teks=>teks.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]+/g,"_").replace(/^_+|_+$/g,"")||"BAGIAN";
-const buatTautan=(nama,kategori)=>{const a=document.createElement("a");a.href="PB_SISTEM/"+kategori+"/"+slugFolder(nama)+"/PB_"+slugFolder(nama)+".html";a.textContent="|√ "+nama;a.setAttribute("aria-label",nama+" pada "+kategori);return a};
+const slugFolder=teks=>teks.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]+/g,"_").replace(/^_+|_+$/g,"")||"BAGIAN";
+const buatTautan=(nama,kategori,induk)=>{const a=document.createElement("a");const dasar="PB_SISTEM/"+kategori+"/";a.href=induk?dasar+slugFolder(induk)+"/"+slugFolder(nama)+"/PB_"+slugFolder(nama)+".html":dasar+slugFolder(nama)+"/PB_"+slugFolder(nama)+".html";a.textContent="|√ "+nama;a.setAttribute("aria-label",nama+" pada "+kategori);return a};
 function daftarSubSubMenu(nama,item){
  const khusus=SUBMENU_MENU[nama]&&SUBMENU_MENU[nama][item];
  if(khusus)return khusus;
@@ -75,7 +76,7 @@ function bangunBagianHierarki(item,nama,kelas){
  const bagian=document.createElement("section");bagian.className=kelas;
  const judul=document.createElement("h3");judul.textContent=item;bagian.append(judul);
  const daftarAnak=document.createElement("div");daftarAnak.className="daftar-submenu";
- daftarSubSubMenu(nama,item).forEach(sub=>daftarAnak.append(buatTautan(sub,nama)));
+ daftarSubSubMenu(nama,item).forEach(sub=>daftarAnak.append(buatTautan(sub,nama,item)));
  bagian.append(daftarAnak);return bagian;
 }
 function bangunMenuAtas(){

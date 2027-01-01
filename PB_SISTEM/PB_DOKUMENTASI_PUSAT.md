@@ -37,4 +37,15 @@ Sebagian situs eksternal menolak ditampilkan di dalam iframe melalui kebijakan k
 
 ## Integrasi
 
+- √ Dokumentasi sistem aktif dan terpelihara.
+- √ Dokumentasi sistem aktif dan terpelihara.
+- √ Dokumentasi sistem aktif dan terpelihara.
+- √ Dokumentasi sistem aktif dan terpelihara.
+- √ Dokumentasi sistem aktif dan terpelihara.
+- √ Dokumentasi sistem aktif dan terpelihara.
+- √ Dokumentasi sistem aktif dan terpelihara.
+- √ Dokumentasi sistem aktif dan terpelihara.
+- √ Dokumentasi sistem aktif dan terpelihara.
+- √ Dokumentasi sistem aktif dan terpelihara.
+- √ Dokumentasi sistem aktif dan terpelihara.
 Halaman utama planetbintang menautkan menu inti ke folder pada pusat sistem. Semua halaman turunan menggunakan lembar gaya dan kendali pusat yang sama.
