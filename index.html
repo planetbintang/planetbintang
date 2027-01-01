@@ -1,339 +1,106 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#168df2">
-<title>VMDESKTOPREIC — PlanetBintang</title>
-<style>
-:root{color-scheme:light;--blue:#0867ed;--deep:#073b9d;--glass:rgba(255,255,255,.76);--line:rgba(255,255,255,.88);--shadow:0 12px 30px rgba(16,91,175,.16)}
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Inter,"Segoe UI",Arial,sans-serif;color:#063b91}
-button,input{font:inherit}
-.desktop{position:relative;width:100%;height:100%;min-height:520px;overflow:hidden;background:radial-gradient(ellipse at 15% 4%,#178ff5 0%,#40b4fb 26%,transparent 57%),radial-gradient(ellipse at 57% 82%,#fff 0%,#eef8ff 35%,transparent 68%),linear-gradient(126deg,#38aaf5 0%,#b8e3ff 49%,#f8fcff 100%)}
-.desktop:before{content:"";position:absolute;inset:0;background:linear-gradient(116deg,transparent 35%,rgba(255,255,255,.12) 50%,transparent 69%);pointer-events:none}
-.art{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.ring{position:absolute;border:2px solid rgba(0,125,255,.76);border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
-.ring.one{width:540px;height:540px;right:-105px;top:-150px;border-color:rgba(255,255,255,.8);box-shadow:0 0 0 2px rgba(0,132,255,.22)}
-.ring.two{width:470px;height:470px;right:-5px;top:255px}
-.ring.three{width:410px;height:410px;left:33%;bottom:-220px}
-.ring.four{width:310px;height:310px;right:7%;bottom:-130px;border-color:rgba(47,151,255,.45)}
-.ring.five{width:500px;height:500px;left:47%;bottom:-380px;background:linear-gradient(145deg,#1498f7,#9cddff);border:0}
-.geo{position:absolute;right:-20px;top:-10px;width:330px;height:450px;opacity:.75}
-.geo:before,.geo:after{content:"";position:absolute;border:2px solid #1688f6}
-.geo:before{width:230px;height:230px;right:15px;top:-28px;transform:rotate(45deg);border-left:0;border-bottom:0}
-.geo:after{width:300px;height:2px;right:0;top:340px;box-shadow:0 17px #1688f6,0 34px #1688f6,0 51px #1688f6,0 68px #1688f6,0 85px #1688f6}
-.left-arc{position:absolute;left:-64px;top:31%;width:126px;height:45%;border:7px solid rgba(255,255,255,.86);border-radius:42px}
-.top-app{position:absolute;z-index:5;left:14px;top:12px;width:77px;height:77px;border-radius:20px;border:2px solid rgba(255,255,255,.9);background:linear-gradient(145deg,#0c8fff,#0758e8);box-shadow:0 5px 18px rgba(0,73,183,.28),inset 0 0 0 3px rgba(255,255,255,.25);display:grid;place-items:center;cursor:pointer}
-.dot-grid{display:grid;grid-template-columns:repeat(2,16px);gap:8px}
-.dot-grid i{width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0757be}
-.quick{position:absolute;z-index:8;right:22px;top:20px;display:flex;gap:10px}
-.quick button{width:61px;height:61px;border:1px solid rgba(255,255,255,.9);border-radius:16px;background:rgba(255,255,255,.83);color:#075de2;box-shadow:0 7px 18px rgba(21,90,166,.13),inset 0 1px 0 #fff;display:grid;place-items:center;cursor:pointer;transition:.18s}
-.quick button:hover,.quick button.active{background:#fff;transform:translateY(-2px);box-shadow:0 9px 22px rgba(12,90,190,.22)}
-.quick svg{width:31px;height:31px;fill:currentColor}
-.side-menu{position:absolute;z-index:7;left:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:5px;width:253px}
-.menu-item{height:59px;width:100%;display:flex;align-items:center;gap:14px;padding:5px 10px;border-radius:17px;border:1.5px solid rgba(255,255,255,.95);background:rgba(255,255,255,.75);box-shadow:0 6px 16px rgba(17,89,166,.12),inset 0 1px 0 #fff;color:#062f83;font-size:22px;font-weight:650;text-align:left;cursor:pointer;backdrop-filter:blur(12px);transition:.18s}
-.menu-item:hover,.menu-item.selected{background:rgba(255,255,255,.96);transform:translateX(4px);border-color:#fff}
-.menu-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;color:white;border-radius:12px;background:linear-gradient(145deg,#0c8df9,#0751e6);box-shadow:inset 0 1px 3px rgba(255,255,255,.6),0 2px 6px rgba(0,70,170,.2)}
-.menu-icon svg{width:29px;height:29px;fill:currentColor}
-.hero{position:absolute;z-index:2;left:50%;top:22.8%;transform:translateX(-50%);width:min(650px,calc(100% - 330px));text-align:center;color:#fff;text-shadow:0 3px 9px rgba(0,88,190,.16)}
-.brand{margin:0;font-size:clamp(38px,4vw,62px);font-weight:850;letter-spacing:-1.5px;line-height:1.1}
-.country{font-size:clamp(18px,2vw,29px);font-weight:750;letter-spacing:6px;margin-top:9px}
-.search{margin:23px auto 0;width:min(515px,100%);height:65px;padding:0 20px 0 27px;display:flex;align-items:center;gap:12px;border:2px solid rgba(255,255,255,.96);border-radius:30px;background:rgba(255,255,255,.85);box-shadow:0 12px 25px rgba(0,83,171,.2),inset 0 1px 1px #fff;backdrop-filter:blur(15px);text-shadow:none}
-.search input{min-width:0;flex:1;border:0;outline:0;background:transparent;color:#073b91;font-size:18px;font-weight:550}
-.search input::placeholder{color:#063b91;opacity:1}
-.search button{border:0;background:transparent;color:#0643b4;padding:3px;cursor:pointer}
-.search svg{width:31px;height:31px;fill:none;stroke:currentColor;stroke-width:3}
-.bottom-shortcut{position:absolute;z-index:5;right:16px;bottom:15px;width:61px;height:61px;border-radius:16px;border:1px solid #fff;background:rgba(255,255,255,.8);display:grid;place-items:center;box-shadow:var(--shadow);cursor:pointer}
-.bottom-shortcut span{width:32px;height:32px;border-radius:5px;background:linear-gradient(145deg,#168fff,#0757e8);box-shadow:inset 0 1px 2px #fff}
-.panel{position:absolute;z-index:12;display:none;right:22px;top:92px;width:min(350px,calc(100vw - 32px));padding:18px;border:1px solid #fff;border-radius:22px;background:rgba(255,255,255,.9);box-shadow:0 18px 50px rgba(0,65,150,.22);backdrop-filter:blur(20px)}
-.panel.open{display:block;animation:pop .16s ease-out}
-@keyframes pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
-.panel h2{font-size:18px;margin:0 0 12px;color:#073b91}
-.panel p{margin:0 0 12px;color:#315b91;font-size:14px}
-.panel-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.panel-grid button,.panel-action{border:1px solid #d7eaff;border-radius:12px;padding:12px;background:#f2f8ff;color:#0752bd;font-weight:650;text-align:left;cursor:pointer}
-.panel-grid button.on{background:#dceeff;border-color:#7bbcff}
-.window{position:absolute;z-index:11;left:50%;top:50%;transform:translate(-50%,-50%);display:none;width:min(540px,calc(100vw - 36px));max-height:70vh;overflow:auto;border:1px solid #fff;border-radius:22px;background:rgba(255,255,255,.94);box-shadow:0 22px 65px rgba(0,65,150,.25);backdrop-filter:blur(18px)}
-.window.open{display:block}
-.window-head{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid #d9ebff;font-weight:750}
-.window-head button{border:0;background:#e8f3ff;color:#0752bd;border-radius:9px;padding:6px 10px;cursor:pointer}
-.window-body{padding:18px;color:#174b91}
-.app-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.app-tile{border:1px solid #d8eaff;border-radius:14px;padding:15px;background:#f5faff;color:#08469f;text-align:left;cursor:pointer}
-.app-tile b{display:block;margin-bottom:5px}.app-tile small{color:#5278a9}
-.toast{position:absolute;z-index:20;left:50%;bottom:24px;transform:translate(-50%,20px);padding:11px 17px;border:1px solid #fff;border-radius:30px;background:rgba(255,255,255,.94);box-shadow:var(--shadow);color:#06439c;font-weight:650;opacity:0;pointer-events:none;transition:.2s}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:760px){.top-app{width:56px;height:56px;border-radius:15px;left:10px;top:10px}.dot-grid{grid-template-columns:repeat(2,12px);gap:6px}.dot-grid i{width:12px;height:12px}.quick{right:10px;top:10px;gap:5px}.quick button{width:42px;height:42px;border-radius:12px}.quick svg{width:23px;height:23px}.hero{top:23%;width:calc(100% - 34px)}.brand{font-size:clamp(32px,8vw,48px)}.country{font-size:16px;letter-spacing:4px}.search{height:55px;margin-top:20px;padding-left:17px}.search input{font-size:15px}.side-menu{left:10px;top:auto;bottom:82px;transform:none;width:min(230px,62vw);gap:4px}.menu-item{height:48px;font-size:16px;border-radius:13px;padding:4px 7px;gap:10px}.menu-icon{height:38px;width:38px;flex-basis:38px;border-radius:10px}.menu-icon svg{width:23px;height:23px}.bottom-shortcut{width:46px;height:46px;right:10px;bottom:10px}.bottom-shortcut span{width:24px;height:24px}.ring.one{right:-270px}.ring.two{right:-260px;top:40%}.ring.three{left:20%}.ring.five{left:38%}.left-arc{display:none}}
-@media(max-height:620px) and (min-width:761px){.side-menu{top:auto;bottom:18px;transform:none;flex-direction:row;width:auto;gap:5px}.menu-item{width:190px;height:52px;font-size:17px}.menu-icon{width:40px;height:40px;flex-basis:40px}.hero{top:17%}.search{margin-top:15px}}
-
-.modal-shell{position:absolute;z-index:14;left:50%;top:50%;transform:translate(-50%,-50%);display:none;width:min(920px,calc(100vw - 42px));height:min(650px,calc(100vh - 90px));border:1px solid rgba(255,255,255,.98);border-radius:25px;background:rgba(248,252,255,.97);box-shadow:0 28px 90px rgba(0,55,140,.3);backdrop-filter:blur(24px);overflow:hidden;color:#103f87}
-.modal-shell.open{display:flex;flex-direction:column;animation:modalIn .2s ease-out}
-@keyframes modalIn{from{opacity:0;transform:translate(-50%,-48%) scale(.98)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
-.modal-top{height:66px;flex:0 0 66px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:linear-gradient(100deg,#eaf6ff,#fff);border-bottom:1px solid #d9eaff}
-.modal-brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px}.modal-mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(145deg,#168fff,#0757e8);display:grid;place-items:center;color:#fff;font-size:18px}
-.modal-tools{display:flex;gap:8px}.modal-tools button{border:0;border-radius:10px;padding:8px 12px;background:#e5f2ff;color:#0752bd;font-weight:700;cursor:pointer}
-.modal-tools .close-modal{background:#eaf1fa;color:#31557e;font-size:18px}
-.modal-main{display:flex;min-height:0;flex:1}
-.modal-nav{width:205px;flex:0 0 205px;padding:17px 12px;background:linear-gradient(180deg,#edf7ff,#e5f2ff);border-right:1px solid #d6e9fc;overflow:auto}
-.modal-nav-label{font-size:10px;font-weight:800;letter-spacing:1.5px;color:#7a9ac1;padding:7px 10px 10px;text-transform:uppercase}
-.subnav{width:100%;border:0;background:transparent;color:#315c92;text-align:left;padding:12px 11px;border-radius:11px;margin:2px 0;font-weight:650;cursor:pointer;display:flex;align-items:center;gap:10px}
-.subnav .nav-symbol{width:25px;height:25px;border-radius:8px;background:#d8ebff;color:#0763d9;display:grid;place-items:center;font-size:14px}
-.subnav.active,.subnav:hover{background:#fff;color:#0754c5;box-shadow:0 4px 12px rgba(22,95,170,.09)}
-.modal-content{flex:1;min-width:0;overflow:auto;padding:25px 27px 30px;background:linear-gradient(145deg,#fff,#f6fbff)}
-.subpage{display:none;animation:pop .16s ease-out}.subpage.active{display:block}
-.subpage h2{margin:0 0 7px;font-size:24px;color:#083d91}.subpage .lead{margin:0 0 21px;color:#6685ac;font-size:14px;line-height:1.5}
-.sub-toolbar{display:flex;gap:9px;align-items:center;margin:0 0 17px;flex-wrap:wrap}
-.sub-toolbar input{flex:1;min-width:150px;border:1px solid #d4e7fb;border-radius:12px;padding:11px 13px;background:#fff;outline:0;color:#174b91}
-.sub-action{border:1px solid #cfe4fa;border-radius:11px;padding:10px 13px;background:#eaf5ff;color:#0754bd;font-weight:700;cursor:pointer}
-.tile-layout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.feature-tile{min-height:112px;padding:15px;border:1px solid #dcecff;border-radius:17px;background:linear-gradient(145deg,#fff,#f0f8ff);text-align:left;color:#16498f;cursor:pointer;box-shadow:0 5px 14px rgba(24,91,158,.05)}
-.feature-tile:hover{border-color:#8dc4ff;transform:translateY(-2px)}
-.feature-icon{width:37px;height:37px;border-radius:12px;background:#e0f0ff;color:#0867df;display:grid;place-items:center;font-size:19px;margin-bottom:10px}
-.feature-tile b{display:block;font-size:14px}.feature-tile small{display:block;margin-top:4px;color:#7691b3;line-height:1.35}
-.file-layout{display:grid;grid-template-columns:150px minmax(0,1fr);gap:15px}
-.file-folders{display:flex;flex-direction:column;gap:7px}.folder-link{padding:11px;border:1px solid #e0edfb;border-radius:11px;background:#f6faff;text-align:left;color:#315c92;cursor:pointer}
-.file-list{border:1px solid #dfebf8;border-radius:15px;overflow:hidden;background:#fff}
-.file-row{display:flex;align-items:center;gap:11px;padding:13px;border-bottom:1px solid #edf3fa;color:#315c92;font-size:14px}.file-row:last-child{border:0}.file-row span:first-child{font-size:20px}.file-row small{margin-left:auto;color:#8aa0bc}
-.browser-bar{display:flex;gap:8px;padding:10px;border:1px solid #dbeafb;background:#edf6ff;border-radius:14px;margin-bottom:16px}.browser-bar input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#174b91}
-.browser-home{min-height:230px;border:1px solid #dcecff;border-radius:18px;background:radial-gradient(circle at 80% 10%,#e2f4ff,transparent 45%),#fff;display:grid;place-items:center;text-align:center;padding:22px}.browser-home strong{display:block;font-size:26px;color:#0b58bd}.browser-links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
-.settings-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.setting-row{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #dcecff;border-radius:14px;background:#fff;text-align:left;color:#16498f;cursor:pointer}
-.setting-row .feature-icon{margin:0;flex:0 0 37px}.setting-row small{display:block;color:#7a94b4;margin-top:3px}
-.setting-switch{margin-left:auto;width:37px;height:21px;border-radius:20px;background:#c8d9eb;padding:3px}.setting-switch:after{content:"";display:block;width:15px;height:15px;border-radius:50%;background:#fff;transition:.15s}.setting-row.enabled .setting-switch{background:#147cf0}.setting-row.enabled .setting-switch:after{transform:translateX(16px)}
-.terminal-box{background:#071c3d;color:#bce4ff;border-radius:17px;padding:17px;min-height:230px;font:13px/1.8 ui-monospace,monospace;box-shadow:inset 0 0 25px rgba(0,0,0,.2)}.terminal-box .prompt{color:#55baff}.terminal-input{display:flex;gap:8px;margin-top:12px}.terminal-input input{flex:1;min-width:0;background:#10294e;border:1px solid #28517e;border-radius:9px;padding:10px;color:#d9f0ff;outline:0}.terminal-input button{border:0;border-radius:9px;background:#1686f2;color:white;padding:0 14px;font-weight:700}
-@media(max-width:650px){.modal-shell{width:calc(100vw - 18px);height:calc(100vh - 76px);border-radius:18px}.modal-top{height:56px;flex-basis:56px;padding:0 12px}.modal-brand{font-size:15px}.modal-nav{width:62px;flex-basis:62px;padding:10px 6px}.modal-nav-label{display:none}.subnav{justify-content:center;padding:10px 4px;font-size:0}.subnav .nav-symbol{width:34px;height:34px;font-size:16px}.modal-content{padding:17px 13px}.subpage h2{font-size:20px}.tile-layout{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.feature-tile{padding:11px;min-height:105px}.file-layout{grid-template-columns:1fr}.file-folders{flex-direction:row;overflow:auto}.folder-link{white-space:nowrap}.settings-layout{grid-template-columns:1fr}.modal-tools button{padding:7px 9px}}
-
-
-/* GLASSMORPHISM LAYER — translucent, layered glass inspired by the reference */
-.modal-shell{
- background:linear-gradient(135deg,rgba(235,247,255,.46),rgba(45,126,214,.23) 42%,rgba(224,242,255,.38));
- border:1px solid rgba(255,255,255,.78);
- box-shadow:0 28px 90px rgba(0,42,112,.28),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.25);
- backdrop-filter:blur(34px) saturate(165%);-webkit-backdrop-filter:blur(34px) saturate(165%);
-}
-.modal-shell:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;background:linear-gradient(118deg,rgba(255,255,255,.36) 0%,transparent 28%,rgba(255,255,255,.12) 49%,transparent 72%,rgba(255,255,255,.2) 100%);opacity:.9}
-.modal-shell:after{content:"";position:absolute;inset:1px;z-index:0;pointer-events:none;border-radius:24px;border:1px solid rgba(255,255,255,.25)}
-.modal-top,.modal-main{position:relative;z-index:1}
-.modal-top{background:linear-gradient(110deg,rgba(245,251,255,.63),rgba(170,215,255,.28),rgba(255,255,255,.52));border-bottom:1px solid rgba(255,255,255,.58);box-shadow:0 1px 0 rgba(255,255,255,.35);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
-.modal-mark{background:linear-gradient(145deg,rgba(40,157,255,.94),rgba(0,75,210,.9));border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 1px 3px rgba(255,255,255,.7),0 5px 14px rgba(0,67,155,.2)}
-.modal-nav{background:linear-gradient(180deg,rgba(217,239,255,.42),rgba(90,158,226,.2));border-right:1px solid rgba(255,255,255,.52);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
-.subnav{color:#164b89;text-shadow:0 1px rgba(255,255,255,.3)}
-.subnav .nav-symbol{background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(146,202,255,.42));border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 1px 2px rgba(255,255,255,.8)}
-.subnav.active,.subnav:hover{background:linear-gradient(120deg,rgba(255,255,255,.78),rgba(211,236,255,.52));border:1px solid rgba(255,255,255,.8);box-shadow:0 5px 15px rgba(0,65,145,.1),inset 0 1px 0 #fff}
-.modal-content{background:linear-gradient(135deg,rgba(250,253,255,.48),rgba(218,239,255,.24) 55%,rgba(255,255,255,.4));backdrop-filter:blur(25px);-webkit-backdrop-filter:blur(25px)}
-.feature-tile,.file-list,.folder-link,.setting-row,.browser-home,.sub-toolbar input,.browser-bar{background:linear-gradient(135deg,rgba(255,255,255,.68),rgba(219,239,255,.35));border:1px solid rgba(255,255,255,.82);box-shadow:0 8px 22px rgba(0,63,142,.08),inset 0 1px 0 rgba(255,255,255,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-.feature-tile:hover,.setting-row:hover,.folder-link:hover{background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(192,226,255,.54));box-shadow:0 10px 25px rgba(0,65,145,.13),inset 0 1px 0 #fff}
-.feature-icon{background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(129,194,255,.48));border:1px solid rgba(255,255,255,.78);box-shadow:inset 0 1px 3px rgba(255,255,255,.9),0 4px 10px rgba(0,83,170,.08)}
-.file-row{border-bottom:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12)}
-.sub-action,.modal-tools button{background:linear-gradient(135deg,rgba(255,255,255,.8),rgba(192,224,255,.54));border:1px solid rgba(255,255,255,.9);box-shadow:0 4px 12px rgba(0,70,150,.08),inset 0 1px 0 #fff}
-.browser-home{background:radial-gradient(circle at 78% 12%,rgba(92,177,255,.36),transparent 44%),linear-gradient(135deg,rgba(255,255,255,.58),rgba(160,211,255,.25))}
-@media(max-width:650px){.modal-shell:after{border-radius:17px}}
-
-
-/* Connected terminal controls */
-.terminal-connection{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.terminal-connection input{flex:1;min-width:130px;background:rgba(8,31,65,.8);border:1px solid #31577f;border-radius:9px;padding:9px;color:#e3f4ff}.terminal-status{font-size:12px;color:#8db8e3;margin:0 0 8px}.terminal-command-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.terminal-command-row button{border:1px solid rgba(255,255,255,.24);border-radius:9px;padding:9px 12px;background:#164d86;color:#e8f6ff;font-weight:700}
-
-/* PlanetBintang glossy desktop home — screenshot-inspired layout */
-:root{--blue:#087fe8;--deep:#064aa8;--glass:rgba(244,250,255,.88)}
-html,body{background:#087bd0}
-.desktop{
- background:
- radial-gradient(ellipse at 12% 4%,rgba(255,255,255,.58) 0 2%,transparent 19%),
- radial-gradient(ellipse at 75% 9%,rgba(255,255,255,.48) 0 2%,transparent 21%),
- radial-gradient(ellipse at 94% 35%,rgba(38,221,255,.36),transparent 27%),
- radial-gradient(ellipse at 48% 77%,rgba(14,180,70,.92) 0 13%,transparent 36%),
- radial-gradient(ellipse at 12% 88%,rgba(0,133,53,.96) 0 16%,transparent 39%),
- radial-gradient(ellipse at 84% 88%,rgba(0,158,72,.9) 0 16%,transparent 40%),
- linear-gradient(155deg,#0875cf 0%,#18b7f1 42%,#087ec8 68%,#033c83 100%);
-}
-.desktop:before{background:
- radial-gradient(ellipse at 10% 80%,rgba(94,255,75,.7),transparent 28%),
- radial-gradient(ellipse at 57% 88%,rgba(24,213,112,.58),transparent 30%),
- repeating-linear-gradient(175deg,transparent 0 18px,rgba(255,255,255,.09) 19px 21px,transparent 23px 36px);
- mix-blend-mode:screen;opacity:.85}
-.art .ring{border-color:rgba(255,255,255,.22);box-shadow:0 0 35px rgba(67,211,255,.3)}
-.art .geo,.art .left-arc{display:none}
-.top-app{left:20px;top:16px;width:76px;height:76px;border-radius:50%;background:linear-gradient(145deg,#fff,#d7efff);border:2px solid #fff;box-shadow:0 6px 22px rgba(0,46,120,.3)}
-.dot-grid{position:relative;width:44px;height:44px;display:block}
-.dot-grid:before{content:"★";position:absolute;inset:-7px 0 0;text-align:center;font-size:54px;line-height:54px;color:#0874cf;text-shadow:0 2px 1px #fff}
-.dot-grid i{display:none}
-.desktop:after{content:"VMDESKTOPREIC  •  PlanetBintang";position:absolute;z-index:5;left:112px;top:27px;color:#fff;font-size:clamp(17px,1.6vw,25px);font-weight:850;letter-spacing:-.4px;text-shadow:0 2px 8px rgba(0,37,104,.5);pointer-events:none}
-.quick{right:20px;top:17px;gap:8px;padding:10px 13px;border:1px solid rgba(255,255,255,.82);border-radius:15px;background:linear-gradient(130deg,rgba(255,255,255,.34),rgba(0,91,177,.3));box-shadow:0 8px 24px rgba(0,40,110,.2);backdrop-filter:blur(16px)}
-.quick button{width:42px;height:42px;border-radius:11px;background:rgba(255,255,255,.82)}
-.side-menu{left:18px;top:116px;bottom:18px;transform:none;width:106px;justify-content:flex-start;gap:9px}
-.menu-item{height:100px;width:106px;flex:0 0 100px;flex-direction:column;justify-content:center;gap:4px;padding:7px 4px;border-radius:12px;border:1.5px solid rgba(255,255,255,.92);background:linear-gradient(145deg,rgba(0,142,255,.94),rgba(0,65,190,.94));box-shadow:0 7px 17px rgba(0,34,105,.28),inset 0 1px 0 rgba(255,255,255,.65);color:#fff;font-size:15px;font-weight:750;text-align:center;text-shadow:0 1px 3px rgba(0,34,100,.4)}
-.menu-item:hover,.menu-item.selected{background:linear-gradient(145deg,#36baff,#075bd8);transform:translateY(-2px);border-color:#fff}
-.menu-icon{width:48px;height:48px;flex:0 0 48px;border-radius:10px;background:transparent;box-shadow:none}
-.menu-icon svg{width:39px;height:39px;filter:drop-shadow(0 2px 2px rgba(0,34,100,.35))}
-.hero{left:50%;top:18%;width:min(520px,calc(100% - 180px));text-shadow:0 3px 10px rgba(0,37,104,.45)}
-.brand{font-size:clamp(30px,3.2vw,48px)}
-.country{font-size:17px;letter-spacing:4px}
-.search{height:52px;margin-top:15px;border-radius:13px;max-width:440px}
-.bottom-shortcut{right:20px;bottom:20px;border-radius:12px}
-.panel,.window,.modal-shell{box-shadow:0 24px 65px rgba(0,28,86,.38),0 0 0 1px rgba(255,255,255,.5)}
-.modal-shell{border-radius:15px}
-.modal-top{background:linear-gradient(100deg,#0784df,#0453a9);color:#fff}
-.modal-brand{color:#fff}
-.modal-tools button{background:rgba(255,255,255,.2);color:#fff;border-color:rgba(255,255,255,.3)}
-.modal-tools .close-modal{color:#fff;background:rgba(255,255,255,.18)}
-.modal-nav{background:linear-gradient(180deg,#eaf7ff,#d8ecff)}
-@media(max-width:760px){
- .desktop:after{left:76px;top:22px;font-size:13px}
- .top-app{width:52px;height:52px;left:10px;top:10px}
- .dot-grid:before{font-size:39px;line-height:40px;inset:-5px 0 0}
- .quick{right:9px;top:9px;padding:5px;gap:3px}
- .quick button{width:34px;height:34px}
- .side-menu{left:9px;bottom:70px;top:auto;width:64px;gap:5px}
- .menu-item{width:64px;height:61px;flex-basis:61px;font-size:9px;gap:0;padding:3px;border-radius:9px}
- .menu-icon{width:34px;height:34px;flex-basis:34px}
- .menu-icon svg{width:27px;height:27px}
- .hero{top:25%;width:calc(100% - 100px);left:calc(50% + 30px)}
- .brand{font-size:clamp(22px,6vw,34px)}
- .country{font-size:12px;letter-spacing:2px}
- .search{height:43px;padding:0 10px;margin-top:12px}
- .search input{font-size:12px}
- .bottom-shortcut{right:9px;bottom:9px;width:42px;height:42px}
-}
-
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Nalar Aksara — sistem AI pengetahuan teks, pola, angka, simbol, dan biner.">
+  <title>Nalar Aksara · Sistem Pengetahuan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="gaya.css">
 <style id="pb-tampilan-bersama">#pb-tampilan-bersama{font-family:Arial,sans-serif;background:linear-gradient(135deg,#edf5ff,#fff);color:#102b59;padding:24px;border-bottom:3px solid #0646b8}#pb-tampilan-bersama *{box-sizing:border-box}#pb-tampilan-bersama .pb-kepala{display:flex;align-items:center;gap:16px;margin:0 auto 22px;max-width:1500px}#pb-tampilan-bersama .pb-merek{display:flex;align-items:center;gap:12px}#pb-tampilan-bersama .pb-logo{display:grid;place-items:center;width:54px;height:54px;background:#0646b8;color:white;font-size:42px;font-weight:900;border-radius:8px}#pb-tampilan-bersama h1{font-size:clamp(20px,3vw,34px);margin:0;color:#07377f}#pb-tampilan-bersama .pb-slogan{font-size:11px;font-weight:800;letter-spacing:1.2px;margin-top:5px;color:#1760bd}#pb-tampilan-bersama .pb-judul{font-weight:900;color:#07377f;border-left:5px solid #0646b8;padding:8px 14px;margin:0 auto 16px;max-width:1500px}#pb-tampilan-bersama .pb-kisi{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;max-width:1500px;margin:auto}#pb-tampilan-bersama .pb-kartu{min-height:88px;border:1px solid #9dc3f5;border-radius:9px;background:#fff;box-shadow:0 3px 12px #063b8612;padding:16px 12px;display:flex;align-items:center;gap:10px;color:#07377f;font-weight:850}#pb-tampilan-bersama .pb-simbol{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;background:#e4efff;border:1px solid #9dc3f5;border-radius:7px;color:#0646b8;font-size:19px;font-weight:900}#pb-tampilan-bersama .pb-bawah{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin:18px auto 0;max-width:1500px;color:#07377f;font-weight:900}#pb-tampilan-bersama .pb-bendera{width:48px;height:30px;border:1px solid #ccd7e8;background:linear-gradient(to bottom,#ed1c24 50%,#fff 50%)}@media(max-width:900px){#pb-tampilan-bersama .pb-kisi{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){#pb-tampilan-bersama{padding:12px}#pb-tampilan-bersama .pb-kisi{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#pb-tampilan-bersama .pb-kartu{padding:10px 7px;font-size:12px;min-height:70px}#pb-tampilan-bersama .pb-simbol{flex-basis:30px;width:30px;height:30px}#pb-tampilan-bersama .pb-logo{width:44px;height:44px;font-size:34px}}</style></head>
 <body><section id="pb-tampilan-bersama" aria-label="Tampilan utama PlanetBintang"><header class="pb-kepala"><div class="pb-merek"><div class="pb-logo">√</div><div><h1>PLANETBINTANG</h1><div class="pb-slogan">PUTIH BIRU · INOVASI · TEKNOLOGI</div></div></div></header><h2 class="pb-judul">SISTEM DAN LAYANAN PLANETBINTANG</h2><div class="pb-kisi"><div class="pb-kartu"><span class="pb-simbol">√</span><span>√OS</span></div><div class="pb-kartu"><span class="pb-simbol">EL</span><span>EL</span></div><div class="pb-kartu"><span class="pb-simbol">03</span><span>RILE Manager</span></div><div class="pb-kartu"><span class="pb-simbol">√</span><span>√PB</span></div><div class="pb-kartu"><span class="pb-simbol">05</span><span>PB Dokumentasi</span></div><div class="pb-kartu"><span class="pb-simbol">06</span><span>PB Pencarian</span></div><div class="pb-kartu"><span class="pb-simbol">07</span><span>Baca Berita</span></div><div class="pb-kartu"><span class="pb-simbol">08</span><span>ChatGPT App</span></div><div class="pb-kartu"><span class="pb-simbol">09</span><span>Aplikasi Web</span></div><div class="pb-kartu"><span class="pb-simbol">10</span><span>VendorDomain</span></div><div class="pb-kartu"><span class="pb-simbol">11</span><span>PB Server</span></div><div class="pb-kartu"><span class="pb-simbol">12</span><span>PB Security</span></div><div class="pb-kartu"><span class="pb-simbol">13</span><span>PB Database</span></div><div class="pb-kartu"><span class="pb-simbol">14</span><span>PB Network</span></div><div class="pb-kartu"><span class="pb-simbol">15</span><span>PB Cloud</span></div><div class="pb-kartu"><span class="pb-simbol">16</span><span>PB Multimedia</span></div><div class="pb-kartu"><span class="pb-simbol">17</span><span>PB Office</span></div><div class="pb-kartu"><span class="pb-simbol">18</span><span>PB Pendidikan</span></div><div class="pb-kartu"><span class="pb-simbol">19</span><span>PB Bisnis</span></div><div class="pb-kartu"><span class="pb-simbol">20</span><span>PB Pemerintahan</span></div><div class="pb-kartu"><span class="pb-simbol">21</span><span>PB Keuangan</span></div><div class="pb-kartu"><span class="pb-simbol">22</span><span>PB Perusahaan</span></div><div class="pb-kartu"><span class="pb-simbol">23</span><span>PB Kesehatan</span></div><div class="pb-kartu"><span class="pb-simbol">24</span><span>PB Lingkungan</span></div><div class="pb-kartu"><span class="pb-simbol">25</span><span>PB Masa Depan</span></div></div><footer class="pb-bawah"><span>Dirilis 2027</span><span class="pb-bendera" role="img" aria-label="Bendera Indonesia"></span></footer></section>
-<main class="desktop" aria-label="Desktop VMDESKTOPREIC">
-<div class="art" aria-hidden="true"><div class="ring one"></div><div class="ring two"></div><div class="ring three"></div><div class="ring four"></div><div class="ring five"></div><div class="geo"></div><div class="left-arc"></div></div>
-<button class="top-app" id="launcher" aria-label="Buka menu aplikasi"><span class="dot-grid"><i></i><i></i><i></i><i></i></span></button>
-<nav class="quick" aria-label="Kontrol cepat">
-<button data-panel="notifikasi" aria-label="Notifikasi" title="Notifikasi"><svg viewBox="0 0 24 24"><path d="M12 2a2 2 0 0 0-2 2v.4A6 6 0 0 0 6 10v4l-2 3v1h16v-1l-2-3v-4a6 6 0 0 0-4-5.6V4a2 2 0 0 0-2-2zm-3 18a3 3 0 0 0 6 0z"/></svg></button>
-<button data-toggle="Wi-Fi" aria-label="Wi-Fi" title="Wi-Fi"><svg viewBox="0 0 24 24"><path d="M12 18.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-6.4-4.1 2.1 2.1a6.1 6.1 0 0 1 8.6 0l2.1-2.1a9.1 9.1 0 0 0-12.8 0zm-4-4 2.1 2.1a11.8 11.8 0 0 1 16.6 0l2.1-2.1a14.8 14.8 0 0 0-20.8 0z"/></svg></button>
-<button data-toggle="Suara" aria-label="Suara" title="Suara"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3zm12.5 3a3.5 3.5 0 0 0-2-3.2v6.4a3.5 3.5 0 0 0 2-3.2zm-2-8v2.1a6.5 6.5 0 0 1 0 11.8V20a8.5 8.5 0 0 0 0-16z"/></svg></button>
-<button data-toggle="Kecerahan" aria-label="Kecerahan" title="Kecerahan"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM11 0h2v3h-2zm0 21h2v3h-2zM0 11h3v2H0zm21 0h3v2h-3zM3.5 2.1l2.1 2.1-1.4 1.4-2.1-2.1zm14.3 14.3 2.1 2.1-1.4 1.4-2.1-2.1zM19.9 2.1l1.4 1.4-2.1 2.1-1.4-1.4zM4.2 17.8l1.4 1.4-2.1 2.1-1.4-1.4z"/></svg></button>
-<button data-panel="daya" aria-label="Daya" title="Daya"><svg viewBox="0 0 24 24"><path d="M13 2h-2v11h2zM7.1 5.6 5.7 4.2A10 10 0 1 0 18.3 4.2l-1.4 1.4A8 8 0 1 1 7.1 5.6z"/></svg></button>
-</nav>
-<aside class="side-menu" id="sideMenu" aria-label="Menu utama">
-<button class="menu-item" data-app="Aplikasi"><span class="menu-icon"><svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></svg></span>Aplikasi</button>
-<button class="menu-item" data-app="File Manager"><span class="menu-icon"><svg viewBox="0 0 24 24"><path d="M2 5a2 2 0 0 1 2-2h6l2 2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/></svg></span>File Manager</button>
-<button class="menu-item" data-app="Browser"><span class="menu-icon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm7.9 9h-4a15 15 0 0 0-1.3-5.5 8 8 0 0 1 5.3 5.5zM12 4c1.1 1.5 1.8 4.1 2 7h-4c.2-2.9.9-5.5 2-7zM4.1 13h4a15 15 0 0 0 1.3 5.5A8 8 0 0 1 4.1 13zm4-2h-4a8 8 0 0 1 5.3-5.5A15 15 0 0 0 8.1 11zM12 20c-1.1-1.5-1.8-4.1-2-7h4c-.2 2.9-.9 5.5-2 7zm2.7-1.5A15 15 0 0 0 16 13h4a8 8 0 0 1-5.3 5.5z"/></svg></span>Browser</button>
-<button class="menu-item" data-app="Pengaturan"><span class="menu-icon"><svg viewBox="0 0 24 24"><path d="m19.4 13 .1-2 2-1.5-2-3.5-2.4 1a8 8 0 0 0-1.7-1L15 3h-6l-.4 3a8 8 0 0 0-1.7 1l-2.4-1-2 3.5 2 1.5-.1 2-2 1.5 2 3.5 2.4-1a8 8 0 0 0 1.7 1L9 21h6l.4-3a8 8 0 0 0 1.7-1l2.4 1 2-3.5zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></span>Pengaturan</button>
-<button class="menu-item" data-app="Terminal"><span class="menu-icon"><svg viewBox="0 0 24 24"><path d="m4 5 8 7-8 7-2-2 6-5-6-5zm9 12h9v3h-9z"/></svg></span>Terminal</button>
-</aside>
-<section class="hero"><h1 class="brand">VMDESKTOPREIC</h1><div class="country">PlanetBintang</div><form class="search" id="searchForm"><input id="searchInput" type="search" placeholder="Cari aplikasi, file, atau web..." autocomplete="off" aria-label="Cari aplikasi, file, atau web"><button aria-label="Cari" type="submit"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.2 16.2 5 5"/></svg></button></form></section>
-<button class="bottom-shortcut" id="workspace" aria-label="Tampilan ruang kerja" title="Ruang kerja"><span></span></button>
-<section class="panel" id="panel"><h2 id="panelTitle">Kontrol cepat</h2><p id="panelDescription">Kelola pengaturan desktop Anda.</p><div class="panel-grid" id="panelGrid"></div></section>
-<section class="modal-shell" id="appWindow" role="dialog" aria-modal="true" aria-labelledby="windowTitle">
- <header class="modal-top"><div class="modal-brand"><span class="modal-mark">√</span><span id="windowTitle">Aplikasi</span></div><div class="modal-tools"><button id="modalBack" type="button">Kembali</button><button class="close-modal" id="closeWindow" aria-label="Tutup" type="button">✕</button></div></header>
- <div class="modal-main"><nav class="modal-nav" id="modalNav" aria-label="Sub menu"></nav><div class="modal-content" id="windowBody"></div></div>
-</section>
-<div class="toast" id="toast" role="status"></div>
-</main>
-<script>
-const $=s=>document.querySelector(s), toast=$('#toast'), panel=$('#panel'), win=$('#appWindow');
-let toastTimer;
-function notify(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2300)}
-function closePanel(){panel.classList.remove('open')}
-const menuData={
- 'Aplikasi':{symbol:'▦',sections:[['Ringkasan','⌂'],['Semua aplikasi','▦'],['Produktivitas','✎'],['Internet & Web','◎'],['Sistem','⚙']],pages:[
- ['Ringkasan','Pusat aplikasi SUMBER OS. Akses cepat ke ruang kerja dan layanan.','tiles',[['File Manager','Kelola berkas dan folder','▰'],['Browser','Jelajahi internet','◎'],['Pengaturan','Atur perangkat','⚙'],['Terminal','Perintah sistem','›'],['Galeri','Foto dan media','▧'],['Kalkulator','Hitung dengan cepat','＋'],['phpMyAdmin','Kelola database MySQL/MariaDB','▤']]],
- ['Semua aplikasi','Daftar aplikasi yang tersedia di desktop.','tiles',[['File Manager','Berkas dan folder','▰'],['Browser','Akses web','◎'],['Pengaturan','Konfigurasi OS','⚙'],['Terminal','Shell sistem','›'],['Galeri','Koleksi media','▧'],['Kalkulator','Kalkulator desktop','＋'],['phpMyAdmin','Administrasi database MySQL/MariaDB','▤']]],
- ['Produktivitas','Aplikasi untuk kegiatan sehari-hari.','tiles',[['Catatan','Tulis catatan','✎'],['Kalender','Agenda dan jadwal','▦'],['Kalkulator','Operasi matematika','＋']]],
- ['Internet & Web','Aplikasi untuk konektivitas dan penjelajahan.','tiles',[['Browser','Buka halaman web','◎'],['Jaringan','Pengaturan koneksi','⌁']]],
- ['Sistem','Peralatan dan utilitas sistem.','tiles',[['Terminal','Antarmuka perintah','›'],['Pengaturan','Preferensi sistem','⚙'],['Monitor sistem','Status perangkat','▤']]]
- ]},
- 'File Manager':{symbol:'▰',sections:[['Beranda','⌂'],['Semua berkas','▤'],['Dokumen','▧'],['Gambar','▧'],['Unduhan','↓'],['Penyimpanan','▣']],pages:[
- ['Beranda','Ringkasan lokasi dan aktivitas berkas.','files'],
- ['Semua berkas','Jelajahi folder dan berkas.','files'],
- ['Dokumen','Berkas dokumen Anda.','files'],
- ['Gambar','Koleksi gambar dan media.','files'],
- ['Unduhan','Berkas yang baru diunduh.','files'],
- ['Penyimpanan','Ringkasan ruang penyimpanan.','storage']
- ]},
- 'Browser':{symbol:'◎',sections:[['Beranda','⌂'],['Tab baru','＋'],['Bookmark','☆'],['Riwayat','◷'],['Unduhan','↓']],pages:[
- ['Beranda','Mulai menjelajahi internet.','browser'],
- ['Tab baru','Masukkan alamat situs untuk dibuka.','browser'],
- ['Bookmark','Situs yang disimpan untuk akses cepat.','links'],
- ['Riwayat','Riwayat penjelajahan pada sesi ini.','empty'],
- ['Unduhan','Daftar unduhan browser.','empty']
- ]},
- 'Pengaturan':{symbol:'⚙',sections:[['Umum','⚙'],['Personalisasi','◈'],['Jaringan','⌁'],['Suara','♫'],['Notifikasi','♧'],['Privasi','▣'],['Tentang OS','ⓘ']],pages:[
- ['Umum','Preferensi dasar perangkat.','settings',[['Bahasa','Bahasa tampilan','Bahasa Indonesia'],['Tanggal & waktu','Format waktu','Otomatis'],['Penyimpanan','Kelola ruang','Buka']]],
- ['Personalisasi','Atur tampilan desktop.','settings',[['Wallpaper','Latar belakang desktop','Biru terang'],['Tema','Mode tampilan','Terang'],['Aksen warna','Warna antarmuka','Biru']]],
- ['Jaringan','Kelola koneksi perangkat.','settings',[['Wi-Fi','Koneksi nirkabel','Aktif'],['Bluetooth','Perangkat sekitar','Nonaktif'],['Mode pesawat','Putuskan koneksi','Nonaktif']]],
- ['Suara','Atur keluaran dan masukan audio.','settings',[['Volume keluaran','Tingkat suara','80%'],['Suara sistem','Efek antarmuka','Aktif'],['Perangkat audio','Keluaran utama','Default']]],
- ['Notifikasi','Kelola pemberitahuan sistem.','settings',[['Notifikasi aplikasi','Izinkan pemberitahuan','Aktif'],['Jangan ganggu','Heningkan notifikasi','Nonaktif']]],
- ['Privasi','Kontrol privasi dan izin aplikasi.','settings',[['Izin aplikasi','Kelola akses aplikasi','Buka'],['Riwayat aktivitas','Aktivitas perangkat','Buka']]],
- ['Tentang OS','Informasi sistem SUMBER OS.','about']
- ]},
- 'phpMyAdmin':{symbol:'▤',sections:[['Ringkasan','⌂'],['Instalasi sistem','⚙'],['Konfigurasi','▣'],['Akses aplikasi','◎']],pages:[['Ringkasan','Panel administrasi database untuk server PHP dan MySQL/MariaDB.','phpmyadmin'],['Instalasi sistem','Paket server dipasang melalui skrip instalasi resmi di server Debian.','phpmyadmin'],['Konfigurasi','Pengaturan paket, Apache, PHP, dan autentikasi.','phpmyadmin'],['Akses aplikasi','Buka antarmuka phpMyAdmin setelah layanan server aktif.','phpmyadmin']]},\n 'Terminal':{symbol:'›',sections:[['Terminal','›'],['Sesi baru','＋'],['Perintah bantuan','?'],['Informasi sistem','ⓘ']],pages:[
- ['Terminal','Jalankan perintah pada sesi terminal antarmuka.','terminal'],
- ['Sesi baru','Buka sesi terminal baru.','terminal'],
- ['Perintah bantuan','Contoh perintah yang tersedia pada demo antarmuka.','help'],
- ['Informasi sistem','Informasi lingkungan desktop.','about']
- ]}
-};
-let activeMenu='Aplikasi',activePage=0;
-function renderSubpage(menu,index){
- const data=menuData[menu],page=data.pages[index],body=$('#windowBody');
- activePage=index;
- document.querySelectorAll('.subnav').forEach((b,i)=>b.classList.toggle('active',i===index));
- const [title,lead,type,items]=page;
- let content='<h2>'+title+'</h2><p class="lead">'+lead+'</p>';
- if(type==='tiles')content+='<div class="sub-toolbar"><input placeholder="Cari aplikasi..." aria-label="Cari aplikasi"><button class="sub-action" data-notice="Daftar aplikasi diperbarui">Segarkan</button></div><div class="tile-layout">'+items.map(t=>'<button class="feature-tile" data-open="'+t[0]+'"><span class="feature-icon">'+t[2]+'</span><b>'+t[0]+'</b><small>'+t[1]+'</small></button>').join('')+'</div>';
- if(type==='files')content+='<div class="sub-toolbar"><input placeholder="Cari berkas atau folder..." aria-label="Cari berkas"><button class="sub-action" data-notice="Pilih lokasi folder">Folder baru</button><button class="sub-action" data-notice="Pemilih berkas siap">Unggah</button></div><div class="file-layout"><div class="file-folders">'+['Beranda','Dokumen','Gambar','Unduhan','Musik'].map(x=>'<button class="folder-link" data-folder="'+x+'">📁 '+x+'</button>').join('')+'</div><div class="file-list">'+[['📁','Dokumen','Folder'],['📁','Gambar','Folder'],['📁','Unduhan','Folder'],['📄','Selamat datang.txt','1 KB'],['🖼️','Wallpaper.png','2.4 MB']].map(x=>'<div class="file-row"><span>'+x[0]+'</span><b>'+x[1]+'</b><small>'+x[2]+'</small></div>').join('')+'</div></div>';
- if(type==='storage')content+='<div class="feature-tile"><b>Penyimpanan perangkat</b><p>Ringkasan visual ruang penyimpanan.</p><div style="height:12px;border-radius:20px;background:#e4effa;overflow:hidden"><div style="width:38%;height:100%;background:linear-gradient(90deg,#168fff,#54baff)"></div></div><p>38% digunakan · Data kapasitas aktual belum terhubung.</p></div>';
- if(type==='browser')content+='<div class="browser-bar"><input id="webAddress" placeholder="Cari atau masukkan alamat situs"><button class="sub-action" id="goWeb">Buka</button></div><div class="browser-home"><div><strong>SUMBER WEB</strong><p>Penjelajahan web dimulai dari sini.</p><div class="browser-links"><button class="sub-action" data-site="https://www.google.com">Google</button><button class="sub-action" data-site="https://www.wikipedia.org">Wikipedia</button><button class="sub-action" data-site="https://github.com">GitHub</button></div></div></div>';
- if(type==='links')content+='<div class="tile-layout">'+[['Google','https://www.google.com'],['Wikipedia','https://www.wikipedia.org'],['GitHub','https://github.com']].map(x=>'<button class="feature-tile" data-site="'+x[1]+'"><span class="feature-icon">☆</span><b>'+x[0]+'</b><small>Buka situs</small></button>').join('')+'</div>';
- if(type==='history')content+='<div class="file-list">'+[['◷','Sesi penjelajahan saat ini','Baru'],['◎','Belum ada riwayat situs tersimpan','—']].map(x=>'<div class="file-row"><span>'+x[0]+'</span><b>'+x[1]+'</b><small>'+x[2]+'</small></div>').join('')+'</div>';
- if(type==='downloads')content+='<div class="file-list">'+[['↓','Tidak ada unduhan aktif','—'],['▤','Daftar unduhan akan muncul di sini','—']].map(x=>'<div class="file-row"><span>'+x[0]+'</span><b>'+x[1]+'</b><small>'+x[2]+'</small></div>').join('')+'</div>';
- if(type==='settings')content+='<div class="settings-layout">'+items.map((x,i)=>'<button class="setting-row '+(x[2]==='Aktif'?'enabled':'')+'" data-setting="'+x[0]+'"><span class="feature-icon">'+['⚙','◈','⌁','♫','♧'][i%5]+'</span><span><b>'+x[0]+'</b><small>'+x[1]+' · '+x[2]+'</small></span><span class="setting-switch"></span></button>').join('')+'</div>';
- if(type==='about')content+='<div class="feature-tile"><span class="feature-icon">√</span><b>SUMBER OS INDONESIA</b><small>Desktop interface · Tema biru-putih · Antarmuka responsif</small><p>Beberapa layanan sistem memerlukan backend agar dapat menjalankan operasi perangkat nyata.</p></div>';
- if(type==='terminal')content+='<div class="sub-toolbar"><button class="sub-action" id="newTerminalSession">＋ Sesi baru</button><button class="sub-action" data-notice="Gunakan tombol bantuan untuk melihat perintah yang diizinkan.">Bantuan</button></div><div class="terminal-connection"><input id="terminalApiUrl" placeholder="URL Terminal API (https://server-anda)"><input id="terminalApiToken" type="password" placeholder="Token terminal"></div><div class="terminal-status" id="terminalStatus">Backend belum dikonfigurasi. GitHub Pages tidak menjalankan Bash.</div><div class="terminal-box" id="terminalOutput"><div>SUMBER OS Terminal</div><div>Mode: backend Bash terhubung jika API tersedia.</div><div class="prompt">user@sumber-os:~$ siap_</div></div><div class="terminal-input"><input id="terminalCommand" placeholder="help, status, atau sync-l"><button id="runCommand">Jalankan</button></div><div class="terminal-command-row"><button id="terminalHelp">Bantuan</button><button id="terminalStatusButton">Periksa koneksi</button><button id="terminalSync">Salin .L → ./webaplikasi/</button></div>;
- if(type==='phpmyadmin')content+='<div class="feature-tile"><span class="feature-icon">▤</span><b>phpMyAdmin · Aplikasi Sistem</b><small>Administrasi MySQL/MariaDB melalui browser. Memerlukan PHP, Apache, dan server database pada host; tidak berjalan langsung di GitHub Pages.</small><p><b>Status instalasi:</b> Paket server belum diverifikasi dari desktop ini.</p><div class="sub-toolbar"><button class="sub-action" id="openPhpMyAdmin">Buka phpMyAdmin</button><button class="sub-action" data-notice="Jalankan system/apps/phpmyadmin/install.sh melalui SSH sebagai root pada server Debian 13.">Petunjuk instalasi</button></div><p>Setelah instalasi server selesai, akses melalui jalur /phpmyadmin/ dengan HTTPS dan autentikasi database. Batasi akses administrator melalui firewall atau VPN.</p></div>';
- if(type==='help')content+='<div class="file-list">'+['help — daftar perintah','clear — bersihkan tampilan sesi','about — informasi desktop','date — tanggal perangkat'].map(x=>'<div class="file-row">⌘ '+x+'</div>').join('')+'</div>';
- body.innerHTML='<div class="subpage active">'+content+'</div>';
- body.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{const n=b.dataset.open;if(menuData[n])openApp(n);else notify('Membuka '+n)}));
- body.querySelectorAll('[data-notice]').forEach(b=>b.addEventListener('click',()=>notify(b.dataset.notice)));
- body.querySelectorAll('[data-setting]').forEach(b=>b.addEventListener('click',()=>{b.classList.toggle('enabled');notify('Preferensi '+b.dataset.setting+' diubah pada tampilan')})); 
- body.querySelectorAll('[data-folder]').forEach(b=>b.addEventListener('click',()=>notify('Folder '+b.dataset.folder+' dipilih')));
- body.querySelectorAll('[data-site]').forEach(b=>b.addEventListener('click',()=>window.open(b.dataset.site,'_blank','noopener,noreferrer')));
- const pma=$('#openPhpMyAdmin');if(pma)pma.addEventListener('click',()=>window.open('/phpmyadmin/','_blank','noopener,noreferrer'));\n const go=$('#goWeb');if(go)go.addEventListener('click',()=>{let u=$('#webAddress').value.trim();if(!u)return; if(!/^https?:\/\//i.test(u))u='https://'+u;window.open(u,'_blank','noopener,noreferrer')});
- const appendTerminal=(value)=>{const out=$('#terminalOutput');const line=document.createElement('div');line.textContent=value;out.appendChild(line);out.scrollTop=out.scrollHeight};
- const callTerminal=async(action)=>{const base=$('#terminalApiUrl')?.value.trim().replace(/\/$/,'');const token=$('#terminalApiToken')?.value;if(!base||!token){appendTerminal('Konfigurasikan URL API dan token backend terlebih dahulu.');return}const status=$('#terminalStatus');status.textContent='Menghubungkan ke backend...';try{const response=await fetch(base+'/api/terminal',{method:'POST',headers:{'content-type':'application/json','authorization':'Bearer '+token},body:JSON.stringify({action})});const data=await response.json();if(!response.ok)throw new Error(data.error||'Permintaan gagal');appendTerminal(data.output||'Selesai');if(data.commit)appendTerminal('Commit: '+data.commit);status.textContent='Backend terhubung.'}catch(error){appendTerminal('ERROR: '+error.message);status.textContent='Backend tidak dapat dihubungi.'}};
- const newSession=$('#newTerminalSession');if(newSession)newSession.addEventListener('click',()=>{$('#terminalOutput').innerHTML='<div>SUMBER OS Terminal — sesi baru</div><div>Masukkan perintah yang didukung.</div>';notify('Sesi terminal baru dibuat')});
- const run=$('#runCommand');if(run)run.addEventListener('click',()=>{const input=$('#terminalCommand'),cmd=input.value.trim().toLowerCase();if(!cmd)return;appendTerminal('user@sumber-os:~$ '+cmd);input.value='';callTerminal(cmd==='help'?'help':cmd==='status'?'status':cmd==='sync-l'?'sync-l':'unsupported')});
- $('#terminalHelp')?.addEventListener('click',()=>callTerminal('help'));$('#terminalStatusButton')?.addEventListener('click',()=>callTerminal('status'));$('#terminalSync')?.addEventListener('click',()=>{if(confirm('Salin seluruh isi planetbintang/.L branch io ke ./webaplikasi/ dan push ke branch io?'))callTerminal('sync-l')});
-}
-function openApp(name){
- if(!menuData[name]){notify(name+' dipilih');return}
- activeMenu=name;closePanel();$('#windowTitle').textContent=name;win.classList.add('open');
- const nav=$('#modalNav'),data=menuData[name];
- nav.innerHTML='<div class="modal-nav-label">MENU '+name+'</div>'+data.sections.map((x,i)=>'<button class="subnav '+(i===0?'active':'')+'" data-page="'+i+'"><span class="nav-symbol">'+x[1]+'</span>'+x[0]+'</button>').join('');
- nav.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>renderSubpage(name,Number(b.dataset.page))));
- renderSubpage(name,0);
- document.querySelectorAll('.menu-item').forEach(b=>b.classList.toggle('selected',b.dataset.app===name));
-}
-$('#sideMenu').addEventListener('click',e=>{const b=e.target.closest('[data-app]');if(b)openApp(b.dataset.app)});
-$('#launcher').addEventListener('click',()=>openApp('Aplikasi'));
-$('#closeWindow').addEventListener('click',()=>{win.classList.remove('open');document.querySelectorAll('.menu-item').forEach(b=>b.classList.remove('selected'))});
-$('#modalBack').addEventListener('click',()=>{if(activePage!==0)renderSubpage(activeMenu,0);else{win.classList.remove('open');document.querySelectorAll('.menu-item').forEach(b=>b.classList.remove('selected'))}});
-function showPanel(type){
- win.classList.remove('open');
- const title=$('#panelTitle'),desc=$('#panelDescription'),grid=$('#panelGrid');
- const configs={
- notifikasi:['Notifikasi','Tidak ada notifikasi baru.',['Riwayat notifikasi','Jangan ganggu']],
- daya:['Daya','Pilih tindakan untuk perangkat.',['Kunci layar','Mulai ulang','Matikan']],
- };
- const c=configs[type];if(!c)return;
- title.textContent=c[0];desc.textContent=c[1];grid.innerHTML=c[2].map(x=>'<button>'+x+'</button>').join('');
- grid.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{notify(b.textContent+' dipilih');closePanel()}));
- panel.classList.add('open');
-}
-document.querySelectorAll('[data-panel]').forEach(b=>b.addEventListener('click',()=>showPanel(b.dataset.panel)));
-document.querySelectorAll('[data-toggle]').forEach(b=>b.addEventListener('click',()=>{b.classList.toggle('active');notify(b.dataset.toggle+' '+(b.classList.contains('active')?'aktif':'nonaktif'))}));
-$('#searchForm').addEventListener('submit',e=>{e.preventDefault();const q=$('#searchInput').value.trim();if(!q){$('#searchInput').focus();return}const match=['Aplikasi','File Manager','Browser','Pengaturan','Terminal'].find(n=>n.toLowerCase()===q.toLowerCase());if(match)openApp(match);else notify('Pencarian: '+q)});
-$('#workspace').addEventListener('click',()=>{win.classList.remove('open');closePanel();document.querySelectorAll('.menu-item').forEach(b=>b.classList.remove('selected'));notify('Ruang kerja desktop')});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){win.classList.remove('open');closePanel()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#searchInput').focus()}});
-document.addEventListener('click',e=>{if(panel.classList.contains('open')&&!panel.contains(e.target)&&!e.target.closest('[data-panel]'))closePanel()});
-</script>
-<script defer src="https://raw.githubusercontent.com/planetbintang/pb_/io/PB_PENGHUBUNG_MODUL.js" data-repositori="webaplikasi.pb"></script>
+  <div class="aurora aurora-satu"></div>
+  <div class="aurora aurora-dua"></div>
+  <header class="pita">
+    <a class="merek" href="#beranda" aria-label="Nalar Aksara beranda">
+      <span class="merek-lencana">N</span>
+      <span><strong>NALAR</strong><small>AKSARA / 01</small></span>
+    </a>
+    <nav class="navigasi" aria-label="Navigasi utama">
+      <a class="tautan aktif" href="#beranda" data-bagian="beranda">Beranda</a>
+      <a class="tautan" href="#ruang" data-bagian="ruang">Ruang Nalar</a>
+      <a class="tautan" href="#pengetahuan" data-bagian="pengetahuan">Pengetahuan</a>
+      <a class="tautan" href="#pola" data-bagian="pola">Pola Data</a>
+      <a class="tautan" href="#arsip" data-bagian="arsip">Arsip</a>
+      <a class="tautan" href="#data-media" data-bagian="data-media">Data Media</a>
+    </nav>
+    <button class="tombol tombol-kecil tombol-tema" id="tombolTema" type="button" aria-label="Ganti tema">◐ <span>Tema</span></button>
+  </header>
+
+  <main id="beranda" class="bingkai">
+    <section class="hero" aria-labelledby="judul-utama">
+      <div class="hero-salinan">
+        <p class="eyebrow"><span class="titik-hidup"></span> MESIN PENGETAHUAN TEKS / AKTIF</p>
+        <h1 id="judul-utama">Bahasa yang<br><em>menjadi nalar.</em></h1>
+        <p class="hero-ringkas">Ruang kerja elegan untuk membaca, menyusun, dan mengubah pengetahuan menjadi pola yang dapat dipahami manusia.</p>
+        <div class="hero-aksi">
+          <a href="#ruang" class="tombol tombol-utama">Mulai menjelajah <span>↗</span></a>
+          <button class="tombol tombol-hening" id="tombolContoh" type="button">Muat contoh teks</button>
+        </div>
+      </div>
+      <div class="hero-grafik" aria-label="Visualisasi jaringan nalar">
+        <div class="orbit orbit-luar"></div>
+        <div class="orbit orbit-tengah"></div>
+        <div class="orbit orbit-dalam"></div>
+        <div class="inti-grafik"><span>01</span><strong>N</strong><small>AKSARA</small></div>
+        <span class="node node-satu">kata</span><span class="node node-dua">makna</span><span class="node node-tiga">pola</span><span class="node node-empat">biner</span>
+      </div>
+    </section>
+
+    <section class="papan-ringkasan" aria-label="Ringkasan sistem">
+      <div class="ringkasan-item"><span class="label">INDEKS DOMAIN</span><strong id="statKapasitas">400 jt</strong><small>domain virtual dari data.media</small></div>
+      <div class="ringkasan-item"><span class="label">BAHASA</span><strong>id-ID</strong><small>kata, angka, simbol</small></div>
+      <div class="ringkasan-item"><span class="label">SUMBER AKTIF</span><strong id="statSumber">0</strong><small>dokumen .nz terbaca</small></div>
+      <div class="ringkasan-item"><span class="label">STATUS</span><strong class="warna-hijau">Siap</strong><small>mesin lokal terlindungi</small></div>
+    </section>
+
+    <section id="ruang" class="ruang kerja-panel">
+      <div class="bagian-kepala"><div><p class="eyebrow">01 / RUANG NALAR</p><h2>Prompt chat pengetahuan.</h2></div><span class="chip">AI LOKAL / SUMBERKODE</span></div>
+      <div class="nalar-grid">
+        <div class="kolom-input">
+          <label for="pertanyaan">Prompt chat</label>
+          <textarea id="pertanyaan" rows="7" placeholder="Tanyakan isi sumberkode, data.media, katalog, atau pola teks…">Jelaskan hubungan indeks domain data.media dengan sistem pengetahuan Nalar Aksara.</textarea>
+          <div class="prompt-cepat"><button type="button" data-prompt="Ringkas seluruh pengetahuan yang terpetakan dari sumberkode.">Ringkas sumber</button><button type="button" data-prompt="Bagaimana indeks 400 juta domain diproses tanpa memuat semuanya?">Jelaskan indeks</button><button type="button" data-prompt="Apa saja kemampuan utama sistem ini?"><span>⌘</span> Kemampuan</button></div>
+          <div class="baris-aksi"><button class="tombol tombol-utama" id="tombolNalar" type="button">Jalankan nalar <span>→</span></button><span class="hitung" id="hitungKarakter">0 karakter</span></div>
+        </div>
+        <div class="kolom-hasil" aria-live="polite">
+          <div class="hasil-kepala"><span class="status-dot"></span><span id="statusNalar">Siap membaca sumber</span><span class="hasil-waktu" id="waktuNalar">—</span></div>
+          <div id="chatRiwayat" class="chat-riwayat" aria-label="Riwayat prompt"></div>
+          <div id="hasilNalar" class="hasil-isi"><p class="placeholder">Jawaban berbasis pengetahuan yang Anda muat akan tampil di sini. Sistem tidak mengirim teks ke luar peramban.</p></div>
+          <div class="hasil-kaki"><span>MODEL / NALAR-AKSARA-LOCAL</span><button id="salinHasil" type="button">Salin jawaban</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pengetahuan" class="dua-kolom">
+      <div class="panel panel-pengetahuan"><div class="bagian-kepala ringkas"><div><p class="eyebrow">02 / PENGETAHUAN</p><h2>Masukkan sumber .nz</h2></div><span class="ikon-bulat">＋</span></div>
+        <p class="panel-intro">Tambahkan berkas pengetahuan Anda. Isi dibaca secara lokal untuk membuat indeks kata dan pola, tanpa korpus bawaan.</p>
+        <label class="dropzone" for="pemilihBerkas"><span class="drop-ikon">⇧</span><strong>Tarik berkas ke sini</strong><small>atau pilih satu / beberapa berkas .nz</small><input id="pemilihBerkas" type="file" accept=".nz,text/plain" multiple></label>
+        <div id="daftarSumber" class="daftar-sumber"><p class="kosong">Belum ada sumber. Pilih berkas .nz untuk memulai.</p></div>
+      </div>
+      <div class="panel panel-komponen"><div class="bagian-kepala ringkas"><div><p class="eyebrow">03 / KOMPONEN</p><h2>Bahasa tampilan</h2></div><span class="chip chip-hijau">AKTIF</span></div>
+        <div class="komponen-list"><div><span class="simbol">Aa</span><span><strong>Kata</strong><small>Token bahasa Indonesia</small></span><b>01</b></div><div><span class="simbol">#</span><span><strong>Angka</strong><small>Nilai dan satuan</small></span><b>02</b></div><div><span class="simbol">⌘</span><span><strong>Simbol</strong><small>Relasi dan penanda</small></span><b>03</b></div><div><span class="simbol">01</span><span><strong>Biner</strong><small>Representasi pola</small></span><b>04</b></div></div>
+      </div>
+    </section>
+
+    <section id="pola" class="pola-panel"><div class="bagian-kepala"><div><p class="eyebrow">04 / POLA DATA</p><h2>Struktur yang terlihat.</h2></div><div class="pilihan"><button class="pilihan-aktif" data-pola="batang" type="button">Frekuensi</button><button data-pola="biner" type="button">Biner</button></div></div><div class="pola-layout"><div class="grafik-batang" id="grafikPola"></div><div class="pola-catatan"><p class="angka-besar" id="jumlahToken">0</p><p>token terindeks</p><div class="garis-nilai"><span>Keunikan kata</span><strong id="keunikanKata">0%</strong></div><div class="garis-nilai"><span>Ritme simbol</span><strong id="ritmeSimbol">0%</strong></div><code id="polaBiner">01001011 01000001</code></div></div></section>
+
+    <section id="arsip" class="arsip-panel"><div><p class="eyebrow">05 / ARSIP</p><h2>Jejak kerja Anda.</h2><p class="panel-intro">Ringkasan aktivitas disimpan pada peramban ini. Tidak ada akun dan tidak ada pengiriman otomatis.</p></div><div class="arsip-stat"><span>SESI SAAT INI</span><strong id="statSesi">01</strong><small id="waktuSesi">baru dimulai</small></div><button class="tombol tombol-hening" id="hapusArsip" type="button">Bersihkan sesi</button></section>
+    <section id="data-media" class="media-panel" aria-labelledby="judul-data-media">
+      <div class="bagian-kepala"><div><p class="eyebrow">06 / DATA.MEDIA</p><h2 id="judul-data-media">Webview katalog domain.</h2></div><span class="chip chip-hijau" id="statusMedia">MEMUAT SHARD</span></div>
+      <p class="panel-intro media-intro">Indeks utama berisi <strong>400.000.000 domain virtual</strong> yang diturunkan dari nama domain pada data `.media`. Browser hanya memuat 950 record shard aktif dan membuat baris lain saat diminta, bukan memuat ratusan juta baris sekaligus.</p>
+      <div class="media-toolbar"><label class="media-search"><span>CARI DOMAIN</span><input id="cariDomain" type="search" placeholder="contoh: google.com" autocomplete="off"></label><label class="media-filter"><span>STATUS</span><select id="filterDomain"><option value="semua">Semua</option><option value="aktif">Aktif</option><option value="tidak aktif">Tidak aktif</option></select></label><button class="tombol tombol-hening" id="muatUlangMedia" type="button">Muat ulang</button></div>
+      <div class="media-meta"><span id="ringkasanMedia">Menyiapkan indeks 400 juta…</span><span id="shardMedia">SHARD —</span></div>
+      <div class="media-table-wrap"><table class="media-table"><thead><tr><th>NO.</th><th>DOMAIN</th><th>STATUS</th><th>SHARD</th><th>SUMBER</th></tr></thead><tbody id="daftarDomain"><tr><td colspan="5" class="media-kosong">Memuat data.media/domain-000001.media…</td></tr></tbody></table></div>
+      <div class="media-pages"><button class="tombol tombol-hening" id="mediaSebelumnya" type="button">← Sebelumnya</button><span id="halamanMedia">Halaman 1</span><button class="tombol tombol-hening" id="mediaBerikutnya" type="button">Berikutnya →</button></div>
+    </section>
+  </main>
+  <footer class="kaki"><span>© 2026 NALAR AKSARA</span><span>SISTEM TEKS / KATA · ANGKA · SIMBOL · BINER</span><span>BERJALAN DI PERAMBAN ANDA</span></footer>
+  <script src="aplikasi.js"></script>
+<script defer src="https://raw.githubusercontent.com/planetbintang/pb_/io/PB_PENGHUBUNG_MODUL.js" data-repositori="al.l.pb"></script>
 
 <!-- √ IDENTITAS PEMILIK TERPADU -->
 

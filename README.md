@@ -1,4 +1,4 @@
-# webaplikasi
+planetbintang:|pb://planetbintang
 
 ---
 

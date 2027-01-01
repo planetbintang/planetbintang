@@ -1,5 +1,5 @@
-# Jenis Sistem — webaplikasi
+# Jenis Sistem — al.l
 
-Klasifikasi: **Sistem aplikasi web**. Sistem mendukung penyediaan aplikasi berbasis web dan interaksi pengguna.
+Klasifikasi: **Sistem AL.L**. Sistem diarahkan untuk fungsi khusus AL.L sesuai implementasi kode dan konfigurasi repositori.
 
-Petakan lapisan antarmuka, logika aplikasi, layanan, data, keamanan, dan pemantauan. Komponen hanya dianggap aktif jika ditemukan pada kode dan lulus pengujian. Integrasi PB menggunakan URL kanonis, cabang rilis, kontrak data, dan izin sah.
+Periksa lapisan antarmuka, logika, layanan, data, keamanan, dan pemantauan. Fitur hanya dinyatakan aktif setelah kode ditemukan dan diuji. Integrasi PB memakai alamat repositori kanonis, cabang rilis, kontrak data, dan izin sah.

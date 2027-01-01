@@ -1,12 +1,12 @@
-# Jenis Isi — webaplikasi
+# Jenis Isi — al.l
 
-Repositori `planetbintang/webaplikasi` diklasifikasikan sebagai **Sistem aplikasi web**. Verifikasi isi aktual pada cabang utama.
+Repositori `planetbintang/al.l` dipetakan sebagai **Sistem AL.L**. Cocokkan isi ini dengan berkas sumber pada cabang utama.
 
-- Antarmuka dan aset tampilan.
-- Logika aplikasi serta validasi.
+- Antarmuka dan aset visual.
+- Logika aplikasi dan validasi.
 - Konfigurasi dan dependensi.
 - Data dan metadata nonrahasia.
-- Dokumentasi teknis dan petunjuk.
+- Dokumentasi teknis dan panduan.
 - Pengujian dan integrasi.
 
-Fokus: penyediaan aplikasi berbasis web dan interaksi pengguna. Catat jalur sumber dan status implementasi.
+Fokus: fungsi khusus AL.L sesuai implementasi kode dan konfigurasi repositori. Catat jalur berkas dan status aktual setiap komponen.

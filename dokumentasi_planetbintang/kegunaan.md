@@ -1,11 +1,11 @@
-# Kegunaan — webaplikasi
+# Kegunaan — al.l
 
-Repositori digunakan untuk penyediaan aplikasi berbasis web dan interaksi pengguna.
+Repositori mendukung fungsi khusus AL.L sesuai implementasi kode dan konfigurasi repositori.
 
 - Menyediakan sumber kode dan konfigurasi.
 - Menjadi rujukan teknis pengelola.
-- Mendukung pengujian sebelum penerapan.
-- Memudahkan audit dependensi dan perubahan.
+- Mendukung pengujian dan audit dependensi.
+- Memudahkan pelacakan perubahan.
 - Menjadi titik integrasi setelah koneksi diverifikasi.
 
-Periksa cabang, baca panduan, validasi prasyarat, jalankan titik masuk, periksa hasil, dan catat perubahan. Dokumen tidak membuat backend.
+Periksa cabang, baca panduan, validasi prasyarat, jalankan titik masuk, periksa hasil, dan dokumentasikan perubahan. Dokumen tidak membuat backend.
