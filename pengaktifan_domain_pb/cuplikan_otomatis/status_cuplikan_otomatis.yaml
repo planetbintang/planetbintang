@@ -1,11 +1,11 @@
 sistem: PLANETBINTANG
 jenis: hasil_cuplikan_otomatis
-pembaruan_utc: "2026-12-20T19:37:47.040Z"
+pembaruan_utc: "2027-01-01T21:03:10.549Z"
 catatan: "Hanya gambar yang lulus pemeriksaan HTTPS, sertifikat, host, dan HTTP 2xx yang disimpan."
 domain:
   planetbintang.io:
     berhasil: false
-    waktu_pemeriksaan_utc: "2026-12-20T19:37:46.410Z"
+    waktu_pemeriksaan_utc: "2027-01-01T21:03:09.802Z"
     status_http: null
     url_akhir: ""
     cuplikan: ""
@@ -20,7 +20,7 @@ domain:
     keterangan: "Pengambilan gagal: page.goto: net::ERR_NAME_NOT_RESOLVED at https://planetbintang.io/\nCall log:\n  - navigating to \"https://planetbintang.io/\", waiting until \"domcontentloaded\"\n"
   planetbintang.com:
     berhasil: false
-    waktu_pemeriksaan_utc: "2026-12-20T19:37:46.855Z"
+    waktu_pemeriksaan_utc: "2027-01-01T21:03:10.257Z"
     status_http: null
     url_akhir: ""
     cuplikan: ""
