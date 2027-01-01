@@ -26,11 +26,21 @@ function bangunPanel(){if(document.getElementById("pb_sinkronisasi"))return;cons
 function perbaruiPanel(){const p=document.getElementById("pb_sinkronisasi");if(!p)return;const s=p.querySelector(".pb_sinkronisasi_status");if(s)s.textContent=status;const r=p.querySelector(".pb_sinkronisasi_rincian");if(r){const d=ambil();r.textContent=d.events.length+" catatan tersimpan · "+(tujuan()?"server pusat terpasang":"antar-tab/peramban lokal; endpoint server belum diatur")}}
 function terima(d){const lokal=ambil();const gabungan=gabung(lokal.events,d&&d.events||[]);if(gabungan.length!==lokal.events.length||gabungan.some((e,i)=>e.id!==lokal.events[i].id)){simpan({events:gabungan},false);status="Data dari sesi lain digabung";document.dispatchEvent(new CustomEvent("PB_DATA_BERUBAH",{detail:{events:gabungan}}))}perbaruiPanel()}
 const setItemLama=Storage.prototype.setItem;
-Storage.prototype.setItem=function(k,v){setItemLama.call(this,k,v);if(this===localStorage&&k===KUNCI_DATA&&!sedangMenerima){try{const d=JSON.parse(v);const aman={events:normalisasi(d.events)};kirimKanal({jenis:"PB_DATA_BERUBAH",data:aman,asal:"lokal"});jadwalkanKirim()}catch(e){}}};
+Storage.prototype.setItem=function(k,v){setItemLama.call(this,k,v);if(this===localStorage&&k===KUNCI_DATA&&!sedangMenerima){try{const d=JSON.parse(v);const aman={events:normalisasi(d.events)};kirimKanal({jenis:"PB_DATA_BERUBAH",data:aman,asal:"lokal"});jadwalkanKirim();document.dispatchEvent(new CustomEvent("PB_DATA_BERUBAH",{detail:aman}))}catch(e){}}};
 window.addEventListener("storage",e=>{if(e.key===KUNCI_DATA&&e.newValue){try{terima(JSON.parse(e.newValue))}catch(x){gagal(x)}}});
 if(kanal)kanal.addEventListener("message",e=>{if(e.data&&e.data.jenis==="PB_DATA_BERUBAH")terima(e.data.data)});
 document.addEventListener("PB_DATA_BERUBAH",perbaruiPanel);
 function avvio(){bangunPanel();const d=ambil();if(d.events.length)simpan(d,false);if(tujuan())sinkronkan("gabung").catch(gagal)}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",avvio);else avvio();
-window.PB_SINKRONISASI={ambil:ambil,simpan:simpan,gabung:function(events){return simpan({events:gabung(ambil().events,events)},true)},sinkronkan:sinkronkan,ekspor:ekspor,impor:impor,status:function(){return status}};
+window.PB_SINKRONISASI={ambil:ambil,simpan:simpan,gabung:function(events){return simpan({events:gabung(ambil().events,events)},true)},sinkronkan:sinkronkan,ekspor:ekspor,impor:impor,status:function(){return status},statistik:hitungStatistik,tujuan:alamatTujuan,statusLengkap:statusSinkronisasi,simpanEndpoint:simpanEndpoint,gabungCadangan:gabungCadangan,cadangan:buatCadangan,periode:hitungPeriode,periksa:periksaKoneksi,batasi:batasiRiwayat,catat:catatSistem};
 })();
+function hitungStatistik(){const d=ambil().events;const jumlah=d.reduce((s,e)=>s+e.jumlah,0);const waktu=d.map(e=>e.waktu);return {jumlah_catatan:d.length,total:jumlah,masukan:d.filter(e=>e.arah==="masuk").reduce((s,e)=>s+e.jumlah,0),keluaran:d.filter(e=>e.arah==="keluar").reduce((s,e)=>s+e.jumlah,0),awal:waktu.length?Math.min(...waktu):null,akhir:waktu.length?Math.max(...waktu):null}}
+function alamatTujuan(){return tujuan()}
+function statusSinkronisasi(){return {status:status,endpoint:tujuan(),statistik:hitungStatistik()}}
+function simpanEndpoint(url){if(url&&!alamatSah(url))throw new Error("Endpoint harus HTTPS");asliSimpan.call(localStorage,KUNCI_TUJUAN,JSON.stringify(url||""));status=url?"Endpoint tersimpan":"Mode lokal aktif";perbaruiPanel();return status}
+function gabungCadangan(dataMasuk){if(!dataMasuk||!Array.isArray(dataMasuk.events))throw new Error("Data cadangan tidak sah");return simpan({events:gabung(ambil().events,dataMasuk.events)},true)}
+function buatCadangan(){return {aplikasi:"planetbintang",skema:1,dibuat:new Date().toISOString(),events:ambil().events}}
+function hitungPeriode(awal,akhir){return ambil().events.filter(e=>e.waktu>=awal&&e.waktu<akhir)}
+function periksaKoneksi(){return {penyimpanan:typeof localStorage!=="undefined",kanal:!!kanal,endpoint:!!tujuan(),waktu:new Date().toISOString()}}
+function batasiRiwayat(){const d=ambil();if(d.events.length>BATAS)simpan({events:d.events.slice(-BATAS)},false);return ambil().events.length}
+function catatSistem(jenis,jumlah,arah,keterangan){const d=ambil();d.events.push({id:"pb-"+Date.now()+"-"+Math.random().toString(36).slice(2),waktu:Date.now(),jenis:jenis,jumlah:jumlah,arah:arah,keterangan:keterangan,menu:"PB_SISTEM_INTI"});return simpan(d,true)}
