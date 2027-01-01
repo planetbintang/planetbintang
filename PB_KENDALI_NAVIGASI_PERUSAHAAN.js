@@ -44,7 +44,10 @@ PBATQ:["Pusat ATQ","Pengujian Teknologi","Pengukuran Teknis","Kontrol Mutu","Val
 PBBOARD:["Papan Utama","Papan Kendali","Papan Informasi","Papan Proyek","Papan Status","Papan Analitik","Pengaturan","Dokumentasi"],
 PBKRYBOARD:["Papan Ketik","Tata Letak","Tombol dan Pintasan","Bahasa Masukan","Pengaturan Papan Ketik","Aksesibilitas","Panduan","Dukungan"],
 PBLAYAR:["Layar Utama","Tampilan Sistem","Resolusi","Tema Visual","Tampilan Perangkat","Aksesibilitas Layar","Pengaturan","Panduan"],
-PBMEDIA:["Portal Media","Berita","Artikel","Galeri Foto","Video","Audio","Publikasi","Arsip Media"]
+PBMEDIA:["Portal Media","Berita","Artikel","Galeri Foto","Video","Audio","Publikasi","Arsip Media"],
+PBKEUANGAN:["Pusat Keuangan","Informasi Keuangan","Anggaran dan Perencanaan","Akuntansi","Laporan Keuangan","Pembayaran","Transaksi","Pengelolaan Aset","Pajak dan Kepatuhan","Dokumentasi Keuangan"],
+PBKESEHATAN:["Pusat Kesehatan","Informasi Kesehatan","Kesehatan Digital","Kebugaran dan Kesejahteraan","Edukasi Kesehatan","Layanan Kesehatan","Keselamatan dan Pencegahan","Dokumentasi Kesehatan"],
+PBKEAMANAN:["Pusat Keamanan","Keamanan Sistem","Keamanan Data","Privasi dan Perlindungan","Autentikasi dan Akses","Pemantauan Keamanan","Penanganan Insiden","Panduan Keamanan","Dokumentasi Keamanan"]
 };
 const SUBMENU_MENU={
 PBSISTEMOPERASI:{
