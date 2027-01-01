@@ -19,8 +19,7 @@ PBPEMASARAN:["Strategi Pemasaran","Katalog Produk","Materi Promosi","Kampanye Pr
 PBDISTRIBUSI:["Perencanaan Distribusi","Persediaan Produk","Pengiriman Produk","Penyaluran Produk","Pelacakan Distribusi","Laporan Distribusi"],
 PBLAYANAN:["Layanan Produk","Dukungan Teknis","Layanan Pelanggan","Pemeliharaan Produk","Penanganan Permintaan","Evaluasi Layanan"],
 PBRISET:["Riset Dasar","Riset Terapan","Studi Teknologi","Eksperimen Produk","Analisis Riset","Publikasi Riset"],
-PBMANAJEMEN:["Manajemen Produksi","Manajemen Proyek","Manajemen Sumber Daya","Manajemen Biaya","Manajemen Risiko","Laporan Manajemen"]
-};
+PBMANAJEMEN:["Manajemen Produksi","Manajemen Proyek","Manajemen Sumber Daya","Manajemen Biaya","Manajemen Risiko","Laporan Manajemen"],
 PEBA:["Tentang PEBA","Pusat Informasi","Profil dan Sejarah","Visi dan Misi","Struktur Organisasi","Program Utama","Publikasi","Dokumentasi","Kemitraan","Pusat Bantuan","Kontak PEBA","Pembaruan"],
 PBPRODUK:["Katalog Produk","Produk Digital","Produk Perangkat","Produk Perangkat Lunak","Produk Perangkat Keras","Produk Unggulan","Produk Terbaru","Paket Produk","Perbandingan Produk","Panduan Produk","Dukungan Produk","Pembaruan Produk"],
 PBFITUR:["Semua Fitur","Fitur Utama","Fitur Keamanan","Fitur Pengguna","Fitur Pengelolaan","Fitur Otomatisasi","Fitur Integrasi","Fitur Pencarian","Fitur Analitik","Fitur Aksesibilitas","Panduan Fitur","Permintaan Fitur"],
@@ -56,7 +55,8 @@ PBAEQ:["Pusat AEQ","Evaluasi","Pengukuran","Analisis Kinerja","Standar Evaluasi"
 PBATQ:["Pusat ATQ","Pengujian Teknologi","Pengukuran Teknis","Kontrol Mutu","Validasi Teknis","Laporan Uji","Dokumentasi","Pusat Bantuan"],
 PBBOARD:["Papan Utama","Papan Kendali","Papan Informasi","Papan Proyek","Papan Status","Papan Analitik","Pengaturan","Dokumentasi"],
 PBKRYBOARD:["Papan Ketik","Tata Letak","Tombol dan Pintasan","Bahasa Masukan","Pengaturan Papan Ketik","Aksesibilitas","Panduan","Dukungan"],
-PBLAYAR:["Layar Utama","Tampilan Sistem","Resolusi","Tema Visual","Tampilan Perangkat","Aksesibilitas Layar","Pengaturan","Panduan"],
+PBLAYAR:["Layar Utama","Tampilan Sistem","Resolusi","Tema Visual","Tampilan Perangkat","Aksesibilitas Layar","Pengaturan","Panduan"]
+};
 const SUBMENU_MENU={
 PBSISTEM:{
 "Sistem Inti":["Pusat Sistem Operasi","Sistem Operasi","Arsitektur Inti","Kernel Utama","Layanan Sistem","Proses Sistem"],
