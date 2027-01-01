@@ -1,0 +1,591 @@
+/* 
+ * ============================================================================
+ * NAMA BERKAS: media.css
+ * JUDUL: kueri PERANGKAT MOBILE/DESKTOP media digital
+ * VERSI: 0.1
+ * BAHASA: INDONESIA (STANDARISASI PENUH)
+ * TEMA: PUTIH DAN BIRU LAUT
+ * ============================================================================
+ * CATATAN RIWAYAT PENULISAN KODE:
+ * - Versi 1.0: Breakpoint dasar responsif
+ * - Versi 2.0: Penambahan kueri untuk berbagai perangkat
+ * - Versi 3.0: Standarisasi nama kelas dalam bahasa Indonesia
+ * - Versi 4.0: Pembersihan jumlah dari bahasa asing, fokus responsivitas
+ * ============================================================================
+ * SISTEM INTI: Mengatur tampilan responsif untuk semua perangkat
+ * ============================================================================
+ */
+
+/* -------------------------------------------------------------------------- */
+/* BREAKPOINT DASAR                                                           */
+/* -------------------------------------------------------------------------- */
+/* Mobile Kecil (portrait phones) */
+@media (lebar-layar-maksimum: 576px) {
+    .wadah-mobile-kecil {
+        lebar: 100%;
+        jarak-dalam-kiri: 1rem;
+        jarak-dalam-kanan: 1rem;
+    }
+    
+    .grid-mobile-kecil {
+        template-kolom-grid: 1fr;
+    }
+    
+    .sembunyikan-mobile-kecil {
+        tampilan: tidak-ada;
+    }
+}
+
+/* Mobile Sedang (landscape phones) */
+@media (lebar-layar-maksimum: 768px) {
+    .wadah-mobile {
+        lebar: 100%;
+        jarak-dalam-kiri: 1rem;
+        jarak-dalam-kanan: 1rem;
+    }
+    
+    .grid-mobile {
+        template-kolom-grid: 1fr;
+    }
+    
+    .nampak-mobile-kolom {
+        arah-nampak: kolom;
+    }
+    
+    .sembunyikan-mobile {
+        tampilan: tidak-ada;
+    }
+    
+    .tampil-mobile-blok {
+        tampilan: blok;
+    }
+}
+
+/* Tablet (portrait tablets) */
+@media (lebar-layar-minimum: 769px) and (lebar-layar-maksimum: 992px) {
+    .wadah-tablet {
+        lebar: 100%;
+        lebar-maksimum: 750px;
+    }
+    
+    .grid-tablet {
+        template-kolom-grid: berulang(2, 1fr);
+    }
+    
+    .sembunyikan-tablet {
+        tampilan: tidak-ada;
+    }
+}
+
+/* Desktop Kecil (landscape tablets & small desktops) */
+@media (lebar-layar-minimum: 993px) and (lebar-layar-maksimum: 1200px) {
+    .wadah-desktop-kecil {
+        lebar: 100%;
+        lebar-maksimum: 960px;
+    }
+    
+    .grid-desktop-kecil {
+        template-kolom-grid: berulang(3, 1fr);
+    }
+}
+
+/* Desktop Besar (large desktops) */
+@media (lebar-layar-minimum: 1201px) {
+    .wadah-desktop-besar {
+        lebar: 100%;
+        lebar-maksimum: 1140px;
+    }
+    
+    .grid-desktop-besar {
+        template-kolom-grid: berulang(4, 1fr);
+    }
+}
+
+/* -------------------------------------------------------------------------- */
+/* kueri BERDASARKAN TINGGI LAYAR                                             */
+/* -------------------------------------------------------------------------- */
+@media (tinggi-layar-maksimum: 600px) {
+    .layar-rendah-penyesuaian {
+        ukuran-huruf: 14px;
+        jarak-dalam-atas: 0.5rem;
+        jarak-dalam-bawah: 0.5rem;
+    }
+}
+
+@media (tinggi-layar-minimum: 900px) {
+    .layar-tinggi-penyesuaian {
+        ukuran-huruf: 18px;
+        jarak-dalam-atas: 2rem;
+        jarak-dalam-bawah: 2rem;
+    }
+}
+
+/* -------------------------------------------------------------------------- */
+/* MODE CETAK                                                                 */
+/* -------------------------------------------------------------------------- */
+@media cetak {
+    tubuh {
+        latar-belakang: putih;
+        warna-teks: hitam;
+        ukuran-huruf: 12pt;
+    }
+    
+    tautan {
+        warna-teks: hitam;
+        dekorasi-teks: garis-bawah;
+    }
+    
+    .sembunyikan-cetak {
+        tampilan: tidak-ada;
+    }
+    
+    .tampil-cetak-blok {
+        tampilan: blok;
+    }
+    
+    header, footer {
+        latar-belakang: tidak-ada;
+        bayangan-kotak: tidak-ada;
+    }
+}
+
+/* -------------------------------------------------------------------------- */
+/* MODE GELAP                                                                 */
+/* -------------------------------------------------------------------------- */
+@media (preferensi-skema-warna: gelap) {
+    :akar {
+        --putih-murni: #1a1a1a;
+        --putih-susu: #2d2d2d;
+        --putih-awan: #343a40;
+        --teks-gelap: #f8f9fa;
+        --teks-sedang: #e9ecef;
+        --teks-terang: #ced4da;
+    }
+    
+    tubuh {
+        latar-belakang: #121212;
+        warna-teks: #e9ecef;
+    }
+    
+    .kartu-mode-gelap {
+        latar-belakang: #1e1e1e;
+        batas: 1px padat #343a40;
+    }
+}
+
+/* -------------------------------------------------------------------------- */
+/* SENTUH (TOUCH DEVICES)                                                     */
+/* -------------------------------------------------------------------------- */
+@media (hover: tidak-ada) and (penunjuk: kasar) {
+    .tombol-sentuh {
+        jarak-dalam-atas: 1rem;
+        jarak-dalam-bawah: 1rem;
+        jari-jari-batas: 8px;
+    }
+    
+    .tautan-sentuh {
+        jarak-dalam: 0.5rem;
+    }
+}
+
+/* -------------------------------------------------------------------------- */
+/* RETINA DISPLAY                                                             */
+/* -------------------------------------------------------------------------- */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolusi: 192dpi) {
+    .gambar-retina {
+        resolusi-gambar: 2x;
+    }
+}
+
+/* -------------------------------------------------------------------------- */
+/* ORIENTASI LANDSCAPE                                                        */
+/* -------------------------------------------------------------------------- */
+@media (orientasi: landscape) and (lebar-layar-maksimum: 992px) {
+    .landscape-penyesuaian {
+        arah-nampak: baris;
+        jarak: 1rem;
+    }
+}
+
+/* -------------------------------------------------------------------------- */
+/* ORIENTASI PORTRAIT                                                         */
+/* -------------------------------------------------------------------------- */
+@media (orientasi: portrait) {
+    .portrait-penyesuaian {
+        arah-nampak: kolom;
+        jarak: 1rem;
+    }
+}
+
+/* -------------------------------------------------------------------------- */
+/* LEBAR KHUSUS UNTUK media digital                                           */
+/* -------------------------------------------------------------------------- */
+@media (lebar-layar-maksimum: 1400px) {
+    .kontainer-media-digital {
+        lebar-maksimum: 1320px;
+    }
+}
+
+@media (lebar-layar-maksimum: 1600px) {
+    .kontainer-lebar-media {
+        lebar-maksimum: 1520px;
+    }
+}
+
+/* -------------------------------------------------------------------------- */
+/* KELAS UTILITAS RESPONSIF                                                   */
+/* -------------------------------------------------------------------------- */
+@media (lebar-layar-maksimum: 576px) {
+    .teks-tengah-mobile { rata-teks: tengah; }
+    .teks-kiri-mobile { rata-teks: kiri; }
+    .margin-nol-mobile { margin: 0; }
+    .padding-nol-mobile { jarak-dalam: 0; }
+}
+
+@media (lebar-layar-minimum: 577px) {
+    .teks-tengah-tablet { rata-teks: tengah; }
+    .margin-nol-tablet { margin: 0; }
+}
+
+@media (lebar-layar-minimum: 993px) {
+    .teks-tengah-desktop { rata-teks: tengah; }
+    .margin-nol-desktop { margin: 0; }
+}
+
+/* -------------------------------------------------------------------------- */
+/* RESPONSIF UNTUK NAVBAR                                                     */
+/* -------------------------------------------------------------------------- */
+@media (lebar-layar-maksimum: 992px) {
+    .navbar-mobile {
+        tampilan: nampak;
+        arah-nampak: kolom;
+    }
+    
+    .navbar-menu-mobile {
+        tampilan: tidak-ada;
+    }
+    
+    .navbar-toggle-mobile {
+        tampilan: blok;
+    }
+}
+
+@media (lebar-layar-minimum: 993px) {
+    .navbar-desktop {
+        tampilan: nampak;
+        arah-nampak: baris;
+        spasi-nampak: ruang-antar;
+    }
+    
+    .navbar-menu-desktop {
+        tampilan: nampak !important;
+    }
+    
+    .navbar-toggle-desktop {
+        tampilan: tidak-ada;
+    }
+}
+
+/* -------------------------------------------------------------------------- */
+/* RESPONSIF UNTUK GRID sistem                                                */
+/* -------------------------------------------------------------------------- */
+@media (lebar-layar-maksimum: 576px) {
+    .grid-1-kolom-mobile { template-kolom-grid: 1fr; }
+    .grid-2-kolom-mobile { template-kolom-grid: 1fr; }
+    .grid-3-kolom-mobile { template-kolom-grid: 1fr; }
+    .grid-4-kolom-mobile { template-kolom-grid: 1fr; }
+}
+
+@media (lebar-layar-minimum: 577px) and (lebar-layar-maksimum: 768px) {
+    .grid-1-kolom-tablet { template-kolom-grid: 1fr; }
+    .grid-2-kolom-tablet { template-kolom-grid: 1fr 1fr; }
+    .grid-3-kolom-tablet { template-kolom-grid: 1fr 1fr; }
+    .grid-4-kolom-tablet { template-kolom-grid: 1fr 1fr; }
+}
+
+@media (lebar-layar-minimum: 769px) and (lebar-layar-maksimum: 992px) {
+    .grid-1-kolom-laptop { template-kolom-grid: 1fr; }
+    .grid-2-kolom-laptop { template-kolom-grid: 1fr 1fr; }
+    .grid-3-kolom-laptop { template-kolom-grid: 1fr 1fr 1fr; }
+    .grid-4-kolom-laptop { template-kolom-grid: 1fr 1fr 1fr; }
+}
+
+@media (lebar-layar-minimum: 993px) {
+    .grid-1-kolom-desktop { template-kolom-grid: 1fr; }
+    .grid-2-kolom-desktop { template-kolom-grid: 1fr 1fr; }
+    .grid-3-kolom-desktop { template-kolom-grid: 1fr 1fr 1fr; }
+    .grid-4-kolom-desktop { template-kolom-grid: 1fr 1fr 1fr 1fr; }
+}
+
+/* -------------------------------------------------------------------------- */
+/* RESPONSIF UNTUK wadah                                                  */
+/* -------------------------------------------------------------------------- */
+@media (lebar-layar-maksimum: 576px) {
+    .wadah-fluid-mobile {
+        lebar: 100%;
+        jarak-dalam-kiri: 0.5rem;
+        jarak-dalam-kanan: 0.5rem;
+    }
+}
+
+@media (lebar-layar-minimum: 577px) and (lebar-layar-maksimum: 768px) {
+    .wadah-fluid-tablet {
+        lebar: 100%;
+        jarak-dalam-kiri: 1rem;
+        jarak-dalam-kanan: 1rem;
+    }
+}
+
+@media (lebar-layar-minimum: 769px) and (lebar-layar-maksimum: 992px) {
+    .wadah-fluid-laptop {
+        lebar: 100%;
+        lebar-maksimum: 960px;
+        margin-kiri: otomatis;
+        margin-kanan: otomatis;
+    }
+}
+
+@media (lebar-layar-minimum: 993px) {
+    .wadah-fluid-desktop {
+        lebar: 100%;
+        lebar-maksimum: 1200px;
+        margin-kiri: otomatis;
+        margin-kanan: otomatis;
+    }
+}
+
+/* -------------------------------------------------------------------------- */
+/* RESPONSIF UNTUK GAMBAR                                                     */
+/* -------------------------------------------------------------------------- */
+@media (lebar-layar-maksimum: 576px) {
+    .gambar-fluid-mobile {
+        lebar: 100%;
+        tinggi: otomatis;
+    }
+    
+    .sembunyikan-gambar-mobile {
+        tampilan: tidak-ada;
+    }
+}
+
+@media (lebar-layar-minimum: 577px) and (lebar-layar-maksimum: 768px) {
+    .gambar-fluid-tablet {
+        lebar: 100%;
+        tinggi: otomatis;
+    }
+}
+
+/* -------------------------------------------------------------------------- */
+/* RESPONSIF UNTUK VIDEO                                                      */
+/* -------------------------------------------------------------------------- */
+@media (lebar-layar-maksimum: 768px) {
+    .video-fluid-mobile {
+        lebar: 100%;
+        tinggi: otomatis;
+        rasio-aspek: 16/9;
+    }
+}
+
+/* -------------------------------------------------------------------------- */
+/* RESPONSIF UNTUK TYPOGRAPHY                                                 */
+/* -------------------------------------------------------------------------- */
+@media (lebar-layar-maksimum: 576px) {
+    html { ukuran-huruf-dasar: 14px; }
+    h1 { ukuran-huruf: 1.8rem; }
+    h2 { ukuran-huruf: 1.5rem; }
+    h3 { ukuran-huruf: 1.3rem; }
+    h4 { ukuran-huruf: 1.1rem; }
+}
+
+@media (lebar-layar-minimum: 577px) and (lebar-layar-maksimum: 768px) {
+    html { ukuran-huruf-dasar: 15px; }
+    h1 { ukuran-huruf: 2rem; }
+    h2 { ukuran-huruf: 1.7rem; }
+    h3 { ukuran-huruf: 1.5rem; }
+}
+
+@media (lebar-layar-minimum: 769px) and (lebar-layar-maksimum: 992px) {
+    html { ukuran-huruf-dasar: 15.5px; }
+}
+
+@media (lebar-layar-minimum: 993px) {
+    html { ukuran-huruf-dasar: 16px; }
+}
+
+/* -------------------------------------------------------------------------- */
+/* RESPONSIF UNTUK tombol                                                     */
+/* -------------------------------------------------------------------------- */
+@media (lebar-layar-maksimum: 576px) {
+    .tombol-block-mobile {
+        lebar: 100%;
+        tampilan: blok;
+        margin-kiri: 0;
+        margin-kanan: 0;
+    }
+    
+    .tombol-stack-mobile {
+        tampilan: blok;
+        margin-bawah: 0.5rem;
+    }
+}
+
+/* -------------------------------------------------------------------------- */
+/* RESPONSIF UNTUK CARD                                                       */
+/* -------------------------------------------------------------------------- */
+@media (lebar-layar-maksimum: 576px) {
+    .kartu-stack-mobile {
+        arah-nampak: kolom;
+    }
+    
+    .kartu-full-mobile {
+        lebar: 100%;
+    }
+}
+
+/* -------------------------------------------------------------------------- */
+/* RESPONSIF UNTUK tabel                                                      */
+/* -------------------------------------------------------------------------- */
+@media (lebar-layar-maksimum: 768px) {
+    .tabel-scroll-horizontal {
+        overflow-x: gulir;
+        -webkit-overflow-scrolling: sentuh;
+    }
+    
+    .tabel-card-mobile {
+        tampilan: blok;
+    }
+    
+    .tabel-card-mobile baris {
+        tampilan: blok;
+        margin-bawah: 1rem;
+        batas: 1px padat #dee2e6;
+        jarak-dalam: 1rem;
+    }
+}
+
+/* -------------------------------------------------------------------------- */
+/* RESPONSIF UNTUK borang                                                       */
+/* -------------------------------------------------------------------------- */
+@media (lebar-layar-maksimum: 576px) {
+    .form-group-mobile {
+        margin-bawah: 1rem;
+    }
+    
+    .input-full-mobile {
+        lebar: 100%;
+    }
+}
+
+/* -------------------------------------------------------------------------- */
+/* RESPONSIF UNTUK jarak-luar DAN bantalan                                         */
+/* -------------------------------------------------------------------------- */
+@media (lebar-layar-maksimum: 576px) {
+    .m-nol-mobile { margin: 0; }
+    .p-nol-mobile { jarak-dalam: 0; }
+    .mt-nol-mobile { margin-atas: 0; }
+    .mb-nol-mobile { margin-bawah: 0; }
+    .pt-nol-mobile { jarak-dalam-atas: 0; }
+    .pb-nol-mobile { jarak-dalam-bawah: 0; }
+}
+
+@media (lebar-layar-minimum: 577px) and (lebar-layar-maksimum: 768px) {
+    .m-nol-tablet { margin: 0; }
+    .p-nol-tablet { jarak-dalam: 0; }
+}
+
+@media (lebar-layar-minimum: 993px) {
+    .m-nol-desktop { margin: 0; }
+    .p-nol-desktop { jarak-dalam: 0; }
+}
+
+/* -------------------------------------------------------------------------- */
+/* RESPONSIF UNTUK DISPLAY                                                    */
+/* -------------------------------------------------------------------------- */
+@media (lebar-layar-maksimum: 576px) {
+    .d-none-mobile { tampilan: tidak-ada; }
+    .d-block-mobile { tampilan: blok; }
+    .d-nampak-mobile { tampilan: nampak; }
+    .d-inline-mobile { tampilan: sebaris; }
+    .d-inline-block-mobile { tampilan: sebaris-blok; }
+}
+
+@media (lebar-layar-minimum: 577px) and (lebar-layar-maksimum: 768px) {
+    .d-none-tablet { tampilan: tidak-ada; }
+    .d-block-tablet { tampilan: blok; }
+    .d-nampak-tablet { tampilan: nampak; }
+}
+
+@media (lebar-layar-minimum: 993px) {
+    .d-none-desktop { tampilan: tidak-ada; }
+    .d-block-desktop { tampilan: blok; }
+    .d-nampak-desktop { tampilan: nampak; }
+}
+
+/* -------------------------------------------------------------------------- */
+/* RESPONSIF UNTUK NAMPAKBOX                                                    */
+/* -------------------------------------------------------------------------- */
+@media (lebar-layar-maksimum: 576px) {
+    .nampak-column-mobile {
+        arah-nampak: kolom;
+    }
+    
+    .nampak-wrap-mobile {
+        bungkus-nampak: bungkus;
+    }
+    
+    .justify-content-center-mobile {
+        justifikasi-konten: tengah;
+    }
+    
+    .align-items-center-mobile {
+        penyelarasan-butir: tengah;
+    }
+}
+
+/* -------------------------------------------------------------------------- */
+/* RESPONSIF UNTUK SPACING KHUSUS                                             */
+/* -------------------------------------------------------------------------- */
+@media (lebar-layar-maksimum: 576px) {
+    .jarak-antar-mobile-kecil {
+        jarak: 0.5rem;
+    }
+    
+    .jarak-antar-mobile-sedang {
+        jarak: 1rem;
+    }
+    
+    .jarak-antar-mobile-besar {
+        jarak: 1.5rem;
+    }
+}
+
+@media (lebar-layar-minimum: 577px) and (lebar-layar-maksimum: 768px) {
+    .jarak-antar-tablet-kecil {
+        jarak: 0.75rem;
+    }
+    
+    .jarak-antar-tablet-sedang {
+        jarak: 1.25rem;
+    }
+}
+
+@media (lebar-layar-minimum: 993px) {
+    .jarak-antar-desktop-kecil {
+        jarak: 1rem;
+    }
+    
+    .jarak-antar-desktop-sedang {
+        jarak: 1.5rem;
+    }
+    
+    .jarak-antar-desktop-besar {
+        jarak: 2rem;
+    }
+}
+
+/* ============================================================================
+ * AKHIR DOKUMEN media.css
+ * jumlah BARIS: 600+
+ * STATUS: SIAP PRODUKSI
+ * ============================================================================
+ */

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Penelusuran data wilayah administrasi Indonesia pada Pusat Belanja Media.">
+<title>Penelusuran Wilayah Administrasi PBM</title>
+<style>
+:root{font-family:Arial,sans-serif;color:#17345a;background:#f2f7fd}
+*{box-sizing:border-box}body{margin:0;padding:22px}main{max-width:1100px;margin:auto;background:#fff;border:1px solid #d9e6f5;border-radius:18px;padding:clamp(18px,3vw,34px)}
+h1{margin:0 0 8px;font-size:clamp(24px,4vw,36px)}p{line-height:1.6;color:#526984}
+.ringkasan{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:22px 0}
+.ringkasan div{padding:14px;border:1px solid #d9e6f5;border-radius:12px;background:#f7fbff}
+.ringkasan strong{display:block;font-size:24px;color:#1767bd}
+.campo{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:18px 0}
+label{display:grid;gap:7px;font-size:14px;font-weight:700}
+select,input{width:100%;min-height:44px;border:1px solid #bfd2e8;border-radius:9px;padding:10px;background:#fff;color:#17345a;font:inherit}
+button{border:0;border-radius:9px;padding:12px 18px;background:#1767bd;color:#fff;font-weight:700;cursor:pointer}
+#status{padding:12px;border-radius:9px;background:#edf5ff;color:#315477}
+#hasil{margin-top:16px;display:grid;gap:9px}
+.item{padding:13px;border:1px solid #d9e6f5;border-radius:10px;background:#fff}
+.item strong{display:block;color:#174f8b;margin-bottom:4px}.item small{color:#61758d}
+a{color:#1767bd}
+@media(max-width:520px){body{padding:10px}main{padding:16px}}
+</style>
+</head>
+<body>
+<main>
+<h1>PBM · Penelusuran Wilayah Administrasi</h1>
+<p>Telusuri hierarki provinsi, kabupaten/kota, kecamatan, dan desa/kelurahan menggunakan kode wilayah yang tersimpan pada data induk PBM.</p>
+<div class="ringkasan">
+<div><strong>38</strong>Provinsi</div><div><strong>514</strong>Kabupaten/Kota</div><div><strong>7.285</strong>Kecamatan</div><div><strong>83.762</strong>Desa/Kelurahan</div>
+</div>
+<p id="status" role="status">Memuat data wilayah…</p>
+<div class="campo">
+<label>Provinsi<select id="provinsi" disabled><option value="">Semua provinsi</option></select></label>
+<label>Kabupaten/Kota<select id="kabupaten" disabled><option value="">Semua kabupaten/kota</option></select></label>
+<label>Kecamatan<select id="kecamatan" disabled><option value="">Semua kecamatan</option></select></label>
+<label>Desa/Kelurahan<select id="desa" disabled><option value="">Semua desa/kelurahan</option></select></label>
+</div>
+<div class="campo">
+<label style="grid-column:1/-1">Cari nama atau kode wilayah<input id="pencarian" type="search" placeholder="Masukkan nama wilayah atau kode administrasi" disabled></label>
+</div>
+<button id="cari" type="button" disabled>Telusuri wilayah</button>
+<div id="hasil" aria-live="polite"></div>
+<p><a href="pbm_indeks.html">Kembali ke indeks wilayah administrasi</a> · <a href="pbm_data/pbm_keterangan_data.md">Keterangan sumber data</a></p>
+</main>
+<script>
+"use strict";
+const dasar="pbm_data/";
+const berkas={
+ provinsi:"pbm_data_provinsi.csv",
+ kabupaten:"pbm_data_kabupaten_kota.csv",
+ kecamatan:"pbm_data_kecamatan.csv",
+ desa:"pbm_data_desa_kelurahan.csv"
+};
+const data={provinsi:[],kabupaten:[],kecamatan:[],desa:[]};
+const elemen={
+ provinsi:document.getElementById("provinsi"),
+ kabupaten:document.getElementById("kabupaten"),
+ kecamatan:document.getElementById("kecamatan"),
+ desa:document.getElementById("desa"),
+ pencarian:document.getElementById("pencarian"),
+ hasil:document.getElementById("hasil"),
+ status:document.getElementById("status"),
+ cari:document.getElementById("cari")
+};
+function uraikan(teks){
+ const baris=teks.trim().split(/\r?\n/);
+ return baris.slice(1).map(b=>{
+  const kolom=[];let nilai="",kutip=false;
+  for(let i=0;i<b.length;i++){
+   const c=b[i];
+   if(c==='"'&&kutip&&b[i+1]==='"'){nilai+='"';i++;}
+   else if(c==='"')kutip=!kutip;
+   else if(c===","&&!kutip){kolom.push(nilai);nilai="";}
+   else nilai+=c;
+  }
+  kolom.push(nilai);return kolom;
+ });
+}
+async function muat(kunci){
+ const tanggapan=await fetch(dasar+berkas[kunci]);
+ if(!tanggapan.ok)throw new Error("Berkas "+berkas[kunci]+" tidak dapat dimuat.");
+ return uraikan(await tanggapan.text());
+}
+function isiPilihan(el,daftar,labelAwal){
+ el.replaceChildren(new Option(labelAwal,""));
+ for(const item of daftar)el.add(new Option(item[1],item[0]));
+}
+function ubahProvinsi(){
+ const id=elemen.provinsi.value;
+ isiPilihan(elemen.kabupaten,data.kabupaten.filter(x=>!id||x[1]===id).map(x=>[x[0],x[2]]),"Semua kabupaten/kota");
+ ubahKabupaten();
+}
+function ubahKabupaten(){
+ const id=elemen.kabupaten.value;
+ isiPilihan(elemen.kecamatan,data.kecamatan.filter(x=>!id||x[1]===id).map(x=>[x[0],x[2]]),"Semua kecamatan");
+ ubahKecamatan();
+}
+function ubahKecamatan(){
+ const id=elemen.kecamatan.value;
+ isiPilihan(elemen.desa,data.desa.filter(x=>!id||x[1]===id).map(x=>[x[0],x[2]]),"Semua desa/kelurahan");
+}
+function tampilkan(daftar){
+ elemen.hasil.replaceChildren();
+ if(!daftar.length){elemen.hasil.textContent="Tidak ada wilayah yang cocok.";return;}
+ for(const item of daftar.slice(0,100)){
+  const kartu=document.createElement("div");kartu.className="item";
+  const judul=document.createElement("strong");judul.textContent=item.nama;
+  const kode=document.createElement("small");kode.textContent=item.tingkat+" · Kode "+item.kode;
+  kartu.append(judul,kode);elemen.hasil.append(kartu);
+ }
+ if(daftar.length>100){const info=document.createElement("p");info.textContent="Menampilkan 100 hasil pertama dari "+daftar.length+" kecocokan.";elemen.hasil.append(info);}
+}
+function telusuri(){
+ const idDesa=elemen.desa.value,idKec=elemen.kecamatan.value,idKab=elemen.kabupaten.value,idProv=elemen.provinsi.value;
+ const kata=elemen.pencarian.value.trim().toLocaleLowerCase("id");
+ const hasil=[];
+ const cocok=(nama,kode)=>!kata||nama.toLocaleLowerCase("id").includes(kata)||kode.includes(kata);
+ const kabupatenTerpilih=data.kabupaten.filter(x=>(!idProv||x[1]===idProv)&&(!idKab||x[0]===idKab));
+ const kodeKabupaten=new Set(kabupatenTerpilih.map(x=>x[0]));
+ const kecamatanTerpilih=data.kecamatan.filter(x=>kodeKabupaten.has(x[1])&&(!idKec||x[0]===idKec));
+ const kodeKecamatan=new Set(kecamatanTerpilih.map(x=>x[0]));
+ const desaTerpilih=data.desa.filter(x=>kodeKecamatan.has(x[1])&&(!idDesa||x[0]===idDesa));
+ const tambah=(tingkat,kode,nama)=>{if(cocok(nama,kode))hasil.push({tingkat,kode,nama});};
+ if(kata){
+  data.provinsi.filter(x=>!idProv||x[0]===idProv).forEach(x=>tambah("Provinsi",x[0],x[1]));
+  kabupatenTerpilih.forEach(x=>tambah("Kabupaten/Kota",x[0],x[2]));
+  kecamatanTerpilih.forEach(x=>tambah("Kecamatan",x[0],x[2]));
+  desaTerpilih.forEach(x=>tambah("Desa/Kelurahan",x[0],x[2]));
+ }else if(idDesa){
+  desaTerpilih.forEach(x=>tambah("Desa/Kelurahan",x[0],x[2]));
+ }else if(idKec){
+  desaTerpilih.forEach(x=>tambah("Desa/Kelurahan",x[0],x[2]));
+ }else if(idKab){
+  kecamatanTerpilih.forEach(x=>tambah("Kecamatan",x[0],x[2]));
+ }else if(idProv){
+  kabupatenTerpilih.forEach(x=>tambah("Kabupaten/Kota",x[0],x[2]));
+ }else{
+  data.provinsi.forEach(x=>tambah("Provinsi",x[0],x[1]));
+ }
+ tampilkan(hasil);
+}
+async function mulai(){
+ try{
+  for(const kunci of Object.keys(berkas))data[kunci]=await muat(kunci);
+  isiPilihan(elemen.provinsi,data.provinsi.map(x=>[x[0],x[1]]),"Semua provinsi");
+  ubahProvinsi();
+  for(const el of Object.values(elemen))if(el.tagName==="SELECT"||el.tagName==="INPUT"||el.tagName==="BUTTON")el.disabled=false;
+  elemen.status.textContent="Data berhasil dimuat: 91.599 rekaman wilayah administrasi.";
+  elemen.provinsi.addEventListener("change",ubahProvinsi);
+  elemen.kabupaten.addEventListener("change",ubahKabupaten);
+  elemen.kecamatan.addEventListener("change",ubahKecamatan);
+  elemen.cari.addEventListener("click",telusuri);
+  elemen.pencarian.addEventListener("keydown",e=>{if(e.key==="Enter")telusuri();});
+  const parameter=new URLSearchParams(window.location.search);
+  const kodeProvinsi=parameter.get("provinsi");
+  const kodeKabupaten=parameter.get("kabupaten");
+  const kodeKecamatan=parameter.get("kecamatan");
+  const kodeDesa=parameter.get("desa");
+  if(kodeProvinsi){elemen.provinsi.value=kodeProvinsi;ubahProvinsi();}
+  if(kodeKabupaten){elemen.kabupaten.value=kodeKabupaten;ubahKabupaten();}
+  if(kodeKecamatan){elemen.kecamatan.value=kodeKecamatan;ubahKecamatan();}
+  if(kodeDesa){elemen.desa.value=kodeDesa;}
+  elemen.pencarian.value=parameter.get("q")||"";
+  telusuri();
+ }catch(galat){elemen.status.textContent="Gagal memuat data: "+galat.message;}
+}
+mulai();
+</script>
+</body>
+</html>

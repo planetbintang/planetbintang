@@ -1,0 +1,4 @@
+# beras wutah arang mulih marang takere
+
+Kosakata Bahasa Indonesia dari daftar lema KBBI v6.1.0.
+Sumber daftar: https://github.com/aryakdaniswara/kbbi-v6-wordlist

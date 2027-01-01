@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PBM · Status Kelengkapan Wilayah</title>
+<style>:root{font-family:Arial,sans-serif;color:#17345a;background:#f2f7fd}*{box-sizing:border-box}body{margin:0;padding:clamp(12px,3vw,34px)}main{max-width:1050px;margin:auto;padding:clamp(18px,4vw,38px);background:#fff;border:1px solid #d8e6f5;border-radius:18px}h1{font-size:clamp(24px,4vw,36px);margin:0 0 10px}p{line-height:1.65;color:#536a84}table{width:100%;border-collapse:collapse;margin:18px 0}th,td{text-align:left;padding:12px;border-bottom:1px solid #e0eaf5}th{background:#f1f7ff}.lulus{color:#17643c;font-weight:700}.catatan{padding:14px;border-radius:10px;background:#f2f7fd;border-left:4px solid #1767bd}a{color:#145ca9}@media(max-width:600px){table{font-size:13px}th,td{padding:8px}}</style></head><body><main>
+<h1>PBM · Status Kelengkapan Wilayah Administrasi</h1>
+<p>Laporan pemeriksaan cabang io repositori PBM_pusatbelanja_media. Data induk dibaca dari empat berkas CSV di folder pbm_data.</p>
+<table><thead><tr><th>Tingkat</th><th>Jumlah rekaman</th><th>Hasil pemeriksaan kode</th></tr></thead><tbody>
+<tr><td>Provinsi</td><td>38</td><td class="lulus">38 kode unik</td></tr>
+<tr><td>Kabupaten/kota</td><td>514</td><td class="lulus">514 kode unik, induk provinsi cocok</td></tr>
+<tr><td>Kecamatan</td><td>7.285</td><td class="lulus">7.285 kode unik, induk kabupaten/kota cocok</td></tr>
+<tr><td>Desa/kelurahan</td><td>83.762</td><td class="lulus">83.762 kode unik, induk kecamatan cocok</td></tr>
+<tr><th>Jumlah</th><th>91.599</th><th class="lulus">Tidak ditemukan kode ganda atau induk hilang</th></tr>
+</tbody></table>
+<h2>Penyelesaian indeks</h2><ul>
+<li>Indeks pusat dan indeks 38 provinsi tersedia.</li>
+<li>24 indeks provinsi yang sebelumnya hanya berisi keterangan singkat kini menampilkan daftar kabupaten/kota secara dinamis dari data induk.</li>
+<li>Setiap kabupaten/kota pada 24 indeks tersebut terhubung ke penelusuran kecamatan dan desa/kelurahan melalui kode wilayah.</li>
+<li>Penelusuran pusat mendukung tautan bertingkat melalui parameter kode provinsi, kabupaten/kota, kecamatan, dan desa/kelurahan.</li>
+</ul>
+<h2>Batas pemeriksaan</h2><p class="catatan">Data induk 91.599 rekaman telah divalidasi: tidak ada kode ganda dan tidak ada hubungan induk yang hilang. Halaman HTML terpisah untuk setiap kabupaten/kota, kecamatan, desa, dan kelurahan belum seluruhnya dibuat atau diaudit. Untuk cakupan lengkap saat ini, gunakan penelusuran data induk; jangan menganggap seluruh halaman statis tingkat bawah sudah tersedia.</p>
+<ul><li><a href="pbm_indeks.html">Pusat indeks wilayah</a></li><li><a href="pbm_provinsi/pbm_indeks.html">Indeks 38 provinsi</a></li><li><a href="pbm_penelusuran.html">Penelusuran seluruh wilayah</a></li><li><a href="pbm_data/pbm_keterangan_data.md">Keterangan data induk</a></li><li><a href="pbm_sumber_data.md">Sumber dan standar data</a></li></ul>
+</main></body></html>

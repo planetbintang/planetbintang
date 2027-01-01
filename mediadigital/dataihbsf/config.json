@@ -1,0 +1,43 @@
+{
+  "version": "1.0.0",
+  "system": "IHBSF",
+  "folders": {
+    "main": [
+      "I"
+    ],
+    "sub": [
+      "h",
+      "t",
+      "m",
+      "l",
+      "c",
+      "s",
+      "S",
+      "j",
+      "`s"
+    ]
+  },
+  "fileMapping": {
+    ".html": "l",
+    ".css": "c",
+    ".js": "j"
+  },
+  "autoSave": {
+    "enabled": true,
+    "interval": 5000,
+    "path": "/workspace/dataihbsf"
+  },
+  "storage": {
+    "type": "localStorage",
+    "prefix": "ihbsf_"
+  },
+  "navigation": {
+    "enabled": true,
+    "links": [
+      {
+        "folder": "I",
+        "path": "../I/index.html"
+      }
+    ]
+  }
+}

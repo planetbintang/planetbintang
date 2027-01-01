@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar - Media Digital</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h1>Media Digital</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html#home">Beranda</a></li>
+                <li><a href="index.html#features">Fitur</a></li>
+                <li><a href="index.html#about">Tentang</a></li>
+                <li><a href="index.html#contact">Kontak</a></li>
+                <!-- Tombol masuk - hanya tampil jika belum masuk -->
+                <li><a href="login.html" class="btn-login" id="nav-login-btn">masuk</a></li>
+                <!-- Tombol daftar - hanya tampil jika belum masuk -->
+                <li><a href="register.html" class="btn-register" id="nav-register-btn">Daftar</a></li>
+                <!-- Identitas pengguna - hanya tampil jika sudah masuk -->
+                <li id="nav-user-display" class="user-display" style="display: none;"></li>
+                <!-- Tombol Logout - hanya tampil jika sudah masuk -->
+                <li><a href="#" class="btn-logout" id="nav-logout-btn" style="display: none;" onclick="handleLogout(); return false;">Logout</a></li>
+            </ul>
+            <div class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <div class="auth-container">
+        <div class="auth-box">
+            <h2>Daftar Akun Baru</h2>
+            <form id="registerForm" class="auth-form">
+                <div class="form-group">
+                    <label for="name">Nama Lengkap</label>
+                    <input type="text" id="name" name="name" placeholder="Masukkan nama lengkap Anda" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">sur-el</label>
+                    <input type="email" id="email" name="email" placeholder="Masukkan email Anda" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">sandian</label>
+                    <input type="password" id="password" name="password" placeholder="Buat password Anda" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Konfirmasi sandian</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Konfirmasi password Anda" required>
+                </div>
+                <button type="submit">Daftar</button>
+            </form>
+            <div class="auth-footer">
+                <p>Sudah punya akun? <a href="login.html">masuk sekarang</a></p>
+                <p><a href="index.html">Kembali ke Beranda</a></p>
+            </div>
+        </div>
+    </div>
+    <script src="js/main.js"></script>
+</body>
+</html>

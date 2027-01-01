@@ -1,11 +1,11 @@
-# Kegunaan — planetbintang.com
+# Kegunaan — putihbiru.planetbintang
 
-Repositori digunakan untuk pengelolaan identitas domain, halaman utama, dan layanan situs planetbintang.com.
+Kegunaan repositori ditentukan oleh kode dan konfigurasi yang tersedia. Fokus audit: identitas visual putih biru, dokumentasi, dan penghubung layanan PlanetBintang.
 
-- Menyediakan kode dan konfigurasi.
+- Menyediakan sumber kode dan konfigurasi yang terverifikasi.
 - Menjadi rujukan teknis pengelola.
-- Mendukung pengujian sebelum penerapan.
-- Memudahkan audit dependensi dan perubahan.
+- Mendukung pengujian dan audit dependensi.
+- Memudahkan penelusuran perubahan.
 - Menjadi titik integrasi setelah koneksi diverifikasi.
 
-Periksa cabang, baca petunjuk, validasi prasyarat, jalankan titik masuk, periksa hasil, dan dokumentasikan perubahan.
+Periksa cabang, baca panduan, validasi prasyarat, jalankan titik masuk, periksa hasil, dan catat perubahan. Dokumentasi ini tidak mengasumsikan fungsi yang belum terbukti.

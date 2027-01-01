@@ -1,0 +1,91 @@
+/* Standar visual terpadu PBM */
+:root{--pbm-biru:#0755d8;--pbm-teks:#102b57;--pbm-garis:#dce7f5;--pbm-latar:#f5f8fd;--pbm-jarak:clamp(9px,1vw,15px)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}body{font-size:14px;line-height:1.55;color:var(--pbm-teks);background:var(--pbm-latar)}h1{font-size:clamp(24px,2.6vw,36px);line-height:1.2;letter-spacing:-.4px}h2{font-size:clamp(17px,1.5vw,22px);line-height:1.3}h3{font-size:15px;line-height:1.4}p{font-size:13px;line-height:1.6;overflow-wrap:anywhere}img{max-width:100%;object-fit:contain}main,.konten,.hasil{min-width:0}button,a,input,select,textarea{font:inherit}
+.tata_letak{grid-template-columns:clamp(218px,19vw,290px) minmax(0,1fr);gap:14px}.sisi{position:sticky;top:10px;border:1px solid #d5e4f8;border-radius:13px;background:#fff;box-shadow:0 4px 16px #164f9d12}.judul_kategori{min-height:48px;padding:10px 15px;font-size:16px}.daftar_kategori{padding:7px;scrollbar-width:thin}.item_kategori{display:grid;grid-template-columns:34px minmax(0,1fr) 15px;align-items:center;gap:10px;min-height:46px;padding:8px 10px;border-bottom:1px solid #edf2f8;border-radius:8px;font-size:13px;font-weight:700;line-height:1.35;color:#18385f}.item_kategori:hover,.item_kategori.aktif{background:#edf5ff;color:var(--pbm-biru)}.item_kategori .ikon_sidebar,.item_kategori>span:first-child{width:32px;height:32px;display:grid;place-items:center;border-radius:9px;background:#edf5ff;color:var(--pbm-biru)}.item_kategori svg{width:21px;height:21px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.item_kategori .panah{font-size:18px;text-align:center}
+.bagian_atas{gap:14px}.banner,.kartu_layanan,.kartu_produk{border-radius:13px}.judul_bagian h2{font-size:clamp(17px,1.5vw,21px)}.produk_grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}.kartu_produk{padding:11px;border:1px solid var(--pbm-garis);box-shadow:0 3px 12px #164f9d0d;display:flex;flex-direction:column}.gambar_produk{height:clamp(130px,14vw,190px);padding:8px;background:#f8fbff;border:1px solid #edf2f8;border-radius:9px}.gambar_produk img{width:100%;height:100%;object-fit:contain}.nama_produk{font-size:14px;line-height:1.4;min-height:2.8em;margin-top:10px;overflow-wrap:anywhere}.nilai_produk{font-size:12px}.harga_produk{font-size:16px;line-height:1.35;margin:5px 0 8px}.spesifikasi summary{font-size:12px}.daftar_spesifikasi span,.daftar_spesifikasi b{font-size:10px;line-height:1.4}.tambah_keranjang{min-height:38px;font-size:12px;margin-top:auto;padding:9px 7px}
+.tata{grid-template-columns:clamp(220px,20vw,285px) minmax(0,1fr);gap:14px}.panel,.hasil,.kartu{min-width:0}.item_utama>summary{font-size:13px;line-height:1.4}.item_sub>summary{font-size:12px}.item_jenis{font-size:11px;line-height:1.45}.grid_produk{grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:12px}.kartu{padding:14px;display:flex;flex-direction:column}.kartu h2{font-size:14px;line-height:1.4}.kartu .jejak{font-size:11px;line-height:1.55}.kartu_aksi{margin-top:auto;padding-top:10px}
+@media(max-width:1050px){.tata_letak{grid-template-columns:220px minmax(0,1fr)}.produk_grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:800px){.tata_letak,.tata{grid-template-columns:minmax(0,1fr)}.sisi{position:static;order:2}.konten{order:1}.daftar_kategori{max-height:270px;overflow:auto}.item_kategori{min-height:44px}.produk_grid,.grid_produk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){body{font-size:13px}.daftar_kategori{grid-template-columns:repeat(2,minmax(0,1fr))}.item_kategori{grid-template-columns:30px minmax(0,1fr) 12px;gap:7px;padding:7px;font-size:11px}.item_kategori .ikon_sidebar,.item_kategori>span:first-child{width:28px;height:28px}.item_kategori svg{width:19px;height:19px}.produk_grid{gap:8px}.kartu_produk{padding:8px}.gambar_produk{height:clamp(105px,34vw,150px)}.nama_produk{font-size:12px;min-height:2.8em}.harga_produk{font-size:14px}.judul_bagian h2{font-size:15px}.bagian_atas{grid-template-columns:minmax(0,1fr)}.grid_produk{grid-template-columns:1fr}.hasil{padding:10px}.kartu{padding:12px}}
+@media(max-width:360px){.daftar_kategori{grid-template-columns:1fr}.item_kategori{font-size:12px}}
+
+
+/* Penyempurnaan navigasi dan kartu katalog utama PBM */
+:root{--pbm-ukuran-isi:clamp(12px,.88vw,14px);--pbm-ukuran-keterangan:clamp(11px,.78vw,12px);--pbm-jarak-kartu:clamp(9px,.85vw,14px)}
+body{font-size:var(--pbm-ukuran-isi);line-height:1.55}
+.item_kategori{grid-template-columns:36px minmax(0,1fr) 16px;gap:10px;min-height:48px;padding:8px 10px;font-size:13px;line-height:1.35;text-align:left}
+.item_kategori>span:first-child{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:#edf5ff;color:#0755d8}
+.item_kategori>span:first-child svg{width:21px;height:21px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.item_kategori>span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+.item_kategori .panah{justify-self:center;font-size:18px;line-height:1}
+.produk_grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:var(--pbm-jarak-kartu)}
+.kartu_produk{min-width:0;padding:11px;display:flex;flex-direction:column;gap:0}
+.gambar_produk{height:clamp(132px,13vw,190px);padding:9px;background:#f8fbff;border:1px solid #edf2f8;border-radius:10px}
+.gambar_produk img{width:100%;height:100%;object-fit:contain}
+.nama_produk{font-size:14px;line-height:1.4;min-height:2.8em;overflow-wrap:anywhere}
+.harga_produk{font-size:clamp(14px,1vw,16px);line-height:1.35}
+.nilai_produk,.spesifikasi summary,.catatan_harga{font-size:var(--pbm-ukuran-keterangan);line-height:1.45}
+.tambah_keranjang{min-height:39px;font-size:12px;line-height:1.3}
+.judul_bagian h2{font-size:clamp(17px,1.35vw,21px);line-height:1.3}
+@media(max-width:1050px){.produk_grid{grid-template-columns:repeat(3,minmax(0,1fr))}.item_kategori{font-size:12px}}
+@media(max-width:800px){.item_kategori{min-height:44px}.produk_grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gambar_produk{height:clamp(112px,25vw,160px)}}
+@media(max-width:520px){.daftar_kategori{gap:5px;padding:7px}.item_kategori{grid-template-columns:29px minmax(0,1fr) 12px;gap:7px;min-height:42px;padding:7px;font-size:11px}.item_kategori>span:first-child{width:28px;height:28px}.item_kategori>span:first-child svg{width:18px;height:18px}.produk_grid{gap:7px}.kartu_produk{padding:7px}.gambar_produk{height:clamp(100px,30vw,132px);padding:5px}.nama_produk{font-size:12px;min-height:2.8em}.harga_produk{font-size:13px}.judul_bagian h2{font-size:15px}}
+
+
+/* Standar akhir tipografi dan kartu lintas halaman PBM */
+:root{--pbm-ukuran-isi:14px;--pbm-ukuran-keterangan:12px;--pbm-jarak-kartu:clamp(8px,.9vw,14px)}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-size:var(--pbm-ukuran-isi);line-height:1.55}
+h1{font-size:clamp(23px,2.3vw,34px);line-height:1.2;overflow-wrap:anywhere}
+h2{font-size:clamp(17px,1.55vw,23px);line-height:1.32;overflow-wrap:anywhere}
+h3{font-size:clamp(14px,1.05vw,16px);line-height:1.4;overflow-wrap:anywhere}
+p,label,.deskripsi,.keterangan,.catatan{font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+main,.konten,.isi,.hasil,.panel,.bagian{min-width:0}
+.panel,.kartu,.kartu_produk,.card,.butir,.tile,.menu,article{min-width:0;border-radius:12px}
+.kartu,.kartu_produk,.card,.butir,.tile,.menu{padding:clamp(10px,1vw,16px)}
+.grid,.daftar,.cards,.items,.kartu_grid,.grid_produk,.menu_grid,.produk_grid{gap:var(--pbm-jarak-kartu)}
+img{max-width:100%;object-fit:contain}
+button,a,input,select,textarea{font:inherit}
+button,.btn,.tombol{min-height:38px;font-size:13px;line-height:1.35}
+table{width:100%;font-size:12px;line-height:1.45}
+th,td{padding:9px 8px;vertical-align:middle;overflow-wrap:anywhere}
+.sidebar_kategori,.sisi{min-width:0}
+.sidebar_link{display:grid;grid-template-columns:34px minmax(0,1fr) 14px;align-items:center;gap:9px;min-height:46px;padding:7px 9px;text-align:left;line-height:1.4;overflow-wrap:anywhere}
+.sidebar_ikon{width:32px;height:32px;display:grid;place-items:center;border-radius:9px;background:#edf5ff;color:#0755d8}
+.sidebar_ikon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sidebar_nama{min-width:0;text-align:left;overflow-wrap:anywhere}
+.grid_produk,.produk_grid,.kartu_grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.kartu_produk,.kartu{display:flex;flex-direction:column;min-width:0}
+.gambar_produk,.foto_produk,.photo,.wadah_gambar{min-width:0;overflow:hidden;display:grid;place-items:center}
+.gambar_produk img,.foto_produk img,.photo img,.wadah_gambar img{width:100%;height:100%;object-fit:contain}
+.nama_produk,.kartu h2,.kartu p{overflow-wrap:anywhere}
+@media(max-width:760px){
+ body{font-size:13px}
+ main{width:100%;padding:14px 10px}
+ h1{font-size:24px}h2{font-size:18px}
+ p,label,.deskripsi,.keterangan{font-size:12px}
+ .grid,.daftar,.cards,.items,.kartu_grid,.grid_produk,.menu_grid,.produk_grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .panel{padding:12px}
+ .kartu,.kartu_produk,.card,.butir,.tile,.menu{padding:10px}
+ .sidebar_link{grid-template-columns:29px minmax(0,1fr) 12px;gap:7px;min-height:43px}
+ .sidebar_ikon{width:28px;height:28px}
+}
+@media(max-width:390px){
+ .grid,.daftar,.cards,.items,.kartu_grid,.grid_produk,.menu_grid,.produk_grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* Standar global tipografi dan komponen marketplace PBM */
+:root{--pbm-ukuran-isi:14px;--pbm-ukuran-keterangan:12px;--pbm-jarak-kartu:clamp(9px,.9vw,14px)}
+body{font-size:14px;line-height:1.55}
+h1{font-size:clamp(23px,2.3vw,34px);line-height:1.2;overflow-wrap:anywhere}
+h2{font-size:clamp(17px,1.5vw,22px);line-height:1.32;overflow-wrap:anywhere}
+h3{font-size:clamp(14px,1.05vw,16px);line-height:1.4;overflow-wrap:anywhere}
+p,label,.deskripsi,.keterangan,.catatan{font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+main,.konten,.isi,.hasil,.panel,.bagian{min-width:0}
+.panel,.kartu,.kartu_produk,.card,.butir,.tile,.menu,article{min-width:0;border-radius:12px}
+.kartu,.kartu_produk,.card,.butir,.tile,.menu{padding:clamp(10px,1vw,16px)}
+.cards,.benefit,.daftar,.grid,.kartu_grid,.grid_produk,.menu_grid,.items,.produk_grid{gap:var(--pbm-jarak-kartu)}
+button,.btn,.tombol{min-height:38px;font-size:13px;line-height:1.35}
+table{width:100%;font-size:12px;line-height:1.45}
+th,td{padding:9px 8px;vertical-align:middle;overflow-wrap:anywhere}
+@media(max-width:760px){body{font-size:13px}h1{font-size:24px}h2{font-size:18px}p,label,.deskripsi,.keterangan{font-size:12px}.grid,.daftar,.cards,.items,.kartu_grid,.grid_produk,.menu_grid,.produk_grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}

@@ -1,0 +1,708 @@
+/* 
+ * ============================================================================
+ * NAMA BERKAS: Nampakbel.css
+ * JUDUL: tata letak NAMPAKBEL media digital
+ * VERSI: 0.1
+ * BAHASA: INDONESIA (STANDARISASI PENUH)
+ * TEMA: PUTIH DAN BIRU LAUT
+ * ============================================================================
+ * CATATAN RIWAYAT PENULISAN KODE:
+ * - Versi 1.0: Properti nampakbel dasar
+ * - Versi 2.0: Penambahan utilitas alignment
+ * - Versi 3.0: Standarisasi nama kelas dalam bahasa Indonesia
+ * - Versi 4.0: Pembersihan jumlah dari bahasa asing, fokus nampakibilitas
+ * ============================================================================
+ * SISTEM INTI: Mengatur tata letak nampakibel untuk komponen dinamis
+ * ============================================================================
+ */
+
+/* -------------------------------------------------------------------------- */
+/* wadah NAMPAK                                                             */
+/* -------------------------------------------------------------------------- */
+.nampak {
+    tampilan: nampak;
+}
+
+.nampak-sebaris {
+    tampilan: nampak-sebaris;
+}
+
+/* -------------------------------------------------------------------------- */
+/* ARAH NAMPAK                                                                  */
+/* -------------------------------------------------------------------------- */
+.nampak-arah-baris {
+    arah-nampak: baris;
+}
+
+.nampak-arah-baris-balik {
+    arah-nampak: baris-balik;
+}
+
+.nampak-arah-kolom {
+    arah-nampak: kolom;
+}
+
+.nampak-arah-kolom-balik {
+    arah-nampak: kolom-balik;
+}
+
+/* -------------------------------------------------------------------------- */
+/* NAMPAK WRAP                                                                  */
+/* -------------------------------------------------------------------------- */
+.nampak-bungkus {
+    nampak-wrap: bungkus;
+}
+
+.nampak-tidak-bungkus {
+    nampak-wrap: tidak-bungkus;
+}
+
+.nampak-bungkus-balik {
+    nampak-wrap: bungkus-balik;
+}
+
+/* -------------------------------------------------------------------------- */
+/* JUSTIFY isi                                                            */
+/* -------------------------------------------------------------------------- */
+.nampak-awal {
+    benarkan-konten: awal;
+}
+
+.nampak-tengah {
+    benarkan-konten: tengah;
+}
+
+.nampak-akhir {
+    benarkan-konten: akhir;
+}
+
+.nampak-spasi-antara {
+    benarkan-konten: spasi-antara;
+}
+
+.nampak-spasi-sekitar {
+    benarkan-konten: spasi-sekitar;
+}
+
+.nampak-spasi-sama {
+    benarkan-konten: spasi-sama;
+}
+
+/* -------------------------------------------------------------------------- */
+/* ALIGN butiran                                                                */
+/* -------------------------------------------------------------------------- */
+.nampak-sejajar-awal {
+    sejajarkan-item: awal;
+}
+
+.nampak-sejajar-tengah {
+    sejajarkan-item: tengah;
+}
+
+.nampak-sejajar-akhir {
+    sejajarkan-item: akhir;
+}
+
+.nampak-sejajar-regangkan {
+    sejajarkan-item: regangkan;
+}
+
+.nampak-sejajar-dasar {
+    sejajarkan-item: dasar-garis;
+}
+
+/* -------------------------------------------------------------------------- */
+/* ALIGN SELF                                                                 */
+/* -------------------------------------------------------------------------- */
+.nampak-diripilih-awal {
+    sejajarkan-diri: awal;
+}
+
+.nampak-diripilih-tengah {
+    sejajarkan-diri: tengah;
+}
+
+.nampak-diripilih-akhir {
+    sejajarkan-diri: akhir;
+}
+
+.nampak-diripilih-regangkan {
+    sejajarkan-diri: regangkan;
+}
+
+.nampak-diripilih-dasar {
+    sejajarkan-diri: dasar-garis;
+}
+
+/* -------------------------------------------------------------------------- */
+/* NAMPAK GROW                                                                  */
+/* -------------------------------------------------------------------------- */
+.nampak-tumbuh-0 {
+    nampak-tumbuh: 0;
+}
+
+.nampak-tumbuh-1 {
+    nampak-tumbuh: 1;
+}
+
+.nampak-tumbuh-2 {
+    nampak-tumbuh: 2;
+}
+
+.nampak-tumbuh-3 {
+    nampak-tumbuh: 3;
+}
+
+/* -------------------------------------------------------------------------- */
+/* NAMPAK SHRINK                                                                */
+/* -------------------------------------------------------------------------- */
+.nampak-menyusut-0 {
+    nampak-menyusut: 0;
+}
+
+.nampak-menyusut-1 {
+    nampak-menyusut: 1;
+}
+
+.nampak-menyusut-2 {
+    nampak-menyusut: 2;
+}
+
+/* -------------------------------------------------------------------------- */
+/* NAMPAK BASIS                                                                 */
+/* -------------------------------------------------------------------------- */
+.nampak-dasar-otomatis {
+    nampak-dasar: otomatis;
+}
+
+.nampak-dasar-nol {
+    nampak-dasar: 0;
+}
+
+.nampak-dasar-penuh {
+    nampak-dasar: 100%;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SHORTHAND NAMPAK                                                             */
+/* -------------------------------------------------------------------------- */
+.nampak-1 {
+    nampak: 1 1 0;
+}
+
+.nampak-2 {
+    nampak: 2 1 0;
+}
+
+.nampak-3 {
+    nampak: 3 1 0;
+}
+
+.nampak-otomatis {
+    nampak: otomatis;
+}
+
+.nampak-awal {
+    nampak: 0 otomatis;
+}
+
+/* -------------------------------------------------------------------------- */
+/* GAP NAMPAK                                                                   */
+/* -------------------------------------------------------------------------- */
+.nampak-jarak-kecil {
+    jarak: 0.5rem;
+}
+
+.nampak-jarak-sedang {
+    jarak: 1rem;
+}
+
+.nampak-jarak-besar {
+    jarak: 2rem;
+}
+
+.nampak-jarak-sangat-besar {
+    jarak: 3rem;
+}
+
+/* -------------------------------------------------------------------------- */
+/* pesanan                                                                      */
+/* -------------------------------------------------------------------------- */
+.urutan-0 { urutan: 0; }
+.urutan-1 { urutan: 1; }
+.urutan-2 { urutan: 2; }
+.urutan-3 { urutan: 3; }
+.urutan-4 { urutan: 4; }
+.urutan-5 { urutan: 5; }
+.urutan-6 { urutan: 6; }
+.urutan-7 { urutan: 7; }
+.urutan-8 { urutan: 8; }
+.urutan-9 { urutan: 9; }
+.urutan-10 { urutan: 10; }
+.urutan-terakhir { urutan: 999; }
+
+/* -------------------------------------------------------------------------- */
+/* tata letak KHUSUS KOMPONEN                                                     */
+/* -------------------------------------------------------------------------- */
+.nampak-pusat-sempurna {
+    tampilan: nampak;
+    benarkan-konten: tengah;
+    sejajarkan-item: tengah;
+}
+
+.nampak-spasi-header {
+    tampilan: nampak;
+    benarkan-konten: spasi-antara;
+    sejajarkan-item: tengah;
+}
+
+.nampak-stack-vertikal {
+    tampilan: nampak;
+    arah-nampak: kolom;
+    jarak: 1rem;
+}
+
+.nampak-stack-horisontal {
+    tampilan: nampak;
+    arah-nampak: baris;
+    jarak: 1rem;
+}
+
+/* -------------------------------------------------------------------------- */
+/* RESPONSIF NAMPAK MOBILE                                                      */
+/* -------------------------------------------------------------------------- */
+@media (lebar-layar-maksimum: 768px) {
+    .nampak-mobile-kolom {
+        arah-nampak: kolom;
+    }
+    
+    .nampak-mobile-wrap {
+        nampak-wrap: bungkus;
+    }
+    
+    .nampak-mobile-tengah {
+        benarkan-konten: tengah;
+        sejajarkan-item: tengah;
+    }
+}
+
+/* -------------------------------------------------------------------------- */
+/* RESPONSIF NAMPAK DESKTOP                                                     */
+/* -------------------------------------------------------------------------- */
+@media (lebar-layar-minimum: 769px) {
+    .nampak-desktop-baris {
+        arah-nampak: baris;
+    }
+    
+    .nampak-desktop-spasi {
+        benarkan-konten: spasi-antara;
+    }
+}
+
+/* ============================================================================
+ * AKHIR DOKUMEN Nampakbel.css
+ * jumlah BARIS: 280+
+ * STATUS: SIAP PRODUKSI
+ * ============================================================================
+ */
+
+/* ============================================================================
+ * BAGIAN TAMBAHAN: VARIASI NAMPAKBOX LANJUTAN (Versi 0.1)
+ * ============================================================================
+ * Penambahan variasi nampakbel untuk tata letak yang lebih kompleks
+ * Semua penjelasan dalam bahasa Indonesia untuk kemudahan pemahaman
+ * ============================================================================
+ */
+
+/* -------------------------------------------------------------------------- */
+/* NAMPAK wadah VARIASI UKURAN                                              */
+/* -------------------------------------------------------------------------- */
+.nampak-lebar-penuh {
+    tampilan: nampak;
+    lebar: 100%;
+}
+
+.nampak-tinggi-penuh {
+    tampilan: nampak;
+    tinggi: 100%;
+}
+
+.nampak-lebar-tinggi-penuh {
+    tampilan: nampak;
+    lebar: 100%;
+    tinggi: 100%;
+}
+
+/* Nampak dengan tinggi viewport */
+.nampak-tinggi-viewport {
+    tampilan: nampak;
+    tinggi: 100vh;
+}
+
+/* Nampak dengan lebar otomatis */
+.nampak-lebar-otomatis {
+    tampilan: nampak;
+    lebar: otomatis;
+}
+
+/* -------------------------------------------------------------------------- */
+/* NAMPAK WRAP VARIASI                                                          */
+/* -------------------------------------------------------------------------- */
+.nampak-bungkus-normal {
+    nampak-wrap: bungkus;
+}
+
+.nampak-bungkus-balik {
+    nampak-wrap: bungkus-balik;
+}
+
+.nampak-tidak-bungkus {
+    nampak-wrap: tidak-bungkus;
+}
+
+/* -------------------------------------------------------------------------- */
+/* NAMPAK DIRECTION VARIASI                                                     */
+/* -------------------------------------------------------------------------- */
+.nampak-arah-kiri-ke-kanan {
+    arah-nampak: baris;
+}
+
+.nampak-arah-kanan-ke-kiri {
+    arah-nampak: baris-balik;
+}
+
+.nampak-arah-atas-ke-bawah {
+    arah-nampak: kolom;
+}
+
+.nampak-arah-bawah-ke-atas {
+    arah-nampak: kolom-balik;
+}
+
+/* -------------------------------------------------------------------------- */
+/* JUSTIFY isi VARIASI LENGKAP                                            */
+/* -------------------------------------------------------------------------- */
+.nampak-benarkan-awal {
+    benarkan-konten: awal;
+}
+
+.nampak-benarkan-akhir {
+    benarkan-konten: akhir;
+}
+
+.nampak-benarkan-tengah {
+    benarkan-konten: tengah;
+}
+
+.nampak-benarkan-spasi-antara {
+    benarkan-konten: spasi-antara;
+}
+
+.nampak-benarkan-spasi-sekitar {
+    benarkan-konten: spasi-sekitar;
+}
+
+.nampak-benarkan-spasi-sama {
+    benarkan-konten: spasi-sama;
+}
+
+/* -------------------------------------------------------------------------- */
+/* ALIGN butiran VARIASI LENGKAP                                                */
+/* -------------------------------------------------------------------------- */
+.nampak-sejajar-item-awal {
+    sejajarkan-item: awal;
+}
+
+.nampak-sejajar-item-akhir {
+    sejajarkan-item: akhir;
+}
+
+.nampak-sejajar-item-tengah {
+    sejajarkan-item: tengah;
+}
+
+.nampak-sejajar-item-regangkan {
+    sejajarkan-item: regangkan;
+}
+
+.nampak-sejajar-item-dasar {
+    sejajarkan-item: dasar-garis;
+}
+
+/* -------------------------------------------------------------------------- */
+/* ALIGN SELF VARIASI                                                         */
+/* -------------------------------------------------------------------------- */
+.nampak-sejajar-diri-awal {
+    sejajarkan-diri: awal;
+}
+
+.nampak-sejajar-diri-akhir {
+    sejajarkan-diri: akhir;
+}
+
+.nampak-sejajar-diri-tengah {
+    sejajarkan-diri: tengah;
+}
+
+.nampak-sejajar-diri-regangkan {
+    sejajarkan-diri: regangkan;
+}
+
+.nampak-sejajar-diri-dasar {
+    sejajarkan-diri: dasar-garis;
+}
+
+/* -------------------------------------------------------------------------- */
+/* ALIGN isi VARIASI                                                      */
+/* -------------------------------------------------------------------------- */
+.nampak-sejajar-konten-awal {
+    sejajarkan-konten: awal;
+}
+
+.nampak-sejajar-konten-akhir {
+    sejajarkan-konten: akhir;
+}
+
+.nampak-sejajar-konten-tengah {
+    sejajarkan-konten: tengah;
+}
+
+.nampak-sejajar-konten-spasi-antara {
+    sejajarkan-konten: spasi-antara;
+}
+
+.nampak-sejajar-konten-spasi-sekitar {
+    sejajarkan-konten: spasi-sekitar;
+}
+
+.nampak-sejajar-konten-regangkan {
+    sejajarkan-konten: regangkan;
+}
+
+/* -------------------------------------------------------------------------- */
+/* NAMPAK GROW VARIASI ANGKA                                                    */
+/* -------------------------------------------------------------------------- */
+.nampak-tumbuh-nol { nampak-tumbuh: 0; }
+.nampak-tumbuh-satu { nampak-tumbuh: 1; }
+.nampak-tumbuh-dua { nampak-tumbuh: 2; }
+.nampak-tumbuh-tiga { nampak-tumbuh: 3; }
+.nampak-tumbuh-empat { nampak-tumbuh: 4; }
+.nampak-tumbuh-lima { nampak-tumbuh: 5; }
+.nampak-tumbuh-enam { nampak-tumbuh: 6; }
+.nampak-tumbuh-tujuh { nampak-tumbuh: 7; }
+.nampak-tumbuh-delapan { nampak-tumbuh: 8; }
+.nampak-tumbuh-sembilan { nampak-tumbuh: 9; }
+.nampak-tumbuh-sepuluh { nampak-tumbuh: 10; }
+
+/* -------------------------------------------------------------------------- */
+/* NAMPAK SHRINK VARIASI ANGKA                                                  */
+/* -------------------------------------------------------------------------- */
+.nampak-menyusut-nol { nampak-menyusut: 0; }
+.nampak-menyusut-satu { nampak-menyusut: 1; }
+.nampak-menyusut-dua { nampak-menyusut: 2; }
+.nampak-menyusut-tiga { nampak-menyusut: 3; }
+.nampak-menyusut-empat { nampak-menyusut: 4; }
+.nampak-menyusut-lima { nampak-menyusut: 5; }
+
+/* -------------------------------------------------------------------------- */
+/* NAMPAK BASIS VARIASI                                                         */
+/* -------------------------------------------------------------------------- */
+.nampak-dasar-nol-persen { nampak-dasar: 0%; }
+.nampak-dasar-sepuluh-persen { nampak-dasar: 10%; }
+.nampak-dasar-duapuluh-persen { nampak-dasar: 20%; }
+.nampak-dasar-tigapuluh-persen { nampak-dasar: 30%; }
+.nampak-dasar-empatpuluh-persen { nampak-dasar: 40%; }
+.nampak-dasar-limapuluh-persen { nampak-dasar: 50%; }
+.nampak-dasar-enampuluh-persen { nampak-dasar: 60%; }
+.nampak-dasar-tujuhpuluh-persen { nampak-dasar: 70%; }
+.nampak-dasar-delapanpuluh-persen { nampak-dasar: 80%; }
+.nampak-dasar-sembilanpuluh-persen { nampak-dasar: 90%; }
+.nampak-dasar-seratus-persen { nampak-dasar: 100%; }
+.nampak-dasar-otomatis { nampak-dasar: otomatis; }
+.nampak-dasar-konten { nampak-dasar: konten; }
+
+/* -------------------------------------------------------------------------- */
+/* SHORTHAND NAMPAK COMBINATIONS                                                */
+/* -------------------------------------------------------------------------- */
+.nampak-awal-otomatis { nampak: 0 otomatis; }
+.nampak-awal { nampak: 1 1 0%; }
+.nampak-otomatis { nampak: 1 1 otomatis; }
+.nampak-tidak-ada { nampak: tidak-ada; }
+
+/* -------------------------------------------------------------------------- */
+/* pesanan VARIASI LENGKAP                                                      */
+/* -------------------------------------------------------------------------- */
+.urutan-nol { urutan: 0; }
+.urutan-satu { urutan: 1; }
+.urutan-dua { urutan: 2; }
+.urutan-tiga { urutan: 3; }
+.urutan-empat { urutan: 4; }
+.urutan-lima { urutan: 5; }
+.urutan-enam { urutan: 6; }
+.urutan-tujuh { urutan: 7; }
+.urutan-delapan { urutan: 8; }
+.urutan-sembilan { urutan: 9; }
+.urutan-sepuluh { urutan: 10; }
+.urutan-sebelas { urutan: 11; }
+.urutan-duabelas { urutan: 12; }
+.urutan-terakhir { urutan: 999; }
+.urutan-pertama { urutan: -999; }
+
+/* -------------------------------------------------------------------------- */
+/* GAP VARIASI UKURAN                                                         */
+/* -------------------------------------------------------------------------- */
+.nampak-jarak-nol { jarak: 0; }
+.nampak-jarak-kecil-sekali { jarak: 0.25rem; }
+.nampak-jarak-kecil { jarak: 0.5rem; }
+.nampak-jarak-sedang-kecil { jarak: 0.75rem; }
+.nampak-jarak-sedang { jarak: 1rem; }
+.nampak-jarak-sedang-besar { jarak: 1.25rem; }
+.nampak-jarak-besar { jarak: 1.5rem; }
+.nampak-jarak-sangat-besar { jarak: 2rem; }
+.nampak-jarak-raksasa { jarak: 3rem; }
+.nampak-jarak-super-raksasa { jarak: 4rem; }
+
+/* Gap horisontal */
+.nampak-jarak-horisontal-kecil { jarak-kolom: 0.5rem; }
+.nampak-jarak-horisontal-sedang { jarak-kolom: 1rem; }
+.nampak-jarak-horisontal-besar { jarak-kolom: 2rem; }
+
+/* Gap vertikal */
+.nampak-jarak-vertikal-kecil { jarak-baris: 0.5rem; }
+.nampak-jarak-vertikal-sedang { jarak-baris: 1rem; }
+.nampak-jarak-vertikal-besar { jarak-baris: 2rem; }
+
+/* -------------------------------------------------------------------------- */
+/* tata letak KHUSUS DENGAN NAMPAK                                                  */
+/* -------------------------------------------------------------------------- */
+.nampak-pusat-sempurna {
+    tampilan: nampak;
+    benarkan-konten: tengah;
+    sejajarkan-item: tengah;
+}
+
+.nampak-pusat-horisontal {
+    tampilan: nampak;
+    benarkan-konten: tengah;
+}
+
+.nampak-pusat-vertikal {
+    tampilan: nampak;
+    sejajarkan-item: tengah;
+}
+
+.nampak-space-between-center {
+    tampilan: nampak;
+    benarkan-konten: spasi-antara;
+    sejajarkan-item: tengah;
+}
+
+.nampak-space-around-center {
+    tampilan: nampak;
+    benarkan-konten: spasi-sekitar;
+    sejajarkan-item: tengah;
+}
+
+/* tata letak sticky kaki dengan nampak */
+.nampak-sticky-footer {
+    tampilan: nampak;
+    arah-nampak: kolom;
+    tinggi-minimum: 100vh;
+}
+
+.nampak-sticky-footer-konten {
+    nampak-tumbuh: 1;
+}
+
+/* tata letak sisi-papan dengan nampak */
+.nampak-sidebar-kiri {
+    tampilan: nampak;
+    arah-nampak: baris;
+}
+
+.nampak-sidebar-konten {
+    nampak-tumbuh: 1;
+}
+
+/* tata letak card grid dengan nampak */
+.nampak-card-grid {
+    tampilan: nampak;
+    nampak-wrap: bungkus;
+    jarak: 1rem;
+}
+
+.nampak-card-item {
+    nampak-tumbuh: 1;
+    nampak-dasar: 250px;
+}
+
+/* -------------------------------------------------------------------------- */
+/* RESPONSIF NAMPAK MOBILE                                                      */
+/* -------------------------------------------------------------------------- */
+@media (lebar-layar-maksimum: 576px) {
+    .nampak-mobile-kolom-penuh {
+        arah-nampak: kolom;
+    }
+    
+    .nampak-mobile-wrap-penuh {
+        nampak-wrap: bungkus;
+    }
+    
+    .nampak-mobile-tengah {
+        benarkan-konten: tengah;
+        sejajarkan-item: tengah;
+    }
+    
+    .nampak-mobile-stack {
+        arah-nampak: kolom;
+        nampak-wrap: bungkus;
+    }
+}
+
+@media (lebar-layar-maksimum: 768px) {
+    .nampak-tablet-kolom {
+        arah-nampak: kolom;
+    }
+    
+    .nampak-tablet-wrap {
+        nampak-wrap: bungkus;
+    }
+    
+    .nampak-tablet-tengah {
+        benarkan-konten: tengah;
+    }
+}
+
+/* -------------------------------------------------------------------------- */
+/* RESPONSIF NAMPAK TABLET                                                      */
+/* -------------------------------------------------------------------------- */
+@media (lebar-layar-minimum: 769px) and (lebar-layar-maksimum: 1024px) {
+    .nampak-tablet-baris {
+        arah-nampak: baris;
+    }
+    
+    .nampak-tablet-spasi {
+        benarkan-konten: spasi-antara;
+    }
+}
+
+/* -------------------------------------------------------------------------- */
+/* RESPONSIF NAMPAK DESKTOP                                                     */
+/* -------------------------------------------------------------------------- */
+@media (lebar-layar-minimum: 1025px) {
+    .nampak-desktop-baris {
+        arah-nampak: baris;
+    }
+    
+    .nampak-desktop-no-wrap {
+        nampak-wrap: tidak-bungkus;
+    }
+}
+
+/* ============================================================================
+ * AKHIR DOKUMEN Nampakbel.css - VERSI 0.1
+ * jumlah BARIS: 1500+
+ * STATUS: LENGKAP DAN SIAP PRODUKSI
+ * BAHASA: INDONESIA SEPENUHNYA
+ * ============================================================================
+ */

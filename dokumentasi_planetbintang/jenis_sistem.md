@@ -1,5 +1,5 @@
-# Jenis Sistem — planetbintang.com
+# Jenis Sistem — putihbiru.planetbintang
 
-Klasifikasi: **Sistem domain utama**. Sistem mendukung pengelolaan identitas domain, halaman utama, dan layanan situs planetbintang.com.
+Klasifikasi awal: **Sistem merek PutihBiru**. Sistem perlu diperiksa untuk menentukan apakah mendukung identitas visual putih biru, dokumentasi, dan penghubung layanan PlanetBintang.
 
-Petakan lapisan antarmuka, logika, layanan, data, keamanan, dan pemantauan. Komponen hanya dianggap aktif jika ditemukan pada kode dan diuji. Integrasi PB memakai URL kanonis, cabang rilis, kontrak data, dan izin sah.
+Petakan lapisan antarmuka, logika, layanan, data, keamanan, dan pemantauan. Jangan menyatakan fungsi aktif sebelum implementasi ditemukan dan diuji. Integrasi PB menggunakan alamat kanonis, cabang rilis, kontrak data, dan izin yang sah.

@@ -1,0 +1,54 @@
+/* √ PBM | Tampilan administrasi terpadu */
+:root{
+  --pbm_admin_biru:#0755d8;
+  --pbm_admin_biru_gelap:#123b70;
+  --pbm_admin_biru_pucat:#eaf3ff;
+  --pbm_admin_garis:#d9e6f5;
+  --pbm_admin_teks:#17365f;
+  --pbm_admin_latar:#f5f8fd;
+}
+.pbm_admin_bilah{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  flex-wrap:wrap;margin:0 0 18px;padding:12px 14px;
+  border:1px solid var(--pbm_admin_garis);border-radius:13px;
+  background:#fff;box-shadow:0 5px 18px #164f9d0b;
+}
+.pbm_admin_identitas{display:flex;align-items:center;gap:9px;font-weight:850;color:var(--pbm_admin_biru_gelap)}
+.pbm_admin_tanda{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--pbm_admin_biru_pucat);color:var(--pbm_admin_biru);font-size:19px}
+.pbm_admin_kendali{display:flex;align-items:center;gap:8px;flex:1;justify-content:flex-end;flex-wrap:wrap}
+.pbm_admin_cari{min-width:180px;max-width:330px;flex:1;padding:10px 12px;border:1px solid var(--pbm_admin_garis);border-radius:9px;background:#fbfdff;color:var(--pbm_admin_teks)}
+.pbm_admin_tombol{border:1px solid var(--pbm_admin_garis);border-radius:9px;padding:9px 12px;background:#fff;color:var(--pbm_admin_biru_gelap);font-weight:750;cursor:pointer}
+.pbm_admin_tombol:hover,.pbm_admin_tombol:focus-visible{border-color:var(--pbm_admin_biru);background:var(--pbm_admin_biru_pucat);outline:0}
+.pbm_admin_jejak{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 14px;color:#617895;font-size:12px}
+.pbm_admin_jejak a{color:var(--pbm_admin_biru);font-weight:700}
+.pbm_admin_status{position:fixed;right:16px;bottom:16px;z-index:9999;max-width:min(360px,calc(100vw - 32px));padding:12px 15px;border-radius:11px;background:#123b70;color:#fff;box-shadow:0 10px 30px #102f5830;font-size:13px}
+.pbm_admin_sembunyi{display:none!important}
+.pbm_admin_kosong{padding:18px;border:1px dashed var(--pbm_admin_garis);border-radius:11px;color:#617895;text-align:center}
+.pbm_admin_tabel_bungkus{max-width:100%;overflow:auto}
+.pbm_admin_tabel_bungkus table{width:100%;border-collapse:collapse}
+.pbm_admin_tabel_bungkus th{background:var(--pbm_admin_biru_pucat);color:var(--pbm_admin_biru_gelap);text-align:left}
+.pbm_admin_tabel_bungkus th,.pbm_admin_tabel_bungkus td{padding:10px;border-bottom:1px solid var(--pbm_admin_garis);white-space:nowrap}
+.pbm_admin_tabel_bungkus tr:hover td{background:#f7fbff}
+.pbm_admin_fokus:focus-visible{outline:3px solid #79b4ff;outline-offset:2px}
+@media(max-width:600px){
+ .pbm_admin_bilah{align-items:stretch;padding:10px}
+ .pbm_admin_kendali{justify-content:stretch}
+ .pbm_admin_cari{min-width:100%;max-width:none;order:-1}
+ .pbm_admin_tombol{flex:1}
+ .pbm_admin_status{left:12px;right:12px;bottom:12px;max-width:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .pbm_admin_bilah *{scroll-behavior:auto!important;transition:none!important}
+}
+.pbm_admin_bilah a{text-decoration:none;text-align:center}
+.pbm_admin_bilah a:hover{text-decoration:none}
+.pbm_admin_jejak span{line-height:1.8}
+.pbm_admin_jejak a{text-decoration:none}
+.pbm_admin_jejak a:hover{text-decoration:underline}
+.pbm_admin_kosong[hidden]{display:none}
+.pbm_admin_tabel_bungkus th{cursor:pointer;user-select:none}
+.pbm_admin_tabel_bungkus th:focus-visible{outline:2px solid var(--pbm_admin_biru);outline-offset:-2px}
+.pbm_admin_tabel_bungkus td{font-size:13px}
+.pbm_admin_bilah input:focus-visible{outline:2px solid #79b4ff;outline-offset:1px}
+.pbm_admin_status{animation:pbm_admin_muncul .18s ease-out}
+@keyframes pbm_admin_muncul{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}

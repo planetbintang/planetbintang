@@ -1,0 +1,250 @@
+
+/* ============================================================
+   PTL Desktop — dot/glass hybrid theme upgrade
+   Kombinasi visual: . (dot) + desktop OS + glass + neon glow
+   ============================================================ */
+:root {
+  --dot: rgba(148, 163, 184, 0.34);
+  --dot-strong: rgba(96, 165, 250, 0.52);
+  --dot-soft: rgba(59, 130, 246, 0.12);
+  --glass: rgba(15, 23, 42, 0.66);
+  --glass-2: rgba(15, 23, 42, 0.82);
+  --panel-glow: rgba(59, 130, 246, 0.18);
+  --taskbar-bg: rgba(10, 14, 24, 0.8);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(var(--dot) 1.1px, transparent 1.4px),
+    radial-gradient(var(--dot-strong) 0.9px, transparent 1.3px);
+  background-size: 18px 18px;
+  background-position: 0 0, 9px 9px;
+  opacity: 0.65;
+  mix-blend-mode: screen;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(rgba(255,255,255,0.06), rgba(255,255,255,0));
+  mask-image: radial-gradient(circle at center, black 55%, transparent 100%);
+}
+
+#desktop {
+  background: radial-gradient(circle at 15% 12%, rgba(59,130,246,0.18), transparent 18%);
+}
+
+#desktop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--dot-soft) 1px, transparent 1px);
+  background-size: 14px 14px;
+  background-position: center;
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+#desktop-icons {
+  z-index: 2;
+}
+
+.desktop-icon {
+  position: relative;
+  background: rgba(15, 23, 42, 0.12);
+  border: 1px solid transparent;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition: transform .15s ease, background .15s ease, border-color .15s ease;
+}
+
+.desktop-icon::before {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  right: 12px;
+  top: 10px;
+  border-radius: 50%;
+  background: rgba(96, 165, 250, 0.9);
+  box-shadow: 0 0 10px rgba(96, 165, 250, 0.65);
+}
+
+.desktop-icon:hover {
+  transform: translateY(-1px);
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.12);
+}
+
+.desktop-icon .icon-img {
+  text-shadow: 0 0 18px rgba(96,165,250,.35), 0 3px 8px rgba(0,0,0,.5);
+}
+
+.window {
+  background:
+    linear-gradient(180deg, rgba(20, 27, 38, 0.95), rgba(15, 23, 42, 0.92)),
+    radial-gradient(circle at top left, rgba(59, 130, 246, 0.12), transparent 38%);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  box-shadow: 0 18px 50px rgba(2, 6, 23, 0.52), 0 0 0 1px rgba(255,255,255,0.04);
+}
+
+.titlebar {
+  background: linear-gradient(180deg, rgba(23,28,40,0.96), rgba(17,24,39,0.92));
+  border-bottom: 1px solid rgba(148,163,184,0.18);
+}
+
+.win-controls .wc {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.02);
+}
+
+.win-controls .wc:hover {
+  background: rgba(255,255,255,0.14);
+  border-color: rgba(148,163,184,0.18);
+}
+
+.fm-toolbar,
+.fm-sidebar,
+.fm-main,
+.fm-path,
+.fm-search,
+.tbtn,
+.start-main,
+.start-sidebar,
+.start-apps .app-tile,
+.taskbar,
+#tray,
+#taskbar-items {
+  border-color: rgba(148,163,184,0.18) !important;
+}
+
+.fm-toolbar {
+  background: linear-gradient(180deg, rgba(18,24,36,0.9), rgba(12,17,26,0.9));
+}
+
+.fm-path,
+.fm-search,
+.tbtn {
+  background: rgba(16,21,35,0.7);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04);
+}
+
+.fm-sidebar {
+  background: linear-gradient(180deg, rgba(20,27,38,0.9), rgba(15,23,42,0.9));
+}
+
+.fm-item,
+.start-side-item,
+.app-tile {
+  position: relative;
+  overflow: hidden;
+}
+
+.fm-item::before,
+.start-side-item::before,
+.app-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top left, rgba(96,165,250,0.12), transparent 24%);
+  pointer-events: none;
+}
+
+#taskbar {
+  background: linear-gradient(180deg, rgba(255,255,255,0.72), rgba(226,232,240,0.74));
+  border-top: 1px solid rgba(148,163,184,0.18);
+  box-shadow: 0 -8px 24px rgba(15,23,42,0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+#start-btn,
+#taskbar-items .taskbar-item,
+#tray {
+  background: rgba(255,255,255,0.38);
+  border: 1px solid rgba(148,163,184,0.2);
+  color: #0f172a;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.14);
+}
+
+#start-btn {
+  background: linear-gradient(180deg, rgba(96,165,250,0.08), rgba(255,255,255,0.34));
+}
+
+.start-sidebar,
+.start-main {
+  background: rgba(15,23,42,0.85);
+  border: 1px solid rgba(148,163,184,0.18);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03);
+}
+
+.start-apps .app-tile {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(148,163,184,0.15);
+}
+
+.start-apps .app-tile:hover {
+  background: rgba(59,130,246,0.08);
+  border-color: rgba(96,165,250,0.28);
+}
+
+#clock {
+  font-family: "Consolas", "SFMono-Regular", monospace;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+}
+
+#tray-storage {
+  border: 1px solid rgba(148,163,184,0.18);
+  background: rgba(255,255,255,0.38);
+  border-radius: 999px;
+  padding: 4px 8px;
+}
+
+#desktop-icons .desktop-icon span {
+  position: relative;
+  z-index: 1;
+}
+
+/* dot badge accent for app items */
+.taskbar-item::after,
+.start-side-item::after,
+.app-tile::after,
+.fm-item::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  background: rgba(96, 165, 250, 0.7);
+  box-shadow: 0 0 12px rgba(96, 165, 250, 0.6);
+}
+
+.taskbar-item::after {
+  right: 8px;
+  top: 12px;
+}
+
+@media (max-width: 700px) {
+  #desktop-icons {
+    top: 12px;
+    left: 10px;
+  }
+
+  .desktop-icon {
+    width: 74px;
+  }
+
+  .desktop-icon .icon-img {
+    font-size: 28px;
+  }
+}

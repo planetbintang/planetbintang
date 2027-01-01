@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Southeast Higerware - Rumah &amp; Papan Bilas Terpadu</title>
+    <style>
+        :root{--white:#fff;--blue:#0066ff;--bg:#f8fbff;--panel:#fff;--muted:#667eea}
+        *{box-sizing:border-box}
+        body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial; margin:0;background:linear-gradient(135deg,#ffffff 0%,#f0f4ff 50%,#e6f2ff 100%);color:#111}
+        header{height:60px;background:linear-gradient(90deg,#fff 0%,#eef6ff 100%);display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:2px solid var(--blue)}
+        .logo{display:flex;align-items:center;gap:10px;font-weight:700}
+        .main-container{display:flex;min-height:calc(100vh - 60px)}
+        .sidebar{width:260px;background:linear-gradient(180deg,#fbfdff 0%,#fff 100%);border-right:1px solid #e6f0ff;padding:16px;overflow:auto}
+        .nav-section{font-size:12px;color:var(--blue);margin:12px 0;font-weight:700}
+        .nav-item{padding:10px;border-radius:8px;cursor:pointer;color:#123;display:flex;align-items:center;gap:10px}
+        .nav-item:hover{background:#f0f6ff}
+        .explorer{flex:1;padding:20px;display:flex;flex-direction:column}
+        .toolbar{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+        .btn{padding:8px 12px;border-radius:8px;border:2px solid var(--blue);background:linear-gradient(180deg,#fff 0%,#eef6ff 100%);cursor:pointer;font-weight:600}
+        .btn-primary{background:var(--blue);color:#fff;border-color:#0047b3}
+        .file-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:16px}
+        .file-item{background:var(--panel);padding:14px;border-radius:10px;border:1px solid #eef6ff;display:flex;flex-direction:column;align-items:center;gap:8px}
+        .editor-panel{width:0;transition:width .25s ease;border-left:1px solid #e6f0ff;background:#fff;overflow:hidden}
+        .editor-panel.open{width:45%}
+        .ai-sidebar{width:0;transition:width .25s ease;border-left:1px solid #e6f0ff;background:linear-gradient(180deg,#fbfff6, #fff);overflow:hidden}
+        .ai-sidebar.open{width:360px}
+        .ai-chat-container{padding:12px;display:flex;flex-direction:column;gap:10px;height:calc(100vh - 220px);overflow:auto}
+        .ai-message{padding:10px;border-radius:10px;max-width:95%}
+        .ai-system{background:linear-gradient(135deg,#eef6ff,#fff)}
+        .ai-user{background:linear-gradient(135deg,#e8f5e9,#fff)}
+        .ai-response{background:linear-gradient(135deg,#fff3cd,#fff)}
+        .ai-input-container{padding:12px;border-top:1px solid #eef6ff}
+        textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #eef6ff;font-family:inherit}
+        .status-bar{height:36px;background:linear-gradient(90deg,#fff,#f5fbff);display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-top:2px solid var(--blue)}
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo"><span style="font-size:1.2rem">🚀</span>SOUTHEAST HIGERWARE</div>
+        <div style="display:flex;gap:12px;align-items:center">
+            <div id="storageInfo" style="padding:6px 12px;border-radius:18px;border:1px solid var(--blue);background:linear-gradient(90deg,#fff,#eef6ff);font-weight:700;color:var(--blue)">☁️ Penyimpanan Awan Tak Terbatas Aktif</div>
+            <button class="btn btn-primary" id="toggleAI">🤖 Asisten AI</button>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <div class="nav-section">sistem</div>
+            <div class="nav-item" onclick="app.navigate('/')">🏠 Direktori Akar</div>
+            <div class="nav-item" onclick="app.navigate('/documents')">📄 Dokumen</div>
+            <div class="nav-item" onclick="app.navigate('/images')">🖼 gambar</div>
+            <div class="nav-section">Tools</div>
+            <div class="nav-item" onclick="app.openSettings()">⚙️ konfigurasi</div>
+            <div class="nav-item" onclick="app.openTerminal()">💻 Terminal</div>
+            <div style="margin-top:20px;font-size:12px;color:#666">Repository: 0123456789pay/mediadigital</div>
+        </aside>
+
+        <main class="explorer">
+            <div class="toolbar">
+                <button class="btn btn-primary" onclick="app.createFile()">+ baru berkas</button>
+                <button class="btn" onclick="app.uploadFile()">⬆️ unggah</button>
+                <div style="flex:1"></div>
+                <input id="searchInput" placeholder="Cari file..." style="padding:8px 10px;border-radius:8px;border:1px solid #eef6ff">
+            </div>
+
+            <div id="breadcrumb">🏠 Root</div>
+
+            <div class="file-grid" id="fileGrid"></div>
+        </main>
+
+        <aside class="editor-panel" id="editorPanel">
+            <div style="padding:12px;border-bottom:1px solid #eef6ff;display:flex;justify-content:space-between;align-items:center">
+                <strong>penyunting</strong>
+                <div>
+                    <button class="btn" onclick="app.saveFile()">💾 simpan</button>
+                    <button class="btn" onclick="app.closeEditor()">✕</button>
+                </div>
+            </div>
+            <textarea id="codeEditor" class="code-area" style="height:calc(100vh - 120px);padding:12px;border:none;outline:none;font-family:monospace"></textarea>
+        </aside>
+
+        <aside class="ai-sidebar" id="aiSidebar">
+            <div style="padding:12px;border-bottom:1px solid #eef6ff;display:flex;align-items:center;justify-content:space-between">
+                <div style="display:flex;flex-direction:column">
+                    <div style="font-weight:800;color:var(--blue);display:flex;align-items:center;gap:8px"><span style="font-size:1.4rem">🤖</span>Asisten AI</div>
+                    <div id="aiCreditsDisplay" style="font-size:13px;color:#008000">Credits: UNLIMITED (∞)</div>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center">
+                    <button class="btn" id="btnEnableUnlimitedAI">Enable Unlimited</button>
+                    <button class="btn" id="btnDisableUnlimitedAI" style="display:none">Disable</button>
+                </div>
+            </div>
+            <div class="ai-chat-container" id="aiChatContainer">
+                <div class="ai-message ai-system">Halo! Saya Asisten AI. Gunakan kotak di bawah untuk mengirim perintah. Mode unlimited adalah simulasi klien-side.</div>
+            </div>
+            <div class="ai-input-container">
+                <textarea id="aiInput" rows="3" placeholder="Ketik perintah AI di sini..."></textarea>
+                <button class="btn btn-primary" style="margin-top:8px;width:100%" id="btnSendAI">🚀 Kirim ke AI</button>
+            </div>
+        </aside>
+    </div>
+
+    <footer class="status-bar">
+        <div id="statusText">Ready - Unified rumah & papan-bilas</div>
+        <div style="font-size:12px;color:#334">sistem versi: 10.6.0</div>
+    </footer>
+
+    <script>
+        // Simple app implementing file list + AI unlimited token (client-side simulation)
+        const sampleFiles = [
+            {id:1,name:'readme.md',type:'file',size:'2 KB',date:'2024-01-15',content:'# README'},
+            {id:2,name:'index.html',type:'file',size:'8 KB',date:'2024-01-15',content:'<!DOCTYPE html>'},
+            {id:3,name:'app.js',type:'file',size:'12 KB',date:'2024-01-15',content:'console.log("app")'},
+            {id:4,name:'style.css',type:'file',size:'5 KB',date:'2024-01-15',content:'body{}'}
+        ];
+
+        class App {
+            constructor(){
+                this.currentPath = '/';
+                this.selectedFile = null;
+                this.editorOpen = false;
+                this.init();
+            }
+
+            init(){
+                this.fileGrid = document.getElementById('fileGrid');
+                this.editorPanel = document.getElementById('editorPanel');
+                this.codeEditor = document.getElementById('codeEditor');
+                this.aiSidebar = document.getElementById('aiSidebar');
+                this.aiChatContainer = document.getElementById('aiChatContainer');
+                this.statusText = document.getElementById('statusText');
+                document.getElementById('toggleAI').addEventListener('click', ()=>this.toggleAISidebar());
+                document.getElementById('searchInput').addEventListener('input', (e)=>this.searchFiles(e.target.value));
+                document.getElementById('btnSendAI').addEventListener('click', ()=>this.sendAIMessage());
+                this.restoreAIState();
+                document.getElementById('btnEnableUnlimitedAI').addEventListener('click', ()=>this.enableUnlimitedAI());
+                document.getElementById('btnDisableUnlimitedAI').addEventListener('click', ()=>this.disableUnlimitedAI());
+                this.renderFiles();
+                this.updateStorageIndicator();
+                this.setStatus('✅ System initialized');
+            }
+
+            setStatus(msg){ if(this.statusText) this.statusText.textContent = msg; }
+
+            renderFiles(list=sampleFiles){
+                this.fileGrid.innerHTML='';
+                list.forEach(f=>{
+                    const el = document.createElement('div');
+                    el.className='file-item';
+                    el.innerHTML = `<div style="font-size:28px">${this.getIcon(f.name)}</div><div style="font-weight:700">${f.name}</div><div style="font-size:12px;color:#667">${f.size} • ${f.date}</div>`;
+                    el.onclick = ()=>{ this.openEditorFor(f); };
+                    this.fileGrid.appendChild(el);
+                });
+            }
+
+            getIcon(name){ const ext = name.split('.').pop(); const map={'html':'🌐','js':'📜','css':'🎨','md':'📝'}; return map[ext]||'📄'; }
+
+            openEditorFor(file){ this.selectedFile = file; this.editorPanel.classList.add('open'); this.codeEditor.value = file.content || ''; this.editorOpen = true; this.setStatus('Editing ' + file.name); }
+            closeEditor(){ this.editorPanel.classList.remove('open'); this.editorOpen = false; this.selectedFile = null; }
+            saveFile(){ if(this.selectedFile){ this.selectedFile.content = this.codeEditor.value; this.setStatus('Saved ' + this.selectedFile.name); } }
+            createFile(){ const name = prompt('Nama file baru (misal: note.txt)'); if(!name) return; sampleFiles.push({id:Date.now(),name, type:'file',size:'1 KB',date:new Date().toISOString().slice(0,10),content:''}); this.renderFiles(); this.setStatus('File dibuat: '+name); }
+            uploadFile(){ alert('Fungsi upload simulasi — implementasikan backend untuk upload nyata.'); }
+            navigate(path){ this.setStatus('Navigated to ' + path); }
+            openSettings(){ alert('Buka pengaturan (simulasi)'); }
+            openTerminal(){ alert('Terminal (simulasi)'); }
+            searchFiles(q){ if(!q) return this.renderFiles(); const res = sampleFiles.filter(f=>f.name.toLowerCase().includes(q.toLowerCase())); this.renderFiles(res); }
+
+            // ---------- AI Unlimited Token (client-side simulation) ----------
+            restoreAIState(){
+                // initialize UI from localStorage
+                this.updateAICreditsUI();
+            }
+
+            enableUnlimitedAI(){
+                const token = 'UNLIMITED-' + Date.now() + '-' + Math.random().toString(36).slice(2,10);
+                localStorage.setItem('ai_unlimited','true');
+                localStorage.setItem('ai_token',token);
+                this.updateAICreditsUI();
+                this.setStatus('✅ Unlimited AI token diaktifkan (simulasi)');
+            }
+
+            disableUnlimitedAI(){
+                localStorage.removeItem('ai_unlimited');
+                localStorage.removeItem('ai_token');
+                this.updateAICreditsUI();
+                this.setStatus('⚠️ Unlimited AI token dinonaktifkan');
+            }
+
+            isUnlimitedAIEnabled(){ return localStorage.getItem('ai_unlimited') === 'true'; }
+            getAIToken(){ return localStorage.getItem('ai_token') || null; }
+
+            updateAICreditsUI(){
+                const display = document.getElementById('aiCreditsDisplay');
+                const enableBtn = document.getElementById('btnEnableUnlimitedAI');
+                const disableBtn = document.getElementById('btnDisableUnlimitedAI');
+                if(!display) return;
+                if(this.isUnlimitedAIEnabled()){
+                    display.textContent = 'Credits: UNLIMITED (∞)';
+                    display.style.color = '#008000';
+                    if(enableBtn) enableBtn.style.display='none';
+                    if(disableBtn) disableBtn.style.display='inline-flex';
+                } else {
+                    display.textContent = 'Credits: Normal';
+                    display.style.color = '#666';
+                    if(enableBtn) enableBtn.style.display='inline-flex';
+                    if(disableBtn) disableBtn.style.display='none';
+                }
+            }
+
+            escapeHtml(str){ if(!str) return ''; return str.replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]); }
+
+            async sendAIMessage(){
+                const text = (document.getElementById('aiInput').value||'').trim();
+                if(!text) return;
+                const container = this.aiChatContainer;
+                const userMsg = document.createElement('div'); userMsg.className='ai-message ai-user'; userMsg.innerHTML=`<div><strong>Anda:</strong></div><div>${this.escapeHtml(text)}</div>`; container.appendChild(userMsg); container.scrollTop = container.scrollHeight;
+                document.getElementById('aiInput').value='';
+
+                const token = this.getAIToken();
+                const pending = document.createElement('div'); pending.className='ai-message ai-response'; pending.innerHTML='<div><em>Menghubungi AI...</em></div>'; container.appendChild(pending); container.scrollTop = container.scrollHeight;
+
+                // CLIENT-SIDE SIMULATION: do not call external AI here. This is a demo response.
+                try{
+                    await new Promise(r=>setTimeout(r,800));
+                    const replyText = `Simulasi respons AI untuk: "${this.escapeHtml(text)}"\n(token: ${token? 'terpakai' : 'tidak ada'})`;
+                    pending.innerHTML = `<div><strong>AI:</strong></div><div>${this.escapeHtml(replyText)}</div>`;
+                    container.scrollTop = container.scrollHeight;
+                }catch(err){
+                    pending.innerHTML = `<div style="color:#c00">Gagal menghubungi AI (simulasi).</div>`;
+                }
+            }
+
+            toggleAISidebar(){ this.aiSidebar.classList.toggle('open'); }
+
+            updateStorageIndicator(){ setInterval(()=>{ const used=(Math.random()*100).toFixed(2); document.getElementById('storageInfo').innerText = `☁️ Unlimited Cloud Storage | Used: ${used} GB / ∞`; },5000); }
+        }
+
+        const app = new App();
+
+        // For progressive enhancement: ensure keyboard send on Ctrl+Enter
+        document.getElementById('aiInput').addEventListener('keydown', (e)=>{ if((e.ctrlKey||e.metaKey) && e.key==='Enter'){ e.preventDefault(); app.sendAIMessage(); } });
+
+    </script>
+</body>
+</html>

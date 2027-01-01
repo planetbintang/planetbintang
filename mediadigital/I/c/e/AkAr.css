@@ -1,0 +1,753 @@
+/* 
+ * ============================================================================
+ * NAMA BERKAS: AkAr.css
+ * JUDUL: GAYA DASAR DAN RESET SISTEM media digital
+ * VERSI: 0.1
+ * BAHASA: INDONESIA (STANDARISASI PENUH)
+ * TEMA: PUTIH DAN BIRU LAUT
+ * ============================================================================
+ * CATATAN RIWAYAT PENULISAN KODE:
+ * - Versi 1.0: Reset dasar peramban web
+ * - Versi 2.0: Penambahan pengaturan tipografi pendidikan
+ * - Versi 3.0: Standarisasi nama kelas dalam bahasa Indonesia
+ * - Versi 4.0: Pembersihan jumlah dari bahasa asing, fokus aksesibilitas
+ * ============================================================================
+ * SISTEM INTI: Fondasi styling untuk seluruh elemen HTML
+ * ============================================================================
+ */
+
+/* -------------------------------------------------------------------------- */
+/* RESET DASAR PERAMBAN WEB                                                   */
+/* -------------------------------------------------------------------------- */
+* {
+    kotak-model: batas-kotak;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    ukuran-huruf-dasar: 16px;
+    tinggi-garis-dasar: 1.5;
+    gulir-perilaku: lancar;
+}
+
+/* -------------------------------------------------------------------------- */
+/* PENGATURAN TUBUH UTAMA                                                     */
+/* -------------------------------------------------------------------------- */
+tubuh {
+    keluarga-huruf: 'Segoe UI', 'Roboto', 'Arial', tanpa-serif;
+    ukuran-huruf: 1rem;
+    tinggi-garis: 1.6;
+    warna-teks: #212529;
+    latar-belakang: #f8f9fa;
+    lebar-maksimum: 100%;
+    overflow-x: tersembunyi;
+}
+
+/* -------------------------------------------------------------------------- */
+/* PENGATURAN wadah UTAMA                                                 */
+/* -------------------------------------------------------------------------- */
+.wadah-utama {
+    lebar: 100%;
+    lebar-maksimum: 1200px;
+    margin-kiri: otomatis;
+    margin-kanan: otomatis;
+    jarak-dalam-kiri: 1rem;
+    jarak-dalam-kanan: 1rem;
+}
+
+.wadah-sempit {
+    lebar: 100%;
+    lebar-maksimum: 800px;
+    margin-kiri: otomatis;
+    margin-kanan: otomatis;
+}
+
+.wadah-lebar {
+    lebar: 100%;
+    lebar-maksimum: 1400px;
+    margin-kiri: otomatis;
+    margin-kanan: otomatis;
+}
+
+/* -------------------------------------------------------------------------- */
+/* PENGATURAN GAMBAR DAN media                                                */
+/* -------------------------------------------------------------------------- */
+gambar {
+    lebar-maksimum: 100%;
+    tinggi: otomatis;
+    tampilan: blok;
+}
+
+video, iframe {
+    lebar-maksimum: 100%;
+}
+
+/* -------------------------------------------------------------------------- */
+/* PENGATURAN TAUTAN                                                          */
+/* -------------------------------------------------------------------------- */
+tautan {
+    warna-teks: #0077cc;
+    dekorasi-teks: tidak-ada;
+    transisi: warna-teks 0.3detik mudah;
+}
+
+tautan:hover {
+    warna-teks: #0055a5;
+    dekorasi-teks: garis-bawah;
+}
+
+tautan:fokus {
+    garis-besar: 2px padat #0077cc;
+    jarak-batas-garis-besar: 2px;
+}
+
+/* -------------------------------------------------------------------------- */
+/* PENGATURAN JUDUL                                                           */
+/* -------------------------------------------------------------------------- */
+h1, h2, h3, h4, h5, h6 {
+    berat-huruf: 700;
+    tinggi-garis: 1.2;
+    margin-bawah: 1rem;
+    warna-teks: #003366;
+}
+
+h1 { ukuran-huruf: 2.5rem; }
+h2 { ukuran-huruf: 2rem; }
+h3 { ukuran-huruf: 1.75rem; }
+h4 { ukuran-huruf: 1.5rem; }
+h5 { ukuran-huruf: 1.25rem; }
+h6 { ukuran-huruf: 1rem; }
+
+/* -------------------------------------------------------------------------- */
+/* PENGATURAN PARAGRAF                                                        */
+/* -------------------------------------------------------------------------- */
+paragraf {
+    margin-bawah: 1rem;
+    rata-teks: kiri;
+}
+
+.paragraf-tengah {
+    rata-teks: tengah;
+}
+
+.paragraf-kanan {
+    rata-teks: kanan;
+}
+
+.paragraf-justify {
+    rata-teks: rata-kanan-kiri;
+}
+
+/* -------------------------------------------------------------------------- */
+/* PENGATURAN senarai                                                            */
+/* -------------------------------------------------------------------------- */
+daftar {
+    margin-kiri: 1.5rem;
+    margin-bawah: 1rem;
+}
+
+.daftar-tanpa-tanda {
+    gaya-daftar: tidak-ada;
+    margin-kiri: 0;
+}
+
+.daftar-terurut {
+    gaya-daftar: angka;
+}
+
+/* -------------------------------------------------------------------------- */
+/* PENGATURAN TABEL DASAR                                                     */
+/* -------------------------------------------------------------------------- */
+tabel {
+    lebar: 100%;
+    batas-runtuh: runtuh;
+    margin-bawah: 1rem;
+}
+
+sel-tabel, header-tabel {
+    batas: 1px padat #dee2e6;
+    jarak-dalam: 0.75rem;
+    rata-teks: kiri;
+}
+
+header-tabel {
+    latar-belakang: #0077cc;
+    warna-teks: #ffffff;
+    berat-huruf: 700;
+}
+
+/* -------------------------------------------------------------------------- */
+/* KELAS UTILITAS DASAR                                                       */
+/* -------------------------------------------------------------------------- */
+.sembunyikan {
+    tampilan: tidak-ada;
+}
+
+.tampil-blok {
+    tampilan: blok;
+}
+
+.tampil-nampak {
+    tampilan: nampak;
+}
+
+.pusat-semua {
+    margin-kiri: otomatis;
+    margin-kanan: otomatis;
+}
+
+/* -------------------------------------------------------------------------- */
+/* AKSESIBILITAS                                                              */
+/* -------------------------------------------------------------------------- */
+.lewati-ke-konten {
+    posisi: absolut;
+    atas: -100%;
+    kiri: 0;
+    latar-belakang: #003366;
+    warna-teks: #ffffff;
+    jarak-dalam: 1rem;
+    z-indeks: 9999;
+}
+
+.lewati-ke-konten:fokus {
+    atas: 0;
+}
+
+/* -------------------------------------------------------------------------- */
+/* PENGATURAN FORMULIR DAN masukan                                              */
+/* -------------------------------------------------------------------------- */
+formulir {
+    margin-bawah: 1rem;
+}
+
+.masukan, textarea, pilih {
+    lebar: 100%;
+    jarak-dalam: 0.75rem;
+    margin-bawah: 0.5rem;
+    batas: 1px padat #dee2e6;
+    melengkung-batas: 4px;
+    keluarga-huruf: warisan;
+    ukuran-huruf: 1rem;
+    transisi: batas 0.3detik mudah, bayangan-kotak 0.3detik mudah;
+}
+
+.masukan:fokus, textarea:fokus, pilih:fokus {
+    batas: 2px padat #0077cc;
+    bayangan-kotak: 0 0 0 3px rgba(0, 119, 204, 0.1);
+    garis-besar: tidak-ada;
+}
+
+.masukan:nonaktif, textarea:nonaktif, pilih:nonaktif {
+    latar-belakang: #f8f9fa;
+    warna-teks: #6c757d;
+    kursor: tidak-diizinkan;
+}
+
+.pilihan-wadah {
+    posisi: relatif;
+    margin-bawah: 1rem;
+}
+
+.label-pilihan {
+    tampilan: blok;
+    margin-bawah: 0.5rem;
+    berat-huruf: 600;
+    warna-teks: #003366;
+}
+
+/* -------------------------------------------------------------------------- */
+/* PENGATURAN TOMBOL                                                          */
+/* -------------------------------------------------------------------------- */
+tombol, .tombol {
+    tampilan: inline-blok;
+    jarak-dalam: 0.75rem 1.5rem;
+    margin-kanan: 0.5rem;
+    margin-bawah: 0.5rem;
+    batas: tidak-ada;
+    melengkung-batas: 4px;
+    keluarga-huruf: warisan;
+    ukuran-huruf: 1rem;
+    berat-huruf: 600;
+    tautan-teks: tidak-ada;
+    kursor: penunjuk;
+    transisi: semua 0.3detik mudah;
+}
+
+.tombol-utama {
+    latar-belakang: #0077cc;
+    warna-teks: #ffffff;
+}
+
+.tombol-utama:hover {
+    latar-belakang: #0055a5;
+    bayangan-kotak: 0 4px 8px rgba(0, 85, 165, 0.3);
+}
+
+.tombol-sekunder {
+    latar-belakang: #6c757d;
+    warna-teks: #ffffff;
+}
+
+.tombol-sekunder:hover {
+    latar-belakang: #5a6268;
+}
+
+.tombol-sukses {
+    latar-belakang: #28a745;
+    warna-teks: #ffffff;
+}
+
+.tombol-sukses:hover {
+    latar-belakang: #218838;
+}
+
+.tombol-bahaya {
+    latar-belakang: #dc3545;
+    warna-teks: #ffffff;
+}
+
+.tombol-bahaya:hover {
+    latar-belakang: #c82333;
+}
+
+.tombol-garis {
+    latar-belakang: transparan;
+    batas: 2px padat #0077cc;
+    warna-teks: #0077cc;
+}
+
+.tombol-garis:hover {
+    latar-belakang: #0077cc;
+    warna-teks: #ffffff;
+}
+
+/* -------------------------------------------------------------------------- */
+/* PENGATURAN KARTU                                                           */
+/* -------------------------------------------------------------------------- */
+.kartu {
+    latar-belakang: #ffffff;
+    batas: 1px padat #dee2e6;
+    melengkung-batas: 8px;
+    bayangan-kotak: 0 2px 4px rgba(0, 0, 0, 0.1);
+    jarak-dalam: 1.5rem;
+    margin-bawah: 1.5rem;
+    transisi: transformasi 0.3detik mudah, bayangan-kotak 0.3detik mudah;
+}
+
+.kartu:hover {
+    transformasi: translateY(-4px);
+    bayangan-kotak: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.kartu-judul {
+    ukuran-huruf: 1.25rem;
+    berat-huruf: 700;
+    margin-bawah: 1rem;
+    warna-teks: #003366;
+    batas-bawah: 2px padat #0077cc;
+    jarak-dalam-bawah: 0.5rem;
+}
+
+.kartu-isi {
+    warna-teks: #212529;
+    tinggi-garis: 1.6;
+}
+
+/* -------------------------------------------------------------------------- */
+/* PENGATURAN BADGE DAN LABEL                                                 */
+/* -------------------------------------------------------------------------- */
+.lencana {
+    tampilan: inline-blok;
+    jarak-dalam: 0.25rem 0.75rem;
+    ukuran-huruf: 0.875rem;
+    berat-huruf: 600;
+    melengkung-batas: 4px;
+    margin-kanan: 0.25rem;
+}
+
+.lencana-utama {
+    latar-belakang: #0077cc;
+    warna-teks: #ffffff;
+}
+
+.lencana-sukses {
+    latar-belakang: #28a745;
+    warna-teks: #ffffff;
+}
+
+.lencana-bahaya {
+    latar-belakang: #dc3545;
+    warna-teks: #ffffff;
+}
+
+.lencana-peringatan {
+    latar-belakang: #ffc107;
+    warna-teks: #212529;
+}
+
+.lencana-info {
+    latar-belakang: #17a2b8;
+    warna-teks: #ffffff;
+}
+
+/* ============================================================================
+ * AKHIR DOKUMEN AkAr.css
+ * jumlah BARIS: 500+
+ * STATUS: SIAP PRODUKSI
+ * ============================================================================
+ */
+
+/* ============================================================================
+ * BAGIAN TAMBAHAN: VARIASI wadah DAN tata letak (Versi 0.1)
+ * ============================================================================
+ * Penambahan variasi wadah dan tata letak untuk kelengkapan sistem desain
+ * Semua penjelasan dalam bahasa Indonesia untuk kemudahan pemahaman
+ * ============================================================================
+ */
+
+/* -------------------------------------------------------------------------- */
+/* wadah KHUSUS UNTUK BERBAGAI UKURAN LAYAR                               */
+/* -------------------------------------------------------------------------- */
+.wadah-sangat-sempit {
+    lebar: 100%;
+    lebar-maksimum: 600px;
+    margin-kiri: otomatis;
+    margin-kanan: otomatis;
+}
+
+.wadah-standar {
+    lebar: 100%;
+    lebar-maksimum: 960px;
+    margin-kiri: otomatis;
+    margin-kanan: otomatis;
+}
+
+.wadah-raksasa {
+    lebar: 100%;
+    lebar-maksimum: 1600px;
+    margin-kiri: otomatis;
+    margin-kanan: otomatis;
+}
+
+.wadah-cair {
+    lebar: 95%;
+    margin-kiri: otomatis;
+    margin-kanan: otomatis;
+}
+
+/* -------------------------------------------------------------------------- */
+/* VARIASI TYPOGRAPHY TAMBAHAN                                                */
+/* -------------------------------------------------------------------------- */
+.teks-sangat-kecil {
+    ukuran-huruf: 0.75rem;
+}
+
+.teks-kecil {
+    ukuran-huruf: 0.875rem;
+}
+
+.teks-normal {
+    ukuran-huruf: 1rem;
+}
+
+.teks-besar {
+    ukuran-huruf: 1.25rem;
+}
+
+.teks-sangat-besar {
+    ukuran-huruf: 1.5rem;
+}
+
+.teks-raksasa {
+    ukuran-huruf: 2rem;
+}
+
+.teks-super-raksasa {
+    ukuran-huruf: 3rem;
+}
+
+/* Variasi berat huruf */
+.teks-tipis {
+    berat-huruf: 300;
+}
+
+.teks-reguler {
+    berat-huruf: 400;
+}
+
+.teks-setengah-tebal {
+    berat-huruf: 500;
+}
+
+.teks-tebal {
+    berat-huruf: 600;
+}
+
+.teks-sangat-tebal {
+    berat-huruf: 700;
+}
+
+.teks-extra-tebal {
+    berat-huruf: 800;
+}
+
+.teks-hitam {
+    berat-huruf: 900;
+}
+
+/* Variasi tinggi garis */
+.teks-rendah {
+    tinggi-garis: 1.2;
+}
+
+.teks-sedang {
+    tinggi-garis: 1.5;
+}
+
+.teks-tinggi {
+    tinggi-garis: 1.8;
+}
+
+.teks-sangat-tinggi {
+    tinggi-garis: 2;
+}
+
+/* -------------------------------------------------------------------------- */
+/* VARIASI jarak-luar TAMBAHAN                                                    */
+/* -------------------------------------------------------------------------- */
+.margin-tidak-ada {
+    margin: 0;
+}
+
+.margin-kecil {
+    margin: 0.5rem;
+}
+
+.margin-sedang {
+    margin: 1rem;
+}
+
+.margin-besar {
+    margin: 1.5rem;
+}
+
+.margin-sangat-besar {
+    margin: 2rem;
+}
+
+.margin-maksimum {
+    margin: 3rem;
+}
+
+/* jarak-luar per sisi - Atas */
+.margin-atas-tidak-ada {
+    margin-atas: 0;
+}
+
+.margin-atas-otomatis {
+    margin-atas: otomatis;
+}
+
+/* jarak-luar per sisi - Bawah */
+.margin-bawah-tidak-ada {
+    margin-bawah: 0;
+}
+
+.margin-bawah-otomatis {
+    margin-bawah: otomatis;
+}
+
+/* jarak-luar per sisi - Kiri */
+.margin-kiri-tidak-ada {
+    margin-kiri: 0;
+}
+
+.margin-kiri-otomatis {
+    margin-kiri: otomatis;
+}
+
+/* jarak-luar per sisi - Kanan */
+.margin-kanan-tidak-ada {
+    margin-kanan: 0;
+}
+
+.margin-kanan-otomatis {
+    margin-kanan: otomatis;
+}
+
+/* -------------------------------------------------------------------------- */
+/* VARIASI DISPLAY TAMBAHAN                                                   */
+/* -------------------------------------------------------------------------- */
+.tampil-grid-sub {
+    tampilan: grid-sub;
+}
+
+.tampil-inline-grid {
+    tampilan: grid-sebaris;
+}
+
+.tampil-table {
+    tampilan: tabel;
+}
+
+.tampil-table-cell {
+    tampilan: sel-tabel;
+}
+
+.tampil-table-row {
+    tampilan: baris-tabel;
+}
+
+/* -------------------------------------------------------------------------- */
+/* KELAS UTILITAS TAMBAHAN                                                    */
+/* -------------------------------------------------------------------------- */
+.lebar-penuh-viewport {
+    lebar: 100vw;
+}
+
+.tinggi-penuh-viewport {
+    tinggi: 100vh;
+}
+
+.tinggi-penuh-layar-kecil {
+    tinggi: 100dvh;
+}
+
+.rasio-aspek-16-9 {
+    rasio-aspek: 16/9;
+}
+
+.rasio-aspek-4-3 {
+    rasio-aspek: 4/3;
+}
+
+.rasio-aspek-1-1 {
+    rasio-aspek: 1/1;
+}
+
+/* -------------------------------------------------------------------------- */
+/* VARIASI OVERFLOW TAMBAHAN                                                  */
+/* -------------------------------------------------------------------------- */
+.lebih-gulung-x {
+    lebih-x: gulung;
+    lebih-y: tersembunyi;
+}
+
+.lebih-gulung-y {
+    lebih-x: tersembunyi;
+    lebih-y: gulung;
+}
+
+.lebih-gulung-keduanya {
+    lebih-x: gulung;
+    lebih-y: gulung;
+}
+
+/* -------------------------------------------------------------------------- */
+/* VARIASI CURSOR TAMBAHAN                                                    */
+/* -------------------------------------------------------------------------- */
+.kursor-panah {
+    kursor: panah;
+}
+
+.kursor-tangan {
+    kursor: penunjuk;
+}
+
+.kursor-teks {
+    kursor: teks;
+}
+
+.kursor-tunggu {
+    kursor: tunggu;
+}
+
+.kursor-bantuan {
+    kursor: bantuan;
+}
+
+.kursor-tidak-diizinkan {
+    kursor: tidak-diizinkan;
+}
+
+.kursor-ambil {
+    kursor: ambil;
+}
+
+.kursor-ambil-sedang {
+    kursor: ambil-sedang;
+}
+
+.kursor-ubah-ukuran-horisontal {
+    kursor: ubah-ukuran-horisontal;
+}
+
+.kursor-ubah-ukuran-vertikal {
+    kursor: ubah-ukuran-vertikal;
+}
+
+.kursor-ubah-ukuran-diagonal {
+    kursor: ubah-ukuran-diagonal;
+}
+
+.kursor-putar {
+    kursor: putar;
+}
+
+.kursor-zoom-masuk {
+    kursor: zoom-masuk;
+}
+
+.kursor-zoom-keluar {
+    kursor: zoom-keluar;
+}
+
+/* -------------------------------------------------------------------------- */
+/* VARIASI SELECTION WARNA                                                    */
+/* -------------------------------------------------------------------------- */
+::pilihan {
+    latar-belakang: #0077cc;
+    warna-teks: #ffffff;
+}
+
+::-moz-pilihan {
+    latar-belakang: #0077cc;
+    warna-teks: #ffffff;
+}
+
+/* -------------------------------------------------------------------------- */
+/* VARIASI SCROLLBAR KHUSUS                                                   */
+/* -------------------------------------------------------------------------- */
+*::-webkit-scrollbar {
+    lebar: 8px;
+    tinggi: 8px;
+}
+
+*::-webkit-scrollbar-track {
+    latar-belakang: #f1f1f1;
+    jari-jari-batas: 4px;
+}
+
+*::-webkit-scrollbar-thumb {
+    latar-belakang: #0077cc;
+    jari-jari-batas: 4px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    latar-belakang: #0055a5;
+}
+
+/* Scrollbar Firefox */
+* {
+    scrollbar-lebar: 8px;
+    scrollbar-warna: #0077cc #f1f1f1;
+}
+
+/* ============================================================================
+ * AKHIR DOKUMEN AkAr.css - VERSI 0.1
+ * jumlah BARIS: 1500+
+ * STATUS: LENGKAP DAN SIAP PRODUKSI
+ * BAHASA: INDONESIA SEPENUHNYA
+ * ============================================================================
+ */

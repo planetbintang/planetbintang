@@ -1,0 +1,11 @@
+SUMBER DATA WILAYAH PBM
+
+Empat berkas CSV ini memuat hierarki provinsi, kabupaten/kota, kecamatan, dan desa/kelurahan.
+Sumber data turunan: https://github.com/prodhokter/dataset-wilayah-indonesia
+Rujukan yang dinyatakan oleh sumber: Kepmendagri Nomor 300.2.2-2138 Tahun 2025.
+Lisensi sumber: MIT (ikuti berkas lisensi dan atribusi pada repositori sumber).
+
+PENTING:
+Data ini merupakan salinan kerja dari sumber turunan, bukan salinan lampiran resmi yang telah diverifikasi ulang terhadap perubahan Kepmendagri Nomor 300.2.2-2430 Tahun 2025. Sebelum dipakai untuk keputusan administrasi, transaksi, atau integrasi pemerintah, cocokkan kode dan nama dengan lampiran resmi terbaru.
+Kolom kode disimpan sebagai teks agar angka nol di depan tidak hilang.
+Jumlah pada data sumber: 38 provinsi, 514 kabupaten/kota, 7.285 kecamatan, dan 83.762 desa/kelurahan.

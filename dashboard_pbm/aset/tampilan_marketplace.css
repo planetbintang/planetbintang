@@ -1,0 +1,465 @@
+/* Standar visual bersama PBM: marketplace media */
+:root{--pbm-biru:#0755d8;--pbm-biru_tua:#073eaa;--pbm-teks:#17365f;--pbm-redup:#637795;--pbm-garis:#dce7f5;--pbm-latar:#f5f8fd;--pbm-jarak:12px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.55;color:var(--pbm-teks);background:var(--pbm-latar)}
+h1{font-size:clamp(24px,2.6vw,36px);line-height:1.2;letter-spacing:-.35px}h2{font-size:clamp(17px,1.7vw,23px);line-height:1.3}h3{font-size:15px;line-height:1.4}p,.deskripsi,.keterangan{font-size:13px;line-height:1.6;color:#526984}
+img{max-width:100%;height:auto;object-fit:contain}main{min-width:0}.panel,.kartu,.kartu_produk,.card,.butir,.tile,article{min-width:0;border:1px solid var(--pbm-garis);border-radius:12px}
+.grid,.daftar,.kartu_grid,.grid_produk{gap:var(--pbm-jarak)}button,a,input,select,textarea{font:inherit}
+@media(max-width:700px){h1{font-size:24px}h2{font-size:18px}p,.deskripsi,.keterangan{font-size:12px}.panel{padding:14px}.daftar,.grid,.kartu_grid,.grid_produk{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}}
+@media(max-width:380px){.daftar,.grid,.kartu_grid,.grid_produk{grid-template-columns:1fr}}
+
+/* Penyelarasan menyeluruh dashboard PBM dan halaman pengelolaan */
+:root{--pbm-biru:#0755d8;--pbm-biru_tua:#073eaa;--pbm-teks:#17365f;--pbm-redup:#637795;--pbm-garis:#dce7f5;--pbm-latar:#f5f8fd;--pbm-jarak:clamp(9px,.9vw,14px)}
+html{-webkit-text-size-adjust:100%}
+body{font-size:14px;line-height:1.55;color:var(--pbm-teks);background:var(--pbm-latar)}
+h1{font-size:clamp(24px,2.6vw,36px);line-height:1.2;letter-spacing:-.35px}
+h2{font-size:clamp(17px,1.7vw,23px);line-height:1.3}
+h3{font-size:15px;line-height:1.4}
+p,.deskripsi,.keterangan{font-size:13px;line-height:1.6}
+main{width:min(1540px,calc(100% - 28px));max-width:1540px;margin-inline:auto;padding:clamp(15px,2.2vw,28px) clamp(10px,1.6vw,20px)}
+.panel,.kartu,.kartu_produk,.card,.butir,.tile,.menu,.bagian{min-width:0;border:1px solid var(--pbm-garis);border-radius:12px}
+.panel{padding:clamp(13px,1.6vw,22px);box-shadow:0 3px 12px #164f9d0c}
+.daftar,.cards,.items,.grid,.kartu_grid,.grid_produk,.menu_grid{gap:var(--pbm-jarak)}
+.kartu,.butir,.card,.tile,.menu{padding:clamp(10px,1.2vw,16px);background:#fff;box-shadow:0 2px 9px #164f9d0c}
+.kartu h2,.butir h2,.card h2,.menu span{font-size:14px;line-height:1.4}
+.kartu p,.butir p,.card p,.menu small{font-size:12px;line-height:1.55}
+.menu svg,.butir svg,.card svg{width:23px;height:23px;flex:none}
+.kepala{gap:12px;flex-wrap:wrap}
+img{max-width:100%;height:auto;object-fit:contain}
+button,a,input,select,textarea{font:inherit}
+button,.btn,.tombol{min-height:38px;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:9px;border-bottom:1px solid #e8eef7;vertical-align:top}
+@media(max-width:760px){main{width:100%;padding:15px 10px}h1{font-size:24px}.grid,.daftar,.cards,.items,.kartu_grid,.grid_produk,.menu_grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.panel{padding:13px}.menu,.butir,.card,.tile,.kartu{padding:10px}.menu span,.butir h2{font-size:12px}.menu small,.butir p{font-size:11px}}
+@media(max-width:390px){.grid,.daftar,.cards,.items,.kartu_grid,.grid_produk,.menu_grid{grid-template-columns:1fr}}
+
+
+/* Standar terpadu seluruh halaman pengelolaan PBM */
+:root{--pbm-biru:#0755d8;--pbm-teks:#17365f;--pbm-redup:#637795;--pbm-garis:#dce7f5;--pbm-latar:#f5f8fd}
+html{-webkit-text-size-adjust:100%}
+body{font-size:14px;line-height:1.55;color:var(--pbm-teks);background:var(--pbm-latar)}
+h1,h2,h3,h4{overflow-wrap:anywhere}
+h1{font-size:clamp(23px,2.5vw,34px);line-height:1.2}
+h2{font-size:clamp(17px,1.6vw,22px);line-height:1.3}
+h3{font-size:15px;line-height:1.4}
+p,label,.deskripsi,.keterangan{font-size:13px;line-height:1.6}
+main,.konten,.isi,.hasil,.panel{min-width:0}
+.panel,.kartu,.kartu_produk,.card,.butir,.tile,article{border:1px solid var(--pbm-garis);border-radius:12px;min-width:0}
+.kartu,.kartu_produk,.card,.butir,.tile{padding:clamp(11px,1.2vw,16px)}
+.kartu h2,.kartu_produk h2,.card h2,.butir h2{font-size:14px;line-height:1.4}
+.grid,.daftar,.cards,.items,.grid_produk,.kartu_grid{gap:clamp(8px,1vw,13px)}
+img{max-width:100%;height:auto;object-fit:contain}
+button,a,input,select,textarea{font:inherit}
+table{width:100%;font-size:12px;border-collapse:collapse}
+th,td{padding:9px 8px;vertical-align:top;overflow-wrap:anywhere}
+@media(max-width:760px){
+ body{font-size:13px}
+ h1{font-size:24px}
+ h2{font-size:18px}
+ p,label,.deskripsi,.keterangan{font-size:12px}
+ .grid,.daftar,.cards,.items,.grid_produk,.kartu_grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .panel{padding:12px}
+}
+@media(max-width:390px){
+ .grid,.daftar,.cards,.items,.grid_produk,.kartu_grid{grid-template-columns:1fr}
+}
+
+
+/* Standar konsistensi seluruh halaman dasbor PBM */
+:root{--pbm-ukuran-isi:14px;--pbm-ukuran-keterangan:12px;--pbm-ruang-kartu:clamp(10px,1.2vw,16px)}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-size:var(--pbm-ukuran-isi);line-height:1.55;color:#17365f;background:#f5f8fd}
+main{min-width:0}
+h1{font-size:clamp(23px,2.5vw,34px);line-height:1.2;letter-spacing:-.3px;overflow-wrap:anywhere}
+h2{font-size:clamp(16px,1.5vw,21px);line-height:1.35;overflow-wrap:anywhere}
+h3{font-size:15px;line-height:1.4}
+p,.deskripsi,.keterangan{font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.panel,.kartu,.kartu_produk,.card,.butir,.tile,article{min-width:0;border:1px solid #dce7f5;border-radius:13px}
+.daftar,.grid,.kartu_grid,.grid_produk,.menu_grid{gap:var(--pbm-ruang-kartu)}
+.daftar,.grid,.kartu_grid,.grid_produk,.menu_grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.panel{padding:clamp(13px,1.8vw,22px);background:#fff;box-shadow:0 3px 14px #164f9d0c}
+.kartu,.card,.butir,.tile{padding:clamp(12px,1.4vw,18px);background:#fff;box-shadow:0 2px 10px #164f9d0c}
+.kartu h2,.card h2,.butir h2,.tile h2{font-size:15px;line-height:1.4}
+.kartu p,.card p,.butir p,.tile p{font-size:12px;line-height:1.6}
+img{max-width:100%;height:auto;object-fit:contain}
+table{display:block;max-width:100%;overflow-x:auto;white-space:normal}
+button,a,input,select,textarea{font:inherit}
+button,.tombol,.btn{min-height:40px;border-radius:8px}
+@media(max-width:700px){body{font-size:13px}main{width:100%;padding:14px 10px}h1{font-size:24px}h2{font-size:17px}.daftar,.grid,.kartu_grid,.grid_produk,.menu_grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.panel{padding:12px}.kartu,.card,.butir,.tile{padding:10px}.kartu h2,.card h2,.butir h2,.tile h2{font-size:13px}p,.deskripsi,.keterangan{font-size:12px}}
+@media(max-width:380px){.daftar,.grid,.kartu_grid,.grid_produk,.menu_grid{grid-template-columns:1fr}}
+
+
+/* Standar visual lintas halaman dashboard dan katalog PBM */
+:root{--pbm-ukuran-isi:clamp(12px,.9vw,14px);--pbm-ukuran-keterangan:12px;--pbm-jarak-kartu:clamp(8px,.9vw,14px)}
+body{font-size:var(--pbm-ukuran-isi);line-height:1.55;-webkit-text-size-adjust:100%}
+h1{font-size:clamp(23px,2.2vw,32px);line-height:1.22}
+h2{font-size:clamp(17px,1.45vw,22px);line-height:1.32}
+h3{font-size:clamp(14px,1.05vw,16px);line-height:1.4}
+p,.deskripsi,.keterangan,.catatan{font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+main{min-width:0}
+.grid,.daftar,.cards,.items,.kartu_grid,.grid_produk,.menu_grid{gap:var(--pbm-jarak-kartu)}
+.panel,.kartu,.kartu_produk,.card,.butir,.tile,.menu,.bagian,article{min-width:0;border-radius:12px}
+.kartu,.kartu_produk,.card,.butir,.tile,.menu{padding:clamp(10px,1vw,16px)}
+.kartu h2,.butir h2,.card strong,.menu span{font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.kartu p,.butir p,.card small,.menu small{font-size:12px;line-height:1.55}
+img{max-width:100%;height:auto;object-fit:contain}
+button,.btn,.tombol{min-height:38px;font-size:13px;line-height:1.3}
+table{font-size:12px}
+th,td{padding:9px;line-height:1.45;overflow-wrap:anywhere;vertical-align:middle}
+.sidebar_kategori{border:1px solid var(--pbm-garis,#dce7f5);border-radius:13px;background:#fff;box-shadow:0 3px 14px #164f9d10;padding:10px}
+.sidebar_tajuk{font-size:14px;line-height:1.35;padding:6px 8px 11px}
+.sidebar_daftar{display:grid;gap:4px}
+.sidebar_link{display:grid;grid-template-columns:34px minmax(0,1fr) 14px;align-items:center;gap:9px;min-height:46px;padding:7px 8px;font-size:12px;line-height:1.35;text-align:left;overflow-wrap:anywhere}
+.sidebar_ikon{width:32px;height:32px;border-radius:9px;background:#edf5ff;color:#0755d8;display:grid;place-items:center;flex:none}
+.sidebar_ikon svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sidebar_nama{min-width:0;overflow-wrap:anywhere;text-align:left}
+.sidebar_panah{justify-self:center;font-size:17px;line-height:1}
+.items,.produk_grid,.grid_produk{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.photo,.gambar_produk{width:100%;overflow:hidden;display:grid;place-items:center}
+.photo img,.gambar_produk img{width:100%;height:100%;object-fit:contain}
+.body h3,.nama_produk{overflow-wrap:anywhere;line-height:1.4}
+@media(max-width:900px){.sidebar_link{grid-template-columns:30px minmax(0,1fr) 12px;gap:7px}.sidebar_ikon{width:29px;height:29px}}
+@media(max-width:650px){.sidebar_kategori{position:relative;top:auto;max-height:none;padding:9px}.sidebar_daftar{display:flex;overflow-x:auto;gap:6px;padding:3px 1px 7px;scrollbar-width:thin}.sidebar_link{flex:0 0 160px;grid-template-columns:29px minmax(0,1fr);min-height:42px;padding:7px;background:#f7faff;border:1px solid #e7effa}.sidebar_ikon{width:27px;height:27px}.sidebar_panah{display:none}.items,.produk_grid,.grid_produk{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.photo,.gambar_produk{height:clamp(105px,29vw,150px)}.body{padding:9px}.body h3,.nama_produk{font-size:12px}.price,.harga_produk{font-size:13px}}
+@media(max-width:380px){.sidebar_link{flex-basis:145px}.kartu,.card,.butir,.tile,.menu{padding:9px}.body h3{font-size:12px}}
+
+
+/* Penyempurnaan akhir navigasi dan kartu marketplace pada seluruh halaman PBM */
+.sidebar_kategori,.sisi{min-width:0;border:1px solid #d8e5f6;border-radius:14px;background:#fff;box-shadow:0 5px 18px #164f9d12;overflow:hidden}
+.sidebar_daftar,.daftar_kategori{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;padding:8px;max-height:calc(100vh - 120px);overflow-y:auto;overscroll-behavior:contain}
+.sidebar_link,.item_kategori{display:grid;grid-template-columns:36px minmax(0,1fr) 16px;align-items:center;gap:10px;min-width:0;min-height:48px;padding:7px 9px;border:1px solid transparent;border-radius:10px;color:#18385f;font-size:13px;font-weight:700;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+.sidebar_link:hover,.sidebar_link.aktif,.item_kategori:hover,.item_kategori.aktif{background:#edf5ff;border-color:#d7e7ff;color:#0755d8}
+.sidebar_link .ikon,.sidebar_link .ikon_sidebar,.item_kategori .ikon_sidebar,.sidebar_link>svg{width:34px;height:34px;display:grid;place-items:center;flex:none;border-radius:10px;background:#edf4ff;color:#0755d8;padding:6px}
+.sidebar_link .ikon svg,.sidebar_link .ikon_sidebar svg,.item_kategori .ikon_sidebar svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sidebar_link .panah,.item_kategori .panah{justify-self:center;font-size:18px;color:#6c87ac}
+main,.konten,.isi,.hasil,.panel,article{min-width:0}
+h1{font-size:clamp(23px,2.5vw,34px);line-height:1.2;overflow-wrap:anywhere}
+h2{font-size:clamp(17px,1.6vw,22px);line-height:1.3;overflow-wrap:anywhere}
+h3{font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+p,.deskripsi,.keterangan{font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.daftar,.cards,.items,.grid,.kartu_grid,.grid_produk,.menu_grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:clamp(9px,1vw,14px)}
+.kartu,.card,.butir,.tile,.menu,.kartu_produk,.item,article{min-width:0;overflow:hidden;border:1px solid #dce7f5;border-radius:13px;background:#fff;box-shadow:0 3px 12px #164f9d0d}
+.kartu,.card,.butir,.tile,.menu{padding:clamp(11px,1.2vw,16px)}
+.kartu h2,.card h2,.butir h2,.tile h2,.menu span{font-size:14px;line-height:1.4}
+.kartu p,.card p,.butir p,.tile p,.menu small{font-size:12px;line-height:1.55}
+.gambar_produk,.foto_produk,.photo,.wadah_gambar{height:clamp(135px,15vw,195px);min-height:0;padding:10px;background:#f7faff;border-radius:10px;overflow:hidden}
+.gambar_produk img,.foto_produk img,.photo img,.wadah_gambar img{width:100%;height:100%;object-fit:contain}
+button,.btn,.tombol{min-height:40px;font-size:13px}
+table{font-size:12px}
+@media(max-width:800px){.sidebar_kategori,.sisi{position:static}.sidebar_daftar,.daftar_kategori{grid-template-columns:repeat(2,minmax(0,1fr));max-height:310px}.sidebar_link,.item_kategori{grid-template-columns:32px minmax(0,1fr) 13px;gap:8px;min-height:46px;font-size:12px}.daftar,.cards,.items,.grid,.kartu_grid,.grid_produk,.menu_grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+@media(max-width:480px){body{font-size:13px}.sidebar_daftar,.daftar_kategori{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:7px}.sidebar_link,.item_kategori{grid-template-columns:29px minmax(0,1fr);gap:7px;min-height:46px;padding:6px;font-size:11px}.sidebar_link .panah,.item_kategori .panah{display:none}.sidebar_link .ikon,.sidebar_link .ikon_sidebar,.item_kategori .ikon_sidebar{width:28px;height:28px;padding:5px}.gambar_produk,.foto_produk,.photo,.wadah_gambar{height:clamp(105px,32vw,150px);padding:7px}.kartu,.card,.butir,.tile,.menu{padding:10px}h1{font-size:24px}h2{font-size:18px}p,.deskripsi,.keterangan{font-size:12px}}
+@media(max-width:350px){.sidebar_daftar,.daftar_kategori,.daftar,.cards,.items,.grid,.kartu_grid,.grid_produk,.menu_grid{grid-template-columns:1fr}}
+
+
+/* Penyempurnaan final antarmuka PBM: navigasi, ikon kategori, teks, dan kartu */
+:root{--pbm-biru:#0755d8;--pbm-biru-gelap:#073eaa;--pbm-teks:#17365f;--pbm-redup:#637795;--pbm-garis:#dce7f5;--pbm-latar:#f5f8fd;--pbm-radius:12px;--pbm-jarak:clamp(8px,1vw,14px)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{font-size:14px;line-height:1.55;color:var(--pbm-teks)}
+h1,h2,h3,h4,h5{max-width:100%;overflow-wrap:anywhere}h1{font-size:clamp(23px,2.4vw,34px);line-height:1.2;font-weight:800}h2{font-size:clamp(17px,1.55vw,22px);line-height:1.3;font-weight:750}h3{font-size:15px;line-height:1.4;font-weight:700}p,.deskripsi,.keterangan{font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+/* Sidebar kategori: ikon dan teks selalu sejajar */
+.sidebar_kategori,.sisi,.sidebar{min-width:0;background:#fff;border:1px solid var(--pbm-garis);border-radius:14px;box-shadow:0 3px 14px #164f9d0c}
+.sidebar_kategori{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto;scrollbar-width:thin}
+.sidebar_judul,.judul_kategori{display:flex;align-items:center;gap:9px;min-height:48px;padding:12px 14px;border-bottom:1px solid #edf2f8;font-size:14px;font-weight:800;line-height:1.35;color:var(--pbm-teks)}
+.sidebar_daftar,.daftar_kategori{display:grid;gap:4px;padding:8px}
+.sidebar_link,.item_kategori{display:grid;grid-template-columns:34px minmax(0,1fr) 14px;align-items:center;gap:9px;min-width:0;min-height:46px;padding:7px 9px;border:1px solid transparent;border-radius:9px;color:#254568;text-decoration:none;font-size:12px;font-weight:650;line-height:1.35;text-align:left;overflow-wrap:anywhere;transition:background .15s,border-color .15s,color .15s}
+.sidebar_link:hover,.sidebar_link.aktif,.sidebar_link[aria-current=page],.item_kategori:hover,.item_kategori.aktif{background:#edf5ff;border-color:#dceaff;color:var(--pbm-biru)}
+.sidebar_ikon,.ikon_sidebar,.sidebar_link .ikon,.sidebar_link .ikon_sidebar{width:32px;height:32px;display:grid;place-items:center;flex:none;border-radius:9px;background:#edf5ff;color:var(--pbm-biru)}
+.sidebar_ikon svg,.ikon_sidebar svg,.sidebar_link svg,.item_kategori svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sidebar_nama,.sidebar_link>span:not(.sidebar_ikon):not(.sidebar_panah),.item_kategori>span:not(.ikon_sidebar):not(.panah){min-width:0;overflow-wrap:anywhere;text-align:left}
+.sidebar_panah,.panah{justify-self:center;color:#8aa0bb;font-size:16px;line-height:1}
+/* Kartu produk dan kartu informasi */
+.items,.produk_grid,.grid_produk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,205px),1fr));gap:var(--pbm-jarak);align-items:stretch}
+.item,.kartu_produk{min-width:0;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--pbm-garis);border-radius:13px;background:#fff;box-shadow:0 2px 10px #164f9d0b}
+.item:hover,.kartu_produk:hover{box-shadow:0 7px 18px #164f9d16}
+.photo,.gambar_produk,.foto_produk,.wadah_gambar{width:100%;height:clamp(132px,15vw,190px);min-width:0;overflow:hidden;display:grid;place-items:center;padding:10px;background:#f7faff;border-bottom:1px solid #edf2f8}
+.photo img,.gambar_produk img,.foto_produk img,.wadah_gambar img{width:100%;height:100%;object-fit:contain}
+.body,.isi_produk{display:flex;flex:1;min-width:0;flex-direction:column;align-items:flex-start;gap:5px;padding:12px}
+.body h3,.nama_produk{min-height:2.7em;margin:3px 0;font-size:14px;line-height:1.4;font-weight:700;overflow-wrap:anywhere}
+.body p,.body .desc,.deskripsi_produk{font-size:12px;line-height:1.55;color:var(--pbm-redup);overflow-wrap:anywhere}
+.price,.harga_produk{font-size:16px;line-height:1.35;font-weight:850;color:var(--pbm-biru-gelap)}
+.note,.body small,.label_produk{font-size:11px;line-height:1.45;color:var(--pbm-redup)}
+.cards,.benefit,.daftar,.grid,.kartu_grid,.menu_grid{gap:var(--pbm-jarak)}
+.card,.butir,.kartu,.tile,.panel,article{min-width:0;overflow-wrap:anywhere;border-radius:var(--pbm-radius)}
+.card,.butir,.kartu,.tile{padding:clamp(11px,1.2vw,16px)}
+button,.btn,.tombol{min-height:39px;font-size:13px;line-height:1.3;font-weight:700}button,a,input,select,textarea{font:inherit}
+img{max-width:100%;height:auto}
+@media(max-width:900px){.sidebar_kategori,.sisi,.sidebar{position:static;max-height:none}.items,.produk_grid,.grid_produk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){body{font-size:13px}h1{font-size:24px}h2{font-size:18px}p,.deskripsi,.keterangan{font-size:12px}.sidebar_kategori{padding:8px}.sidebar_daftar,.daftar_kategori{display:flex;gap:7px;overflow-x:auto;padding:3px 2px 8px;scrollbar-width:thin}.sidebar_link,.item_kategori{flex:0 0 165px;grid-template-columns:29px minmax(0,1fr);gap:7px;min-height:43px;padding:6px 8px;background:#f8fbff;border:1px solid #e8eff8;font-size:11px}.sidebar_ikon,.ikon_sidebar,.sidebar_link .ikon{width:28px;height:28px}.sidebar_link svg,.item_kategori svg{width:18px;height:18px}.sidebar_panah,.panah{display:none}.items,.produk_grid,.grid_produk{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.photo,.gambar_produk,.foto_produk,.wadah_gambar{height:clamp(105px,31vw,150px);padding:7px}.body,.isi_produk{padding:9px;gap:4px}.body h3,.nama_produk{font-size:12px;min-height:2.8em}.price,.harga_produk{font-size:14px}.note,.body small,.label_produk{font-size:10px}.card,.butir,.kartu,.tile{padding:10px}}
+@media(max-width:370px){.sidebar_link,.item_kategori{flex-basis:145px}.items,.produk_grid,.grid_produk{grid-template-columns:1fr}}
+
+
+/* Standar akhir tipografi dan kartu lintas halaman PBM */
+:root{--pbm-ukuran-isi:14px;--pbm-ukuran-keterangan:12px;--pbm-jarak-kartu:clamp(8px,.9vw,14px)}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-size:var(--pbm-ukuran-isi);line-height:1.55}
+h1{font-size:clamp(23px,2.3vw,34px);line-height:1.2;overflow-wrap:anywhere}
+h2{font-size:clamp(17px,1.55vw,23px);line-height:1.32;overflow-wrap:anywhere}
+h3{font-size:clamp(14px,1.05vw,16px);line-height:1.4;overflow-wrap:anywhere}
+p,label,.deskripsi,.keterangan,.catatan{font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+main,.konten,.isi,.hasil,.panel,.bagian{min-width:0}
+.panel,.kartu,.kartu_produk,.card,.butir,.tile,.menu,article{min-width:0;border-radius:12px}
+.kartu,.kartu_produk,.card,.butir,.tile,.menu{padding:clamp(10px,1vw,16px)}
+.grid,.daftar,.cards,.items,.kartu_grid,.grid_produk,.menu_grid,.produk_grid{gap:var(--pbm-jarak-kartu)}
+img{max-width:100%;object-fit:contain}
+button,a,input,select,textarea{font:inherit}
+button,.btn,.tombol{min-height:38px;font-size:13px;line-height:1.35}
+table{width:100%;font-size:12px;line-height:1.45}
+th,td{padding:9px 8px;vertical-align:middle;overflow-wrap:anywhere}
+.sidebar_kategori,.sisi{min-width:0}
+.sidebar_link{display:grid;grid-template-columns:34px minmax(0,1fr) 14px;align-items:center;gap:9px;min-height:46px;padding:7px 9px;text-align:left;line-height:1.4;overflow-wrap:anywhere}
+.sidebar_ikon{width:32px;height:32px;display:grid;place-items:center;border-radius:9px;background:#edf5ff;color:#0755d8}
+.sidebar_ikon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sidebar_nama{min-width:0;text-align:left;overflow-wrap:anywhere}
+.grid_produk,.produk_grid,.kartu_grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.kartu_produk,.kartu{display:flex;flex-direction:column;min-width:0}
+.gambar_produk,.foto_produk,.photo,.wadah_gambar{min-width:0;overflow:hidden;display:grid;place-items:center}
+.gambar_produk img,.foto_produk img,.photo img,.wadah_gambar img{width:100%;height:100%;object-fit:contain}
+.nama_produk,.kartu h2,.kartu p{overflow-wrap:anywhere}
+@media(max-width:760px){
+ body{font-size:13px}
+ main{width:100%;padding:14px 10px}
+ h1{font-size:24px}h2{font-size:18px}
+ p,label,.deskripsi,.keterangan{font-size:12px}
+ .grid,.daftar,.cards,.items,.kartu_grid,.grid_produk,.menu_grid,.produk_grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .panel{padding:12px}
+ .kartu,.kartu_produk,.card,.butir,.tile,.menu{padding:10px}
+ .sidebar_link{grid-template-columns:29px minmax(0,1fr) 12px;gap:7px;min-height:43px}
+ .sidebar_ikon{width:28px;height:28px}
+}
+@media(max-width:390px){
+ .grid,.daftar,.cards,.items,.kartu_grid,.grid_produk,.menu_grid,.produk_grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+
+/* Penyelarasan antarmuka PBM lintas halaman: sidebar, tipografi, kartu, dan media */
+:root{
+ --pbm-biru:#0755d8;--pbm-biru-gelap:#073eaa;--pbm-teks:#17365f;
+ --pbm-redup:#647895;--pbm-garis:#dce7f5;--pbm-latar:#f5f8fd;
+ --pbm-jarak:clamp(8px,.9vw,14px)
+}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-size:14px;line-height:1.55;color:var(--pbm-teks)}
+h1,h2,h3,h4,h5{max-width:100%;overflow-wrap:anywhere}
+h1{font-size:clamp(23px,2.35vw,34px);line-height:1.2;font-weight:800}
+h2{font-size:clamp(17px,1.55vw,22px);line-height:1.3;font-weight:750}
+h3{font-size:clamp(14px,1.1vw,16px);line-height:1.4;font-weight:700}
+p,.deskripsi,.keterangan,.catatan{font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+main,.konten,.hasil,.isi,.panel{min-width:0}
+.tata_letak{grid-template-columns:clamp(230px,19vw,285px) minmax(0,1fr);gap:14px;align-items:start}
+.tata{grid-template-columns:clamp(245px,20vw,295px) minmax(0,1fr);gap:15px;align-items:start}
+.sisi,.sidebar,.sidebar_kategori{min-width:0;background:#fff;border:1px solid var(--pbm-garis);border-radius:14px;box-shadow:0 4px 15px #164f9d10}
+.sisi,.sidebar_kategori{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto;scrollbar-width:thin}
+.judul_kategori,.sidebar_judul,.panel_tajuk{display:flex;align-items:center;gap:9px;min-height:47px;padding:11px 14px;font-size:14px;line-height:1.35;font-weight:800}
+.daftar_kategori,.sidebar_daftar{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:8px}
+.item_kategori,.sidebar_link{display:grid;grid-template-columns:34px minmax(0,1fr) 14px;align-items:center;gap:9px;min-width:0;min-height:46px;padding:7px 9px;border:1px solid transparent;border-radius:9px;color:#254568;font-size:12px;font-weight:700;line-height:1.35;text-align:left;overflow-wrap:anywhere}
+.item_kategori:hover,.item_kategori.aktif,.sidebar_link:hover,.sidebar_link.aktif,.sidebar_link[aria-current=page]{background:#edf5ff;border-color:#dceaff;color:var(--pbm-biru)}
+.item_kategori>span:first-child,.sidebar_ikon,.ikon_sidebar,.ikon_sisi{width:32px;height:32px;display:grid;place-items:center;flex:none;border-radius:9px;background:#edf5ff;color:var(--pbm-biru)}
+.item_kategori>span:first-child svg,.sidebar_ikon svg,.ikon_sidebar svg,.ikon_sisi svg,.sidebar_link svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.item_kategori>span:nth-child(2),.sidebar_nama,.teks_sisi{min-width:0;overflow-wrap:anywhere;text-align:left}
+.item_kategori .panah,.sidebar_panah{justify-self:center;color:#8aa0bb;font-size:17px;line-height:1}
+.item_utama>summary{display:flex;align-items:center;gap:9px;min-height:43px;padding:9px 10px;border-radius:8px;font-size:12px;line-height:1.4;font-weight:750}
+.item_utama>summary:hover,.item_sub>summary:hover{background:#f0f6ff;color:var(--pbm-biru)}
+.ikon_sisi{width:30px;height:30px}
+.item_sub>summary{padding:8px 8px;font-size:12px;line-height:1.4}
+.item_jenis{padding:7px 9px 7px 16px;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.items,.produk_grid,.grid_produk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,205px),1fr));gap:var(--pbm-jarak);align-items:stretch}
+.kartu_produk,.item,.kartu,.card,.butir,.tile{min-width:0;overflow:hidden;border:1px solid var(--pbm-garis);border-radius:13px;background:#fff;box-shadow:0 2px 10px #164f9d0b}
+.kartu_produk,.item{display:flex;flex-direction:column}
+.kartu_produk:hover,.item:hover,.kartu:hover,.card:hover{box-shadow:0 6px 17px #164f9d15}
+.gambar_produk,.photo,.foto_produk,.wadah_gambar{width:100%;height:clamp(130px,14vw,190px);min-width:0;overflow:hidden;display:grid;place-items:center;padding:9px;background:#f7faff;border-bottom:1px solid #edf2f8}
+.gambar_produk img,.photo img,.foto_produk img,.wadah_gambar img{width:100%;height:100%;object-fit:contain}
+.nama_produk,.body h3{min-height:2.7em;margin:4px 0;font-size:14px;line-height:1.4;font-weight:750;overflow-wrap:anywhere}
+.body,.isi_produk{display:flex;flex:1;min-width:0;flex-direction:column;gap:5px;padding:12px}
+.body p,.body .desc,.deskripsi_produk,.jejak{font-size:12px;line-height:1.55;color:var(--pbm-redup);overflow-wrap:anywhere}
+.harga_produk,.price{font-size:16px;line-height:1.35;font-weight:850;color:var(--pbm-biru-gelap)}
+.nilai_produk,.note,.body small,.label_produk{font-size:11px;line-height:1.45;color:var(--pbm-redup)}
+.kartu_aksi{margin-top:auto;padding-top:10px}
+button,.btn,.tombol,.tambah_keranjang{min-height:39px;font-size:13px;line-height:1.3;font-weight:750}
+.cards,.benefit,.daftar,.grid,.kartu_grid,.menu_grid{gap:var(--pbm-jarak)}
+.card,.butir,.kartu,.tile{padding:clamp(11px,1.1vw,16px)}
+.card strong,.kartu h2,.butir h2,.tile h2{font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.card p,.kartu p,.butir p,.tile p{font-size:12px;line-height:1.55}
+img{max-width:100%;object-fit:contain}
+@media(max-width:900px){
+ .tata_letak,.tata{grid-template-columns:minmax(0,1fr)}
+ .sisi,.sidebar,.sidebar_kategori{position:static;max-height:none}
+ .daftar_kategori,.sidebar_daftar{grid-template-columns:repeat(2,minmax(0,1fr));max-height:330px;overflow:auto}
+ .items,.produk_grid,.grid_produk{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ body{font-size:13px}
+ h1{font-size:24px}h2{font-size:18px}
+ p,.deskripsi,.keterangan,.catatan{font-size:12px}
+ .tata_letak,.tata{gap:10px}
+ .judul_kategori,.sidebar_judul,.panel_tajuk{min-height:43px;padding:9px 11px;font-size:13px}
+ .daftar_kategori,.sidebar_daftar{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:7px}
+ .item_kategori,.sidebar_link{grid-template-columns:29px minmax(0,1fr);gap:7px;min-height:44px;padding:6px 7px;font-size:11px}
+ .item_kategori>span:first-child,.sidebar_ikon,.ikon_sidebar,.ikon_sisi{width:28px;height:28px}
+ .item_kategori>span:first-child svg,.sidebar_ikon svg,.ikon_sidebar svg,.ikon_sisi svg,.sidebar_link svg{width:18px;height:18px}
+ .item_kategori .panah,.sidebar_panah{display:none}
+ .item_utama>summary{min-height:40px;padding:7px;font-size:11px}
+ .item_sub>summary{font-size:11px}
+ .item_jenis{font-size:10px}
+ .hasil{padding:10px}
+ .items,.produk_grid,.grid_produk{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .gambar_produk,.photo,.foto_produk,.wadah_gambar{height:clamp(105px,31vw,150px);padding:7px}
+ .body,.isi_produk{padding:9px;gap:4px}
+ .nama_produk,.body h3{font-size:12px;min-height:2.8em}
+ .harga_produk,.price{font-size:14px}
+ .card,.butir,.kartu,.tile{padding:10px}
+}
+@media(max-width:370px){
+ .daftar_kategori,.sidebar_daftar,.items,.produk_grid,.grid_produk{grid-template-columns:1fr}
+ .item_kategori,.sidebar_link{font-size:12px}
+}
+
+/* Penyelarasan navigasi kategori, tipografi, dan kartu seluruh halaman dashboard PBM */
+:root{--pbm-ukuran-isi:14px;--pbm-ukuran-keterangan:12px;--pbm-jarak-kartu:clamp(9px,.9vw,14px)}
+body{font-size:14px;line-height:1.55}
+h1{font-size:clamp(23px,2.3vw,34px);line-height:1.2;overflow-wrap:anywhere}
+h2{font-size:clamp(17px,1.5vw,22px);line-height:1.32;overflow-wrap:anywhere}
+h3{font-size:clamp(14px,1.05vw,16px);line-height:1.4;overflow-wrap:anywhere}
+p,label,.deskripsi,.keterangan,.catatan{font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+main,.konten,.isi,.hasil,.panel,.bagian{min-width:0}
+.panel,.kartu,.kartu_produk,.card,.butir,.tile,.menu,article{min-width:0;border-radius:12px}
+.kartu,.kartu_produk,.card,.butir,.tile,.menu{padding:clamp(10px,1vw,16px)}
+.cards,.benefit,.daftar,.grid,.kartu_grid,.grid_produk,.menu_grid,.items,.produk_grid{gap:var(--pbm-jarak-kartu)}
+.sidebar_kategori,.sisi,.sidebar{min-width:0}
+.sidebar_kategori,.sisi{border:1px solid #d5e4f8;border-radius:13px;background:#fff;box-shadow:0 4px 16px #164f9d12}
+.sidebar_link,.item_kategori{display:grid;grid-template-columns:36px minmax(0,1fr) 15px;align-items:center;gap:9px;min-height:46px;padding:7px 9px;text-align:left;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.sidebar_ikon,.ikon_sidebar,.item_kategori>span:first-child{width:32px;height:32px;display:grid;place-items:center;border-radius:9px;background:#edf5ff;color:#0755d8;flex:none}
+.sidebar_ikon svg,.ikon_sidebar svg,.item_kategori svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sidebar_nama{min-width:0;text-align:left;overflow-wrap:anywhere}
+.grid_produk,.produk_grid,.kartu_grid,.items{grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr))}
+.kartu_produk,.kartu,.card,.butir,.tile{display:flex;flex-direction:column;min-width:0}
+.gambar_produk,.foto_produk,.photo,.wadah_gambar{min-width:0;overflow:hidden;display:grid;place-items:center}
+.gambar_produk img,.foto_produk img,.photo img,.wadah_gambar img{width:100%;height:100%;object-fit:contain}
+.nama_produk,.kartu h2,.kartu p{overflow-wrap:anywhere}
+button,.btn,.tombol{min-height:38px;font-size:13px;line-height:1.35}
+table{width:100%;font-size:12px;line-height:1.45}
+th,td{padding:9px 8px;vertical-align:middle;overflow-wrap:anywhere}
+@media(max-width:760px){body{font-size:13px}h1{font-size:24px}h2{font-size:18px}p,label,.deskripsi,.keterangan{font-size:12px}.grid,.daftar,.cards,.items,.kartu_grid,.grid_produk,.menu_grid,.produk_grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.panel{padding:12px}.kartu,.kartu_produk,.card,.butir,.tile,.menu{padding:10px}.sidebar_link,.item_kategori{grid-template-columns:29px minmax(0,1fr) 12px;gap:7px;min-height:43px}.sidebar_ikon,.ikon_sidebar,.item_kategori>span:first-child{width:28px;height:28px}}
+@media(max-width:390px){.grid,.daftar,.cards,.items,.kartu_grid,.grid_produk,.menu_grid,.produk_grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+
+/* Standar visual final seluruh halaman dasbor PBM */
+:root{--pbm-biru:#0755d8;--pbm-teks:#17365f;--pbm-redup:#637795;--pbm-garis:#dce7f5;--pbm-latar:#f5f8fd;--pbm-jarak:clamp(9px,1vw,14px)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-size:14px;line-height:1.55;color:var(--pbm-teks);background:var(--pbm-latar)}
+h1{font-size:clamp(23px,2.4vw,34px);line-height:1.22;overflow-wrap:anywhere}
+h2{font-size:clamp(17px,1.55vw,22px);line-height:1.32;overflow-wrap:anywhere}
+h3{font-size:clamp(14px,1.05vw,16px);line-height:1.4;overflow-wrap:anywhere}
+p,.deskripsi,.keterangan,label{font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+main,.konten,.isi,.hasil,.panel,section,article{min-width:0}
+.panel,.kartu,.kartu_produk,.card,.butir,.tile,.menu,article{border:1px solid var(--pbm-garis);border-radius:13px;min-width:0;overflow-wrap:anywhere}
+.kartu,.kartu_produk,.card,.butir,.tile,.menu{padding:clamp(11px,1.2vw,16px)}
+.daftar,.cards,.items,.grid,.kartu_grid,.grid_produk,.menu_grid{gap:var(--pbm-jarak)}
+.card h2,.kartu h2,.butir h2,.tile h2,.menu span{font-size:14px;line-height:1.4}
+.card p,.kartu p,.butir p,.tile p,.menu small{font-size:12px;line-height:1.55}
+img{max-width:100%;height:auto;object-fit:contain}
+.photo,.gambar_produk,.foto_produk,.wadah_gambar{display:grid;place-items:center;overflow:hidden;background:#f6f9ff;border-radius:10px}
+.photo img,.gambar_produk img,.foto_produk img,.wadah_gambar img{width:100%;height:100%;object-fit:contain}
+button,.btn,.tombol{min-height:39px;font-size:13px;line-height:1.35}
+table{width:100%;font-size:12px;border-collapse:collapse}
+th,td{padding:9px;line-height:1.45;overflow-wrap:anywhere;vertical-align:middle}
+.sidebar_kategori,.sisi,.sidebar{min-width:0;border:1px solid var(--pbm-garis);border-radius:13px;background:#fff;box-shadow:0 3px 13px #164f9d10}
+.sidebar_daftar,.daftar_kategori{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:8px;max-height:calc(100vh - 150px);overflow:auto;scrollbar-width:thin}
+.sidebar_link,.item_kategori{display:grid;grid-template-columns:34px minmax(0,1fr) 14px;align-items:center;gap:9px;min-height:46px;padding:7px 9px;border:1px solid transparent;border-radius:9px;font-size:12px;font-weight:650;line-height:1.4;text-align:left;overflow-wrap:anywhere}
+.sidebar_link:hover,.sidebar_link.aktif,.item_kategori:hover,.item_kategori.aktif{background:#edf5ff;border-color:#dceaff;color:var(--pbm-biru)}
+.sidebar_ikon,.ikon_sidebar{width:31px;height:31px;display:grid;place-items:center;border-radius:9px;background:#edf5ff;color:var(--pbm-biru)}
+.sidebar_ikon svg,.ikon_sidebar svg,.sidebar_link svg,.item_kategori svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sidebar_nama,.sidebar_link>span,.item_kategori>span{min-width:0;text-align:left;overflow-wrap:anywhere}
+.items,.grid_produk,.produk_grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,205px),1fr));align-items:stretch}
+.item,.kartu_produk{display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.photo,.gambar_produk,.foto_produk,.wadah_gambar{width:100%;height:clamp(130px,15vw,190px);padding:9px}
+.body,.isi_produk{display:flex;flex:1;min-width:0;flex-direction:column;gap:5px;padding:12px}
+.body h3,.nama_produk{font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.body p,.body .desc,.deskripsi_produk{font-size:12px;line-height:1.55;color:var(--pbm-redup)}
+.price,.harga_produk{font-size:15px;line-height:1.35;font-weight:850}
+.note,.body small,.label_produk{font-size:11px;line-height:1.45;color:var(--pbm-redup)}
+@media(max-width:800px){body{font-size:13px}h1{font-size:24px}h2{font-size:18px}.sidebar_daftar,.daftar_kategori{grid-template-columns:repeat(2,minmax(0,1fr));max-height:300px}.sidebar_link,.item_kategori{grid-template-columns:29px minmax(0,1fr);gap:7px;min-height:44px;font-size:11px}.sidebar_link .panah,.item_kategori .panah{display:none}.items,.grid_produk,.produk_grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.photo,.gambar_produk,.foto_produk,.wadah_gambar{height:clamp(105px,30vw,150px)}.body{padding:9px}.body h3,.nama_produk{font-size:12px}.panel{padding:12px}}
+@media(max-width:380px){.sidebar_daftar,.daftar_kategori,.items,.grid_produk,.produk_grid{grid-template-columns:1fr}.kartu,.card,.butir,.tile,.menu{padding:9px}}
+
+
+
+/* Penyempurnaan visual PBM: navigasi kategori, ikon produk, dan kartu lintas halaman */
+:root{--pbm-biru:#1457a6;--pbm-biru-gelap:#103766;--pbm-latar-kartu:#fff;--pbm-garis-halus:#e3ebf6;--pbm-ruang:clamp(9px,1vw,14px)}
+html{scroll-padding-top:100px}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.55}
+h1,h2,h3,h4{overflow-wrap:anywhere;text-wrap:pretty}
+p,.deskripsi,.keterangan,.desc{overflow-wrap:anywhere}
+.susunan_marketplace{grid-template-columns:minmax(220px,258px) minmax(0,1fr);gap:clamp(12px,1.5vw,20px);align-items:start}
+.sidebar_kategori{position:sticky;top:132px;width:100%;max-height:calc(100vh - 150px);padding:10px;border:1px solid #dce7f5;border-radius:14px;background:#fff;box-shadow:0 5px 18px #164f9d12;overflow:auto;overscroll-behavior:contain}
+.sidebar_tajuk{display:flex;align-items:center;min-height:42px;padding:8px 10px;margin:0 0 7px;border-bottom:1px solid #e7eef8;color:#173b69;font-size:14px;font-weight:800;line-height:1.35}
+.sidebar_daftar{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:0}
+.sidebar_link{display:grid;grid-template-columns:36px minmax(0,1fr) 14px;align-items:center;gap:10px;min-width:0;min-height:46px;padding:7px 9px;border:1px solid transparent;border-radius:10px;color:#29496f;font-size:12.5px;font-weight:700;line-height:1.35;text-align:left;white-space:normal;overflow-wrap:anywhere;transition:background .16s,border-color .16s,color .16s}
+.sidebar_link:hover,.sidebar_link:focus-visible,.sidebar_link.aktif{background:#edf5ff;border-color:#d7e7fa;color:#0755b5;outline:none}
+.sidebar_ikon{width:34px;height:34px;display:grid;place-items:center;flex:0 0 34px;border-radius:10px;background:#edf4ff;color:#1457a6}
+.sidebar_ikon svg,.ico svg{width:21px;height:21px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sidebar_nama{display:block;min-width:0;text-align:left;overflow-wrap:anywhere}
+.sidebar_panah{justify-self:center;color:#8294aa;font-size:18px;line-height:1}
+.isi_marketplace{min-width:0}
+.isi_marketplace .hero{grid-template-columns:minmax(0,1.5fr) minmax(220px,.8fr);gap:clamp(12px,1.5vw,18px)}
+.isi_marketplace .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:var(--pbm-ruang)}
+.isi_marketplace .card{display:flex;min-width:0;min-height:132px;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;padding:clamp(11px,1.1vw,16px);border:1px solid #e0e9f5;border-radius:13px;background:#fff;box-shadow:0 3px 12px #164f9d0c}
+.isi_marketplace .ico{width:42px;height:42px;display:grid;place-items:center;flex:0 0 42px;border-radius:11px;background:#edf4ff;color:#1457a6;font-size:20px}
+.isi_marketplace .ico svg{width:24px;height:24px}
+.isi_marketplace .card strong{display:block;margin:5px 0 1px;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.isi_marketplace .card small{display:block;color:#657891;font-size:11px;line-height:1.5}
+.isi_marketplace .items{grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:var(--pbm-ruang);align-items:stretch}
+.isi_marketplace .item{display:flex;min-width:0;flex-direction:column;overflow:hidden;border:1px solid #e0e9f5;border-radius:13px;background:#fff;box-shadow:0 3px 12px #164f9d0c}
+.isi_marketplace .photo{width:100%;height:clamp(140px,15vw,205px);display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,#eef5ff,#f9fbff);font-size:clamp(42px,4vw,58px)}
+.isi_marketplace .photo img{width:100%;height:100%;object-fit:contain}
+.isi_marketplace .body{display:flex;min-width:0;flex:1;flex-direction:column;align-items:flex-start;gap:5px;padding:clamp(10px,1.1vw,15px)}
+.isi_marketplace .body small{font-size:10px;font-weight:700;letter-spacing:.25px;line-height:1.45;color:#71829a}
+.isi_marketplace .body h3{min-height:2.8em;margin:1px 0;font-size:14px;line-height:1.4;color:#17365f;overflow-wrap:anywhere}
+.isi_marketplace .price{font-size:13px;font-weight:800;line-height:1.45;color:#103766}
+.isi_marketplace .note{font-size:11px;line-height:1.5;color:#687b94}
+.benefit{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--pbm-ruang)}
+.benefit div{min-width:0;padding:clamp(11px,1.2vw,16px);border:1px solid #e0e9f5;border-radius:12px;background:#fff}
+.benefit b{font-size:13px;line-height:1.4}
+.benefit span{display:block;margin-top:4px;font-size:11px;line-height:1.5;color:#687b94}
+.section{min-width:0}
+.section h2{font-size:clamp(18px,1.7vw,24px);line-height:1.3}
+.desc{font-size:13px;line-height:1.6}
+.tree{min-width:0;border:1px solid #e0e9f5;border-radius:13px;background:#fff}
+.tree summary{font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.leaves span{font-size:11px;line-height:1.4}
+@media(max-width:1000px){
+ .susunan_marketplace{grid-template-columns:220px minmax(0,1fr);gap:12px}
+ .isi_marketplace .hero{grid-template-columns:minmax(0,1fr)}
+ .benefit{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .isi_marketplace .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ .susunan_marketplace{grid-template-columns:minmax(0,1fr);gap:10px}
+ .sidebar_kategori{position:relative;top:auto;max-height:none;padding:9px}
+ .sidebar_tajuk{min-height:36px;padding:5px 7px}
+ .sidebar_daftar{display:flex;gap:7px;overflow-x:auto;overflow-y:hidden;padding:2px 1px 7px;scroll-snap-type:x proximity;scrollbar-width:thin}
+ .sidebar_link{flex:0 0 158px;grid-template-columns:30px minmax(0,1fr);gap:7px;min-height:46px;padding:7px;background:#f7faff;border:1px solid #e5edf8;scroll-snap-align:start;font-size:11.5px}
+ .sidebar_ikon{width:29px;height:29px;flex-basis:29px}
+ .sidebar_ikon svg{width:19px;height:19px}
+ .sidebar_panah{display:none}
+ .isi_marketplace .hero{margin-top:5px}
+ .isi_marketplace .items{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .isi_marketplace .photo{height:clamp(110px,31vw,155px)}
+ .isi_marketplace .body{padding:9px}
+ .isi_marketplace .body h3{font-size:12px;min-height:3em}
+ .isi_marketplace .body small{font-size:9px}
+ .isi_marketplace .price{font-size:12px}
+ .isi_marketplace .note{font-size:10px}
+ .benefit{gap:8px}
+ .benefit div{padding:10px}
+ .benefit b{font-size:12px}
+ .benefit span{font-size:10.5px}
+ .isi_marketplace .cards{gap:8px}
+ .isi_marketplace .card{min-height:120px;padding:10px}
+ .isi_marketplace .ico{width:36px;height:36px;flex-basis:36px}
+ .isi_marketplace .card strong{font-size:12px}
+ .isi_marketplace .card small{font-size:10px}
+}
+@media(max-width:390px){
+ .sidebar_link{flex-basis:145px}
+ .isi_marketplace .items,.isi_marketplace .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .isi_marketplace .photo{height:108px}
+ .isi_marketplace .body{padding:8px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}

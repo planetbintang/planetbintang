@@ -1,12 +1,12 @@
-# Jenis Isi — planetbintang.com
+# Jenis Isi — putihbiru.planetbintang
 
-Repositori `planetbintang/planetbintang.com` diklasifikasikan sebagai **Sistem domain utama**. Verifikasi isi aktual pada cabang utama.
+Repositori `planetbintang/putihbiru.planetbintang` dipetakan sebagai **Sistem merek PutihBiru**. Karena identitas repositori tidak menjelaskan seluruh implementasi, isi aktual wajib diaudit pada cabang utama.
 
-- Antarmuka dan aset visual.
+- Antarmuka dan aset tampilan.
 - Logika aplikasi dan validasi.
 - Konfigurasi serta dependensi.
 - Data dan metadata nonrahasia.
-- Dokumentasi teknis dan panduan.
+- Dokumentasi teknis dan petunjuk operasi.
 - Pengujian dan integrasi.
 
-Fokus: pengelolaan identitas domain, halaman utama, dan layanan situs planetbintang.com. Catat jalur sumber dan status implementasi.
+Fokus pemeriksaan: identitas visual putih biru, dokumentasi, dan penghubung layanan PlanetBintang. Catat jalur berkas, tujuan, dan status aktual.

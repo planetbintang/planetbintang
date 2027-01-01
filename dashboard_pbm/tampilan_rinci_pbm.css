@@ -1,0 +1,29 @@
+/* Lapisan penyempurnaan PBM: tambahan tanpa menghapus gaya lama. */
+:root{--pbm_putih:#fff;--pbm_biru:#0755d8;--pbm_biru_tua:#073eaa;--pbm_latar:#f4f8ff;--pbm_garis:#d9e6f7;--pbm_teks:#17365f}
+.pbm_lapisan{position:fixed;inset:0;z-index:1000;display:none;place-items:center;padding:18px;background:#08264dcc;backdrop-filter:blur(5px)}
+.pbm_lapisan.aktif{display:grid}
+.pbm_dialog{width:min(560px,100%);max-height:min(88vh,760px);overflow:auto;background:#fff;border:1px solid var(--pbm_garis);border-radius:18px;box-shadow:0 24px 70px #071f4770;padding:22px}
+.pbm_dialog_kepala{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+.pbm_dialog h2{margin:0;color:var(--pbm_teks)}
+.pbm_tutup{border:1px solid var(--pbm_garis);background:#f5f8fd;color:var(--pbm_teks);border-radius:9px;padding:8px 12px;cursor:pointer}
+.pbm_form{display:grid;gap:12px}
+.pbm_form label{display:grid;gap:6px;font-size:13px;font-weight:700;color:var(--pbm_teks)}
+.pbm_form input,.pbm_form select,.pbm_form textarea{width:100%;min-height:43px;padding:10px 12px;border:1px solid #cbd9ec;border-radius:9px;background:#fff;color:#17365f}
+.pbm_aksi{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pbm_primer,.pbm_sekunder{border:1px solid var(--pbm_biru);border-radius:9px;padding:10px 14px;cursor:pointer;font-weight:750}
+.pbm_primer{background:var(--pbm_biru);color:#fff}.pbm_sekunder{background:#fff;color:var(--pbm_biru)}
+.pbm_status{padding:11px 13px;border-radius:9px;background:#edf5ff;color:#164a91;font-size:13px}
+.pbm_keranjang_baris{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:12px 0;border-bottom:1px solid var(--pbm_garis)}
+.pbm_keranjang_baris strong{display:block;font-size:13px}.pbm_keranjang_baris small{color:#647994}
+.pbm_bulat{display:inline-grid;place-items:center;min-width:21px;height:21px;padding:0 5px;margin-left:4px;border-radius:99px;background:#e8f1ff;color:#0755d8;font-size:11px}
+.pbm_hasil{margin:12px 0;padding:14px;border:1px solid var(--pbm_garis);border-radius:12px;background:#fff}
+.pbm_hasil a{display:block;padding:8px;border-bottom:1px solid #edf2fa;color:#164b92}
+.pbm_hasil a:last-child{border-bottom:0}
+.pbm_tindakan{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.pbm_tindakan button{border:1px solid #bcd1ef;background:#f1f6ff;color:#1451a3;border-radius:8px;padding:8px 10px;cursor:pointer;font-weight:700}
+.pbm_produk_aksi{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.pbm_produk_aksi button{flex:1;min-width:90px}
+.pbm_mini{font-size:11px;color:#647994;line-height:1.5}
+.pbm_menu_mobil{display:none}
+:focus-visible{outline:3px solid #79b4ff;outline-offset:2px}
+@media(max-width:650px){.pbm_dialog{padding:16px;border-radius:14px}.pbm_produk_aksi button{font-size:11px;padding:8px 5px}.pbm_lapisan{padding:10px}.pbm_dialog{max-height:92vh}}
