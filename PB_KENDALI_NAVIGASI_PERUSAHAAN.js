@@ -56,8 +56,9 @@ PBATQ:["Pusat ATQ","Pengujian Teknologi","Pengukuran Teknis","Kontrol Mutu","Val
 PBBOARD:["Papan Utama","Papan Kendali","Papan Informasi","Papan Proyek","Papan Status","Papan Analitik","Pengaturan","Dokumentasi"],
 PBKRYBOARD:["Papan Ketik","Tata Letak","Tombol dan Pintasan","Bahasa Masukan","Pengaturan Papan Ketik","Aksesibilitas","Panduan","Dukungan"],
 PBLAYAR:["Layar Utama","Tampilan Sistem","Resolusi","Tema Visual","Tampilan Perangkat","Aksesibilitas Layar","Pengaturan","Panduan"]
-};
-const SUBMENU_MENU={
+PBAI:["Pusat AI","Asisten Digital","Model AI","Mesin Penalaran","Otomatisasi AI","Pengolahan Bahasa","Visi Komputer","Pencarian Cerdas"]
+PBWEB:["Portal Web","Website Perusahaan","Website Produk","Website Layanan","Website Informasi","Pengembangan Web","Komponen Web","Dokumentasi Web"]
+};const SUBMENU_MENU={
 PBSISTEM:{
 "Sistem Inti":["Pusat Sistem Operasi","Sistem Operasi","Arsitektur Inti","Kernel Utama","Layanan Sistem","Proses Sistem"],
 "Arsitektur Sistem":["Arsitektur Inti","Kernel Utama","Layanan Sistem","Proses Sistem","Manajemen Memori","Antarmuka Sistem"],
