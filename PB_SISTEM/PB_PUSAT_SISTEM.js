@@ -50,6 +50,7 @@ function mulai(){bangunNavigasi();bangunPohon();bangunIsi();isiJudul();aktifkanP
 // √ dokumentasi aktif pusat sistem
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mulai);else mulai();
 
-function muatIndeksPB(){if(window.PB_INDEKS)return;const s=document.createElement('script');s.src=(document.body.dataset.pusat||'')+'../PB_REPOSITORI_INDEKS.js';s.defer=true;document.head.appendChild(s)}
+function muatPencarianTerpaduPB(){if(window.PB_MESIN_PENCARI_TERPADU)return;const akar=document.body.dataset.pusat||'';const gaya=document.createElement('link');gaya.rel='stylesheet';gaya.href=akar+'../PB_MESIN_PENCARI_TERPADU.css';document.head.appendChild(gaya);const s=document.createElement('script');s.src=akar+'../PB_MESIN_PENCARI_TERPADU.js';s.defer=true;document.head.appendChild(s)}
+function muatIndeksPB(){if(window.PB_INDEKS){muatPencarianTerpaduPB();return}const s=document.createElement('script');s.src=(document.body.dataset.pusat||'')+'../PB_REPOSITORI_INDEKS.js';s.onload=muatPencarianTerpaduPB;s.onerror=muatPencarianTerpaduPB;s.defer=true;document.head.appendChild(s)}
 function muatSistemIntiPB(){const akar=document.body.dataset.pusat||'';const s=document.createElement('script');s.src=akar+'../PB_SISTEM_INTI_SINKRONISASI.js';s.onload=muatIndeksPB;s.onerror=muatIndeksPB;s.defer=true;document.head.appendChild(s)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',muatSistemIntiPB);else muatSistemIntiPB();
