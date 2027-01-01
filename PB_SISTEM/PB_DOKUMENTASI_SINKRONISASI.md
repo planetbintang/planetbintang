@@ -23,3 +23,29 @@ Jangan masukkan kata sandi, token rahasia, atau data pribadi sensitif ke catatan
 Endpoint harus menggunakan HTTPS dan kebijakan akses yang sesuai.
 GitHub Pages adalah hosting statis; kode peramban tidak dapat menulis langsung ke repositori tanpa layanan autentikasi/backend.
 Sistem ini tidak menjalankan sinkronisasi latar belakang saat halaman tertutup.
+
+## Integrasi semua halaman
+Semua halaman turunan menggunakan lembar gaya dan pengendali pusat yang sama.
+Pengendali pusat memuat inti sinkronisasi sebelum mesin indeks.
+Halaman utama memuat inti sinkronisasi secara langsung.
+Dengan satu sumber inti, pembaruan sinkronisasi berlaku untuk seluruh halaman yang memuat pengendali pusat.
+Berkas katalog, modul, dan dokumentasi tidak diduplikasi atau dihapus oleh proses integrasi.
+
+## Peristiwa data
+Setiap perubahan kunci data indeks diteruskan ke kanal antar-tab.
+Perubahan dari tab lain digabung berdasarkan ID catatan.
+Peristiwa PB_DATA_BERUBAH memberi tahu panel indeks untuk memperbarui tampilan.
+Riwayat dibatasi agar penyimpanan peramban tidak terus membesar.
+
+## Operasi aman
+Ekspor cadangan membuat berkas JSON lokal.
+Impor cadangan menggabungkan catatan berdasarkan ID.
+Endpoint tidak disimpan di kode sumber dan dapat dikonfigurasi oleh pemilik sistem.
+Kegagalan endpoint tidak menghapus data lokal.
+Sistem tidak melakukan penghapusan otomatis terhadap berkas repositori.
+
+## Pemeriksaan
+Periksa jumlah catatan sebelum dan sesudah impor.
+Uji antar-tab pada origin GitHub Pages yang sama.
+Uji endpoint HTTPS hanya setelah kontrak GET dan POST tersedia.
+Gunakan cadangan JSON sebelum menguji sinkronisasi jarak jauh.
