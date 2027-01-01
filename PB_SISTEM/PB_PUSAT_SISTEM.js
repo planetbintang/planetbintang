@@ -51,4 +51,5 @@ function mulai(){bangunNavigasi();bangunPohon();bangunIsi();isiJudul();aktifkanP
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mulai);else mulai();
 
 function muatIndeksPB(){if(window.PB_INDEKS)return;const s=document.createElement('script');s.src=(document.body.dataset.pusat||'')+'../PB_REPOSITORI_INDEKS.js';s.defer=true;document.head.appendChild(s)}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',muatIndeksPB);else muatIndeksPB();
+function muatSistemIntiPB(){const akar=document.body.dataset.pusat||'';const gaya=document.createElement('link');gaya.rel='stylesheet';gaya.href=akar+'../PB_SISTEM_INTI_SINKRONISASI.css';document.head.appendChild(gaya);const s=document.createElement('script');s.src=akar+'../PB_SISTEM_INTI_SINKRONISASI.js';s.onload=muatIndeksPB;s.onerror=muatIndeksPB;s.defer=true;document.head.appendChild(s)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',muatSistemIntiPB);else muatSistemIntiPB();
