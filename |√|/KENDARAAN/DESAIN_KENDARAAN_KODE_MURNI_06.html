@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b38">
+<title>AZURA ONE | Desain Kendaraan Kode Murni</title>
+<style>
+:root{color-scheme:dark;--biru:#1479e8;--biru_muda:#69b7ff;--putih:#f5f9ff;--gelap:#071b38;--panel:#102b50}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 50% 12%,#173e70 0,#081d3a 42%,#050f20 100%);color:var(--putih);font-family:Arial,sans-serif}
+header{padding:24px clamp(18px,5vw,72px);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff24}
+.logo{font-weight:900;letter-spacing:3px;color:#fff}
+.logo span{color:var(--biru_muda)}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+a{color:#cfe6ff;text-decoration:none;font-size:13px}
+a:hover{color:#fff}
+main{max-width:1180px;margin:auto;padding:42px 22px 80px}
+.atas{text-align:center}
+.label{color:var(--biru_muda);font-size:11px;letter-spacing:4px;font-weight:bold}
+h1{font-size:clamp(38px,7vw,76px);margin:14px 0 8px;letter-spacing:-3px}
+.sub{color:#b7cce5;max-width:620px;margin:0 auto;line-height:1.7}
+.panggung{margin:35px auto 24px;padding:18px;border:1px solid #8dcaff38;border-radius:28px;background:linear-gradient(145deg,#173b66aa,#06162dcc);box-shadow:0 30px 90px #0008}
+svg{width:100%;height:auto;display:block}
+.kisi{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.kartu{padding:22px;border:1px solid #8dcaff30;border-radius:18px;background:#102b50b8}
+.kartu b{display:block;color:#fff;font-size:14px;margin-bottom:9px}
+.kartu p{margin:0;color:#b8cce4;font-size:13px;line-height:1.7}
+.tombol{display:inline-block;margin-top:26px;padding:13px 22px;border-radius:30px;background:linear-gradient(90deg,#0868d8,#48aaff);color:white;font-weight:bold}
+footer{text-align:center;color:#8da9c9;border-top:1px solid #ffffff20;padding:24px;font-size:12px}
+@media(max-width:700px){header{align-items:flex-start;gap:16px;flex-direction:column}.kisi{grid-template-columns:1fr}main{padding-top:30px}.panggung{padding:8px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">PLANET<span>BINTANG</span> √</div>
+<nav><a href="#desain">DESAIN</a><a href="#fitur">FITUR</a><a href="#spesifikasi">SPESIFIKASI</a></nav>
+</header>
+<main>
+<section class="atas" id="desain">
+<div class="label">KONSEP KENDARAAN MASA DEPAN</div>
+<h1>AZURA ONE</h1>
+<p class="sub">Kendaraan listrik konsep dengan siluet aerodinamis, kabin futuristis, dan identitas visual putih biru. Seluruh visual dibangun langsung dari HTML, CSS, dan SVG tanpa gambar eksternal.</p>
+</section>
+<section class="panggung" aria-label="Ilustrasi kendaraan berbasis SVG">
+<svg viewBox="0 0 1000 470" role="img" aria-labelledby="judul uraian">
+<title id="judul">AZURA ONE</title>
+<desc id="uraian">Ilustrasi vektor mobil listrik futuristis berwarna putih dan biru.</desc>
+<defs>
+<linearGradient id="bodi" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".48" stop-color="#a9d8ff"/><stop offset="1" stop-color="#438bd4"/></linearGradient>
+<linearGradient id="kaca" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#163d69"/><stop offset="1" stop-color="#07172c"/></linearGradient>
+<linearGradient id="lantai" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2c9bff" stop-opacity=".5"/><stop offset="1" stop-color="#2c9bff" stop-opacity="0"/></linearGradient>
+<filter id="cahaya"><feGaussianBlur stdDeviation="13"/></filter>
+</defs>
+<ellipse cx="500" cy="365" rx="360" ry="35" fill="#168bff" opacity=".4" filter="url(#cahaya)"/>
+<ellipse cx="500" cy="370" rx="350" ry="30" fill="url(#lantai)"/>
+<path d="M130 300 Q160 270 245 254 L350 160 Q395 122 475 120 L640 128 Q700 132 760 205 L850 252 Q895 270 900 310 L880 337 L120 337Z" fill="url(#bodi)" stroke="#e5f5ff" stroke-width="5"/>
+<path d="M285 248 L375 166 Q410 142 475 142 L620 149 Q675 153 725 220 L745 248Z" fill="url(#kaca)" stroke="#d7edff" stroke-width="5"/>
+<path d="M500 145 L500 248 M650 153 L690 248" stroke="#8bcaff" stroke-width="4" opacity=".7"/>
+<path d="M145 291 Q230 267 300 272 L700 272 Q815 267 884 294" fill="none" stroke="#ffffff" stroke-width="7" opacity=".8"/>
+<path d="M140 310 Q230 300 320 310 L700 310 Q810 300 890 310" fill="none" stroke="#167de0" stroke-width="5"/>
+<path d="M150 280 L240 263 L220 281 L155 294Z" fill="#eaf8ff"/>
+<path d="M820 265 L875 284 L850 295 L810 281Z" fill="#8fd4ff"/>
+<path d="M360 335 A62 62 0 0 0 484 335" fill="#07172c" stroke="#a8d8ff" stroke-width="5"/>
+<path d="M680 335 A62 62 0 0 0 804 335" fill="#07172c" stroke="#a8d8ff" stroke-width="5"/>
+<circle cx="422" cy="335" r="37" fill="#122d4e" stroke="#d8efff" stroke-width="7"/>
+<circle cx="742" cy="335" r="37" fill="#122d4e" stroke="#d8efff" stroke-width="7"/>
+<circle cx="422" cy="335" r="12" fill="#62baff"/><circle cx="742" cy="335" r="12" fill="#62baff"/>
+<path d="M350 335 A72 72 0 0 1 494 335 M670 335 A72 72 0 0 1 814 335" fill="none" stroke="#4caaff" stroke-width="3"/>
+<path d="M175 310 L260 310 M800 310 L865 310" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+<path d="M470 260 L535 260" stroke="#ffffff" stroke-width="3" opacity=".8"/>
+<text x="500" y="405" fill="#b9ddff" text-anchor="middle" font-size="17" letter-spacing="8">AZURA ONE • ELECTRIC CONCEPT</text>
+</svg>
+</section>
+<section class="kisi" id="fitur">
+<article class="kartu"><b>01 / AERODINAMIS</b><p>Garis bodi rendah dan lengkung menyatu untuk menghadirkan karakter kendaraan modern.</p></article>
+<article class="kartu"><b>02 / IDENTITAS CAHAYA</b><p>Aksen cahaya biru menjadi ciri visual utama pada bagian depan dan sisi kendaraan.</p></article>
+<article class="kartu"><b>03 / KABIN DIGITAL</b><p>Konsep ruang kabin minimalis dengan antarmuka digital dan tata letak ergonomis.</p></article>
+</section>
+<section class="kisi" id="spesifikasi">
+<article class="kartu"><b>JENIS</b><p>Mobil listrik konsep empat penumpang.</p></article>
+<article class="kartu"><b>BAHAN VISUAL</b><p>HTML, CSS, SVG, dan JavaScript opsional. Tidak memuat URL gambar.</p></article>
+<article class="kartu"><b>WARNA</b><p>Putih mutiara, biru elektrik, dan biru malam.</p></article>
+</section>
+<div style="text-align:center"><a class="tombol" href="#desain">KEMBALI KE ATAS ↑</a></div>
+</main>
+<footer>√ PLANETBINTANG · DESAIN KONSEP DIGITAL · DIBANGUN DARI KODE</footer>
+</body>
+</html>
