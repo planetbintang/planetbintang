@@ -25,7 +25,8 @@ PBKERNEL:["Kernel Utama","Kernel Sistem","Kernel Perangkat","Kernel Modul","Arsi
 PBDRIVER:["Katalog Driver","Driver Perangkat","Driver Sistem","Driver Tampilan","Driver Audio","Driver Jaringan","Pemasangan Driver","Pembaruan Driver"],
 PBKOMPONEN:["Katalog Komponen","Komponen Antarmuka","Komponen Sistem","Komponen Perangkat","Komponen Web","Modul Inti","Pustaka Komponen","Dokumentasi"],
 PBACCT:["Akun Utama","Identitas Akun","Autentikasi","Otorisasi","Pengaturan Akun","Keamanan Akun","Sesi Pengguna","Pemulihan Akun"],
-PBASYS:["PUSAT SISTEM OPERASI","ARSITEKTUR SISTEM","PENGELOLAAN SISTEM","KEAMANAN SISTEM","PERANGKAT DAN DRIVER","PENYIMPANAN SISTEM","JARINGAN SISTEM","PENGEMBANGAN SISTEM","PEMANTAUAN SISTEM","DOKUMENTASI SISTEM"],
+PBSISTEMOPERASI:["PUSAT SISTEM OPERASI","ARSITEKTUR SISTEM","PENGELOLAAN SISTEM","KEAMANAN SISTEM","PERANGKAT DAN DRIVER","PENYIMPANAN SISTEM","JARINGAN SISTEM","PENGEMBANGAN SISTEM","PEMANTAUAN SISTEM","DOKUMENTASI SISTEM"],
+PBASYS:["Sistem Operasi","Arsitektur Sistem","Pengaturan Sistem","Pemantauan Sistem","Keamanan Sistem","Layanan Sistem","Dokumentasi Sistem","Pembaruan Sistem"],
 PBASTORAGE:["Penyimpanan Utama","Penyimpanan Lokal","Penyimpanan Awan","Berkas dan Folder","Cadangan Data","Sinkronisasi","Pengelolaan Data","Pemulihan Data"],
 PBAETC:["Konfigurasi ETC","Pengaturan Tambahan","Variabel Sistem","Berkas Konfigurasi","Kebijakan Sistem","Dokumentasi","Pemeliharaan","Pusat Bantuan"],
 PBAMNT:["Manajemen AMNT","Pemantauan Layanan","Pengelolaan Proses","Administrasi Sistem","Pemeliharaan","Status Operasional","Dokumentasi","Pusat Bantuan"],
@@ -45,7 +46,7 @@ PBLAYAR:["Layar Utama","Tampilan Sistem","Resolusi","Tema Visual","Tampilan Pera
 PBMEDIA:["Portal Media","Berita","Artikel","Galeri Foto","Video","Audio","Publikasi","Arsip Media"]
 };
 const SUBMENU_MENU={
-PBASYS:{
+PBSISTEMOPERASI:{
 "PUSAT SISTEM OPERASI":["Beranda Sistem Operasi","Pengenalan Sistem","Riwayat Versi","Peta Ekosistem"],
 "ARSITEKTUR SISTEM":["Arsitektur Inti","Kernel Utama","Layanan Sistem","Proses Sistem","Manajemen Memori","Antarmuka Sistem"],
 "PENGELOLAAN SISTEM":["Pengaturan Sistem","Konfigurasi Sistem","Manajemen Pengguna","Manajemen Proses","Manajemen Berkas","Pemulihan Sistem"],
