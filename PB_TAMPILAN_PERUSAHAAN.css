@@ -292,3 +292,27 @@ h2{font-size:var(--teks-judul-bagian);line-height:1.2;letter-spacing:-.03em}
  .panel-menu a,.daftar-submenu a{font-size:11px}
 }
 
+
+/* √ HIRARKI MENU DAN SUB SUB MENU SELURUH EKOSISTEM */
+.panel-menu{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.kelompok-submenu,.kelompok-kaki-item{min-width:0;padding:9px;border:1px solid #e2ebf7;border-radius:9px;background:#fff}
+.kelompok-submenu h3,.kelompok-kaki-item h3{margin:0 0 6px;padding:0 0 7px;border-bottom:1px solid #e1ebf8;color:#174b8c;font-size:11px;line-height:1.45;font-weight:850}
+.daftar-submenu{display:grid;grid-template-columns:1fr;gap:2px}
+.daftar-submenu a{display:block;padding:5px 6px;border-radius:6px;color:#426187;font-size:10px;line-height:1.45}
+.daftar-submenu a:hover{background:#eaf3ff;color:#1764c5}
+.navigasi-kaki{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.kelompok-kaki{min-width:0}
+.kelompok-kaki .tautan-kaki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding-top:9px}
+.kelompok-kaki-item{padding:8px;background:#fff}
+.kelompok-kaki-item h3{font-size:10px;overflow-wrap:anywhere}
+.kelompok-kaki-item .daftar-submenu a{font-size:9px;padding:4px 3px}
+@media(max-width:760px){
+ .panel-menu{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .navigasi-kaki{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .kelompok-kaki .tautan-kaki{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+ .navigasi-kaki{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .kelompok-kaki .tautan-kaki{grid-template-columns:1fr}
+ .panel-menu{grid-template-columns:1fr}
+}
