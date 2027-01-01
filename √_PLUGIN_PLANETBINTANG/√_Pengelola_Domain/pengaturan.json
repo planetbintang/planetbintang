@@ -1,0 +1,37 @@
+{
+  "id": "plugin_09_pengelola_domain",
+  "nama": "√ Pengelola domain",
+  "versi": "1.1.0",
+  "aktif": true,
+  "kelompok": "domain",
+  "izin": [
+    "baca",
+    "kelola"
+  ],
+  "operasi": [
+    {
+      "nama": "daftarkan_domain",
+      "metode": "POST",
+      "izin": "kelola"
+    },
+    {
+      "nama": "daftar_domain",
+      "metode": "GET",
+      "izin": "baca"
+    },
+    {
+      "nama": "perbarui_domain",
+      "metode": "PUT",
+      "izin": "kelola"
+    },
+    {
+      "nama": "hapus_domain",
+      "metode": "DELETE",
+      "izin": "kelola"
+    }
+  ],
+  "titik_api": "/api/planetbintang/plugin/plugin_09_pengelola_domain",
+  "timeout_ms": 15000,
+  "perlu_backend": true,
+  "rahasia_di_sisi_klien": false
+}

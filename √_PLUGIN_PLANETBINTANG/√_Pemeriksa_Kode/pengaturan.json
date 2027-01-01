@@ -1,0 +1,37 @@
+{
+  "id": "plugin_37_pemeriksa_kode",
+  "nama": "√ Pemeriksa kode",
+  "versi": "1.1.0",
+  "aktif": true,
+  "kelompok": "kode",
+  "izin": [
+    "baca",
+    "kelola"
+  ],
+  "operasi": [
+    {
+      "nama": "analisis_kode",
+      "metode": "POST",
+      "izin": "kelola"
+    },
+    {
+      "nama": "periksa_sintaks",
+      "metode": "GET",
+      "izin": "baca"
+    },
+    {
+      "nama": "periksa_keamanan",
+      "metode": "GET",
+      "izin": "baca"
+    },
+    {
+      "nama": "buat_laporan",
+      "metode": "POST",
+      "izin": "kelola"
+    }
+  ],
+  "titik_api": "/api/planetbintang/plugin/plugin_37_pemeriksa_kode",
+  "timeout_ms": 15000,
+  "perlu_backend": true,
+  "rahasia_di_sisi_klien": false
+}

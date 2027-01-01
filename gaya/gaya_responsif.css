@@ -1,0 +1,358 @@
+/* SoutheastApp Responsive Styles */
+
+/* Mobile First Breakpoints */
+/* Small devices: 576px and up */
+/* Medium devices: 768px and up */
+/* Large devices: 992px and up */
+/* Extra large devices: 1200px and up */
+
+/* Base Mobile Styles (default) */
+.container {
+    width: 100%;
+    padding-left: var(--spacing-md);
+    padding-right: var(--spacing-md);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.grid {
+    display: grid;
+    gap: var(--spacing-md);
+    grid-template-columns: 1fr;
+}
+
+/* Tablet and Up */
+@media (min-width: 576px) {
+    .container {
+        max-width: 540px;
+    }
+    
+    .grid-sm-2 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .hide-sm {
+        display: none !important;
+    }
+}
+
+/* Small Desktop and Up */
+@media (min-width: 768px) {
+    .container {
+        max-width: 720px;
+    }
+    
+    .grid-md-2 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .grid-md-3 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .grid-md-4 {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .hide-md {
+        display: none !important;
+    }
+    
+    .show-md {
+        display: block !important;
+    }
+    
+    /* Navigation improvements */
+    .navbar {
+        padding: var(--spacing-lg) var(--spacing-xl);
+    }
+    
+    .navmenu {
+        gap: var(--spacing-xl);
+    }
+    
+    /* Dashboard layout */
+    .dashboard {
+        padding: var(--spacing-xl);
+    }
+    
+    .sidebar {
+        width: 280px;
+    }
+    
+    /* Documentation layout */
+    .docscontainer {
+        padding: var(--spacing-xl);
+    }
+    
+    .docssidebar {
+        width: 280px;
+    }
+}
+
+/* Desktop and Up */
+@media (min-width: 992px) {
+    .container {
+        max-width: 960px;
+    }
+    
+    .grid-lg-2 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .grid-lg-3 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .grid-lg-4 {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .grid-lg-6 {
+        grid-template-columns: repeat(6, 1fr);
+    }
+    
+    .hide-lg {
+        display: none !important;
+    }
+    
+    .show-lg {
+        display: block !important;
+    }
+    
+    /* Hero section enhancements */
+    .hero {
+        padding: var(--spacing-xl) * 2 var(--spacing-xl);
+    }
+    
+    .hero h1 {
+        font-size: 3.5rem;
+    }
+    
+    .hero p {
+        font-size: 1.5rem;
+        max-width: 800px;
+    }
+    
+    /* Feature cards */
+    .featuregrid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--spacing-xl);
+    }
+    
+    /* Stats cards */
+    .statcards {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Large Desktop and Up */
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1140px;
+    }
+    
+    .grid-xl-2 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .grid-xl-3 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .grid-xl-4 {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .grid-xl-6 {
+        grid-template-columns: repeat(6, 1fr);
+    }
+    
+    .hide-xl {
+        display: none !important;
+    }
+    
+    .show-xl {
+        display: block !important;
+    }
+    
+    /* Enhanced spacing for large screens */
+    .hero {
+        padding: 6rem var(--spacing-xl);
+    }
+    
+    .features {
+        padding: 4rem var(--spacing-xl);
+    }
+    
+    .dashboard {
+        padding: 2rem var(--spacing-xl);
+        gap: var(--spacing-xl);
+    }
+    
+    .sidebar {
+        width: 300px;
+    }
+    
+    .docscontainer {
+        padding: 2rem var(--spacing-xl);
+        gap: var(--spacing-xl);
+    }
+    
+    .docssidebar {
+        width: 300px;
+    }
+}
+
+/* Utility Classes for Visibility */
+.show-sm-only {
+    display: none;
+}
+
+@media (max-width: 575px) {
+    .show-sm-only {
+        display: block;
+    }
+}
+
+.show-md-only {
+    display: none;
+}
+
+@media (min-width: 576px) and (max-width: 767px) {
+    .show-md-only {
+        display: block;
+    }
+}
+
+.show-lg-only {
+    display: none;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+    .show-lg-only {
+        display: block;
+    }
+}
+
+.show-xl-only {
+    display: none;
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+    .show-xl-only {
+        display: block;
+    }
+}
+
+/* Text Alignment Responsive */
+.text-center-mobile {
+    text-align: center;
+}
+
+@media (min-width: 768px) {
+    .text-center-mobile {
+        text-align: left;
+    }
+}
+
+/* Font Size Responsive */
+.responsive-title {
+    font-size: 1.75rem;
+}
+
+@media (min-width: 576px) {
+    .responsive-title {
+        font-size: 2rem;
+    }
+}
+
+@media (min-width: 768px) {
+    .responsive-title {
+        font-size: 2.5rem;
+    }
+}
+
+@media (min-width: 992px) {
+    .responsive-title {
+        font-size: 3rem;
+    }
+}
+
+@media (min-width: 1200px) {
+    .responsive-title {
+        font-size: 3.5rem;
+    }
+}
+
+/* Padding Responsive */
+.padding-responsive {
+    padding: var(--spacing-md);
+}
+
+@media (min-width: 768px) {
+    .padding-responsive {
+        padding: var(--spacing-lg);
+    }
+}
+
+@media (min-width: 992px) {
+    .padding-responsive {
+        padding: var(--spacing-xl);
+    }
+}
+
+/* Margin Responsive */
+.margin-responsive-bottom {
+    margin-bottom: var(--spacing-md);
+}
+
+@media (min-width: 768px) {
+    .margin-responsive-bottom {
+        margin-bottom: var(--spacing-lg);
+    }
+}
+
+@media (min-width: 992px) {
+    .margin-responsive-bottom {
+        margin-bottom: var(--spacing-xl);
+    }
+}
+
+/* Print Styles */
+@media print {
+    .header,
+    .footer,
+    .sidebar,
+    .docssidebar,
+    .btnprimary,
+    .btnsecondary,
+    .btnsuccess {
+        display: none !important;
+    }
+    
+    body {
+        background-color: white;
+        color: black;
+    }
+    
+    .dashboard,
+    .docscontainer {
+        display: block;
+        max-width: 100%;
+    }
+    
+    .dashboardcontent,
+    .docscontent {
+        box-shadow: none;
+        padding: 0;
+    }
+    
+    a {
+        text-decoration: underline;
+    }
+    
+    a[href]:after {
+        content: " (" attr(href) ")";
+    }
+}

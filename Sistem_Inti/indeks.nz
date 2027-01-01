@@ -1,0 +1,20 @@
+SISTEM INTI PLANETBINTANG
+pengenal|PBInti
+kedudukan|inti_utama
+peran|pengendali_seluruh_sistem
+pengganti|REIC
+root_bus|tidak_digunakan
+mesin|ekstensi_internal
+mesin|komponen
+mesin|antarmuka
+mesin|navigasi
+mesin|fungsi
+mesin|penyimpanan
+mesin|peramban
+mesin|keamanan
+jalur_utama|Ekstensi_Internal/pemanggil_ekstensi.js
+kontrak|Ekstensi_Internal/Inti/inti.nz
+penggerak|Ekstensi_Internal/Penggerak/penggerak_komponen.js
+kompatibilitas|PBEkstensi_dipertahankan
+bahasa|Indonesia
+protokol|pb://

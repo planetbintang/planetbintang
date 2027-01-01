@@ -1,0 +1,37 @@
+{
+  "id": "plugin_05_sinkronisasi_data",
+  "nama": "√ Sinkronisasi data",
+  "versi": "1.1.0",
+  "aktif": true,
+  "kelompok": "data",
+  "izin": [
+    "baca",
+    "kelola"
+  ],
+  "operasi": [
+    {
+      "nama": "mulai_sinkronisasi",
+      "metode": "POST",
+      "izin": "kelola"
+    },
+    {
+      "nama": "status_sinkronisasi",
+      "metode": "GET",
+      "izin": "baca"
+    },
+    {
+      "nama": "hentikan_sinkronisasi",
+      "metode": "POST",
+      "izin": "kelola"
+    },
+    {
+      "nama": "ulang_sinkronisasi",
+      "metode": "POST",
+      "izin": "kelola"
+    }
+  ],
+  "titik_api": "/api/planetbintang/plugin/plugin_05_sinkronisasi_data",
+  "timeout_ms": 15000,
+  "perlu_backend": true,
+  "rahasia_di_sisi_klien": false
+}

@@ -1,0 +1,20 @@
+/* Tampilan RILE Manager */
+.rile-manager{display:grid;gap:15px;color:#172a43}
+.rile-kepala{padding:2px 0 4px}
+.rile-alis{margin:0 0 7px;color:#2468c5;font-size:9px;font-weight:800;letter-spacing:.12em}
+.rile-judul{margin:0;color:#172a43;font-size:23px;letter-spacing:-.6px}
+.rile-uraian{max-width:680px;margin:7px 0 0;color:#73839a;font-size:11px;line-height:1.75}
+.rile-ringkasan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rile-kartu{display:grid;gap:7px;min-width:0;padding:12px;border:1px solid #e3eaf3;border-radius:8px;background:#fff}
+.rile-kartu small{color:#73839a;font-size:8px;font-weight:700;letter-spacing:.06em}
+.rile-kartu strong{color:#2468c5;font-size:20px;font-weight:800}
+.rile-status{display:grid;gap:0;border:1px solid #e3eaf3;border-radius:8px;background:#fff;overflow:hidden}
+.rile-status .status-baris{display:grid;grid-template-columns:minmax(145px,.8fr) minmax(0,1.2fr);gap:12px;padding:11px 13px;border-bottom:1px solid #edf1f6}
+.rile-status .status-baris:last-child{border-bottom:0}
+.rile-status .status-baris strong{font-size:10px;color:#344963}
+.rile-status .status-baris span{font-size:10px;color:#73839a;text-align:right;overflow-wrap:anywhere}
+.rile-status .status-baris[data-keadaan="baik"] span{color:#24734f}
+.rile-status .status-baris[data-keadaan="peringatan"] span{color:#a66a22}
+.rile-aksi{display:flex;flex-wrap:wrap;gap:8px}
+.rile-aksi button:disabled{opacity:.55;cursor:wait}
+@media(max-width:620px){.rile-ringkasan{grid-template-columns:1fr 1fr}.rile-status .status-baris{grid-template-columns:1fr;gap:4px}.rile-status .status-baris span{text-align:left}.rile-judul{font-size:20px}}

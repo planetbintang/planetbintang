@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoutheastApp - Dokumentasi</title>
+    <link rel="stylesheet" href="../gaya/gaya_utama.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">SoutheastApp</div>
+            <ul class="navmenu">
+                <li><a href="homepage.html">Beranda</a></li>
+                <li><a href="dashboard.html">Dasbor</a></li>
+                <li><a href="documentation.html" class="active">Dokumentasi</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="docscontainer">
+        <aside class="docssidebar">
+            <h3>Daftar Isi</h3>
+            <ul class="docsmenu">
+                <li><a href="#pengenalan">Pengenalan</a></li>
+                <li><a href="#instalasi">Instalasi</a></li>
+                <li><a href="#konfigurasi">Konfigurasi</a></li>
+                <li><a href="#api">Referensi API</a></li>
+                <li><a href="#keamanan">Keamanan</a></li>
+            </ul>
+        </aside>
+
+        <section class="docscontent">
+            <article id="pengenalan">
+                <h1>Pengenalan SoutheastApp</h1>
+                <p>SoutheastApp adalah platform terpadu yang dirancang untuk meningkatkan konektivitas digital di kawasan Asia Tenggara.</p>
+                
+                <h2>Tujuan</h2>
+                <ul>
+                    <li>Memfasilitasi kolaborasi lintas negara</li>
+                    <li>Menyediakan infrastruktur digital yang handal</li>
+                    <li>Mendukung pertumbuhan ekonomi digital regional</li>
+                </ul>
+            </article>
+
+            <article id="instalasi">
+                <h1>Panduan Instalasi</h1>
+                <h2>Persyaratan Sistem</h2>
+                <ul>
+                    <li>Node.js versi 18 atau lebih tinggi</li>
+                    <li>PostgreSQL versi 14 atau lebih tinggi</li>
+                    <li>RAM minimal 4GB</li>
+                </ul>
+
+                <h2>Langkah Instalasi</h2>
+                <ol>
+                    <li>Salin repositori: <code>git clone https://github.com/southeastapp/core.git</code></li>
+                    <li>Pasang dependensi: <code>npm install</code></li>
+                    <li>Konfigurasi lingkungan: <code>cp .env.example .env</code></li>
+                    <li>Jalankan migrasi basis data: <code>npm run migrate</code></li>
+                    <li>Jalankan aplikasi: <code>npm start</code></li>
+                </ol>
+            </article>
+
+            <article id="api">
+                <h1>Referensi API</h1>
+                <h2>Endpoint Utama</h2>
+                <table class="apitable">
+                    <thead>
+                        <tr>
+                            <th>Metode</th>
+                            <th>Endpoint</th>
+                            <th>Deskripsi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>GET</td>
+                            <td>/api/users</td>
+                            <td>Mendapatkan daftar pengguna</td>
+                        </tr>
+                        <tr>
+                            <td>POST</td>
+                            <td>/api/users</td>
+                            <td>Membuat pengguna baru</td>
+                        </tr>
+                        <tr>
+                            <td>GET</td>
+                            <td>/api/analytics</td>
+                            <td>Mendapatkan data analitik</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </article>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 SoutheastApp Documentation. Hak Cipta Dilindungi.</p>
+    </footer>
+
+    <script src="../skrip/aplikasi_utama.js"></script>
+</body>
+</html>

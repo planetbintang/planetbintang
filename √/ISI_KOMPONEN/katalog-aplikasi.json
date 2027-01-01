@@ -1,0 +1,300 @@
+{
+  "version": 1,
+  "repository": "planetbintang/planetbintang.putihbiru",
+  "branch": "io",
+  "categories": [
+    {
+      "name": "Fondasi",
+      "path": "√/ISI_KOMPONEN/√AEEA_FONDASI",
+      "kind": "folder"
+    },
+    {
+      "name": "Layout dan Grid",
+      "path": "√/ISI_KOMPONEN/√AEEA_LAYOUT_DAN_GRID",
+      "kind": "folder"
+    },
+    {
+      "name": "Navigasi",
+      "path": "√/ISI_KOMPONEN/√AEEA_NAVIGASI",
+      "kind": "folder"
+    },
+    {
+      "name": "Tombol dan Aksi",
+      "path": "√/ISI_KOMPONEN/√AEEA_TOMBOL_DAN_AKSI",
+      "kind": "folder"
+    },
+    {
+      "name": "Formulir dan Input",
+      "path": "√/ISI_KOMPONEN/√AEEA_FORMULIR_DAN_INPUT",
+      "kind": "folder"
+    },
+    {
+      "name": "Tampilan Data",
+      "path": "√/ISI_KOMPONEN/√AEEA_TAMPILAN_DATA",
+      "kind": "folder"
+    },
+    {
+      "name": "Feedback dan Status",
+      "path": "√/ISI_KOMPONEN/√AEEA_FEEDBACK_DAN_STATUS",
+      "kind": "folder"
+    },
+    {
+      "name": "Modal, Popover, Tooltip",
+      "path": "√/ISI_KOMPONEN/√AEEA_MODAL_POPOVER_TOOLTIP",
+      "kind": "folder"
+    },
+    {
+      "name": "Kartu, Panel dan Surface",
+      "path": "√/ISI_KOMPONEN/√AEEA_KARTU_PANEL_DAN_SURFACE",
+      "kind": "folder"
+    },
+    {
+      "name": "Tipografi",
+      "path": "√/ISI_KOMPONEN/√AEEA_TIPOGRAFI",
+      "kind": "folder"
+    },
+    {
+      "name": "Ikon, Ilustrasi dan Avatar",
+      "path": "√/ISI_KOMPONEN/√AEEA_ICON_ILUSTRASI_AVATAR",
+      "kind": "folder"
+    },
+    {
+      "name": "Media dan Galeri",
+      "path": "√/ISI_KOMPONEN/√AEEA_MEDIA_DAN_GALERI",
+      "kind": "folder"
+    },
+    {
+      "name": "Tabel dan Daftar",
+      "path": "√/ISI_KOMPONEN/√AEEA_TABEL_DAN_DAFTAR",
+      "kind": "folder"
+    },
+    {
+      "name": "Chart dan Visualisasi",
+      "path": "√/ISI_KOMPONEN/√AEEA_CHART_DAN_VISUALISASI",
+      "kind": "folder"
+    },
+    {
+      "name": "Editor dan Konten",
+      "path": "√/ISI_KOMPONEN/√AEEA_EDITOR_DAN_KONTEN",
+      "kind": "folder"
+    },
+    {
+      "name": "Pencarian dan Filter",
+      "path": "√/ISI_KOMPONEN/√AEEA_PENCARIAN_DAN_FILTER",
+      "kind": "folder"
+    },
+    {
+      "name": "Kalender dan Waktu",
+      "path": "√/ISI_KOMPONEN/√AEEA_KALENDER_WAKTU",
+      "kind": "folder"
+    },
+    {
+      "name": "Peta dan Lokasi",
+      "path": "√/ISI_KOMPONEN/√AEEA_PETA_DAN_LOKASI",
+      "kind": "folder"
+    },
+    {
+      "name": "Widget dan Dashboard",
+      "path": "√/ISI_KOMPONEN/√AEEA_WIDGET_DAN_DASHBOARD",
+      "kind": "folder"
+    },
+    {
+      "name": "Shell Desktop dan Window",
+      "path": "√/ISI_KOMPONEN/√AEEA_SHELL_DESKTOP_DAN_WINDOW",
+      "kind": "folder"
+    },
+    {
+      "name": "Responsive dan Adaptif",
+      "path": "√/ISI_KOMPONEN/√AEEA_RESPONSIVE_DAN_ADAPTIF",
+      "kind": "folder"
+    },
+    {
+      "name": "Tema, Token dan Style",
+      "path": "√/ISI_KOMPONEN/√AEEA_TEMA_TOKEN_DAN_STYLE",
+      "kind": "folder"
+    },
+    {
+      "name": "Motion dan Transisi",
+      "path": "√/ISI_KOMPONEN/√AEEA_MOTION_DAN_TRANSISI",
+      "kind": "folder"
+    },
+    {
+      "name": "Aksesibilitas",
+      "path": "√/ISI_KOMPONEN/√AEEA_AKSESIBILITAS",
+      "kind": "folder"
+    },
+    {
+      "name": "Pola Antarmuka",
+      "path": "√/ISI_KOMPONEN/√AEEA_POLA_ANTARMUKA",
+      "kind": "folder"
+    }
+  ],
+  "modules": [
+    {
+      "name": "AI TER · Workspace",
+      "group": "Aplikasi",
+      "description": "Antarmuka pemrosesan prompt, akun lokal, riwayat, dan mesin kata.",
+      "path": "√/ISI_KOMPONEN/aplikasi.html",
+      "kind": "app",
+      "launch": "./√/ISI_KOMPONEN/aplikasi.html"
+    },
+    {
+      "name": "PEBA · Runtime Komponen",
+      "group": "Platform",
+      "description": "Runtime UI reusable: elemen, kartu, modal, dropdown, tabs, dan toast.",
+      "path": "peba/index.js"
+    },
+    {
+      "name": "PEBA · Katalog 12.000 Komponen",
+      "group": "Platform",
+      "description": "Registri dan loader komponen berdasarkan kategori.",
+      "path": "peba/catalog.js"
+    },
+    {
+      "name": "PEBA · Component Factory",
+      "group": "Platform",
+      "description": "Pabrik pembentuk komponen UI.",
+      "path": "peba/component-factory.js"
+    },
+    {
+      "name": "SIMBOLIKOS",
+      "group": "Mesin Sistem",
+      "description": "Kernel pemrosesan simbolik √ dan struktur IK:IQ, EK:EQ, SK:SQ.",
+      "path": "√/ISI_KOMPONEN/SIMBOLIKOS/kernel-simbolik.js"
+    },
+    {
+      "name": "Sistem KATA",
+      "group": "Mesin Sistem",
+      "description": "Normalisasi, tokenisasi, kamus inti, dan pemetaan instruksi.",
+      "path": "√/ISI_KOMPONEN/SISTEM_KATA/mesin-kata.js"
+    },
+    {
+      "name": "LOGISI_LOGIKA",
+      "group": "Mesin Sistem",
+      "description": "Mesin aturan dan penalaran berbasis logika.",
+      "path": "√/ISI_KOMPONEN/LOGISI_LOGIKA/mesin-logisi.js"
+    },
+    {
+      "name": "Mesin Otomatis √",
+      "group": "Mesin Sistem",
+      "description": "Orkestrasi pemrosesan sistem inti.",
+      "path": "√/ISI_KOMPONEN/mesin-otomatis.js"
+    },
+    {
+      "name": "Sistem Akun",
+      "group": "Layanan",
+      "description": "Registrasi, autentikasi lokal, sesi, dan logout.",
+      "path": "√/ISI_KOMPONEN/SISTEM_AKUN/autentikasi.js"
+    },
+    {
+      "name": "Monitoring Pemrosesan",
+      "group": "Layanan",
+      "description": "Riwayat proses dan identitas eksekusi lokal.",
+      "path": "√/ISI_KOMPONEN/MONITORING/monitor-pemrosesan.js"
+    },
+    {
+      "name": "Waktu dan Cuaca",
+      "group": "Widget",
+      "description": "Jam real-time, tanggal, cuaca, dan integrasi skala °N.",
+      "path": "√/ISI_KOMPONEN/√AEEA_WAKTU_CUACA/waktu-cuaca.js"
+    },
+    {
+      "name": "Identitas Pusat",
+      "group": "Layanan",
+      "description": "Komponen identitas sistem pada tampilan utama.",
+      "path": "√/ISI_KOMPONEN/√IDENTITAS_PUSAT/identitas-pusat.js"
+    },
+    {
+      "name": "Kamus Indonesia",
+      "group": "Pengetahuan",
+      "description": "Data kamus dan mesin pencarian/pemrosesan kata.",
+      "path": "√/PEMBANGUNAN_OTOMATIS_BERFUNGSI/KAMUS_INDONESIA/KATA/mesin-kamus.js"
+    },
+    {
+      "name": "Basis Pengetahuan",
+      "group": "Pengetahuan",
+      "description": "Mesin akses basis pengetahuan lokal.",
+      "path": "√/PEMBANGUNAN_OTOMATIS_BERFUNGSI/_PENGETAHUAN/mesin-pengetahuan.js"
+    },
+    {
+      "name": "Data Pengetahuan",
+      "group": "Pengetahuan",
+      "description": "Sumber data basis pengetahuan.",
+      "path": "√/PEMBANGUNAN_OTOMATIS_BERFUNGSI/_PENGETAHUAN/basis-pengetahuan.js"
+    },
+    {
+      "name": "Panduan Sistem √",
+      "group": "Dokumentasi",
+      "description": "Panduan struktur, alur pemrosesan, dan batas kemampuan sistem.",
+      "path": "√/ISI_KOMPONEN/PANDUAN_SISTEM.md"
+    },
+    {
+      "name": "Arsitektur SIMBOLIKOS",
+      "group": "Dokumentasi",
+      "description": "Dokumentasi arsitektur mesin simbolik.",
+      "path": "√/ISI_KOMPONEN/SIMBOLIKOS/ARSITEKTUR_SIMBOLIKOS.md"
+    },
+    {
+      "name": "Katalog Komponen",
+      "group": "Dokumentasi",
+      "description": "Indeks inventaris komponen UI/UX.",
+      "path": "√/ISI_KOMPONEN/KATALOG_12000.md"
+    },
+    {
+      "name": "Ekosistem WebView & Processor",
+      "group": "Aplikasi",
+      "description": "WebView dan processor baca-saja untuk planetbintang.io, planetbintang.com, .L, index.html.app, dan pb.planetbintang.",
+      "path": "√/ISI_KOMPONEN/ekosistem_webview_processor.html",
+      "kind": "app",
+      "launch": "./√/ISI_KOMPONEN/ekosistem_webview_processor.html"
+    }
+  ],
+  "notes": "Katalog dibangun dari jalur file dan folder yang ditemukan pada branch io. Modul JavaScript ditampilkan sebagai sumber sistem, bukan diklaim sebagai aplikasi mandiri yang dapat dijalankan. Ekosistem WebView & Processor menambahkan akses antarmuka dan penelusuran kode baca-saja untuk lima repositori sumber. Repositori privat memerlukan autentikasi GitHub; halaman publik tidak menyimpan token atau menjalankan kode sumber secara otomatis.",
+  "integrations": [
+    {
+      "name": "planetbintang.io",
+      "repository": "planetbintang/planetbintang.io",
+      "branch": "io",
+      "entry": "index.html",
+      "mode": "webview",
+      "url": "https://planetbintang.io/",
+      "visibility": "private"
+    },
+    {
+      "name": "planetbintang.com",
+      "repository": "planetbintang/planetbintang.com",
+      "branch": "io",
+      "entry": "index.html",
+      "mode": "webview",
+      "url": "https://planetbintang.com/",
+      "visibility": "private"
+    },
+    {
+      "name": ".L",
+      "repository": "planetbintang/l",
+      "branch": "io",
+      "entry": "index.html",
+      "mode": "webview",
+      "url": "https://planetbintang.github.io/.L/",
+      "visibility": "private"
+    },
+    {
+      "name": "index.html.app",
+      "repository": "planetbintang/index.html.app",
+      "branch": "io",
+      "entry": "index.html",
+      "mode": "processor",
+      "url": "https://github.com/planetbintang/index.html.app/tree/io",
+      "visibility": "private"
+    },
+    {
+      "name": "pb.planetbintang",
+      "repository": "planetbintang/pb.planetbintang",
+      "branch": "io",
+      "entry": "index.html",
+      "mode": "processor",
+      "url": "https://planetbintang.github.io/",
+      "visibility": "private"
+    }
+  ]
+}

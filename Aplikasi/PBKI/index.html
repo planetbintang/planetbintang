@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f8ff">
+  <meta name="description" content="PBKI CORE — lingkungan pembangunan situs dengan kode Bahasa Indonesia PlanetBintang.">
+  <title>PBKI CORE | PlanetBintang</title>
+  <link rel="stylesheet" href="../../Sumber_Daya/Tampilan/tampilan.css">
+  <link rel="stylesheet" href="../../Sumber_Daya/Tampilan/komponen_situs.css">
+</head>
+<body>
+  <header class="kepala">
+    <a class="merek" href="./" aria-label="PlanetBintang beranda">
+      <span class="lambang">√</span>
+      <span><strong>PLANETBINTANG</strong><small>PBKI CORE · LINGKUNGAN PEMBANGUNAN</small></span>
+    </a>
+    <div class="status-kepala"><span class="titik"></span><span id="statusSistem">Sistem siap</span><span class="versi">PBKI / 0.1</span></div>
+  </header>
+
+  <main class="kerangka">
+    <section class="pengantar">
+      <div><p class="alis">PUSAT PEMBANGUNAN TERPADU</p><h1>Bangun dengan bahasa Anda.</h1><p class="ringkas">Tulis perintah Bahasa Indonesia, periksa sintaks, jalankan proses, dan lihat hasilnya dalam satu ruang kerja.</p></div>
+      <div class="kartu-identitas"><span>MESIN INTI</span><strong>PBKI</strong><small>Bahasa · Proses · Hasil</small></div>
+    </section>
+
+    <section class="baris-alat" aria-label="Perintah ruang kerja">
+      <div class="nama-proyek"><span class="ikon-berkas">⌘</span><span><strong>Proyek Utama</strong><small>Ruang kerja PlanetBintang</small></span></div>
+      <div class="tombol-alat">
+        <button class="tombol sekunder" id="tombolContoh" type="button">Muat kode awal</button>
+        <button class="tombol sekunder" id="tombolPeriksa" type="button">Periksa sintaks</button>
+        <button class="tombol utama" id="tombolJalankan" type="button"><span>▶</span> Jalankan proses</button>
+      </div>
+    </section>
+
+    <section class="ruang-kerja">
+      <section class="panel editor-panel">
+        <div class="panel-kepala"><div><span class="nomor-panel">01</span><strong>EDITOR PBKI</strong></div><span class="label-aktif">SUMBER KODE</span></div>
+        <div class="tab-berkas"><span class="tab-titik"></span> program_utama.pbki <span class="tab-status">●</span></div>
+        <label class="sr-only" for="editorKode">Editor kode PBKI</label>
+        <textarea id="editorKode" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="petunjukEditor">situs "PlanetBintang" {
+  judul: "Ruang Pembangunan PBKI";
+  bahasa: "Indonesia";
+
+  fungsi mulai() {
+    tampilkan("Selamat datang di PBKI CORE.");
+    tampilkan("Tulis kode, periksa sintaks, lalu jalankan proses.");
+  }
+}</textarea>
+        <div class="editor-kaki"><span id="jumlahBaris">10 baris</span><span>UTF-8 · PBKI</span><span id="statusEditor">Belum dijalankan</span></div>
+      </section>
+
+      <section class="panel hasil-panel">
+        <div class="panel-kepala"><div><span class="nomor-panel">02</span><strong>HASIL PROSES</strong></div><span class="label-aktif">PRATINJAU</span></div>
+        <div class="pratinjau-kepala"><span class="titik-pratinjau"></span><strong>Jendela keluaran</strong><span>LOKAL</span></div>
+        <div id="keluaran" class="keluaran" aria-live="polite"><div class="kosong"><span class="simbol-kosong">⌁</span><strong>Belum ada keluaran</strong><p>Jalankan kode PBKI untuk melihat hasil proses di sini.</p></div></div>
+        <div class="hasil-kaki"><span>LINGKUNGAN TERBATAS PBKI</span><span id="jumlahKeluaran">0 keluaran</span></div>
+      </section>
+    </section>
+
+    <section class="panel konsol-panel">
+      <div class="panel-kepala"><div><span class="nomor-panel">03</span><strong>KONSOL SISTEM</strong></div><button id="tombolBersihkan" class="tautan" type="button">Bersihkan</button></div>
+      <div id="konsol" class="konsol" aria-live="polite"><p class="baris-konsol info"><span>INFO</span> PBKI CORE siap menerima kode.</p><p class="baris-konsol info"><span>PANDUAN</span> Perintah yang tersedia: situs, fungsi, variabel, tampilkan.</p></div>
+    </section>
+
+    <section class="kartu-status">
+      <div><span class="status-ikon">✓</span><span><strong>Mesin sintaks</strong><small id="statusSintaks">Menunggu pemeriksaan</small></span></div>
+      <div><span class="status-ikon">⌘</span><span><strong>Mesin eksekusi</strong><small id="statusEksekusi">Menunggu perintah</small></span></div>
+      <div><span class="status-ikon">◫</span><span><strong>Pratinjau</strong><small id="statusPratinjau">Belum tersedia</small></span></div>
+    </section>
+    <footer><span>PLANETBINTANG · √ OS INDONESIA</span><span>PBKI CORE — FONDASI PEMBANGUNAN</span></footer>
+  </main>
+  <script src="../../Komponen_Situs/komponen_antarmuka.js" defer></script>
+  <script src="../../Ekstensi_Internal/pemanggil_ekstensi.js" defer></script>
+  <script src="../../Mesin_Pembangunan/mesin_pbki.js" defer></script>
+  <script src="../../Ekstensi_Internal/Penggerak/penggerak_komponen.js" defer></script>
+  
+</body>
+</html>

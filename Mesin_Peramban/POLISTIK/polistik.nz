@@ -1,0 +1,116 @@
+#![no_std]
+use core::slice;
+use core::str;
+
+const UKURAN_PENAMPUNG: usize = 4096;
+static mut PENAMPUNG: [u8; UKURAN_PENAMPUNG] = [0; UKURAN_PENAMPUNG];
+
+#[no_mangle]
+pub extern "C" fn polistik_versi() -> u32 {
+    1
+}
+
+#[no_mangle]
+pub extern "C" fn polistik_penampung() -> u32 {
+    core::ptr::addr_of_mut!(PENAMPUNG) as *mut u8 as u32
+}
+
+#[no_mangle]
+pub extern "C" fn polistik_ukuran_penampung() -> u32 {
+    UKURAN_PENAMPUNG as u32
+}
+
+fn huruf_awal(nilai: u8) -> bool {
+    nilai.is_ascii_lowercase()
+}
+
+fn huruf_lanjut(nilai: u8) -> bool {
+    nilai.is_ascii_lowercase() || nilai.is_ascii_digit() || nilai == b'_'
+}
+
+fn awalan_sah(teks: &[u8]) -> bool {
+    teks.len() >= 5 && teks[0..5].eq_ignore_ascii_case(b"pb://")
+}
+
+fn nama_sah(teks: &[u8]) -> bool {
+    if teks.is_empty() || teks.len() > 96 {
+        return false;
+    }
+    if !huruf_awal(teks[0]) {
+        return false;
+    }
+    teks.iter().copied().all(huruf_lanjut)
+}
+
+fn alamat_sah(teks: &str) -> bool {
+    let bytes = teks.as_bytes();
+    if !awalan_sah(bytes) {
+        return false;
+    }
+    let nama = &bytes[5..];
+    if nama.contains(&b'/') || nama.contains(&b'\\') {
+        return false;
+    }
+    nama_sah(nama)
+}
+
+fn asal_teks(panjang: usize) -> Option<&'static str> {
+    if panjang == 0 || panjang > UKURAN_PENAMPUNG {
+        return None;
+    }
+    let penunjuk = core::ptr::addr_of!(PENAMPUNG) as *const u8;
+    let bagian = unsafe { slice::from_raw_parts(penunjuk, panjang) };
+    str::from_utf8(bagian).ok()
+}
+
+#[no_mangle]
+pub extern "C" fn polistik_periksa(panjang: u32) -> i32 {
+    let ukuran = panjang as usize;
+    let teks = match asal_teks(ukuran) {
+        Some(nilai) => nilai,
+        None => return -2,
+    };
+    if !alamat_sah(teks) {
+        return -3;
+    }
+    let nama = &teks[5..];
+    if nama == "beranda" || nama == "direktori" || nama == "pbki" ||
+       nama == "dokumentasi" || nama == "pengaturan" || nama == "pengelola" ||
+       nama == "pencarian" || nama == "polistik" {
+        return 1;
+    }
+    0
+}
+
+#[no_mangle]
+pub extern "C" fn polistik_bersihkan() {
+    let penunjuk = core::ptr::addr_of_mut!(PENAMPUNG) as *mut u8;
+    for nomor in 0..UKURAN_PENAMPUNG {
+        unsafe { penunjuk.add(nomor).write_volatile(0); }
+    }
+}
+
+#[cfg(test)]
+mod pemeriksaan {
+    use super::*;
+    #[test]
+    fn menerima_alamat_utama() {
+        assert!(alamat_sah("pb://beranda"));
+    }
+    #[test]
+    fn menolak_jalur_luar() {
+        assert!(!alamat_sah("pb://beranda/rahasia"));
+    }
+    #[test]
+    fn menolak_awalan_lain() {
+        assert!(!alamat_sah("https://contoh.id"));
+    }
+    #[test]
+    fn menolak_nama_kosong() {
+        assert!(!alamat_sah("pb://"));
+    }
+    #[test]
+    fn menolak_nama_dengan_spasi() {
+        assert!(!alamat_sah("pb://ruang utama"));
+    }
+}

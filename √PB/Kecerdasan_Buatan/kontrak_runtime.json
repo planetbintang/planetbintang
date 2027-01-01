@@ -1,0 +1,89 @@
+{
+  "nama": "Kontrak Runtime √PB",
+  "versi": "1.0",
+  "status_penerapan": "belum_diterapkan",
+  "dasar_url": "Dikonfigurasi pada peladen dan disimpan sebagai pb_ai_endpoint tanpa rahasia di peramban.",
+  "autentikasi": "Sesi aman atau OAuth di sisi server; jangan mengirim kunci rahasia dari browser.",
+  "rute": [
+    {
+      "metode": "GET",
+      "jalur": "/api/status",
+      "tujuan": "Kesehatan runtime, versi, waktu aktif, dan status adaptor.",
+      "keluaran": {
+        "status": "siap|sebagian|terputus",
+        "versi": "teks",
+        "konektor_terhubung": "bilangan",
+        "waktu": "ISO-8601"
+      }
+    },
+    {
+      "metode": "GET",
+      "jalur": "/api/kemampuan",
+      "tujuan": "Registri kemampuan aktual berikut skema masukan, keluaran, izin, dan status koneksi.",
+      "keluaran": {
+        "kemampuan": [
+          {
+            "id": "teks",
+            "nama": "teks",
+            "penyedia": "teks",
+            "skema_masukan": {},
+            "skema_keluaran": {},
+            "izin": [],
+            "status": "tersedia|terhubung|aktif|menunggu_izin|gagal"
+          }
+        ]
+      }
+    },
+    {
+      "metode": "POST",
+      "jalur": "/api/orkestrasi",
+      "tujuan": "Menganalisis instruksi, menyusun graf tugas, memilih fungsi yang tersedia, lalu mengeksekusi hanya langkah yang diizinkan.",
+      "masukan": {
+        "pesan": "teks",
+        "konteks": {},
+        "mode": "rencana|eksekusi"
+      },
+      "keluaran": {
+        "id_tugas": "teks",
+        "status": "direncanakan|menunggu_izin|berjalan|berhasil|gagal",
+        "jawaban": "teks",
+        "langkah": [],
+        "persetujuan": null
+      }
+    },
+    {
+      "metode": "POST",
+      "jalur": "/api/persetujuan/{id}",
+      "tujuan": "Menyetujui atau menolak tindakan tertunda setelah ringkasan dampak ditampilkan.",
+      "masukan": {
+        "keputusan": "setujui|tolak"
+      }
+    },
+    {
+      "metode": "GET",
+      "jalur": "/api/audit",
+      "tujuan": "Mengambil log operasi yang sudah disaring berdasarkan hak akses."
+    },
+    {
+      "metode": "GET",
+      "jalur": "/api/penyimpanan/status",
+      "tujuan": "Status basis data, berkas, retensi, dan pencadangan."
+    }
+  ],
+  "format_galat": {
+    "galat": {
+      "kode": "teks",
+      "pesan": "teks",
+      "dapat_dicoba_ulang": false
+    }
+  },
+  "pengamanan": [
+    "Validasi skema setiap masukan dan keluaran.",
+    "Batasi ukuran permintaan dan laju pemanggilan.",
+    "Terapkan batas waktu dan percobaan ulang hanya untuk operasi idempoten.",
+    "Gunakan hak minimum dan isolasi data pengguna.",
+    "Catat jejak audit tanpa token, kata sandi, atau isi rahasia.",
+    "Minta persetujuan eksplisit untuk penghapusan, publikasi, pengiriman, dan perubahan eksternal berdampak.",
+    "Gunakan daftar penyedia dan fungsi yang diizinkan; jangan memuat plugin acak secara dinamis."
+  ]
+}

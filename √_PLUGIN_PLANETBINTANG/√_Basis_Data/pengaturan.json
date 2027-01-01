@@ -1,0 +1,37 @@
+{
+  "id": "plugin_03_basis_data",
+  "nama": "√ Basis data",
+  "versi": "1.1.0",
+  "aktif": true,
+  "kelompok": "data",
+  "izin": [
+    "baca",
+    "kelola"
+  ],
+  "operasi": [
+    {
+      "nama": "buat_basis_data",
+      "metode": "POST",
+      "izin": "kelola"
+    },
+    {
+      "nama": "daftar_basis_data",
+      "metode": "GET",
+      "izin": "baca"
+    },
+    {
+      "nama": "jalankan_kueri",
+      "metode": "POST",
+      "izin": "kelola"
+    },
+    {
+      "nama": "hapus_basis_data",
+      "metode": "DELETE",
+      "izin": "kelola"
+    }
+  ],
+  "titik_api": "/api/planetbintang/plugin/plugin_03_basis_data",
+  "timeout_ms": 15000,
+  "perlu_backend": true,
+  "rahasia_di_sisi_klien": false
+}

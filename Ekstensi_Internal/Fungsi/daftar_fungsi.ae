@@ -1,0 +1,18 @@
+# Daftar fungsi antarmuka yang dapat dipanggil
+# fungsi|nama_fungsi|jenis_tindakan|sasaran_atau_nilai
+fungsi|buka_beranda|jalur|beranda
+fungsi|buka_direktori|jalur|direktori
+fungsi|buka_pbki|jalur|pbki
+fungsi|buka_dokumentasi|jalur|dokumentasi
+fungsi|buka_pengaturan|jalur|pengaturan
+fungsi|buka_pengelola|jalur|pengelola
+fungsi|buka_registrasi|klik|#tombolRegistrasi
+fungsi|buka_masuk|klik|#tombolMasuk
+fungsi|fokus_pencarian|fokus|#masukanPencarian
+fungsi|cari_internal|cari|#masukanPencarian
+fungsi|tampilkan_modal|tampilkan|#lapisModal
+fungsi|sembunyikan_modal|sembunyikan|#lapisModal
+fungsi|bersihkan_pemberitahuan|sembunyikan|#notifikasiUtama
+fungsi|beritahu_pengguna|pesan|Informasi sistem PlanetBintang
+fungsi|atur_tampilan_terang|tema|terang
+fungsi|atur_tampilan_gelap|tema|gelap

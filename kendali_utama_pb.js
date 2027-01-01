@@ -1,47 +1,48 @@
 "use strict";
-const cari = (pemilih) => document.querySelector(pemilih);
-const tombol = cari("#tombol_menu");
-const navigasi = cari("#navigasi");
-const tautan = Array.from(document.querySelectorAll(".navigasi a"));
-function menuBalik() {
- if (!tombol || !navigasi) return;
- const aktif = navigasi.classList.toggle("buka");
- tombol.setAttribute("aria-expanded", String(aktif));
- tombol.textContent = aktif ? "Tutup" : "Menu";
+const simpul = (pilihan) => document.querySelector(pilihan);
+const tombolMenu = simpul("#tombol_menu");
+const navigasi = simpul("#navigasi");
+const tautan = [...document.querySelectorAll(".navigasi a")];
+function ubahMenu() {
+  if (!tombolMenu || !navigasi) return;
+  const terbuka = navigasi.classList.toggle("buka");
+  tombolMenu.setAttribute("aria-expanded", String(terbuka));
+  tombolMenu.textContent = terbuka ? "Tutup" : "Menu";
 }
-function menuTutup() {
- if (!tombol || !navigasi) return;
- navigasi.classList.remove("buka");
- tombol.setAttribute("aria-expanded", "false");
- tombol.textContent = "Menu";
+function tutupMenu() {
+  if (!tombolMenu || !navigasi) return;
+  navigasi.classList.remove("buka");
+  tombolMenu.setAttribute("aria-expanded", "false");
+  tombolMenu.textContent = "Menu";
 }
-function tautanAktif() {
- const tujuan = location.hash || "#beranda";
- tautan.forEach((item) => {
-  if (item.getAttribute("href") === tujuan) item.setAttribute("aria-current", "page");
-  else item.removeAttribute("aria-current");
- });
+function tandaiTautan() {
+  const bagian = location.hash || "#beranda";
+  tautan.forEach((item) => {
+    if (item.getAttribute("href") === bagian) item.setAttribute("aria-current", "page");
+    else item.removeAttribute("aria-current");
+  });
 }
-function pasangNavigasi() {
- if (tombol) tombol.addEventListener("click", menuBalik);
- tautan.forEach((item) => item.addEventListener("click", menuTutup));
- window.addEventListener("hashchange", tautanAktif);
- window.addEventListener("resize", () => {
-  if (window.innerWidth > 700) menuTutup();
- });
- tautanAktif();
+function siapkanNavigasi() {
+  if (tombolMenu) tombolMenu.addEventListener("click", ubahMenu);
+  tautan.forEach((item) => item.addEventListener("click", tutupMenu));
+  window.addEventListener("hashchange", tandaiTautan);
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 700) tutupMenu();
+  });
+  tandaiTautan();
 }
-function pasangIdentitas() {
- const kaki = document.querySelector("footer");
- if (kaki) kaki.dataset.tahun = String(new Date().getFullYear());
- document.documentElement.classList.add("siap");
+function siapkanTahun() {
+  const tahun = new Date().getFullYear();
+  const kaki = document.querySelector("footer");
+  if (kaki) kaki.setAttribute("data-tahun", String(tahun));
 }
-function mulai() {
- pasangNavigasi();
- pasangIdentitas();
+function mulaiAntarmuka() {
+  siapkanNavigasi();
+  siapkanTahun();
+  document.documentElement.classList.add("siap");
 }
 if (document.readyState === "loading") {
- document.addEventListener("DOMContentLoaded", mulai, {once:true});
+  document.addEventListener("DOMContentLoaded", mulaiAntarmuka, { once: true });
 } else {
- mulai();
+  mulaiAntarmuka();
 }

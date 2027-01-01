@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f8ff">
+<meta name="description" content="√PB AI System — ruang kerja kecerdasan buatan, pemetaan fungsi plugin, dan orkestrasi pembangunan PlanetBintang.">
+<title>√PB AI SYSTEM | PLANETBINTANG</title>
+<link rel="stylesheet" href="tampilan.css">
+</head>
+<body>
+<div class="kerangka">
+<aside class="sisi">
+<a class="merek" href="../../../"><span class="lambang">√</span><span><b>PLANETBINTANG</b><small>PUTIHBIRU · √ OS</small></span></a>
+<div class="identitas"><span class="titik"></span><span>RUANG KERJA AI</span></div>
+<nav class="menu" aria-label="Menu ruang kerja">
+<button class="menu_item aktif" data-panel="percakapan"><span>◉</span>Percakapan AI</button>
+<button class="menu_item" data-panel="fungsi"><span>⌘</span>Peta Fungsi Plugin</button>
+<button class="menu_item" data-panel="pembangunan"><span>▦</span>Pembangunan</button>
+<button class="menu_item" data-panel="penyimpanan"><span>▤</span>Penyimpanan</button>
+<button class="menu_item" data-panel="pemantauan"><span>◷</span>Pemantauan</button>
+<button class="menu_item" data-panel="sandbox"><span>▣</span>Kotak Sandbox</button>
+</nav>
+<div class="sisi_bawah"><div class="status_kecil"><span class="titik kuning"></span><span id="statusRuntime">Adaptor peladen belum terhubung</span></div><a href="../../../">Kembali ke sistem utama ↗</a></div>
+</aside>
+<main class="utama">
+<header class="kepala"><div><p class="alis">PUSAT KENDALI KECERDASAN BUATAN</p><h1 id="judulPanel">Percakapan AI</h1></div><div class="kepala_kanan"><span class="label_status"><i></i>RUANG KERJA AKTIF</span><button id="tombolKoneksi" class="tombol sekunder">Uji koneksi</button></div></header>
+<section class="ringkasan">
+<article><small>FUNGSI TERPETAKAN</small><strong id="jumlahFungsi">—</strong><span>Inventaris kemampuan</span></article>
+<article><small>ADAPTOR TERHUBUNG</small><strong id="jumlahTerhubung">0</strong><span>Perlu otorisasi peladen</span></article>
+<article><small>TUGAS DIPROSES</small><strong id="jumlahTugas">0</strong><span>Sesi peramban ini</span></article>
+<article><small>STATUS RUNTIME</small><strong class="teks_status" id="statusKartu">MENUNGGU</strong><span id="keteranganRuntime">Menunggu konfigurasi adaptor</span></article>
+</section>
+<section class="panel aktif" id="panelPercakapan">
+<div class="ruang_chat">
+<div class="chat_kepala"><div><b>√PB AI</b><span>Asisten orkestrasi pembangunan</span></div><button id="tombolBersihkan" class="teks_tombol">Percakapan baru</button></div>
+<div class="pesan" id="daftarPesan" aria-live="polite">
+<div class="pesan_ai"><span class="avatar">√</span><div><b>√PB AI SYSTEM</b><p>Masukkan instruksi pembangunan. Saya akan menguraikan tujuan, memetakan kemampuan plugin yang relevan, menyusun urutan kerja, dan memeriksa apakah adaptor eksekusinya tersedia.</p><div class="saran"><button data-prompt="Periksa seluruh fungsi plugin yang tersedia dan petakan berdasarkan kemampuan.">Petakan fungsi plugin</button><button data-prompt="Rancang pembangunan aplikasi web PlanetBintang dengan antarmuka putih biru.">Rancang pembangunan aplikasi</button><button data-prompt="Periksa kesiapan runtime, penyimpanan, dan integrasi.">Periksa kesiapan sistem</button></div></div></div>
+</div>
+<form class="masukan_chat" id="formChat"><textarea id="masukanPrompt" rows="2" placeholder="Jelaskan pekerjaan yang ingin dibangun..." required></textarea><div><span>Instruksi akan dianalisis sebelum tindakan eksternal dijalankan.</span><button class="tombol utama_tombol" type="submit">Kirim instruksi ↑</button></div></form>
+</div>
+<aside class="kolom_konteks"><h2>ALUR EKSEKUSI</h2><div class="langkah" id="alurEksekusi"><p>01 <span>Analisis instruksi</span></p><p>02 <span>Pemetaan fungsi</span></p><p>03 <span>Validasi koneksi</span></p><p>04 <span>Eksekusi berizin</span></p><p>05 <span>Verifikasi hasil</span></p></div><div class="catatan"><b>Pengamanan runtime</b><p>Tindakan tulis, publikasi, penghapusan, atau pengiriman data harus melewati persetujuan dan adaptor resmi.</p></div></aside>
+</section>
+<section class="panel" id="panelFungsi"><div class="panel_judul"><div><p class="alis">INVENTARIS DINAMIS</p><h2>Peta Fungsi Plugin</h2><p>Fungsi dikelompokkan menurut tugas dan status integrasi.</p></div><input id="saringPlugin" type="search" placeholder="Cari fungsi atau penyedia..."></div><div class="filter" id="filterKategori"></div><div class="kisi_plugin" id="daftarPlugin"></div></section>
+<section class="panel" id="panelPembangunan"><div class="panel_judul"><div><p class="alis">MESIN PERENCANAAN</p><h2>Pembangunan Sistem</h2><p>Rencana kerja yang dihasilkan dari instruksi percakapan.</p></div></div><div id="daftarTugas" class="daftar_tugas"><div class="kosong">Belum ada instruksi pembangunan. Kirim tugas melalui Percakapan AI.</div></div></section>
+<section class="panel" id="panelPenyimpanan"><div class="panel_judul"><div><p class="alis">PENGELOLAAN DATA</p><h2>Penyimpanan dan Pengetahuan</h2><p>Status penyimpanan lokal dan kebutuhan penyedia jarak jauh.</p></div></div><div class="kisi_data"><article><b>Penyimpanan peramban</b><strong id="statusLokal">Memeriksa…</strong><p>Preferensi dan riwayat lokal pada perangkat ini.</p></article><article><b>Basis data jarak jauh</b><strong>Belum terhubung</strong><p>Memerlukan adaptor basis data dan autentikasi sisi server.</p></article><article><b>Berkas dan dokumen</b><strong>Belum disinkronkan</strong><p>Hubungkan penyedia berkas untuk sinkronisasi.</p></article></div></section>
+<section class="panel" id="panelPemantauan"><div class="panel_judul"><div><p class="alis">KESEHATAN OPERASI</p><h2>Pemantauan dan Audit</h2><p>Aktivitas lokal dan status koneksi yang dapat diverifikasi.</p></div><button id="tombolEkspor" class="tombol sekunder">Ekspor laporan</button></div><div class="audit" id="daftarAudit"></div></section>
+<footer>PLANETBINTANG · √ OS INDONESIA <span>√PB AI SYSTEM · <span id="tahun"></span></span></footer>
+</main>
+</div>
+<div class="pesan_notifikasi" id="notifikasi" role="status" aria-live="polite"></div>
+<script src="pengendali.js" defer></script>
+<script src="adaptor_runtime.js" defer></script>
+<script src="sandbox_lokal.js" defer></script>
+</body>
+</html>

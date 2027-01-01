@@ -1,0 +1,34 @@
+SISTEM INTI PLANETBINTANG
+
+Kedudukan utama:
+- Sistem Inti PlanetBintang adalah pengendali utama seluruh ekosistem.
+- Sistem ini menggantikan REIC sebagai sistem inti.
+- Sistem ini bukan Root Bus dan tidak bergantung pada Root Bus.
+- Mesin ekstensi internal, komponen, antarmuka, navigasi, fungsi, penyimpanan, peramban, dan keamanan berada di bawah kendali PBInti.
+- Direktori Ekstensi_Internal dipertahankan sebagai lokasi berkas lama agar seluruh jalur dan fitur yang sudah ada tetap berfungsi.
+
+Antarmuka utama:
+PBInti.panggil("komponen", "buatTombol", "Simpan", tindakan);
+PBInti.panggil("komponen", "buatKartu", "Judul", "Uraian", isi);
+PBInti.panggil("tampilan", "aturTema", "terang");
+PBInti.panggil("tampilan", "aturKerapatan", "normal");
+PBInti.panggil("navigasi", "daftarkanJalur", "nama_sistem", tindakan);
+PBInti.panggil("navigasi", "bukaJalur", "pb://nama_sistem");
+PBInti.panggil("penyimpanan", "simpan", "nama", nilai);
+PBInti.panggil("penyimpanan", "baca", "nama");
+PBInti.status();
+PBInti.daftarMesin();
+PBInti.daftarKomponen();
+
+Kompatibilitas:
+- PBEkstensi tetap tersedia sebagai nama penghubung lama yang mengarah ke PBInti.
+- Kode lama tidak perlu dihapus atau diputus.
+- Pemberitahuan pb:inti-siap menjadi penanda kesiapan inti utama.
+- Pemberitahuan pb:ekstensi-siap tetap dipancarkan untuk menjaga keterhubungan kode lama.
+
+Batas fungsi:
+- Komponen antarmuka, navigasi, tema, dan penyimpanan preferensi lokal berjalan di peramban.
+- Penyimpanan lokal hanya berlaku pada perangkat dan profil peramban yang sama.
+- Peladen, basis data jarak jauh, autentikasi, pembayaran, serta pencarian web tidak dinyatakan aktif sebelum layanan inti dikonfigurasi dan diuji.
+- Berkas .aeea, .ae, .ea, .ieje, dan .nz merupakan format internal PlanetBintang. Penghubung JavaScript menjalankan fungsi yang telah didaftarkan.
+- Tidak ada pustaka, kerangka kerja, atau ekstensi pihak ketiga yang dimuat oleh lapisan ini.

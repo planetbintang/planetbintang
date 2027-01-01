@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f8ff">
+<meta name="description" content="Kontrol Panel GitHub PLANETBINTANG untuk mengelola repositori secara langsung.">
+<title>Kontrol Panel GitHub | PLANETBINTANG</title>
+<link rel="stylesheet" href="kontrol_panel.css">
+</head>
+<body>
+<header class="kepala">
+  <a class="merek" href="../"><span class="lambang">√</span><span><b>PLANETBINTANG</b><small>KONTROL PANEL GITHUB</small></span></a>
+  <div class="status"><i id="titikStatus"></i><span id="statusKoneksi">Belum terhubung</span></div>
+</header>
+<main class="bingkai">
+  <section class="pengantar">
+    <div><p class="alis">PUSAT PENGELOLAAN REPOSITORI</p><h1>Kontrol Panel GitHub</h1><p>Kelola isi repositori, cabang, dan berkas melalui GitHub API. Perubahan disimpan langsung sebagai commit pada cabang yang dipilih.</p></div>
+    <span class="cap">√ PB</span>
+  </section>
+  <section class="kartu sambungan">
+    <div class="judul"><div><h2>Sambungan GitHub</h2><p>Token hanya digunakan selama halaman ini terbuka dan tidak disimpan.</p></div><span class="label">Akses aman</span></div>
+    <div class="bidang"><label for="tokenGitHub">Token akses pribadi GitHub</label><input id="tokenGitHub" type="password" autocomplete="off" placeholder="Tempel token dengan izin isi repositori"><small>Gunakan token berbutir halus dengan akses hanya ke repositori ini dan izin Contents: Read and write.</small></div>
+    <div class="baris"><div class="bidang"><label for="namaPemilik">Pemilik</label><input id="namaPemilik" value="planetbintang"></div><div class="bidang"><label for="namaRepositori">Repositori</label><input id="namaRepositori" value="planetbintang.com"></div><div class="bidang"><label for="namaCabang">Cabang</label><input id="namaCabang" value="io"></div></div>
+    <div class="tindakan"><button class="utama" id="tombolHubungkan">Hubungkan dan muat repositori</button><button class="sekunder" id="tombolPutus">Putuskan sambungan</button></div>
+    <p class="pesan" id="pesanSambungan" role="status"></p>
+  </section>
+  <section class="susunan">
+    <section class="kartu penjelajah">
+      <div class="judul"><div><h2>Penjelajah berkas</h2><p id="alamatLokasi">Repositori belum dimuat</p></div><button class="sekunder kecil" id="tombolMuatUlang">Muat ulang</button></div>
+      <div class="alat"><button class="sekunder kecil" id="tombolAkar">Akar repositori</button><button class="sekunder kecil" id="tombolNaik">Folder induk</button><button class="utama kecil" id="tombolBerkasBaru">Berkas baru</button></div>
+      <div id="daftarBerkas" class="daftar"><div class="kosong">Hubungkan GitHub untuk menampilkan berkas.</div></div>
+    </section>
+    <section class="kartu penyunting">
+      <div class="judul"><div><h2>Ruang penyuntingan</h2><p id="jalurBerkas">Belum ada berkas dipilih</p></div><span class="label" id="statusBerkas">Siap</span></div>
+      <div class="bidang"><label for="namaBerkas">Jalur berkas</label><input id="namaBerkas" placeholder="Folder/berkas.md"></div>
+      <div class="bidang isi-kode"><label for="isiBerkas">Isi berkas</label><textarea id="isiBerkas" spellcheck="false" placeholder="Pilih berkas atau buat berkas baru."></textarea></div>
+      <div class="bidang"><label for="pesanCommit">Pesan commit</label><input id="pesanCommit" value="Perbarui berkas melalui Kontrol Panel GitHub"></div>
+      <div class="tindakan"><button class="utama" id="tombolSimpan">Simpan perubahan ke GitHub</button><button class="sekunder" id="tombolKosongkan">Kosongkan penyunting</button></div>
+      <p class="pesan" id="pesanPenyunting" role="status"></p>
+    </section>
+  </section>
+  <section class="kartu catatan"><h2>Pengamanan dan batas operasi</h2><ul><li>Token tidak disimpan pada penyimpanan peramban dan dihapus dari memori saat sambungan diputus atau halaman ditutup.</li><li>Gunakan token dengan cakupan minimum dan jangan membagikan token kepada siapa pun.</li><li>Panel hanya mengelola repositori, cabang, serta berkas yang dapat diakses token. Panel tidak mengubah repositori lain.</li><li>Setiap penyimpanan membuat commit GitHub. Periksa jalur, isi, cabang, dan pesan commit sebelum menyimpan.</li><li>Panel ini tidak membuat GitHub Actions atau alur kerja penerbitan.</li></ul></section>
+  <footer>PLANETBINTANG · √ OS INDONESIA · KONTROL PANEL REPOSITORI</footer>
+</main>
+<script src="kontrol_panel.js"></script>
+</body>
+</html>

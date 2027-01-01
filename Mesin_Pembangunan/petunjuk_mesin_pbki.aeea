@@ -1,0 +1,18 @@
+MESIN PELAKSANA PBKI
+
+PBKI merupakan bahasa perintah tersendiri dengan kata perintah Bahasa Indonesia.
+Berkas pelaksana_pbki.py menyediakan mesin pelaksana mandiri pada lingkungan Python.
+Mesin peramban memakai pengurai PBKI internal agar kode yang sama dapat dipakai pada antarmuka web.
+Berkas komponen dibaca saat dipanggil, bukan seluruhnya sekaligus.
+Setiap komponen memerlukan indeks.aeea, komponen.aeea, perilaku.aeea, dan aktif.ae.
+Setiap berkas wajib memiliki sedikitnya 150 baris yang dapat diperiksa.
+Aturan tampilan dari tiga berkas aturan digabung dan diterapkan pada unsur yang dibentuk.
+Berkas aktif.ae dijalankan oleh pengurai PBKI dan hasilnya dicatat pada status komponen.
+Contoh susunan:
+situs "PlanetBintang" {
+  fungsi mulai() {
+    variabel pesan = "PBKI berjalan";
+    tampilkan(pesan);
+    gunakan_komponen("tombol/tombol_utama");
+  }
+}

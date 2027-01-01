@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f9ff">
+<meta name="description" content="Pusat kendali terpadu perangkat PLANETBINTANG: situs web, peramban, server virtual, peluncur, dan terminal.">
+<title>√OS · Pusat Kendali PLANETBINTANG</title>
+<link rel="stylesheet" href="gaya.css">
+</head>
+<body>
+<div class="bingkai">
+<aside class="sisi">
+<a class="merek" href="#beranda"><span class="lambang">√</span><span><b>PLANETBINTANG</b><small>PUTIHBIRU · √OS</small></span></a>
+<div class="label-menu">LINGKUNGAN PERANGKAT</div>
+<nav id="navigasi" aria-label="Navigasi utama">
+<button class="menu aktif" data-halaman="beranda">⌂ <span>Ringkasan</span></button>
+<button class="menu" data-halaman="situs">▣ <span>Situs Web</span></button>
+<button class="menu" data-halaman="peramban">◉ <span>Peramban Web</span></button>
+<button class="menu" data-halaman="server">▤ <span>Server Virtual</span></button>
+<button class="menu" data-halaman="peluncur">▦ <span>Peluncur Aplikasi</span></button>
+<button class="menu" data-halaman="terminal">›_ <span>Terminal Perintah</span></button>
+<button class="menu" data-halaman="integrasi">⌘ <span>Integrasi Sistem</span></button>
+<button class="menu" data-halaman="pengaturan">⚙ <span>Pengaturan</span></button>
+</nav>
+<div class="sisi-bawah"><span class="titik"></span> Antarmuka lokal · belum tersambung ke server</div>
+</aside>
+<main class="utama">
+<header class="kepala"><div><span class="jalur">PLANETBINTANG / √OS</span><h1 id="judul-halaman">Pusat Kendali</h1></div><div class="kepala-kanan"><span class="status"><i></i> Antarmuka siap</span><span class="avatar">PB</span></div></header>
+<section class="halaman tampil" id="halaman-beranda">
+<div class="sambutan"><div><span class="alis">LINGKUNGAN TERPADU</span><h2>Satu kendali untuk seluruh perangkat.</h2><p>Kelola rancangan situs, peramban, server virtual, peluncur, dan terminal dari satu ruang kerja.</p></div><button class="utama-tombol" data-buka="situs">Buka pengelola situs <b>→</b></button></div>
+<div class="kartu-ringkas" id="ringkasan">
+<article><span class="ikon">▣</span><small>Situs web</small><b>Siap dirancang</b><em>Menunggu layanan penerbitan</em></article>
+<article><span class="ikon">◉</span><small>Peramban</small><b>Panel tersedia</b><em>Mesin peramban belum dipasang</em></article>
+<article><span class="ikon">▤</span><small>Server virtual</small><b>Belum terhubung</b><em>Memerlukan penyedia VPS</em></article>
+<article><span class="ikon">›_</span><small>Terminal</small><b>Mode terbatas</b><em>Tidak menjalankan perintah sistem</em></article>
+</div>
+<div class="bagian-kepala"><div><h3>Komponen lingkungan</h3><p>Pilih komponen untuk membuka ruang pengelolaannya.</p></div><span class="tag">5 sistem inti</span></div>
+<div class="kartu-sistem">
+<button data-buka="situs"><b>01</b><span><strong>Situs Web</strong><small>Halaman, antarmuka, penerbitan dan domain</small></span><i>↗</i></button>
+<button data-buka="peramban"><b>02</b><span><strong>Peramban Web</strong><small>Navigasi, tab, alamat dan penanda</small></span><i>↗</i></button>
+<button data-buka="server"><b>03</b><span><strong>Server Virtual</strong><small>Komputasi, jaringan, penyimpanan dan kesehatan</small></span><i>↗</i></button>
+<button data-buka="peluncur"><b>04</b><span><strong>Peluncur Aplikasi</strong><small>Daftar aplikasi, pintasan dan sesi kerja</small></span><i>↗</i></button>
+<button data-buka="terminal"><b>05</b><span><strong>Terminal Perintah</strong><small>Panel perintah aman dan koneksi jarak jauh</small></span><i>↗</i></button>
+</div>
+<div class="catatan"><b>Catatan integrasi</b><p>Panel ini sudah memiliki navigasi dan interaksi antarmuka. Operasi nyata seperti membuat VPS, menjalankan shell, membuka sesi peramban terisolasi, menyimpan data, dan menerbitkan situs memerlukan layanan backend serta kredensial resmi. Tidak ada operasi server yang dijalankan oleh tampilan ini.</p></div>
+</section>
+<section class="halaman" id="halaman-situs">
+<div class="judul-bagian"><div><span class="alis">01 / PEMBANGUNAN</span><h2>Pengelola Situs Web</h2><p>Ruang kerja untuk merancang, memeriksa, dan menyiapkan penerbitan situs.</p></div><span class="tag">Lokal</span></div>
+<div class="dua-kolom"><article class="panel"><h3>Identitas situs</h3><label>Nama situs<input id="nama-situs" value="PLANETBINTANG"></label><label>Alamat situs<input id="alamat-situs" value="https://planetbintang.com"></label><label>Deskripsi<textarea id="deskripsi-situs">Ekosistem perangkat dan layanan PLANETBINTANG PUTIHBIRU.</textarea></label><div class="baris-tombol"><button class="utama-tombol" id="simpan-situs">Simpan rancangan</button><button class="tombol-ringan" id="lihat-situs">Pratinjau</button></div><p class="pesan" id="pesan-situs" aria-live="polite"></p></article><article class="panel"><h3>Tahap penerbitan</h3><ol class="tahap"><li class="selesai">Identitas dan struktur antarmuka</li><li>Hubungkan layanan backend</li><li>Hubungkan basis data</li><li>Uji keamanan dan tampilan</li><li>Penerbitan ke domain</li></ol><button class="tombol-ringan lebar" id="siapkan-terbit">Periksa kesiapan penerbitan</button><p class="pesan" id="pesan-terbit" aria-live="polite"></p></article></div>
+</section>
+<section class="halaman" id="halaman-peramban">
+<div class="judul-bagian"><div><span class="alis">02 / PENELUSURAN</span><h2>Peramban Web</h2><p>Rancangan ruang penelusuran dengan tab dan alamat.</p></div><span class="tag">Panel rancangan</span></div>
+<div class="panel peramban"><div class="tab-peramban"><button class="tab aktif">Tab awal ×</button><button class="tab" id="tab-baru">＋ Tab baru</button></div><form id="form-alamat" class="alamat"><span>⌕</span><input id="alamat-peramban" value="https://planetbintang.com" aria-label="Alamat situs"><button class="utama-tombol">Buka alamat ↗</button></form><div class="layar-peramban"><div class="lingkaran">◉</div><h3>Ruang Peramban PLANETBINTANG</h3><p>Kolom alamat dapat digunakan untuk membuka situs melalui peramban perangkat. Mesin peramban internal dan isolasi sesi belum terhubung.</p><a id="tautan-peramban" href="https://planetbintang.com" target="_blank" rel="noopener noreferrer">Buka alamat pada peramban perangkat ↗</a></div></div>
+</section>
+<section class="halaman" id="halaman-server">
+<div class="judul-bagian"><div><span class="alis">03 / INFRASTRUKTUR</span><h2>Pengelola Server Virtual</h2><p>Rancangan inventaris dan pemantauan VPS.</p></div><span class="tag peringatan">Belum terhubung</span></div>
+<div class="kartu-ringkas tiga"><article><small>Server terdaftar</small><b>0</b><em>Belum ada konektor</em></article><article><small>CPU</small><b>—</b><em>Menunggu metrik server</em></article><article><small>Penyimpanan</small><b>—</b><em>Menunggu metrik server</em></article></div>
+<div class="panel"><h3>Daftarkan koneksi penyedia</h3><p class="redup">Pilih penyedia dan siapkan integrasi melalui backend aman. Jangan masukkan kata sandi atau kunci API pada halaman ini.</p><label>Penyedia layanan<select id="penyedia-vps"><option value="">Pilih penyedia</option><option>AWS</option><option>DigitalOcean</option><option>Vultr</option><option>Hetzner</option><option>Penyedia lain</option></select></label><label>Nama lingkungan<input id="nama-vps" placeholder="Contoh: server produksi"></label><button class="utama-tombol" id="rencana-vps">Buat catatan integrasi</button><p class="pesan" id="pesan-vps" aria-live="polite"></p></div>
+</section>
+<section class="halaman" id="halaman-peluncur">
+<div class="judul-bagian"><div><span class="alis">04 / APLIKASI</span><h2>Peluncur Aplikasi</h2><p>Daftar pintasan menuju komponen lingkungan.</p></div><span class="tag">5 pintasan</span></div>
+<div class="peluncur-grid">
+<button data-buka="situs"><span>▣</span><b>Pengelola Situs</b><small>Rancangan situs web</small></button>
+<button data-buka="peramban"><span>◉</span><b>Peramban Web</b><small>Ruang penelusuran</small></button>
+<button data-buka="server"><span>▤</span><b>Server Virtual</b><small>Inventaris VPS</small></button>
+<button data-buka="terminal"><span>›_</span><b>Terminal</b><small>Panel perintah aman</small></button>
+<button data-buka="integrasi"><span>⌘</span><b>Integrasi Sistem</b><small>Daftar konektor</small></button>
+</div>
+</section>
+<section class="halaman" id="halaman-terminal">
+<div class="judul-bagian"><div><span class="alis">05 / PERINTAH</span><h2>Terminal Perintah</h2><p>Terminal antarmuka dengan perintah bantuan lokal yang dibatasi.</p></div><span class="tag peringatan">Mode aman lokal</span></div>
+<div class="terminal"><div class="terminal-kepala"><span>√PB · terminal lokal</span><span>● tidak tersambung ke server</span></div><div class="terminal-keluaran" id="keluaran-terminal" aria-live="polite"><p>PLANETBINTANG Shell · antarmuka lokal</p><p>Ketik <b>bantuan</b> untuk melihat perintah yang tersedia.</p></div><form id="form-terminal"><label for="masukan-terminal">√:</label><input id="masukan-terminal" autocomplete="off" spellcheck="false" placeholder="bantuan"><button>Kirim</button></form></div>
+<div class="catatan"><b>Pembatasan keselamatan</b><p>Terminal ini hanya menerima perintah informasi lokal: bantuan, status, waktu, dan bersihkan. Perintah sistem, akses berkas, SSH, instalasi, dan operasi administratif tidak dijalankan. Fitur tersebut harus dibangun di backend terisolasi dengan autentikasi dan izin.</p></div>
+</section>
+<section class="halaman" id="halaman-integrasi">
+<div class="judul-bagian"><div><span class="alis">06 / KONEKTIVITAS</span><h2>Integrasi Sistem</h2><p>Status komponen dan kebutuhan penghubung backend.</p></div><span class="tag">Pemetaan</span></div>
+<div class="daftar-integrasi"><article><b>ACCT · Identitas</b><span>Memerlukan penyedia autentikasi</span><em>Belum terhubung</em></article><article><b>SYS · Pengendali</b><span>Memerlukan layanan pengelolaan sistem</span><em>Rancangan antarmuka</em></article><article><b>STORAGE · Penyimpanan</b><span>Memerlukan basis data dan penyimpanan objek</span><em>Belum terhubung</em></article><article><b>NETWORK · Jaringan</b><span>Memerlukan layanan DNS dan jaringan</span><em>Belum terhubung</em></article><article><b>SECURITY · Keamanan</b><span>Memerlukan pengelolaan rahasia dan audit</span><em>Rancangan kebijakan</em></article><article><b>API · Komunikasi</b><span>Memerlukan layanan API dan pemeriksaan akses</span><em>Belum terhubung</em></article></div>
+</section>
+<section class="halaman" id="halaman-pengaturan">
+<div class="judul-bagian"><div><span class="alis">07 / KONFIGURASI</span><h2>Pengaturan Lingkungan</h2><p>Preferensi tampilan dan informasi pembangunan.</p></div></div>
+<div class="panel"><h3>Identitas lingkungan</h3><p>Nama: √OS PLANETBINTANG</p><p>Bahasa: Bahasa Indonesia</p><p>Repositori: planetbintang/planetbintang.com</p><p>Cabang: io</p><p>Mode penerapan: tanpa GitHub Actions</p><hr><h3>Pengaturan tampilan</h3><label>Warna antarmuka<select id="tema"><option value="biru">Putih dan biru</option><option value="gelap">Gelap</option></select></label><p class="pesan" id="pesan-tema" aria-live="polite"></p></div>
+</section>
+<footer>√PB PLANETBINTANG · Pusat Kendali Perangkat <span>Antarmuka lokal · integrasi backend bertahap</span></footer>
+</main>
+</div>
+<script src="kendali.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+mesin|POLISTIK|Peramban Internal|aktif
+sumber|Mesin_Peramban/POLISTIK/polistik.nz
+hasil|Mesin_Peramban/POLISTIK/polistik.wasm
+bahasa|PBKI
+aturan|alamat_internal|pb://nama_sistem
+aturan|tanpa_jalur_luar|aktif
+aturan|tanpa_akses_lintas_asal|aktif
+aturan|batas_nama|96
+aturan|penampung|4096

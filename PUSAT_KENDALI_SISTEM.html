@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071a35">
+<title>√ Pusat Kendali PlanetBintang</title>
+<style>
+:root{color-scheme:dark;font-family:Arial,sans-serif;background:#071426;color:#edf5ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#174477,#071426 58%);min-height:100vh}
+header{padding:22px clamp(14px,4vw,42px);border-bottom:1px solid #31527a;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(23px,4vw,38px)}p{color:#aec4df;line-height:1.55}
+nav{display:flex;gap:8px;flex-wrap:wrap}a,button{cursor:pointer}
+nav a,.tombol{display:inline-block;border:1px solid #5485bd;border-radius:6px;padding:10px 13px;color:#fff;text-decoration:none;background:#12365e;font-weight:700;font-size:12px}
+nav a.utama,.tombol.utama{background:#145fca;border-color:#8dbdff}
+main{max-width:1500px;margin:auto;padding:20px clamp(12px,3vw,30px)}
+.ringkas{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kartu,.panel{background:#0d2542;border:1px solid #294d78;border-radius:8px;padding:15px}
+.kartu b{font-size:25px;display:block;color:#9dc7ff}.kartu span{font-size:11px;color:#b9cde5}
+.kolom{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:14px;margin-top:15px}
+h2{font-size:18px;margin:0 0 12px}.baris{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+input,select{min-width:0;padding:11px;border:1px solid #3a5c83;border-radius:6px;background:#071a30;color:#fff;font:inherit}
+input{flex:1}.daftar{display:grid;gap:7px;max-height:560px;overflow:auto}
+.item{display:flex;align-items:center;gap:10px;text-align:left;width:100%;padding:11px;border:1px solid #294d78;border-radius:6px;background:#102d4d;color:#fff}
+.item:hover{border-color:#8dbdff;background:#173d67}.item span{flex:1;overflow-wrap:anywhere}.item small{color:#a9c3e2}
+#jalur{color:#9fc7ff;font-size:12px;overflow-wrap:anywhere}
+#status{font-size:12px;color:#b8cbe2;min-height:20px}
+#domainList{display:grid;gap:7px}.domain{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px;border:1px solid #294d78;border-radius:6px;font-size:12px;overflow-wrap:anywhere}
+.keterangan{font-size:11px;color:#9fb6d3}
+@media(max-width:850px){.kolom{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><div><h1>√ PUSAT KENDALI</h1><p>Indeks repositori, penjelajah berkas, terminal, dan catatan domain PlanetBintang.</p></div>
+<nav><a class="utama" href="https://planetbintang.com/">Situs Utama</a><a href="https://83302ad2-49a7-4760-8230-615d7ef5922c--4173.eastus.adcproxy.io/" target="_blank" rel="noopener">Terminal √</a><a href="https://github.com/planetbintang" target="_blank" rel="noopener">GitHub</a></nav></header>
+<main>
+<section class="ringkas">
+<div class="kartu"><b id="jumlahRepo">—</b><span>Repositori publik terindeks</span></div>
+<div class="kartu"><b id="jumlahBerkas">—</b><span>Item pada folder terpilih</span></div>
+<div class="kartu"><b>√</b><span>Pusat navigasi bersama</span></div>
+<div class="kartu"><b id="jumlahDomain">0</b><span>Catatan domain lokal</span></div>
+</section>
+<div class="kolom">
+<section class="panel"><h2>Seluruh Repositori</h2>
+<div class="baris"><input id="cariRepo" placeholder="Cari nama repositori..."><button class="tombol" id="muatRepo">Muat ulang</button></div>
+<div id="daftarRepo" class="daftar"></div>
+<hr style="border-color:#294d78;margin:18px 0">
+<h2>Penjelajah Folder dan Berkas</h2><div id="jalur">Pilih repositori untuk memulai.</div>
+<div class="baris"><button class="tombol" id="kembali">Kembali satu folder</button><button class="tombol" id="akar">Folder utama</button></div>
+<div id="daftarBerkas" class="daftar"></div><p id="status" role="status">Siap.</p>
+</section>
+<aside class="panel"><h2>Pengelola Domain √</h2>
+<p class="keterangan">Catatan domain dan tujuan situs tersimpan pada browser ini. Perubahan DNS atau pendaftaran domain harus dilakukan pada penyedia domain setelah autentikasi.</p>
+<div class="baris"><input id="namaDomain" placeholder="contoh: www.planetbintang.com"><button class="tombol utama" id="tambahDomain">Tambah</button></div>
+<div id="domainList"></div>
+<p class="keterangan">GitHub Pages mendukung domain khusus. Pusat ini menyiapkan daftar dan tautan pengelolaan; tidak mengubah DNS secara otomatis.</p>
+<h2 style="margin-top:22px">Akses Utama</h2>
+<div class="daftar">
+<a class="item" href="https://github.com/planetbintang/planetbintang.pb" target="_blank" rel="noopener">Repositori pusat ↗</a>
+<a class="item" href="https://github.com/planetbintang/planetbintang.pb/settings/pages" target="_blank" rel="noopener">Pengaturan hosting Pages ↗</a>
+<a class="item" href="https://github.com/planetbintang/planetbintang.pb/settings" target="_blank" rel="noopener">Pengaturan repositori ↗</a>
+<a class="item" href="https://github.com/planetbintang" target="_blank" rel="noopener">Semua repositori GitHub ↗</a>
+</div>
+</aside></div>
+<p class="keterangan">Batas akses: daftar otomatis ini membaca repositori publik. Repositori privat memerlukan autentikasi GitHub yang sah. Tindakan ubah, hapus, dan DNS tidak dijalankan tanpa izin.</p>
+</main>
+<script>
+(()=>{
+'use strict';
+const pemilik='planetbintang';
+const el=id=>document.getElementById(id);
+let repositori=[],aktif=null,lokasi='',riwayat=[];
+const api='https://api.github.com';
+const header={'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
+async function ambil(url){const r=await fetch(url,{headers:header});if(!r.ok)throw new Error('GitHub API '+r.status);return r.json();}
+function pesan(t){el('status').textContent=t;}
+function gambarRepo(){const q=el('cariRepo').value.toLowerCase();const host=el('daftarRepo');host.replaceChildren();repositori.filter(x=>x.name.toLowerCase().includes(q)).forEach(r=>{const b=document.createElement('button');b.className='item';const s=document.createElement('span');s.textContent='▤ '+r.name;const m=document.createElement('small');m.textContent=r.private?'Privat':'Publik';b.append(s,m);b.onclick=()=>pilihRepo(r);host.append(b);});}
+async function muatRepositori(){pesan('Mengambil daftar repositori...');try{const [user,org]=await Promise.allSettled([ambil(api+'/users/'+pemilik+'/repos?per_page=100&sort=updated'),ambil(api+'/orgs/'+pemilik+'/repos?per_page=100&sort=updated')]);const semua=[...(user.status==='fulfilled'?user.value:[]),...(org.status==='fulfilled'?org.value:[])];const unik=new Map(semua.map(x=>[x.full_name,x]));repositori=[...unik.values()].sort((a,b)=>a.name.localeCompare(b.name));el('jumlahRepo').textContent=repositori.length;gambarRepo();pesan(repositori.length+' repositori publik terindeks. Repositori privat memerlukan izin masuk.');}catch(e){pesan('Tidak dapat memuat GitHub: '+e.message);}}
+function pilihRepo(r){aktif=r;lokasi='';riwayat=[];bukaFolder('');}
+async function bukaFolder(path){if(!aktif)return;lokasi=path;el('jalur').textContent=aktif.full_name+'/'+(path||'');pesan('Memuat isi folder...');const host=el('daftarBerkas');host.replaceChildren();try{const url=api+'/repos/'+aktif.full_name+'/contents/'+path.split('/').filter(Boolean).map(encodeURIComponent).join('/')+'?ref='+encodeURIComponent(aktif.default_branch);const isi=await ambil(url);const daftar=Array.isArray(isi)?isi:[isi];daftar.sort((a,b)=>(a.type==='dir'?-1:1)-(b.type==='dir'?-1:1)||a.name.localeCompare(b.name));el('jumlahBerkas').textContent=daftar.length;daftar.forEach(f=>{const b=document.createElement('button');b.className='item';const s=document.createElement('span');s.textContent=(f.type==='dir'?'📁 ':'📄 ')+f.name;const m=document.createElement('small');m.textContent=f.type==='dir'?'Folder':f.size+' byte';b.append(s,m);b.onclick=()=>{if(f.type==='dir'){riwayat.push(lokasi);bukaFolder(f.path);}else window.open(f.html_url,'_blank','noopener');};host.append(b);});pesan(daftar.length+' item dimuat. Berkas dibuka pada GitHub.');}catch(e){pesan('Folder tidak dapat dibaca: '+e.message+'. Periksa akses atau cabang.');}}
+el('muatRepo').onclick=muatRepositori;el('cariRepo').oninput=gambarRepo;
+el('kembali').onclick=()=>{if(riwayat.length)bukaFolder(riwayat.pop());};el('akar').onclick=()=>{riwayat=[];bukaFolder('');};
+function bacaDomain(){try{return JSON.parse(localStorage.getItem('pb_domain_registry')||'[]');}catch{return [];}}
+function simpanDomain(list){localStorage.setItem('pb_domain_registry',JSON.stringify(list));gambarDomain();}
+function gambarDomain(){const list=bacaDomain(),host=el('domainList');host.replaceChildren();el('jumlahDomain').textContent=list.length;list.forEach((d,i)=>{const row=document.createElement('div');row.className='domain';const name=document.createElement('span');name.textContent=d;const link=document.createElement('a');link.href='https://'+d;link.target='_blank';link.rel='noopener';link.textContent='Buka ↗';const del=document.createElement('button');del.className='tombol';del.textContent='Hapus catatan';del.onclick=()=>simpanDomain(list.filter((_,n)=>n!==i));row.append(name,link,del);host.append(row);});}
+el('tambahDomain').onclick=()=>{const d=el('namaDomain').value.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/\/$/,'');if(!d||!/^(?=.{1,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$/i.test(d)){pesan('Masukkan nama domain yang valid.');return;}const list=bacaDomain();if(!list.includes(d))list.push(d);simpanDomain(list);el('namaDomain').value='';pesan('Catatan domain disimpan pada browser ini. DNS belum diubah.');};
+gambarDomain();muatRepositori();
+})();
+</script></body></html>

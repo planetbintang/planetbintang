@@ -1,0 +1,769 @@
+{
+  "nama": "ALL PLUGIN PLANETBINTANG",
+  "versi": "1.1.0",
+  "bahasa": "id",
+  "jumlah_plugin": 50,
+  "repositori": "planetbintang/planetbintang.com",
+  "cabang": "io",
+  "tujuan": "Pengelolaan penyimpanan, domain, jaringan, protokol, pembangunan, kode, publikasi, peramban, tunneling, dan keamanan.",
+  "prinsip": [
+    "Tidak menghapus fitur lama",
+    "Akses minimum",
+    "Validasi masukan",
+    "Pencatatan audit",
+    "Rahasia hanya di sisi server",
+    "Tidak membuat perubahan DNS, domain, firewall, atau server tanpa otorisasi"
+  ],
+  "plugin": [
+    {
+      "urutan": 1,
+      "nama": "Penyimpanan_Utama",
+      "judul": "Penyimpanan utama",
+      "kelompok": "penyimpanan",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Penyimpanan_Utama/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Penyimpanan_Utama/pengaturan.json",
+      "operasi": [
+        "buat_bak",
+        "simpan",
+        "ambil",
+        "hapus"
+      ],
+      "id": "plugin_01_penyimpanan_utama"
+    },
+    {
+      "urutan": 2,
+      "nama": "Penyimpanan_Berkas",
+      "judul": "Penyimpanan berkas",
+      "kelompok": "penyimpanan",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Penyimpanan_Berkas/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Penyimpanan_Berkas/pengaturan.json",
+      "operasi": [
+        "unggah_berkas",
+        "daftar_berkas",
+        "unduh_berkas",
+        "hapus_berkas"
+      ],
+      "id": "plugin_02_penyimpanan_berkas"
+    },
+    {
+      "urutan": 3,
+      "nama": "Basis_Data",
+      "judul": "Basis data",
+      "kelompok": "data",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Basis_Data/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Basis_Data/pengaturan.json",
+      "operasi": [
+        "buat_basis_data",
+        "daftar_basis_data",
+        "jalankan_kueri",
+        "hapus_basis_data"
+      ],
+      "id": "plugin_03_basis_data"
+    },
+    {
+      "urutan": 4,
+      "nama": "Penyimpanan_Awan",
+      "judul": "Penyimpanan awan",
+      "kelompok": "penyimpanan",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Penyimpanan_Awan/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Penyimpanan_Awan/pengaturan.json",
+      "operasi": [
+        "hubungkan_penyimpanan",
+        "daftar_objek",
+        "ambil_objek",
+        "hapus_objek"
+      ],
+      "id": "plugin_04_penyimpanan_awan"
+    },
+    {
+      "urutan": 5,
+      "nama": "Sinkronisasi_Data",
+      "judul": "Sinkronisasi data",
+      "kelompok": "data",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Sinkronisasi_Data/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Sinkronisasi_Data/pengaturan.json",
+      "operasi": [
+        "mulai_sinkronisasi",
+        "status_sinkronisasi",
+        "hentikan_sinkronisasi",
+        "ulang_sinkronisasi"
+      ],
+      "id": "plugin_05_sinkronisasi_data"
+    },
+    {
+      "urutan": 6,
+      "nama": "Cadangan_Pemulihan",
+      "judul": "Cadangan dan pemulihan",
+      "kelompok": "data",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Cadangan_Pemulihan/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Cadangan_Pemulihan/pengaturan.json",
+      "operasi": [
+        "buat_cadangan",
+        "daftar_cadangan",
+        "pulihkan_cadangan",
+        "hapus_cadangan"
+      ],
+      "id": "plugin_06_cadangan_pemulihan"
+    },
+    {
+      "urutan": 7,
+      "nama": "Pengelola_Arsip",
+      "judul": "Pengelola arsip",
+      "kelompok": "data",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Pengelola_Arsip/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Pengelola_Arsip/pengaturan.json",
+      "operasi": [
+        "buat_arsip",
+        "daftar_arsip",
+        "buka_arsip",
+        "hapus_arsip"
+      ],
+      "id": "plugin_07_pengelola_arsip"
+    },
+    {
+      "urutan": 8,
+      "nama": "Penyimpanan_Rahasia",
+      "judul": "Penyimpanan rahasia",
+      "kelompok": "keamanan",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Penyimpanan_Rahasia/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Penyimpanan_Rahasia/pengaturan.json",
+      "operasi": [
+        "simpan_rahasia",
+        "daftar_nama_rahasia",
+        "ambil_rahasia",
+        "hapus_rahasia"
+      ],
+      "id": "plugin_08_penyimpanan_rahasia"
+    },
+    {
+      "urutan": 9,
+      "nama": "Pengelola_Domain",
+      "judul": "Pengelola domain",
+      "kelompok": "domain",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Pengelola_Domain/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Pengelola_Domain/pengaturan.json",
+      "operasi": [
+        "daftarkan_domain",
+        "daftar_domain",
+        "perbarui_domain",
+        "hapus_domain"
+      ],
+      "id": "plugin_09_pengelola_domain"
+    },
+    {
+      "urutan": 10,
+      "nama": "Regex_Domain",
+      "judul": "Validasi pola domain",
+      "kelompok": "domain",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Regex_Domain/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Regex_Domain/pengaturan.json",
+      "operasi": [
+        "uji_pola_domain",
+        "validasi_domain",
+        "buat_pola_domain",
+        "periksa_subdomain"
+      ],
+      "id": "plugin_10_regex_domain"
+    },
+    {
+      "urutan": 11,
+      "nama": "Pengelola_DNS",
+      "judul": "Pengelola DNS",
+      "kelompok": "jaringan",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Pengelola_DNS/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Pengelola_DNS/pengaturan.json",
+      "operasi": [
+        "buat_zona_dns",
+        "daftar_rekaman_dns",
+        "ubah_rekaman_dns",
+        "hapus_rekaman_dns"
+      ],
+      "id": "plugin_11_pengelola_dns"
+    },
+    {
+      "urutan": 12,
+      "nama": "Pengelola_CNAME",
+      "judul": "Pengelola CNAME",
+      "kelompok": "jaringan",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Pengelola_CNAME/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Pengelola_CNAME/pengaturan.json",
+      "operasi": [
+        "buat_cname",
+        "daftar_cname",
+        "ubah_cname",
+        "hapus_cname"
+      ],
+      "id": "plugin_12_pengelola_cname"
+    },
+    {
+      "urutan": 13,
+      "nama": "Pengelola_Alamat_IP",
+      "judul": "Pengelola alamat IP",
+      "kelompok": "jaringan",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Pengelola_Alamat_IP/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Pengelola_Alamat_IP/pengaturan.json",
+      "operasi": [
+        "validasi_ipv4",
+        "validasi_ipv6",
+        "hitung_subnet",
+        "daftar_alamat_ip"
+      ],
+      "id": "plugin_13_pengelola_alamat_ip"
+    },
+    {
+      "urutan": 14,
+      "nama": "Pengelola_Host",
+      "judul": "Pengelola host",
+      "kelompok": "jaringan",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Pengelola_Host/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Pengelola_Host/pengaturan.json",
+      "operasi": [
+        "daftarkan_host",
+        "daftar_host",
+        "periksa_host",
+        "ubah_host"
+      ],
+      "id": "plugin_14_pengelola_host"
+    },
+    {
+      "urutan": 15,
+      "nama": "Pengelola_Port",
+      "judul": "Pengelola port",
+      "kelompok": "jaringan",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Pengelola_Port/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Pengelola_Port/pengaturan.json",
+      "operasi": [
+        "daftarkan_port",
+        "daftar_port",
+        "periksa_port",
+        "ubah_port"
+      ],
+      "id": "plugin_15_pengelola_port"
+    },
+    {
+      "urutan": 16,
+      "nama": "Pemeriksa_DNS",
+      "judul": "Pemeriksa DNS",
+      "kelompok": "jaringan",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Pemeriksa_DNS/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Pemeriksa_DNS/pengaturan.json",
+      "operasi": [
+        "periksa_propagasi",
+        "cari_rekaman",
+        "periksa_ns",
+        "periksa_mx"
+      ],
+      "id": "plugin_16_pemeriksa_dns"
+    },
+    {
+      "urutan": 17,
+      "nama": "Pengelola_Subdomain",
+      "judul": "Pengelola subdomain",
+      "kelompok": "domain",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Pengelola_Subdomain/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Pengelola_Subdomain/pengaturan.json",
+      "operasi": [
+        "buat_subdomain",
+        "daftar_subdomain",
+        "ubah_subdomain",
+        "hapus_subdomain"
+      ],
+      "id": "plugin_17_pengelola_subdomain"
+    },
+    {
+      "urutan": 18,
+      "nama": "Sertifikat_TLS",
+      "judul": "Sertifikat TLS dan HTTPS",
+      "kelompok": "keamanan",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Sertifikat_TLS/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Sertifikat_TLS/pengaturan.json",
+      "operasi": [
+        "buat_permintaan_sertifikat",
+        "daftar_sertifikat",
+        "periksa_sertifikat",
+        "perbarui_sertifikat"
+      ],
+      "id": "plugin_18_sertifikat_tls"
+    },
+    {
+      "urutan": 19,
+      "nama": "Manajemen_Protokol",
+      "judul": "Manajemen protokol",
+      "kelompok": "protokol",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Manajemen_Protokol/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Manajemen_Protokol/pengaturan.json",
+      "operasi": [
+        "daftarkan_protokol",
+        "daftar_protokol",
+        "validasi_uri",
+        "ubah_rute_protokol"
+      ],
+      "id": "plugin_19_manajemen_protokol"
+    },
+    {
+      "urutan": 20,
+      "nama": "Gerbang_Protokol_PB",
+      "judul": "Gerbang protokol PB",
+      "kelompok": "protokol",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Gerbang_Protokol_PB/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Gerbang_Protokol_PB/pengaturan.json",
+      "operasi": [
+        "daftarkan_gerbang",
+        "daftar_gerbang",
+        "uji_gerbang",
+        "ubah_gerbang"
+      ],
+      "id": "plugin_20_gerbang_protokol_pb"
+    },
+    {
+      "urutan": 21,
+      "nama": "Pengelola_HTTP",
+      "judul": "Pengelola HTTP",
+      "kelompok": "protokol",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Pengelola_HTTP/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Pengelola_HTTP/pengaturan.json",
+      "operasi": [
+        "buat_titik_http",
+        "daftar_titik_http",
+        "uji_permintaan",
+        "ubah_titik_http"
+      ],
+      "id": "plugin_21_pengelola_http"
+    },
+    {
+      "urutan": 22,
+      "nama": "Pengelola_API",
+      "judul": "Pengelola API",
+      "kelompok": "aplikasi",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Pengelola_API/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Pengelola_API/pengaturan.json",
+      "operasi": [
+        "buat_api",
+        "daftar_api",
+        "uji_api",
+        "ubah_api"
+      ],
+      "id": "plugin_22_pengelola_api"
+    },
+    {
+      "urutan": 23,
+      "nama": "Pengelola_Server",
+      "judul": "Pengelola server",
+      "kelompok": "server",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Pengelola_Server/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Pengelola_Server/pengaturan.json",
+      "operasi": [
+        "daftarkan_server",
+        "daftar_server",
+        "periksa_server",
+        "ubah_server"
+      ],
+      "id": "plugin_23_pengelola_server"
+    },
+    {
+      "urutan": 24,
+      "nama": "Pengelola_Gerbang",
+      "judul": "Pengelola gerbang jaringan",
+      "kelompok": "jaringan",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Pengelola_Gerbang/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Pengelola_Gerbang/pengaturan.json",
+      "operasi": [
+        "buat_gerbang",
+        "daftar_gerbang",
+        "uji_gerbang",
+        "ubah_gerbang"
+      ],
+      "id": "plugin_24_pengelola_gerbang"
+    },
+    {
+      "urutan": 25,
+      "nama": "Pengelola_Rute",
+      "judul": "Pengelola rute jaringan",
+      "kelompok": "jaringan",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Pengelola_Rute/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Pengelola_Rute/pengaturan.json",
+      "operasi": [
+        "buat_rute",
+        "daftar_rute",
+        "uji_rute",
+        "hapus_rute"
+      ],
+      "id": "plugin_25_pengelola_rute"
+    },
+    {
+      "urutan": 26,
+      "nama": "Pengelola_Soket",
+      "judul": "Pengelola soket",
+      "kelompok": "jaringan",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Pengelola_Soket/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Pengelola_Soket/pengaturan.json",
+      "operasi": [
+        "buka_soket",
+        "daftar_soket",
+        "tutup_soket",
+        "periksa_soket"
+      ],
+      "id": "plugin_26_pengelola_soket"
+    },
+    {
+      "urutan": 27,
+      "nama": "Pembuat_Situs",
+      "judul": "Pembangun website",
+      "kelompok": "pembangunan",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Pembuat_Situs/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Pembuat_Situs/pengaturan.json",
+      "operasi": [
+        "buat_situs",
+        "daftar_situs",
+        "bangun_situs",
+        "hapus_situs"
+      ],
+      "id": "plugin_27_pembuat_situs"
+    },
+    {
+      "urutan": 28,
+      "nama": "Pembuat_Aplikasi",
+      "judul": "Pembangun aplikasi",
+      "kelompok": "pembangunan",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Pembuat_Aplikasi/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Pembuat_Aplikasi/pengaturan.json",
+      "operasi": [
+        "buat_aplikasi",
+        "daftar_aplikasi",
+        "bangun_aplikasi",
+        "hapus_aplikasi"
+      ],
+      "id": "plugin_28_pembuat_aplikasi"
+    },
+    {
+      "urutan": 29,
+      "nama": "Pengelola_Antarmuka",
+      "judul": "Pengelola antarmuka",
+      "kelompok": "pembangunan",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Pengelola_Antarmuka/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Pengelola_Antarmuka/pengaturan.json",
+      "operasi": [
+        "buat_tampilan",
+        "daftar_tampilan",
+        "periksa_tampilan",
+        "ubah_tampilan"
+      ],
+      "id": "plugin_29_pengelola_antarmuka"
+    },
+    {
+      "urutan": 30,
+      "nama": "Pengelola_Backend",
+      "judul": "Pengelola backend",
+      "kelompok": "pembangunan",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Pengelola_Backend/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Pengelola_Backend/pengaturan.json",
+      "operasi": [
+        "buat_layanan",
+        "daftar_layanan",
+        "uji_layanan",
+        "ubah_layanan"
+      ],
+      "id": "plugin_30_pengelola_backend"
+    },
+    {
+      "urutan": 31,
+      "nama": "Basis_Data_Aplikasi",
+      "judul": "Basis data aplikasi",
+      "kelompok": "data",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Basis_Data_Aplikasi/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Basis_Data_Aplikasi/pengaturan.json",
+      "operasi": [
+        "hubungkan_basis_data",
+        "daftar_koneksi",
+        "uji_koneksi",
+        "putuskan_koneksi"
+      ],
+      "id": "plugin_31_basis_data_aplikasi"
+    },
+    {
+      "urutan": 32,
+      "nama": "Pengelola_Identitas",
+      "judul": "Pengelola identitas",
+      "kelompok": "keamanan",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Pengelola_Identitas/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Pengelola_Identitas/pengaturan.json",
+      "operasi": [
+        "buat_identitas",
+        "daftar_identitas",
+        "verifikasi_identitas",
+        "cabut_identitas"
+      ],
+      "id": "plugin_32_pengelola_identitas"
+    },
+    {
+      "urutan": 33,
+      "nama": "Pengelola_Komponen",
+      "judul": "Pengelola komponen",
+      "kelompok": "pembangunan",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Pengelola_Komponen/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Pengelola_Komponen/pengaturan.json",
+      "operasi": [
+        "buat_komponen",
+        "daftar_komponen",
+        "uji_komponen",
+        "hapus_komponen"
+      ],
+      "id": "plugin_33_pengelola_komponen"
+    },
+    {
+      "urutan": 34,
+      "nama": "Pengelola_Ekstensi",
+      "judul": "Pengelola ekstensi",
+      "kelompok": "pembangunan",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Pengelola_Ekstensi/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Pengelola_Ekstensi/pengaturan.json",
+      "operasi": [
+        "buat_ekstensi",
+        "daftar_ekstensi",
+        "aktifkan_ekstensi",
+        "nonaktifkan_ekstensi"
+      ],
+      "id": "plugin_34_pengelola_ekstensi"
+    },
+    {
+      "urutan": 35,
+      "nama": "Editor_Kode",
+      "judul": "Editor kode",
+      "kelompok": "kode",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Editor_Kode/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Editor_Kode/pengaturan.json",
+      "operasi": [
+        "baca_kode",
+        "simpan_kode",
+        "ubah_kode",
+        "bandingkan_kode"
+      ],
+      "id": "plugin_35_editor_kode"
+    },
+    {
+      "urutan": 36,
+      "nama": "Pengelola_Berkas_Kode",
+      "judul": "Pengelola berkas kode",
+      "kelompok": "kode",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Pengelola_Berkas_Kode/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Pengelola_Berkas_Kode/pengaturan.json",
+      "operasi": [
+        "buat_berkas_kode",
+        "daftar_berkas_kode",
+        "baca_berkas_kode",
+        "ubah_berkas_kode"
+      ],
+      "id": "plugin_36_pengelola_berkas_kode"
+    },
+    {
+      "urutan": 37,
+      "nama": "Pemeriksa_Kode",
+      "judul": "Pemeriksa kode",
+      "kelompok": "kode",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Pemeriksa_Kode/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Pemeriksa_Kode/pengaturan.json",
+      "operasi": [
+        "analisis_kode",
+        "periksa_sintaks",
+        "periksa_keamanan",
+        "buat_laporan"
+      ],
+      "id": "plugin_37_pemeriksa_kode"
+    },
+    {
+      "urutan": 38,
+      "nama": "Pengelola_Pipeline",
+      "judul": "Pengelola pipeline",
+      "kelompok": "pembangunan",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Pengelola_Pipeline/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Pengelola_Pipeline/pengaturan.json",
+      "operasi": [
+        "buat_pipeline",
+        "daftar_pipeline",
+        "jalankan_pipeline",
+        "hentikan_pipeline"
+      ],
+      "id": "plugin_38_pengelola_pipeline"
+    },
+    {
+      "urutan": 39,
+      "nama": "Mesin_Kompilasi",
+      "judul": "Mesin kompilasi",
+      "kelompok": "pembangunan",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Mesin_Kompilasi/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Mesin_Kompilasi/pengaturan.json",
+      "operasi": [
+        "buat_tugas_kompilasi",
+        "daftar_tugas",
+        "kompilasi",
+        "ambil_hasil"
+      ],
+      "id": "plugin_39_mesin_kompilasi"
+    },
+    {
+      "urutan": 40,
+      "nama": "Penguji_Otomatis",
+      "judul": "Penguji otomatis",
+      "kelompok": "pengujian",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Penguji_Otomatis/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Penguji_Otomatis/pengaturan.json",
+      "operasi": [
+        "buat_skenario_uji",
+        "daftar_skenario",
+        "jalankan_pengujian",
+        "ambil_laporan"
+      ],
+      "id": "plugin_40_penguji_otomatis"
+    },
+    {
+      "urutan": 41,
+      "nama": "Pengelola_Publikasi",
+      "judul": "Pengelola publikasi",
+      "kelompok": "publikasi",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Pengelola_Publikasi/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Pengelola_Publikasi/pengaturan.json",
+      "operasi": [
+        "buat_publikasi",
+        "daftar_publikasi",
+        "terbitkan",
+        "batalkan_publikasi"
+      ],
+      "id": "plugin_41_pengelola_publikasi"
+    },
+    {
+      "urutan": 42,
+      "nama": "Pengelola_Versi",
+      "judul": "Pengelola versi",
+      "kelompok": "kode",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Pengelola_Versi/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Pengelola_Versi/pengaturan.json",
+      "operasi": [
+        "buat_versi",
+        "daftar_versi",
+        "bandingkan_versi",
+        "pulihkan_versi"
+      ],
+      "id": "plugin_42_pengelola_versi"
+    },
+    {
+      "urutan": 43,
+      "nama": "Mesin_Peramban",
+      "judul": "Mesin peramban",
+      "kelompok": "peramban",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Mesin_Peramban/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Mesin_Peramban/pengaturan.json",
+      "operasi": [
+        "buat_sesi",
+        "daftar_sesi",
+        "buka_halaman",
+        "tutup_sesi"
+      ],
+      "id": "plugin_43_mesin_peramban"
+    },
+    {
+      "urutan": 44,
+      "nama": "Penjelajah_Situs",
+      "judul": "Penjelajah website",
+      "kelompok": "peramban",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Penjelajah_Situs/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Penjelajah_Situs/pengaturan.json",
+      "operasi": [
+        "jelajahi_situs",
+        "ambil_metadata",
+        "periksa_tautan",
+        "akhiri_jelajah"
+      ],
+      "id": "plugin_44_penjelajah_situs"
+    },
+    {
+      "urutan": 45,
+      "nama": "Pengelola_Terowongan",
+      "judul": "Pengelola tunneling",
+      "kelompok": "jaringan",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Pengelola_Terowongan/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Pengelola_Terowongan/pengaturan.json",
+      "operasi": [
+        "buat_terowongan",
+        "daftar_terowongan",
+        "uji_terowongan",
+        "tutup_terowongan"
+      ],
+      "id": "plugin_45_pengelola_terowongan"
+    },
+    {
+      "urutan": 46,
+      "nama": "Gerbang_Terowongan",
+      "judul": "Gerbang tunneling",
+      "kelompok": "jaringan",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Gerbang_Terowongan/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Gerbang_Terowongan/pengaturan.json",
+      "operasi": [
+        "buat_gerbang_terowongan",
+        "daftar_gerbang",
+        "atur_akses",
+        "cabut_akses"
+      ],
+      "id": "plugin_46_gerbang_terowongan"
+    },
+    {
+      "urutan": 47,
+      "nama": "Pengelola_VPN",
+      "judul": "Pengelola VPN",
+      "kelompok": "jaringan",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Pengelola_VPN/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Pengelola_VPN/pengaturan.json",
+      "operasi": [
+        "buat_koneksi_vpn",
+        "daftar_koneksi",
+        "uji_koneksi",
+        "putuskan_vpn"
+      ],
+      "id": "plugin_47_pengelola_vpn"
+    },
+    {
+      "urutan": 48,
+      "nama": "Pengelola_Firewall",
+      "judul": "Pengelola firewall",
+      "kelompok": "keamanan",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Pengelola_Firewall/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Pengelola_Firewall/pengaturan.json",
+      "operasi": [
+        "buat_aturan_firewall",
+        "daftar_aturan",
+        "uji_aturan",
+        "hapus_aturan"
+      ],
+      "id": "plugin_48_pengelola_firewall"
+    },
+    {
+      "urutan": 49,
+      "nama": "Pemantau_Jaringan",
+      "judul": "Pemantau jaringan",
+      "kelompok": "pemantauan",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Pemantau_Jaringan/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Pemantau_Jaringan/pengaturan.json",
+      "operasi": [
+        "mulai_pemantauan",
+        "status_jaringan",
+        "ambil_metrik",
+        "hentikan_pemantauan"
+      ],
+      "id": "plugin_49_pemantau_jaringan"
+    },
+    {
+      "urutan": 50,
+      "nama": "Pusat_Kendali_Integrasi",
+      "judul": "Pusat kendali integrasi",
+      "kelompok": "inti",
+      "jalur": "√_PLUGIN_PLANETBINTANG/√_Pusat_Kendali_Integrasi/inti.js",
+      "manifest": "√_PLUGIN_PLANETBINTANG/√_Pusat_Kendali_Integrasi/pengaturan.json",
+      "operasi": [
+        "daftarkan_plugin",
+        "daftar_plugin",
+        "periksa_kesehatan",
+        "sinkronkan_plugin"
+      ],
+      "id": "plugin_50_pusat_kendali_integrasi"
+    }
+  ]
+}

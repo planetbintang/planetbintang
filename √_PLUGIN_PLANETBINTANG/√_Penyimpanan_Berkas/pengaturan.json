@@ -1,0 +1,37 @@
+{
+  "id": "plugin_02_penyimpanan_berkas",
+  "nama": "√ Penyimpanan berkas",
+  "versi": "1.1.0",
+  "aktif": true,
+  "kelompok": "penyimpanan",
+  "izin": [
+    "baca",
+    "kelola"
+  ],
+  "operasi": [
+    {
+      "nama": "unggah_berkas",
+      "metode": "POST",
+      "izin": "kelola"
+    },
+    {
+      "nama": "daftar_berkas",
+      "metode": "GET",
+      "izin": "baca"
+    },
+    {
+      "nama": "unduh_berkas",
+      "metode": "GET",
+      "izin": "baca"
+    },
+    {
+      "nama": "hapus_berkas",
+      "metode": "DELETE",
+      "izin": "kelola"
+    }
+  ],
+  "titik_api": "/api/planetbintang/plugin/plugin_02_penyimpanan_berkas",
+  "timeout_ms": 15000,
+  "perlu_backend": true,
+  "rahasia_di_sisi_klien": false
+}

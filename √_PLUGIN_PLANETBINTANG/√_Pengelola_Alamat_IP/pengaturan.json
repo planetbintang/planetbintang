@@ -1,0 +1,37 @@
+{
+  "id": "plugin_13_pengelola_alamat_ip",
+  "nama": "√ Pengelola alamat IP",
+  "versi": "1.1.0",
+  "aktif": true,
+  "kelompok": "jaringan",
+  "izin": [
+    "baca",
+    "kelola"
+  ],
+  "operasi": [
+    {
+      "nama": "validasi_ipv4",
+      "metode": "GET",
+      "izin": "baca"
+    },
+    {
+      "nama": "validasi_ipv6",
+      "metode": "GET",
+      "izin": "baca"
+    },
+    {
+      "nama": "hitung_subnet",
+      "metode": "GET",
+      "izin": "baca"
+    },
+    {
+      "nama": "daftar_alamat_ip",
+      "metode": "GET",
+      "izin": "baca"
+    }
+  ],
+  "titik_api": "/api/planetbintang/plugin/plugin_13_pengelola_alamat_ip",
+  "timeout_ms": 15000,
+  "perlu_backend": true,
+  "rahasia_di_sisi_klien": false
+}

@@ -1,0 +1,1608 @@
+{
+  "nama_sistem": "Peta menu dan manajemen berkas PlanetBintang",
+  "repositori": "planetbintang/planetbintang.com",
+  "cabang": "io",
+  "akar": "√PB/re_",
+  "kelompok": [
+    {
+      "slug": "beranda",
+      "nama": "Beranda",
+      "berkas_pengendali": "pengendali_menu/beranda.js",
+      "halaman": "halaman/sistem.html",
+      "fitur": [
+        {
+          "nama": "Ringkasan aktivitas",
+          "id": "ringkasan_aktivitas",
+          "alamat": "pb://beranda/ringkasan_aktivitas",
+          "berkas_pengendali": "pengendali_menu/beranda.js",
+          "endpoint": "/users/planetbintang/events?per_page=30",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Umpan aktivitas",
+          "id": "umpan_aktivitas",
+          "alamat": "pb://beranda/umpan_aktivitas",
+          "berkas_pengendali": "pengendali_menu/beranda.js",
+          "endpoint": "/users/planetbintang/events?per_page=30",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Pemberitahuan terbaru",
+          "id": "pemberitahuan_terbaru",
+          "alamat": "pb://beranda/pemberitahuan_terbaru",
+          "berkas_pengendali": "pengendali_menu/beranda.js",
+          "endpoint": "/users/planetbintang/events?per_page=30",
+          "operasi": "Buat atau tambahkan melalui formulir resmi GitHub setelah autentikasi."
+        },
+        {
+          "nama": "Repositori terbaru",
+          "id": "repositori_terbaru",
+          "alamat": "pb://beranda/repositori_terbaru",
+          "berkas_pengendali": "pengendali_menu/beranda.js",
+          "endpoint": "/users/planetbintang/repos?per_page=30&sort=updated",
+          "operasi": "Buat atau tambahkan melalui formulir resmi GitHub setelah autentikasi."
+        },
+        {
+          "nama": "Rekomendasi repositori",
+          "id": "rekomendasi_repositori",
+          "alamat": "pb://beranda/rekomendasi_repositori",
+          "berkas_pengendali": "pengendali_menu/beranda.js",
+          "endpoint": "/users/planetbintang/repos?per_page=30&sort=updated",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Pintasan sistem",
+          "id": "pintasan_sistem",
+          "alamat": "pb://beranda/pintasan_sistem",
+          "berkas_pengendali": "pengendali_menu/beranda.js",
+          "endpoint": "/users/planetbintang/events?per_page=30",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        }
+      ]
+    },
+    {
+      "slug": "repositori",
+      "nama": "Repositori",
+      "berkas_pengendali": "pengendali_menu/repositori.js",
+      "halaman": "halaman/sistem.html",
+      "fitur": [
+        {
+          "nama": "Semua repositori",
+          "id": "semua_repositori",
+          "alamat": "pb://repositori/semua_repositori",
+          "berkas_pengendali": "pengendali_menu/repositori.js",
+          "endpoint": "/users/planetbintang/repos?per_page=100&sort=updated",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Repositori publik",
+          "id": "repositori_publik",
+          "alamat": "pb://repositori/repositori_publik",
+          "berkas_pengendali": "pengendali_menu/repositori.js",
+          "endpoint": "/users/planetbintang/repos?per_page=100&sort=updated",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Repositori privat",
+          "id": "repositori_privat",
+          "alamat": "pb://repositori/repositori_privat",
+          "berkas_pengendali": "pengendali_menu/repositori.js",
+          "endpoint": "/users/planetbintang/repos?per_page=100&sort=updated",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Repositori internal",
+          "id": "repositori_internal",
+          "alamat": "pb://repositori/repositori_internal",
+          "berkas_pengendali": "pengendali_menu/repositori.js",
+          "endpoint": "/users/planetbintang/repos?per_page=100&sort=updated",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Repositori fork",
+          "id": "repositori_fork",
+          "alamat": "pb://repositori/repositori_fork",
+          "berkas_pengendali": "pengendali_menu/repositori.js",
+          "endpoint": "/users/planetbintang/repos?per_page=100&sort=updated",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Repositori berbintang",
+          "id": "repositori_berbintang",
+          "alamat": "pb://repositori/repositori_berbintang",
+          "berkas_pengendali": "pengendali_menu/repositori.js",
+          "endpoint": "/users/planetbintang/repos?per_page=100&sort=updated",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Repositori yang diarsipkan",
+          "id": "repositori_yang_diarsipkan",
+          "alamat": "pb://repositori/repositori_yang_diarsipkan",
+          "berkas_pengendali": "pengendali_menu/repositori.js",
+          "endpoint": "/users/planetbintang/repos?per_page=100&sort=updated",
+          "operasi": "Tindakan perubahan tersedia melalui antarmuka GitHub resmi dan memerlukan izin yang sesuai."
+        },
+        {
+          "nama": "Kontribusi saya",
+          "id": "kontribusi_saya",
+          "alamat": "pb://repositori/kontribusi_saya",
+          "berkas_pengendali": "pengendali_menu/repositori.js",
+          "endpoint": "/users/planetbintang/events?per_page=50",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Impor repositori",
+          "id": "impor_repositori",
+          "alamat": "pb://repositori/impor_repositori",
+          "berkas_pengendali": "pengendali_menu/repositori.js",
+          "endpoint": "/users/planetbintang/repos?per_page=100&sort=updated",
+          "operasi": "Buat atau tambahkan melalui formulir resmi GitHub setelah autentikasi."
+        },
+        {
+          "nama": "Buat repositori baru",
+          "id": "buat_repositori_baru",
+          "alamat": "pb://repositori/buat_repositori_baru",
+          "berkas_pengendali": "pengendali_menu/repositori.js",
+          "endpoint": "/users/planetbintang/repos?per_page=100&sort=updated",
+          "operasi": "Buat atau tambahkan melalui formulir resmi GitHub setelah autentikasi."
+        }
+      ]
+    },
+    {
+      "slug": "kode",
+      "nama": "Kode",
+      "berkas_pengendali": "pengendali_menu/kode.js",
+      "halaman": "halaman/sistem.html",
+      "fitur": [
+        {
+          "nama": "Daftar berkas",
+          "id": "daftar_berkas",
+          "alamat": "pb://kode/daftar_berkas",
+          "berkas_pengendali": "pengendali_menu/kode.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/contents?ref=io",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Daftar folder",
+          "id": "daftar_folder",
+          "alamat": "pb://kode/daftar_folder",
+          "berkas_pengendali": "pengendali_menu/kode.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/contents?ref=io",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Cabang",
+          "id": "cabang",
+          "alamat": "pb://kode/cabang",
+          "berkas_pengendali": "pengendali_menu/kode.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/branches?per_page=100",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Tag",
+          "id": "tag",
+          "alamat": "pb://kode/tag",
+          "berkas_pengendali": "pengendali_menu/kode.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/tags?per_page=100",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Riwayat commit",
+          "id": "riwayat_commit",
+          "alamat": "pb://kode/riwayat_commit",
+          "berkas_pengendali": "pengendali_menu/kode.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/commits?sha=io&per_page=50",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Riwayat perubahan",
+          "id": "riwayat_perubahan",
+          "alamat": "pb://kode/riwayat_perubahan",
+          "berkas_pengendali": "pengendali_menu/kode.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/commits?sha=io&per_page=50",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "README",
+          "id": "readme",
+          "alamat": "pb://kode/readme",
+          "berkas_pengendali": "pengendali_menu/kode.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/readme",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Lisensi",
+          "id": "lisensi",
+          "alamat": "pb://kode/lisensi",
+          "berkas_pengendali": "pengendali_menu/kode.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/license",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Buat berkas",
+          "id": "buat_berkas",
+          "alamat": "pb://kode/buat_berkas",
+          "berkas_pengendali": "pengendali_menu/kode.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/contents?ref=io",
+          "operasi": "Buat atau tambahkan melalui formulir resmi GitHub setelah autentikasi."
+        },
+        {
+          "nama": "Unggah berkas",
+          "id": "unggah_berkas",
+          "alamat": "pb://kode/unggah_berkas",
+          "berkas_pengendali": "pengendali_menu/kode.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/contents?ref=io",
+          "operasi": "Buat atau tambahkan melalui formulir resmi GitHub setelah autentikasi."
+        },
+        {
+          "nama": "Unduh repositori",
+          "id": "unduh_repositori",
+          "alamat": "pb://kode/unduh_repositori",
+          "berkas_pengendali": "pengendali_menu/kode.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/contents?ref=io",
+          "operasi": "Buka sumber data dan unduh melalui layanan resmi."
+        },
+        {
+          "nama": "Pencarian kode",
+          "id": "pencarian_kode",
+          "alamat": "pb://kode/pencarian_kode",
+          "berkas_pengendali": "pengendali_menu/kode.js",
+          "endpoint": "/search/code?q=repo%3Aplanetbintang%2Fplanetbintang.com",
+          "operasi": "Cari dan saring data berdasarkan nama, status, atau kriteria yang tersedia."
+        },
+        {
+          "nama": "Riwayat direktori",
+          "id": "riwayat_direktori",
+          "alamat": "pb://kode/riwayat_direktori",
+          "berkas_pengendali": "pengendali_menu/kode.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/commits?sha=io&per_page=50",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        }
+      ]
+    },
+    {
+      "slug": "masalah",
+      "nama": "Masalah",
+      "berkas_pengendali": "pengendali_menu/masalah.js",
+      "halaman": "halaman/sistem.html",
+      "fitur": [
+        {
+          "nama": "Semua masalah",
+          "id": "semua_masalah",
+          "alamat": "pb://masalah/semua_masalah",
+          "berkas_pengendali": "pengendali_menu/masalah.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/issues?state=all&per_page=50",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Masalah terbuka",
+          "id": "masalah_terbuka",
+          "alamat": "pb://masalah/masalah_terbuka",
+          "berkas_pengendali": "pengendali_menu/masalah.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/issues?state=open&per_page=50",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Masalah tertutup",
+          "id": "masalah_tertutup",
+          "alamat": "pb://masalah/masalah_tertutup",
+          "berkas_pengendali": "pengendali_menu/masalah.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/issues?state=closed&per_page=50",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Ditugaskan kepada saya",
+          "id": "ditugaskan_kepada_saya",
+          "alamat": "pb://masalah/ditugaskan_kepada_saya",
+          "berkas_pengendali": "pengendali_menu/masalah.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/issues?state=all&per_page=50",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Dibuat oleh saya",
+          "id": "dibuat_oleh_saya",
+          "alamat": "pb://masalah/dibuat_oleh_saya",
+          "berkas_pengendali": "pengendali_menu/masalah.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/issues?state=all&per_page=50",
+          "operasi": "Buat atau tambahkan melalui formulir resmi GitHub setelah autentikasi."
+        },
+        {
+          "nama": "Label",
+          "id": "label",
+          "alamat": "pb://masalah/label",
+          "berkas_pengendali": "pengendali_menu/masalah.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/labels?per_page=100",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Milestone",
+          "id": "milestone",
+          "alamat": "pb://masalah/milestone",
+          "berkas_pengendali": "pengendali_menu/masalah.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/milestones?per_page=100",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Penanggung jawab",
+          "id": "penanggung_jawab",
+          "alamat": "pb://masalah/penanggung_jawab",
+          "berkas_pengendali": "pengendali_menu/masalah.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/issues?state=all&per_page=50",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Filter masalah",
+          "id": "filter_masalah",
+          "alamat": "pb://masalah/filter_masalah",
+          "berkas_pengendali": "pengendali_menu/masalah.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/issues?state=all&per_page=50",
+          "operasi": "Cari dan saring data berdasarkan nama, status, atau kriteria yang tersedia."
+        },
+        {
+          "nama": "Template masalah",
+          "id": "template_masalah",
+          "alamat": "pb://masalah/template_masalah",
+          "berkas_pengendali": "pengendali_menu/masalah.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/issues?state=all&per_page=50",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Formulir masalah",
+          "id": "formulir_masalah",
+          "alamat": "pb://masalah/formulir_masalah",
+          "berkas_pengendali": "pengendali_menu/masalah.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/issues?state=all&per_page=50",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Komentar",
+          "id": "komentar",
+          "alamat": "pb://masalah/komentar",
+          "berkas_pengendali": "pengendali_menu/masalah.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/issues?state=all&per_page=50",
+          "operasi": "Baca data dan buka halaman detail; pengiriman atau moderasi memerlukan autentikasi."
+        },
+        {
+          "nama": "Riwayat aktivitas",
+          "id": "riwayat_aktivitas",
+          "alamat": "pb://masalah/riwayat_aktivitas",
+          "berkas_pengendali": "pengendali_menu/masalah.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/issues?state=all&per_page=50",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        }
+      ]
+    },
+    {
+      "slug": "permintaan_tarik",
+      "nama": "Permintaan Tarik",
+      "berkas_pengendali": "pengendali_menu/permintaan_tarik.js",
+      "halaman": "halaman/sistem.html",
+      "fitur": [
+        {
+          "nama": "Semua permintaan tarik",
+          "id": "semua_permintaan_tarik",
+          "alamat": "pb://permintaan_tarik/semua_permintaan_tarik",
+          "berkas_pengendali": "pengendali_menu/permintaan_tarik.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/pulls?state=all&per_page=50",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Permintaan terbuka",
+          "id": "permintaan_terbuka",
+          "alamat": "pb://permintaan_tarik/permintaan_terbuka",
+          "berkas_pengendali": "pengendali_menu/permintaan_tarik.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/pulls?state=open&per_page=50",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Permintaan tertutup",
+          "id": "permintaan_tertutup",
+          "alamat": "pb://permintaan_tarik/permintaan_tertutup",
+          "berkas_pengendali": "pengendali_menu/permintaan_tarik.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/pulls?state=closed&per_page=50",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Permintaan draf",
+          "id": "permintaan_draf",
+          "alamat": "pb://permintaan_tarik/permintaan_draf",
+          "berkas_pengendali": "pengendali_menu/permintaan_tarik.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/pulls?state=all&per_page=50",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Ditugaskan kepada saya",
+          "id": "ditugaskan_kepada_saya",
+          "alamat": "pb://permintaan_tarik/ditugaskan_kepada_saya",
+          "berkas_pengendali": "pengendali_menu/permintaan_tarik.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/pulls?state=all&per_page=50",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Menunggu tinjauan",
+          "id": "menunggu_tinjauan",
+          "alamat": "pb://permintaan_tarik/menunggu_tinjauan",
+          "berkas_pengendali": "pengendali_menu/permintaan_tarik.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/pulls?state=all&per_page=50",
+          "operasi": "Baca data dan buka halaman detail; pengiriman atau moderasi memerlukan autentikasi."
+        },
+        {
+          "nama": "Tinjauan kode",
+          "id": "tinjauan_kode",
+          "alamat": "pb://permintaan_tarik/tinjauan_kode",
+          "berkas_pengendali": "pengendali_menu/permintaan_tarik.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/pulls?state=all&per_page=50",
+          "operasi": "Baca data dan buka halaman detail; pengiriman atau moderasi memerlukan autentikasi."
+        },
+        {
+          "nama": "Perbandingan perubahan",
+          "id": "perbandingan_perubahan",
+          "alamat": "pb://permintaan_tarik/perbandingan_perubahan",
+          "berkas_pengendali": "pengendali_menu/permintaan_tarik.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/pulls?state=all&per_page=50",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Berkas yang berubah",
+          "id": "berkas_yang_berubah",
+          "alamat": "pb://permintaan_tarik/berkas_yang_berubah",
+          "berkas_pengendali": "pengendali_menu/permintaan_tarik.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/pulls?state=all&per_page=50",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Pemeriksaan otomatis",
+          "id": "pemeriksaan_otomatis",
+          "alamat": "pb://permintaan_tarik/pemeriksaan_otomatis",
+          "berkas_pengendali": "pengendali_menu/permintaan_tarik.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/pulls?state=all&per_page=50",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Konflik penggabungan",
+          "id": "konflik_penggabungan",
+          "alamat": "pb://permintaan_tarik/konflik_penggabungan",
+          "berkas_pengendali": "pengendali_menu/permintaan_tarik.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/pulls?state=all&per_page=50",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Gabungkan perubahan",
+          "id": "gabungkan_perubahan",
+          "alamat": "pb://permintaan_tarik/gabungkan_perubahan",
+          "berkas_pengendali": "pengendali_menu/permintaan_tarik.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/pulls?state=all&per_page=50",
+          "operasi": "Tindakan perubahan tersedia melalui antarmuka GitHub resmi dan memerlukan izin yang sesuai."
+        }
+      ]
+    },
+    {
+      "slug": "tindakan",
+      "nama": "Tindakan",
+      "berkas_pengendali": "pengendali_menu/tindakan.js",
+      "halaman": "halaman/sistem.html",
+      "fitur": [
+        {
+          "nama": "Semua alur kerja",
+          "id": "semua_alur_kerja",
+          "alamat": "pb://tindakan/semua_alur_kerja",
+          "berkas_pengendali": "pengendali_menu/tindakan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/actions/runs?per_page=30",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Riwayat pelaksanaan",
+          "id": "riwayat_pelaksanaan",
+          "alamat": "pb://tindakan/riwayat_pelaksanaan",
+          "berkas_pengendali": "pengendali_menu/tindakan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/actions/runs?per_page=30",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Alur kerja aktif",
+          "id": "alur_kerja_aktif",
+          "alamat": "pb://tindakan/alur_kerja_aktif",
+          "berkas_pengendali": "pengendali_menu/tindakan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/actions/runs?per_page=30",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Alur kerja gagal",
+          "id": "alur_kerja_gagal",
+          "alamat": "pb://tindakan/alur_kerja_gagal",
+          "berkas_pengendali": "pengendali_menu/tindakan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/actions/runs?per_page=30",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Alur kerja berhasil",
+          "id": "alur_kerja_berhasil",
+          "alamat": "pb://tindakan/alur_kerja_berhasil",
+          "berkas_pengendali": "pengendali_menu/tindakan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/actions/runs?per_page=30",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Pelaksanaan manual",
+          "id": "pelaksanaan_manual",
+          "alamat": "pb://tindakan/pelaksanaan_manual",
+          "berkas_pengendali": "pengendali_menu/tindakan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/actions/runs?per_page=30",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Log pelaksanaan",
+          "id": "log_pelaksanaan",
+          "alamat": "pb://tindakan/log_pelaksanaan",
+          "berkas_pengendali": "pengendali_menu/tindakan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/actions/runs?per_page=30",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Pekerjaan",
+          "id": "pekerjaan",
+          "alamat": "pb://tindakan/pekerjaan",
+          "berkas_pengendali": "pengendali_menu/tindakan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/actions/runs?per_page=30",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Langkah pekerjaan",
+          "id": "langkah_pekerjaan",
+          "alamat": "pb://tindakan/langkah_pekerjaan",
+          "berkas_pengendali": "pengendali_menu/tindakan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/actions/runs?per_page=30",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Artefak",
+          "id": "artefak",
+          "alamat": "pb://tindakan/artefak",
+          "berkas_pengendali": "pengendali_menu/tindakan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/actions/artifacts?per_page=30",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Lingkungan",
+          "id": "lingkungan",
+          "alamat": "pb://tindakan/lingkungan",
+          "berkas_pengendali": "pengendali_menu/tindakan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/actions/runs?per_page=30",
+          "operasi": "Periksa konfigurasi; penyimpanan perubahan memerlukan autentikasi dan izin pemilik."
+        },
+        {
+          "nama": "Rahasia",
+          "id": "rahasia",
+          "alamat": "pb://tindakan/rahasia",
+          "berkas_pengendali": "pengendali_menu/tindakan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/actions/runs?per_page=30",
+          "operasi": "Periksa konfigurasi; penyimpanan perubahan memerlukan autentikasi dan izin pemilik."
+        },
+        {
+          "nama": "Variabel",
+          "id": "variabel",
+          "alamat": "pb://tindakan/variabel",
+          "berkas_pengendali": "pengendali_menu/tindakan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/actions/runs?per_page=30",
+          "operasi": "Periksa konfigurasi; penyimpanan perubahan memerlukan autentikasi dan izin pemilik."
+        },
+        {
+          "nama": "Cache",
+          "id": "cache",
+          "alamat": "pb://tindakan/cache",
+          "berkas_pengendali": "pengendali_menu/tindakan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/actions/runs?per_page=30",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Persetujuan penerapan",
+          "id": "persetujuan_penerapan",
+          "alamat": "pb://tindakan/persetujuan_penerapan",
+          "berkas_pengendali": "pengendali_menu/tindakan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/actions/runs?per_page=30",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Pengaturan tindakan",
+          "id": "pengaturan_tindakan",
+          "alamat": "pb://tindakan/pengaturan_tindakan",
+          "berkas_pengendali": "pengendali_menu/tindakan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/actions/runs?per_page=30",
+          "operasi": "Periksa konfigurasi; penyimpanan perubahan memerlukan autentikasi dan izin pemilik."
+        }
+      ]
+    },
+    {
+      "slug": "proyek",
+      "nama": "Proyek",
+      "berkas_pengendali": "pengendali_menu/proyek.js",
+      "halaman": "halaman/sistem.html",
+      "fitur": [
+        {
+          "nama": "Semua proyek",
+          "id": "semua_proyek",
+          "alamat": "pb://proyek/semua_proyek",
+          "berkas_pengendali": "pengendali_menu/proyek.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/projects",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Proyek repositori",
+          "id": "proyek_repositori",
+          "alamat": "pb://proyek/proyek_repositori",
+          "berkas_pengendali": "pengendali_menu/proyek.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/projects",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Papan proyek",
+          "id": "papan_proyek",
+          "alamat": "pb://proyek/papan_proyek",
+          "berkas_pengendali": "pengendali_menu/proyek.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/projects",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Tampilan tabel",
+          "id": "tampilan_tabel",
+          "alamat": "pb://proyek/tampilan_tabel",
+          "berkas_pengendali": "pengendali_menu/proyek.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/projects",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Peta jalan",
+          "id": "peta_jalan",
+          "alamat": "pb://proyek/peta_jalan",
+          "berkas_pengendali": "pengendali_menu/proyek.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/projects",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Item proyek",
+          "id": "item_proyek",
+          "alamat": "pb://proyek/item_proyek",
+          "berkas_pengendali": "pengendali_menu/proyek.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/projects",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Masalah proyek",
+          "id": "masalah_proyek",
+          "alamat": "pb://proyek/masalah_proyek",
+          "berkas_pengendali": "pengendali_menu/proyek.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/projects",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Permintaan tarik proyek",
+          "id": "permintaan_tarik_proyek",
+          "alamat": "pb://proyek/permintaan_tarik_proyek",
+          "berkas_pengendali": "pengendali_menu/proyek.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/projects",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Bidang khusus",
+          "id": "bidang_khusus",
+          "alamat": "pb://proyek/bidang_khusus",
+          "berkas_pengendali": "pengendali_menu/proyek.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/projects",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Status",
+          "id": "status",
+          "alamat": "pb://proyek/status",
+          "berkas_pengendali": "pengendali_menu/proyek.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/projects",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Prioritas",
+          "id": "prioritas",
+          "alamat": "pb://proyek/prioritas",
+          "berkas_pengendali": "pengendali_menu/proyek.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/projects",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Penanggung jawab",
+          "id": "penanggung_jawab",
+          "alamat": "pb://proyek/penanggung_jawab",
+          "berkas_pengendali": "pengendali_menu/proyek.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/projects",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Tenggat waktu",
+          "id": "tenggat_waktu",
+          "alamat": "pb://proyek/tenggat_waktu",
+          "berkas_pengendali": "pengendali_menu/proyek.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/projects",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Filter",
+          "id": "filter",
+          "alamat": "pb://proyek/filter",
+          "berkas_pengendali": "pengendali_menu/proyek.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/projects",
+          "operasi": "Cari dan saring data berdasarkan nama, status, atau kriteria yang tersedia."
+        },
+        {
+          "nama": "Otomatisasi",
+          "id": "otomatisasi",
+          "alamat": "pb://proyek/otomatisasi",
+          "berkas_pengendali": "pengendali_menu/proyek.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/projects",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Analisis proyek",
+          "id": "analisis_proyek",
+          "alamat": "pb://proyek/analisis_proyek",
+          "berkas_pengendali": "pengendali_menu/proyek.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/projects",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        }
+      ]
+    },
+    {
+      "slug": "diskusi",
+      "nama": "Diskusi",
+      "berkas_pengendali": "pengendali_menu/diskusi.js",
+      "halaman": "halaman/sistem.html",
+      "fitur": [
+        {
+          "nama": "Semua diskusi",
+          "id": "semua_diskusi",
+          "alamat": "pb://diskusi/semua_diskusi",
+          "berkas_pengendali": "pengendali_menu/diskusi.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/discussions?per_page=30",
+          "operasi": "Baca data dan buka halaman detail; pengiriman atau moderasi memerlukan autentikasi."
+        },
+        {
+          "nama": "Pengumuman",
+          "id": "pengumuman",
+          "alamat": "pb://diskusi/pengumuman",
+          "berkas_pengendali": "pengendali_menu/diskusi.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/discussions?per_page=30",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Tanya jawab",
+          "id": "tanya_jawab",
+          "alamat": "pb://diskusi/tanya_jawab",
+          "berkas_pengendali": "pengendali_menu/diskusi.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/discussions?per_page=30",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Ide",
+          "id": "ide",
+          "alamat": "pb://diskusi/ide",
+          "berkas_pengendali": "pengendali_menu/diskusi.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/discussions?per_page=30",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Polling",
+          "id": "polling",
+          "alamat": "pb://diskusi/polling",
+          "berkas_pengendali": "pengendali_menu/diskusi.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/discussions?per_page=30",
+          "operasi": "Baca data dan buka halaman detail; pengiriman atau moderasi memerlukan autentikasi."
+        },
+        {
+          "nama": "Diskusi umum",
+          "id": "diskusi_umum",
+          "alamat": "pb://diskusi/diskusi_umum",
+          "berkas_pengendali": "pengendali_menu/diskusi.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/discussions?per_page=30",
+          "operasi": "Baca data dan buka halaman detail; pengiriman atau moderasi memerlukan autentikasi."
+        },
+        {
+          "nama": "Kategori diskusi",
+          "id": "kategori_diskusi",
+          "alamat": "pb://diskusi/kategori_diskusi",
+          "berkas_pengendali": "pengendali_menu/diskusi.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/discussions?per_page=30",
+          "operasi": "Baca data dan buka halaman detail; pengiriman atau moderasi memerlukan autentikasi."
+        },
+        {
+          "nama": "Diskusi yang diikuti",
+          "id": "diskusi_yang_diikuti",
+          "alamat": "pb://diskusi/diskusi_yang_diikuti",
+          "berkas_pengendali": "pengendali_menu/diskusi.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/discussions?per_page=30",
+          "operasi": "Baca data dan buka halaman detail; pengiriman atau moderasi memerlukan autentikasi."
+        },
+        {
+          "nama": "Diskusi disematkan",
+          "id": "diskusi_disematkan",
+          "alamat": "pb://diskusi/diskusi_disematkan",
+          "berkas_pengendali": "pengendali_menu/diskusi.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/discussions?per_page=30",
+          "operasi": "Baca data dan buka halaman detail; pengiriman atau moderasi memerlukan autentikasi."
+        },
+        {
+          "nama": "Jawaban diterima",
+          "id": "jawaban_diterima",
+          "alamat": "pb://diskusi/jawaban_diterima",
+          "berkas_pengendali": "pengendali_menu/diskusi.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/discussions?per_page=30",
+          "operasi": "Baca data dan buka halaman detail; pengiriman atau moderasi memerlukan autentikasi."
+        },
+        {
+          "nama": "Komentar",
+          "id": "komentar",
+          "alamat": "pb://diskusi/komentar",
+          "berkas_pengendali": "pengendali_menu/diskusi.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/discussions?per_page=30",
+          "operasi": "Baca data dan buka halaman detail; pengiriman atau moderasi memerlukan autentikasi."
+        },
+        {
+          "nama": "Moderasi diskusi",
+          "id": "moderasi_diskusi",
+          "alamat": "pb://diskusi/moderasi_diskusi",
+          "berkas_pengendali": "pengendali_menu/diskusi.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/discussions?per_page=30",
+          "operasi": "Baca data dan buka halaman detail; pengiriman atau moderasi memerlukan autentikasi."
+        }
+      ]
+    },
+    {
+      "slug": "wiki_dokumentasi",
+      "nama": "Wiki dan Dokumentasi",
+      "berkas_pengendali": "pengendali_menu/wiki_dokumentasi.js",
+      "halaman": "halaman/sistem.html",
+      "fitur": [
+        {
+          "nama": "Halaman utama",
+          "id": "halaman_utama",
+          "alamat": "pb://wiki_dokumentasi/halaman_utama",
+          "berkas_pengendali": "pengendali_menu/wiki_dokumentasi.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/contents?path=Dokumentasi&ref=io",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Semua halaman",
+          "id": "semua_halaman",
+          "alamat": "pb://wiki_dokumentasi/semua_halaman",
+          "berkas_pengendali": "pengendali_menu/wiki_dokumentasi.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/contents?path=Dokumentasi&ref=io",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Halaman baru",
+          "id": "halaman_baru",
+          "alamat": "pb://wiki_dokumentasi/halaman_baru",
+          "berkas_pengendali": "pengendali_menu/wiki_dokumentasi.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/contents?path=Dokumentasi&ref=io",
+          "operasi": "Buat atau tambahkan melalui formulir resmi GitHub setelah autentikasi."
+        },
+        {
+          "nama": "Riwayat perubahan",
+          "id": "riwayat_perubahan",
+          "alamat": "pb://wiki_dokumentasi/riwayat_perubahan",
+          "berkas_pengendali": "pengendali_menu/wiki_dokumentasi.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/contents?path=Dokumentasi&ref=io",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Revisi halaman",
+          "id": "revisi_halaman",
+          "alamat": "pb://wiki_dokumentasi/revisi_halaman",
+          "berkas_pengendali": "pengendali_menu/wiki_dokumentasi.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/contents?path=Dokumentasi&ref=io",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Panduan penggunaan",
+          "id": "panduan_penggunaan",
+          "alamat": "pb://wiki_dokumentasi/panduan_penggunaan",
+          "berkas_pengendali": "pengendali_menu/wiki_dokumentasi.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/contents?path=Dokumentasi&ref=io",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Referensi sistem",
+          "id": "referensi_sistem",
+          "alamat": "pb://wiki_dokumentasi/referensi_sistem",
+          "berkas_pengendali": "pengendali_menu/wiki_dokumentasi.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/contents?path=Dokumentasi&ref=io",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Pengaturan wiki",
+          "id": "pengaturan_wiki",
+          "alamat": "pb://wiki_dokumentasi/pengaturan_wiki",
+          "berkas_pengendali": "pengendali_menu/wiki_dokumentasi.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/contents?path=Dokumentasi&ref=io",
+          "operasi": "Periksa konfigurasi; penyimpanan perubahan memerlukan autentikasi dan izin pemilik."
+        }
+      ]
+    },
+    {
+      "slug": "keamanan",
+      "nama": "Keamanan",
+      "berkas_pengendali": "pengendali_menu/keamanan.js",
+      "halaman": "halaman/sistem.html",
+      "fitur": [
+        {
+          "nama": "Ikhtisar keamanan",
+          "id": "ikhtisar_keamanan",
+          "alamat": "pb://keamanan/ikhtisar_keamanan",
+          "berkas_pengendali": "pengendali_menu/keamanan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/code-scanning/alerts?per_page=30",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Pemberitahuan keamanan",
+          "id": "pemberitahuan_keamanan",
+          "alamat": "pb://keamanan/pemberitahuan_keamanan",
+          "berkas_pengendali": "pengendali_menu/keamanan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/code-scanning/alerts?per_page=30",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Dependensi",
+          "id": "dependensi",
+          "alamat": "pb://keamanan/dependensi",
+          "berkas_pengendali": "pengendali_menu/keamanan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/dependabot/alerts?per_page=30",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Grafik dependensi",
+          "id": "grafik_dependensi",
+          "alamat": "pb://keamanan/grafik_dependensi",
+          "berkas_pengendali": "pengendali_menu/keamanan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/dependabot/alerts?per_page=30",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Peringatan dependensi",
+          "id": "peringatan_dependensi",
+          "alamat": "pb://keamanan/peringatan_dependensi",
+          "berkas_pengendali": "pengendali_menu/keamanan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/dependabot/alerts?per_page=30",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Dependabot",
+          "id": "dependabot",
+          "alamat": "pb://keamanan/dependabot",
+          "berkas_pengendali": "pengendali_menu/keamanan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/dependabot/alerts?per_page=30",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Pemindaian kode",
+          "id": "pemindaian_kode",
+          "alamat": "pb://keamanan/pemindaian_kode",
+          "berkas_pengendali": "pengendali_menu/keamanan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/code-scanning/alerts?per_page=30",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Analisis kode",
+          "id": "analisis_kode",
+          "alamat": "pb://keamanan/analisis_kode",
+          "berkas_pengendali": "pengendali_menu/keamanan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/code-scanning/alerts?per_page=30",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Rahasia terdeteksi",
+          "id": "rahasia_terdeteksi",
+          "alamat": "pb://keamanan/rahasia_terdeteksi",
+          "berkas_pengendali": "pengendali_menu/keamanan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/code-scanning/alerts?per_page=30",
+          "operasi": "Periksa konfigurasi; penyimpanan perubahan memerlukan autentikasi dan izin pemilik."
+        },
+        {
+          "nama": "Pemindaian rahasia",
+          "id": "pemindaian_rahasia",
+          "alamat": "pb://keamanan/pemindaian_rahasia",
+          "berkas_pengendali": "pengendali_menu/keamanan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/code-scanning/alerts?per_page=30",
+          "operasi": "Periksa konfigurasi; penyimpanan perubahan memerlukan autentikasi dan izin pemilik."
+        },
+        {
+          "nama": "Kebijakan keamanan",
+          "id": "kebijakan_keamanan",
+          "alamat": "pb://keamanan/kebijakan_keamanan",
+          "berkas_pengendali": "pengendali_menu/keamanan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/code-scanning/alerts?per_page=30",
+          "operasi": "Periksa konfigurasi; penyimpanan perubahan memerlukan autentikasi dan izin pemilik."
+        },
+        {
+          "nama": "Pelaporan kerentanan",
+          "id": "pelaporan_kerentanan",
+          "alamat": "pb://keamanan/pelaporan_kerentanan",
+          "berkas_pengendali": "pengendali_menu/keamanan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/code-scanning/alerts?per_page=30",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Peringatan privat",
+          "id": "peringatan_privat",
+          "alamat": "pb://keamanan/peringatan_privat",
+          "berkas_pengendali": "pengendali_menu/keamanan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/code-scanning/alerts?per_page=30",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Pengaturan keamanan",
+          "id": "pengaturan_keamanan",
+          "alamat": "pb://keamanan/pengaturan_keamanan",
+          "berkas_pengendali": "pengendali_menu/keamanan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/code-scanning/alerts?per_page=30",
+          "operasi": "Periksa konfigurasi; penyimpanan perubahan memerlukan autentikasi dan izin pemilik."
+        }
+      ]
+    },
+    {
+      "slug": "wawasan",
+      "nama": "Wawasan",
+      "berkas_pengendali": "pengendali_menu/wawasan.js",
+      "halaman": "halaman/sistem.html",
+      "fitur": [
+        {
+          "nama": "Grafik kontribusi",
+          "id": "grafik_kontribusi",
+          "alamat": "pb://wawasan/grafik_kontribusi",
+          "berkas_pengendali": "pengendali_menu/wawasan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/traffic/views?per=week",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Kontributor",
+          "id": "kontributor",
+          "alamat": "pb://wawasan/kontributor",
+          "berkas_pengendali": "pengendali_menu/wawasan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/contributors",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Aktivitas commit",
+          "id": "aktivitas_commit",
+          "alamat": "pb://wawasan/aktivitas_commit",
+          "berkas_pengendali": "pengendali_menu/wawasan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/traffic/views?per=week",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Frekuensi kode",
+          "id": "frekuensi_kode",
+          "alamat": "pb://wawasan/frekuensi_kode",
+          "berkas_pengendali": "pengendali_menu/wawasan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/traffic/views?per=week",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Jaringan repositori",
+          "id": "jaringan_repositori",
+          "alamat": "pb://wawasan/jaringan_repositori",
+          "berkas_pengendali": "pengendali_menu/wawasan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/traffic/views?per=week",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Fork",
+          "id": "fork",
+          "alamat": "pb://wawasan/fork",
+          "berkas_pengendali": "pengendali_menu/wawasan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/traffic/views?per=week",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Lalu lintas",
+          "id": "lalu_lintas",
+          "alamat": "pb://wawasan/lalu_lintas",
+          "berkas_pengendali": "pengendali_menu/wawasan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/traffic/views?per=week",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Pengunjung",
+          "id": "pengunjung",
+          "alamat": "pb://wawasan/pengunjung",
+          "berkas_pengendali": "pengendali_menu/wawasan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/traffic/views?per=week",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Klon repositori",
+          "id": "klon_repositori",
+          "alamat": "pb://wawasan/klon_repositori",
+          "berkas_pengendali": "pengendali_menu/wawasan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/traffic/clones?per=week",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Situs perujuk",
+          "id": "situs_perujuk",
+          "alamat": "pb://wawasan/situs_perujuk",
+          "berkas_pengendali": "pengendali_menu/wawasan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/traffic/popular/referrers",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Konten populer",
+          "id": "konten_populer",
+          "alamat": "pb://wawasan/konten_populer",
+          "berkas_pengendali": "pengendali_menu/wawasan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/traffic/popular/paths",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Statistik komunitas",
+          "id": "statistik_komunitas",
+          "alamat": "pb://wawasan/statistik_komunitas",
+          "berkas_pengendali": "pengendali_menu/wawasan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/traffic/views?per=week",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        }
+      ]
+    },
+    {
+      "slug": "organisasi_tim",
+      "nama": "Organisasi dan Tim",
+      "berkas_pengendali": "pengendali_menu/organisasi_tim.js",
+      "halaman": "halaman/sistem.html",
+      "fitur": [
+        {
+          "nama": "Dasbor organisasi",
+          "id": "dasbor_organisasi",
+          "alamat": "pb://organisasi_tim/dasbor_organisasi",
+          "berkas_pengendali": "pengendali_menu/organisasi_tim.js",
+          "endpoint": "/orgs/planetbintang/teams?per_page=50",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Aktivitas organisasi",
+          "id": "aktivitas_organisasi",
+          "alamat": "pb://organisasi_tim/aktivitas_organisasi",
+          "berkas_pengendali": "pengendali_menu/organisasi_tim.js",
+          "endpoint": "/orgs/planetbintang/teams?per_page=50",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Repositori organisasi",
+          "id": "repositori_organisasi",
+          "alamat": "pb://organisasi_tim/repositori_organisasi",
+          "berkas_pengendali": "pengendali_menu/organisasi_tim.js",
+          "endpoint": "/orgs/planetbintang/teams?per_page=50",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Anggota organisasi",
+          "id": "anggota_organisasi",
+          "alamat": "pb://organisasi_tim/anggota_organisasi",
+          "berkas_pengendali": "pengendali_menu/organisasi_tim.js",
+          "endpoint": "/orgs/planetbintang/teams?per_page=50",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Pemilik organisasi",
+          "id": "pemilik_organisasi",
+          "alamat": "pb://organisasi_tim/pemilik_organisasi",
+          "berkas_pengendali": "pengendali_menu/organisasi_tim.js",
+          "endpoint": "/orgs/planetbintang/teams?per_page=50",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Semua tim",
+          "id": "semua_tim",
+          "alamat": "pb://organisasi_tim/semua_tim",
+          "berkas_pengendali": "pengendali_menu/organisasi_tim.js",
+          "endpoint": "/orgs/planetbintang/teams?per_page=50",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Buat tim",
+          "id": "buat_tim",
+          "alamat": "pb://organisasi_tim/buat_tim",
+          "berkas_pengendali": "pengendali_menu/organisasi_tim.js",
+          "endpoint": "/orgs/planetbintang/teams?per_page=50",
+          "operasi": "Buat atau tambahkan melalui formulir resmi GitHub setelah autentikasi."
+        },
+        {
+          "nama": "Anggota tim",
+          "id": "anggota_tim",
+          "alamat": "pb://organisasi_tim/anggota_tim",
+          "berkas_pengendali": "pengendali_menu/organisasi_tim.js",
+          "endpoint": "/orgs/planetbintang/teams?per_page=50",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Subtim",
+          "id": "subtim",
+          "alamat": "pb://organisasi_tim/subtim",
+          "berkas_pengendali": "pengendali_menu/organisasi_tim.js",
+          "endpoint": "/orgs/planetbintang/teams?per_page=50",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Repositori tim",
+          "id": "repositori_tim",
+          "alamat": "pb://organisasi_tim/repositori_tim",
+          "berkas_pengendali": "pengendali_menu/organisasi_tim.js",
+          "endpoint": "/orgs/planetbintang/teams?per_page=50",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Izin tim",
+          "id": "izin_tim",
+          "alamat": "pb://organisasi_tim/izin_tim",
+          "berkas_pengendali": "pengendali_menu/organisasi_tim.js",
+          "endpoint": "/orgs/planetbintang/teams?per_page=50",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Peran organisasi",
+          "id": "peran_organisasi",
+          "alamat": "pb://organisasi_tim/peran_organisasi",
+          "berkas_pengendali": "pengendali_menu/organisasi_tim.js",
+          "endpoint": "/orgs/planetbintang/teams?per_page=50",
+          "operasi": "Periksa konfigurasi; perubahan memerlukan autentikasi dan izin pemilik."
+        },
+        {
+          "nama": "Audit log",
+          "id": "audit_log",
+          "alamat": "pb://organisasi_tim/audit_log",
+          "berkas_pengendali": "pengendali_menu/organisasi_tim.js",
+          "endpoint": "/orgs/planetbintang/teams?per_page=50",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Kebijakan organisasi",
+          "id": "kebijakan_organisasi",
+          "alamat": "pb://organisasi_tim/kebijakan_organisasi",
+          "berkas_pengendali": "pengendali_menu/organisasi_tim.js",
+          "endpoint": "/orgs/planetbintang/teams?per_page=50",
+          "operasi": "Periksa konfigurasi; perubahan memerlukan autentikasi dan izin pemilik."
+        },
+        {
+          "nama": "Penagihan organisasi",
+          "id": "penagihan_organisasi",
+          "alamat": "pb://organisasi_tim/penagihan_organisasi",
+          "berkas_pengendali": "pengendali_menu/organisasi_tim.js",
+          "endpoint": "/orgs/planetbintang/teams?per_page=50",
+          "operasi": "Periksa konfigurasi; perubahan memerlukan autentikasi dan izin pemilik."
+        }
+      ]
+    },
+    {
+      "slug": "integrasi_aplikasi",
+      "nama": "Integrasi dan Aplikasi",
+      "berkas_pengendali": "pengendali_menu/integrasi_aplikasi.js",
+      "halaman": "halaman/sistem.html",
+      "fitur": [
+        {
+          "nama": "Aplikasi terpasang",
+          "id": "aplikasi_terpasang",
+          "alamat": "pb://integrasi_aplikasi/aplikasi_terpasang",
+          "berkas_pengendali": "pengendali_menu/integrasi_aplikasi.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/hooks?per_page=50",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Aplikasi GitHub",
+          "id": "aplikasi_github",
+          "alamat": "pb://integrasi_aplikasi/aplikasi_github",
+          "berkas_pengendali": "pengendali_menu/integrasi_aplikasi.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/hooks?per_page=50",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Marketplace",
+          "id": "marketplace",
+          "alamat": "pb://integrasi_aplikasi/marketplace",
+          "berkas_pengendali": "pengendali_menu/integrasi_aplikasi.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/hooks?per_page=50",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Aplikasi OAuth",
+          "id": "aplikasi_oauth",
+          "alamat": "pb://integrasi_aplikasi/aplikasi_oauth",
+          "berkas_pengendali": "pengendali_menu/integrasi_aplikasi.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/hooks?per_page=50",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Webhook",
+          "id": "webhook",
+          "alamat": "pb://integrasi_aplikasi/webhook",
+          "berkas_pengendali": "pengendali_menu/integrasi_aplikasi.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/hooks?per_page=50",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Kunci penerapan",
+          "id": "kunci_penerapan",
+          "alamat": "pb://integrasi_aplikasi/kunci_penerapan",
+          "berkas_pengendali": "pengendali_menu/integrasi_aplikasi.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/keys",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "API repositori",
+          "id": "api_repositori",
+          "alamat": "pb://integrasi_aplikasi/api_repositori",
+          "berkas_pengendali": "pengendali_menu/integrasi_aplikasi.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/hooks?per_page=50",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Token akses pribadi",
+          "id": "token_akses_pribadi",
+          "alamat": "pb://integrasi_aplikasi/token_akses_pribadi",
+          "berkas_pengendali": "pengendali_menu/integrasi_aplikasi.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/hooks?per_page=50",
+          "operasi": "Periksa konfigurasi; perubahan memerlukan autentikasi dan izin pemilik."
+        },
+        {
+          "nama": "Integrasi pihak ketiga",
+          "id": "integrasi_pihak_ketiga",
+          "alamat": "pb://integrasi_aplikasi/integrasi_pihak_ketiga",
+          "berkas_pengendali": "pengendali_menu/integrasi_aplikasi.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/hooks?per_page=50",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Ekstensi",
+          "id": "ekstensi",
+          "alamat": "pb://integrasi_aplikasi/ekstensi",
+          "berkas_pengendali": "pengendali_menu/integrasi_aplikasi.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/hooks?per_page=50",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Konektor",
+          "id": "konektor",
+          "alamat": "pb://integrasi_aplikasi/konektor",
+          "berkas_pengendali": "pengendali_menu/integrasi_aplikasi.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/hooks?per_page=50",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        }
+      ]
+    },
+    {
+      "slug": "pengaturan",
+      "nama": "Pengaturan",
+      "berkas_pengendali": "pengendali_menu/pengaturan.js",
+      "halaman": "halaman/sistem.html",
+      "fitur": [
+        {
+          "nama": "Pengaturan umum",
+          "id": "pengaturan_umum",
+          "alamat": "pb://pengaturan/pengaturan_umum",
+          "berkas_pengendali": "pengendali_menu/pengaturan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com",
+          "operasi": "Periksa konfigurasi; perubahan memerlukan autentikasi dan izin pemilik."
+        },
+        {
+          "nama": "Nama dan deskripsi",
+          "id": "nama_dan_deskripsi",
+          "alamat": "pb://pengaturan/nama_dan_deskripsi",
+          "berkas_pengendali": "pengendali_menu/pengaturan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Visibilitas repositori",
+          "id": "visibilitas_repositori",
+          "alamat": "pb://pengaturan/visibilitas_repositori",
+          "berkas_pengendali": "pengendali_menu/pengaturan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Cabang bawaan",
+          "id": "cabang_bawaan",
+          "alamat": "pb://pengaturan/cabang_bawaan",
+          "berkas_pengendali": "pengendali_menu/pengaturan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/branches?per_page=100",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Aturan repositori",
+          "id": "aturan_repositori",
+          "alamat": "pb://pengaturan/aturan_repositori",
+          "berkas_pengendali": "pengendali_menu/pengaturan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Perlindungan cabang",
+          "id": "perlindungan_cabang",
+          "alamat": "pb://pengaturan/perlindungan_cabang",
+          "berkas_pengendali": "pengendali_menu/pengaturan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/branches?per_page=100",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Kolaborator",
+          "id": "kolaborator",
+          "alamat": "pb://pengaturan/kolaborator",
+          "berkas_pengendali": "pengendali_menu/pengaturan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/collaborators?per_page=50",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Tim dan peran",
+          "id": "tim_dan_peran",
+          "alamat": "pb://pengaturan/tim_dan_peran",
+          "berkas_pengendali": "pengendali_menu/pengaturan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com",
+          "operasi": "Periksa konfigurasi; perubahan memerlukan autentikasi dan izin pemilik."
+        },
+        {
+          "nama": "Webhook",
+          "id": "webhook",
+          "alamat": "pb://pengaturan/webhook",
+          "berkas_pengendali": "pengendali_menu/pengaturan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Kunci penerapan",
+          "id": "kunci_penerapan",
+          "alamat": "pb://pengaturan/kunci_penerapan",
+          "berkas_pengendali": "pengendali_menu/pengaturan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Aplikasi GitHub",
+          "id": "aplikasi_github",
+          "alamat": "pb://pengaturan/aplikasi_github",
+          "berkas_pengendali": "pengendali_menu/pengaturan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Tindakan",
+          "id": "tindakan",
+          "alamat": "pb://pengaturan/tindakan",
+          "berkas_pengendali": "pengendali_menu/pengaturan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Lingkungan",
+          "id": "lingkungan",
+          "alamat": "pb://pengaturan/lingkungan",
+          "berkas_pengendali": "pengendali_menu/pengaturan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com",
+          "operasi": "Periksa konfigurasi; perubahan memerlukan autentikasi dan izin pemilik."
+        },
+        {
+          "nama": "Halaman GitHub",
+          "id": "halaman_github",
+          "alamat": "pb://pengaturan/halaman_github",
+          "berkas_pengendali": "pengendali_menu/pengaturan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com/pages",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Domain khusus",
+          "id": "domain_khusus",
+          "alamat": "pb://pengaturan/domain_khusus",
+          "berkas_pengendali": "pengendali_menu/pengaturan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "HTTPS",
+          "id": "https",
+          "alamat": "pb://pengaturan/https",
+          "berkas_pengendali": "pengendali_menu/pengaturan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Keamanan",
+          "id": "keamanan",
+          "alamat": "pb://pengaturan/keamanan",
+          "berkas_pengendali": "pengendali_menu/pengaturan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Akses akun",
+          "id": "akses_akun",
+          "alamat": "pb://pengaturan/akses_akun",
+          "berkas_pengendali": "pengendali_menu/pengaturan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com",
+          "operasi": "Periksa konfigurasi; perubahan memerlukan autentikasi dan izin pemilik."
+        },
+        {
+          "nama": "Profil pengguna",
+          "id": "profil_pengguna",
+          "alamat": "pb://pengaturan/profil_pengguna",
+          "berkas_pengendali": "pengendali_menu/pengaturan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Email",
+          "id": "email",
+          "alamat": "pb://pengaturan/email",
+          "berkas_pengendali": "pengendali_menu/pengaturan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Autentikasi dua faktor",
+          "id": "autentikasi_dua_faktor",
+          "alamat": "pb://pengaturan/autentikasi_dua_faktor",
+          "berkas_pengendali": "pengendali_menu/pengaturan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Kunci SSH dan GPG",
+          "id": "kunci_ssh_dan_gpg",
+          "alamat": "pb://pengaturan/kunci_ssh_dan_gpg",
+          "berkas_pengendali": "pengendali_menu/pengaturan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Penagihan",
+          "id": "penagihan",
+          "alamat": "pb://pengaturan/penagihan",
+          "berkas_pengendali": "pengendali_menu/pengaturan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com",
+          "operasi": "Periksa konfigurasi; perubahan memerlukan autentikasi dan izin pemilik."
+        },
+        {
+          "nama": "Pemberitahuan",
+          "id": "pemberitahuan",
+          "alamat": "pb://pengaturan/pemberitahuan",
+          "berkas_pengendali": "pengendali_menu/pengaturan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Ekspor data",
+          "id": "ekspor_data",
+          "alamat": "pb://pengaturan/ekspor_data",
+          "berkas_pengendali": "pengendali_menu/pengaturan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com",
+          "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi."
+        },
+        {
+          "nama": "Transfer repositori",
+          "id": "transfer_repositori",
+          "alamat": "pb://pengaturan/transfer_repositori",
+          "berkas_pengendali": "pengendali_menu/pengaturan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com",
+          "operasi": "Tindakan perubahan tersedia melalui antarmuka GitHub resmi dan memerlukan izin."
+        },
+        {
+          "nama": "Arsip repositori",
+          "id": "arsip_repositori",
+          "alamat": "pb://pengaturan/arsip_repositori",
+          "berkas_pengendali": "pengendali_menu/pengaturan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com",
+          "operasi": "Tindakan perubahan tersedia melalui antarmuka GitHub resmi dan memerlukan izin."
+        },
+        {
+          "nama": "Hapus repositori",
+          "id": "hapus_repositori",
+          "alamat": "pb://pengaturan/hapus_repositori",
+          "berkas_pengendali": "pengendali_menu/pengaturan.js",
+          "endpoint": "/repos/planetbintang/planetbintang.com",
+          "operasi": "Tindakan perubahan tersedia melalui antarmuka GitHub resmi dan memerlukan izin."
+        }
+      ]
+    }
+  ]
+}

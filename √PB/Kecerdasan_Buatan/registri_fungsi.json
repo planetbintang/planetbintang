@@ -1,0 +1,332 @@
+{
+  "nama_sistem": "√PB AI SYSTEM",
+  "sumber": "ALL PLUGIN — PLANETBINTANG",
+  "versi_plugin": "0.3.0",
+  "cakupan": "Pemetaan kemampuan konseptual plugin; pemanggilan nyata wajib melalui runtime yang diotorisasi.",
+  "status_dibedakan": [
+    "tersedia",
+    "terpasang",
+    "terhubung",
+    "aktif_pada_sesi",
+    "menunggu_izin",
+    "gagal",
+    "tidak_tersedia",
+    "memerlukan_adaptor"
+  ],
+  "komponen": [
+    {
+      "id": "ruang_kerja_ai",
+      "nama": "Ruang Kerja AI",
+      "kategori": "Antarmuka",
+      "fungsi": [
+        "percakapan",
+        "riwayat",
+        "lampiran",
+        "status_proses",
+        "hasil"
+      ],
+      "operasi": [
+        "buat_percakapan",
+        "kirim_pesan",
+        "ambil_riwayat"
+      ],
+      "izin": [
+        "akses_percakapan"
+      ],
+      "dependensi": [
+        "runtime_ai",
+        "penyimpanan"
+      ],
+      "status": "siap_di_antarmuka"
+    },
+    {
+      "id": "pemetaan_fungsi",
+      "nama": "Pemetaan Fungsi",
+      "kategori": "Kecerdasan Buatan",
+      "fungsi": [
+        "inventaris_alat",
+        "baca_skema",
+        "klasifikasi_kemampuan",
+        "pemetaan_dependensi",
+        "validasi_parameter"
+      ],
+      "operasi": [
+        "daftar_kemampuan",
+        "baca_skema",
+        "petakan_tugas"
+      ],
+      "izin": [
+        "baca_katalog"
+      ],
+      "dependensi": [
+        "registri_kemampuan"
+      ],
+      "status": "siap_di_antarmuka"
+    },
+    {
+      "id": "katalog_konektor",
+      "nama": "Katalog Konektor",
+      "kategori": "Integrasi",
+      "fungsi": [
+        "pencarian_konektor",
+        "kategori_konektor",
+        "status_koneksi",
+        "cakupan_izin"
+      ],
+      "operasi": [
+        "daftar_konektor",
+        "cari_konektor",
+        "periksa_status"
+      ],
+      "izin": [
+        "baca_katalog",
+        "baca_status_koneksi"
+      ],
+      "dependensi": [
+        "adaptor_penyedia"
+      ],
+      "status": "siap_di_antarmuka"
+    },
+    {
+      "id": "orkestrator_runtime",
+      "nama": "Orkestrator Runtime",
+      "kategori": "Eksekusi",
+      "fungsi": [
+        "pemecahan_tugas",
+        "graf_dependensi",
+        "perutean_fungsi",
+        "validasi_masukan",
+        "persetujuan",
+        "batas_waktu",
+        "percobaan_ulang_aman",
+        "verifikasi_hasil"
+      ],
+      "operasi": [
+        "rencanakan",
+        "jalankan",
+        "setujui",
+        "batalkan",
+        "verifikasi"
+      ],
+      "izin": [
+        "eksekusi_fungsi",
+        "persetujuan_berdampak"
+      ],
+      "dependensi": [
+        "runtime_server",
+        "registri_kemampuan",
+        "pengelola_izin"
+      ],
+      "status": "memerlukan_adaptor"
+    },
+    {
+      "id": "pengembangan_integrasi",
+      "nama": "Pengembangan Integrasi",
+      "kategori": "Pembangunan",
+      "fungsi": [
+        "inspeksi_repositori",
+        "rancangan_api",
+        "adaptor_penyedia",
+        "validasi_kode",
+        "pengujian"
+      ],
+      "operasi": [
+        "baca_repositori",
+        "ubah_berkas",
+        "uji_integrasi"
+      ],
+      "izin": [
+        "akses_repositori",
+        "persetujuan_perubahan"
+      ],
+      "dependensi": [
+        "konektor_github",
+        "runtime_server"
+      ],
+      "status": "memerlukan_konektor"
+    },
+    {
+      "id": "penyimpanan_terpadu",
+      "nama": "Penyimpanan Terpadu",
+      "kategori": "Data",
+      "fungsi": [
+        "metadata_plugin",
+        "preferensi",
+        "referensi_koneksi",
+        "data_kerja",
+        "riwayat_operasi",
+        "indeks_pengetahuan"
+      ],
+      "operasi": [
+        "buat",
+        "baca",
+        "cari",
+        "ubah",
+        "arsipkan",
+        "hapus"
+      ],
+      "izin": [
+        "akses_data",
+        "persetujuan_penghapusan"
+      ],
+      "dependensi": [
+        "basis_data",
+        "penyimpanan_berkas"
+      ],
+      "status": "memerlukan_adaptor"
+    },
+    {
+      "id": "analitik_pemantauan",
+      "nama": "Analitik dan Pemantauan",
+      "kategori": "Operasi",
+      "fungsi": [
+        "jumlah_plugin",
+        "keberhasilan_pemanggilan",
+        "kegagalan",
+        "waktu_respons",
+        "batas_waktu",
+        "pemakaian_penyimpanan",
+        "antrean_persetujuan",
+        "kesalahan_autentikasi"
+      ],
+      "operasi": [
+        "ambil_metrik",
+        "ambil_log",
+        "buat_laporan"
+      ],
+      "izin": [
+        "baca_metrik",
+        "baca_log"
+      ],
+      "dependensi": [
+        "sumber_metrik",
+        "penyimpanan_log"
+      ],
+      "status": "lokal_dan_memerlukan_adaptor"
+    },
+    {
+      "id": "pengelola_plugin",
+      "nama": "Pengelola Plugin",
+      "kategori": "Administrasi",
+      "fungsi": [
+        "inventaris_plugin",
+        "pengaturan_koneksi",
+        "hak_akses",
+        "audit",
+        "pemisahan_data"
+      ],
+      "operasi": [
+        "daftar_plugin",
+        "atur_koneksi",
+        "periksa_izin",
+        "audit_operasi"
+      ],
+      "izin": [
+        "administrasi_plugin"
+      ],
+      "dependensi": [
+        "katalog_konektor",
+        "pengelola_izin"
+      ],
+      "status": "siap_di_antarmuka"
+    }
+  ],
+  "konektor": [
+    {
+      "nama": "OpenAI API",
+      "kategori": "Model AI",
+      "status": "memerlukan_adaptor",
+      "fungsi": [
+        "percakapan_model",
+        "pemanggilan_fungsi",
+        "keluaran_terstruktur"
+      ],
+      "rahasia_sisi_server": true
+    },
+    {
+      "nama": "GitHub",
+      "kategori": "Repositori",
+      "status": "tersedia_di_sesi_chatgpt",
+      "fungsi": [
+        "baca_berkas",
+        "buat_berkas",
+        "ubah_berkas",
+        "commit"
+      ],
+      "batas": "Tidak otomatis menjadi konektor dari situs mandiri."
+    },
+    {
+      "nama": "Files",
+      "kategori": "Berkas",
+      "status": "tersedia_di_sesi_chatgpt",
+      "fungsi": [
+        "cari_berkas",
+        "baca_berkas",
+        "kelola_pustaka"
+      ],
+      "batas": "Cakupan sesuai koneksi ChatGPT."
+    },
+    {
+      "nama": "Browser dan Web",
+      "kategori": "Riset",
+      "status": "tersedia_di_sesi_chatgpt",
+      "fungsi": [
+        "telusur_web",
+        "baca_halaman"
+      ],
+      "batas": "Tidak otomatis menjadi API publik situs."
+    },
+    {
+      "nama": "Supabase",
+      "kategori": "Basis Data",
+      "status": "memerlukan_koneksi",
+      "fungsi": [
+        "postgresql",
+        "autentikasi",
+        "penyimpanan",
+        "fungsi_server"
+      ]
+    },
+    {
+      "nama": "Dropbox",
+      "kategori": "Berkas",
+      "status": "memerlukan_koneksi",
+      "fungsi": [
+        "sinkronisasi_berkas"
+      ]
+    },
+    {
+      "nama": "Notion",
+      "kategori": "Pengetahuan",
+      "status": "memerlukan_koneksi",
+      "fungsi": [
+        "dokumen",
+        "basis_pengetahuan"
+      ]
+    },
+    {
+      "nama": "Firecrawl",
+      "kategori": "Riset",
+      "status": "memerlukan_koneksi",
+      "fungsi": [
+        "ambil_halaman",
+        "ekstraksi_web"
+      ]
+    },
+    {
+      "nama": "Floot",
+      "kategori": "Pembangunan",
+      "status": "memerlukan_koneksi",
+      "fungsi": [
+        "pembangunan_aplikasi"
+      ]
+    }
+  ],
+  "aturan": [
+    "Jangan mengklaim alat ChatGPT tersedia langsung di situs.",
+    "Jangan menyimpan token atau kunci API di peramban.",
+    "Operasi tulis, hapus, publikasi, dan pengiriman memerlukan izin sesuai dampak.",
+    "Data dan log harus dipisahkan menurut pengguna dan konektor.",
+    "Status aktif hanya setelah pemanggilan nyata berhasil diverifikasi."
+  ]
+}

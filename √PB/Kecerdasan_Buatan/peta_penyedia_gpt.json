@@ -1,0 +1,268 @@
+{
+  "nama": "Peta Penyedia dan Integrasi GPT",
+  "cakupan": "Pemetaan penyedia alat dan keterampilan yang tersedia pada sesi ini.",
+  "jumlah_penyedia": 23,
+  "jumlah_alat": 265,
+  "jumlah_keterampilan": 141,
+  "penyedia": [
+    {
+      "id": "user_settings",
+      "nama": "Pengaturan ChatGPT",
+      "kategori": "Pengaturan",
+      "jumlah_alat": 2,
+      "status": "tersedia_di_sesi_gpt",
+      "integrasi_situs": "memerlukan_adaptor_server_dan_otorisasi_tersendiri"
+    },
+    {
+      "id": "GitHub",
+      "nama": "GitHub · Repositori dan kode",
+      "kategori": "Repositori dan pengembangan",
+      "jumlah_alat": 89,
+      "status": "tersedia_di_sesi_gpt",
+      "integrasi_situs": "memerlukan_adaptor_server_dan_otorisasi_tersendiri"
+    },
+    {
+      "id": "OpenAI_Platform",
+      "nama": "OpenAI Platform · API dan model",
+      "kategori": "Kecerdasan buatan",
+      "jumlah_alat": 2,
+      "status": "tersedia_di_sesi_gpt",
+      "integrasi_situs": "memerlukan_adaptor_server_dan_otorisasi_tersendiri"
+    },
+    {
+      "id": "Wix",
+      "nama": "Wix · Situs dan layanan bisnis",
+      "kategori": "Situs dan perdagangan",
+      "jumlah_alat": 35,
+      "status": "tersedia_di_sesi_gpt",
+      "integrasi_situs": "memerlukan_adaptor_server_dan_otorisasi_tersendiri"
+    },
+    {
+      "id": "MatchTool",
+      "nama": "MatchTool · Pemilihan alat",
+      "kategori": "Penemuan alat",
+      "jumlah_alat": 2,
+      "status": "tersedia_di_sesi_gpt",
+      "integrasi_situs": "memerlukan_adaptor_server_dan_otorisasi_tersendiri"
+    },
+    {
+      "id": "Coder",
+      "nama": "Coder · Pembangunan aplikasi",
+      "kategori": "Pengembangan perangkat lunak",
+      "jumlah_alat": 1,
+      "status": "tersedia_di_sesi_gpt",
+      "integrasi_situs": "memerlukan_adaptor_server_dan_otorisasi_tersendiri"
+    },
+    {
+      "id": "AI_Subtitle_Generator",
+      "nama": "AI Subtitle Generator · Takarir",
+      "kategori": "Media dan takarir",
+      "jumlah_alat": 2,
+      "status": "tersedia_di_sesi_gpt",
+      "integrasi_situs": "memerlukan_adaptor_server_dan_otorisasi_tersendiri"
+    },
+    {
+      "id": "Browser",
+      "nama": "Browser · Peramban",
+      "kategori": "Penjelajahan",
+      "jumlah_alat": 2,
+      "status": "tersedia_di_sesi_gpt",
+      "integrasi_situs": "memerlukan_adaptor_server_dan_otorisasi_tersendiri"
+    },
+    {
+      "id": "Airweb_Drone_Data",
+      "nama": "Airweb Drone Data · Data udara",
+      "kategori": "Data spasial",
+      "jumlah_alat": 2,
+      "status": "tersedia_di_sesi_gpt",
+      "integrasi_situs": "memerlukan_adaptor_server_dan_otorisasi_tersendiri"
+    },
+    {
+      "id": "AWS_Core",
+      "nama": "AWS Core · Infrastruktur dan layanan awan",
+      "kategori": "Infrastruktur awan",
+      "jumlah_alat": 8,
+      "status": "tersedia_di_sesi_gpt",
+      "integrasi_situs": "memerlukan_adaptor_server_dan_otorisasi_tersendiri"
+    },
+    {
+      "id": "Make_a_Website",
+      "nama": "Make a Website · Pembangunan situs",
+      "kategori": "Pembangunan situs",
+      "jumlah_alat": 2,
+      "status": "tersedia_di_sesi_gpt",
+      "integrasi_situs": "memerlukan_adaptor_server_dan_otorisasi_tersendiri"
+    },
+    {
+      "id": "Web_Developer",
+      "nama": "Web Developer · Perencanaan web",
+      "kategori": "Pengembangan situs",
+      "jumlah_alat": 3,
+      "status": "tersedia_di_sesi_gpt",
+      "integrasi_situs": "memerlukan_adaptor_server_dan_otorisasi_tersendiri"
+    },
+    {
+      "id": "AI_Website",
+      "nama": "AI Website · Pembangunan situs",
+      "kategori": "Pembangunan situs",
+      "jumlah_alat": 6,
+      "status": "tersedia_di_sesi_gpt",
+      "integrasi_situs": "memerlukan_adaptor_server_dan_otorisasi_tersendiri"
+    },
+    {
+      "id": "App_Builder",
+      "nama": "App Builder · Perancangan aplikasi",
+      "kategori": "Pembangunan aplikasi",
+      "jumlah_alat": 2,
+      "status": "tersedia_di_sesi_gpt",
+      "integrasi_situs": "memerlukan_adaptor_server_dan_otorisasi_tersendiri"
+    },
+    {
+      "id": "Network_Solutions",
+      "nama": "Network Solutions · Domain dan hosting",
+      "kategori": "Domain dan hosting",
+      "jumlah_alat": 17,
+      "status": "tersedia_di_sesi_gpt",
+      "integrasi_situs": "memerlukan_adaptor_server_dan_otorisasi_tersendiri"
+    },
+    {
+      "id": "Website_AI",
+      "nama": "Website AI · Rancangan situs",
+      "kategori": "Pembangunan situs",
+      "jumlah_alat": 2,
+      "status": "tersedia_di_sesi_gpt",
+      "integrasi_situs": "memerlukan_adaptor_server_dan_otorisasi_tersendiri"
+    },
+    {
+      "id": "ChatbotGen",
+      "nama": "ChatbotGen · Agen percakapan",
+      "kategori": "Agen percakapan",
+      "jumlah_alat": 26,
+      "status": "tersedia_di_sesi_gpt",
+      "integrasi_situs": "memerlukan_adaptor_server_dan_otorisasi_tersendiri"
+    },
+    {
+      "id": "Atlassian",
+      "nama": "Atlassian · Jira, Confluence, dan kerja tim",
+      "kategori": "Manajemen kerja",
+      "jumlah_alat": 27,
+      "status": "tersedia_di_sesi_gpt",
+      "integrasi_situs": "memerlukan_adaptor_server_dan_otorisasi_tersendiri"
+    },
+    {
+      "id": "Plugin_Creator",
+      "nama": "Plugin Creator · Pembuatan dan pengelolaan plugin",
+      "kategori": "Pengembangan plugin",
+      "jumlah_alat": 9,
+      "status": "tersedia_di_sesi_gpt",
+      "integrasi_situs": "memerlukan_adaptor_server_dan_otorisasi_tersendiri"
+    },
+    {
+      "id": "Automations",
+      "nama": "Automations · Tugas terjadwal",
+      "kategori": "Otomatisasi",
+      "jumlah_alat": 7,
+      "status": "tersedia_di_sesi_gpt",
+      "integrasi_situs": "memerlukan_adaptor_server_dan_otorisasi_tersendiri"
+    },
+    {
+      "id": "Plugin_Management",
+      "nama": "Plugin Management · Koneksi dan izin plugin",
+      "kategori": "Administrasi integrasi",
+      "jumlah_alat": 6,
+      "status": "tersedia_di_sesi_gpt",
+      "integrasi_situs": "memerlukan_adaptor_server_dan_otorisasi_tersendiri"
+    },
+    {
+      "id": "files",
+      "nama": "Files · Berkas dan pustaka",
+      "kategori": "Pengelolaan berkas",
+      "jumlah_alat": 11,
+      "status": "tersedia_di_sesi_gpt",
+      "integrasi_situs": "memerlukan_adaptor_server_dan_otorisasi_tersendiri"
+    },
+    {
+      "id": "skills",
+      "nama": "Skills · Petunjuk keterampilan",
+      "kategori": "Petunjuk kerja",
+      "jumlah_alat": 2,
+      "status": "tersedia_di_sesi_gpt",
+      "integrasi_situs": "memerlukan_adaptor_server_dan_otorisasi_tersendiri"
+    }
+  ],
+  "kelompok_keterampilan": [
+    {
+      "id": "matchtool",
+      "jumlah": 8
+    },
+    {
+      "id": "coder",
+      "jumlah": 4
+    },
+    {
+      "id": "subtitles",
+      "jumlah": 6
+    },
+    {
+      "id": "browser",
+      "jumlah": 1
+    },
+    {
+      "id": "app-6a0b1644959c8191a6ecd016190651cd",
+      "jumlah": 28
+    },
+    {
+      "id": "ai-toolkit-talvenor",
+      "jumlah": 2
+    },
+    {
+      "id": "ai-website",
+      "jumlah": 3
+    },
+    {
+      "id": "tm-c303c2",
+      "jumlah": 6
+    },
+    {
+      "id": "app-6a7e0055cb1c8191adca1ee424ffa6cc",
+      "jumlah": 6
+    },
+    {
+      "id": "tm-678fc0",
+      "jumlah": 42
+    },
+    {
+      "id": "chatbotgen",
+      "jumlah": 6
+    },
+    {
+      "id": "plugin-creator",
+      "jumlah": 3
+    },
+    {
+      "id": "all-plugin-planetbintang",
+      "jumlah": 8
+    },
+    {
+      "id": "wix",
+      "jumlah": 8
+    },
+    {
+      "id": "app-6a83901dde988191b3f3cefdcc19acfa",
+      "jumlah": 6
+    },
+    {
+      "id": "make-a-website",
+      "jumlah": 3
+    },
+    {
+      "id": "plugin-management",
+      "jumlah": 1
+    }
+  ],
+  "aturan_status": [
+    "Tersedia di sesi GPT bukan berarti tersedia di situs PlanetBintang.",
+    "Jangan mengirim kredensial ChatGPT ke situs.",
+    "Hanya fungsi yang memiliki adaptor dan otorisasi sah dapat dijalankan oleh runtime PlanetBintang."
+  ]
+}

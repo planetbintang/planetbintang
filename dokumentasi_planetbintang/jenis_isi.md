@@ -1,12 +1,12 @@
-# Jenis Isi — PERUSAHAANBISNIS
+# Jenis Isi — planetbintang.com
 
-Repositori `planetbintang/PERUSAHAANBISNIS` dipetakan sebagai **Sistem perusahaan dan bisnis**. Isi aktual perlu diverifikasi terhadap sumber cabang utama.
+Repositori `planetbintang/planetbintang.com` diklasifikasikan sebagai **Sistem domain utama**. Verifikasi isi aktual pada cabang utama.
 
-- Antarmuka dan aset.
+- Antarmuka dan aset visual.
 - Logika aplikasi dan validasi.
-- Konfigurasi dan dependensi.
+- Konfigurasi serta dependensi.
 - Data dan metadata nonrahasia.
-- Dokumentasi teknis dan petunjuk operasi.
+- Dokumentasi teknis dan panduan.
 - Pengujian dan integrasi.
 
-Fokus: informasi perusahaan, layanan bisnis, produk, dan tata kelola. Catat jalur berkas dan status aktual setiap komponen.
+Fokus: pengelolaan identitas domain, halaman utama, dan layanan situs planetbintang.com. Catat jalur sumber dan status implementasi.

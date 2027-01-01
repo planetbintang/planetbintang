@@ -1,0 +1,141 @@
+"use strict";
+window.PB_DEFINISI_MENU=window.PB_DEFINISI_MENU||{};
+window.PB_DEFINISI_MENU["repositori"]={
+  "slug": "repositori",
+  "nama": "Repositori",
+  "deskripsi": "Pengelolaan repositori dan sumber kode.",
+  "berkas_pengendali": "repositori.js",
+  "fitur": [
+    {
+      "id": "semua_repositori",
+      "nama": "Semua repositori",
+      "berkas": "semua_repositori.js",
+      "tujuan": "Menemukan, mengelompokkan, dan membuka repositori PlanetBintang. Fungsi semua repositori. Menyediakan tampilan khusus untuk daftar, rincian, dan tindakan yang relevan.",
+      "endpoint": "/users/planetbintang/repos?per_page=100&sort=updated",
+      "metode": "GET",
+      "urlKind": "api",
+      "apiNote": "Data publik dibaca melalui GitHub API. Operasi perubahan memerlukan autentikasi dan izin pemilik.",
+      "alamat": "pb://repositori/semua_repositori",
+      "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi.",
+      "berkas_pengendali": "repositori.js"
+    },
+    {
+      "id": "repositori_publik",
+      "nama": "Repositori publik",
+      "berkas": "repositori_publik.js",
+      "tujuan": "Menemukan, mengelompokkan, dan membuka repositori PlanetBintang. Fungsi repositori publik. Menyediakan tampilan khusus untuk daftar, rincian, dan tindakan yang relevan.",
+      "endpoint": "/users/planetbintang/repos?per_page=100&sort=updated",
+      "metode": "GET",
+      "urlKind": "api",
+      "apiNote": "Data publik dibaca melalui GitHub API. Operasi perubahan memerlukan autentikasi dan izin pemilik.",
+      "alamat": "pb://repositori/repositori_publik",
+      "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi.",
+      "berkas_pengendali": "repositori.js"
+    },
+    {
+      "id": "repositori_privat",
+      "nama": "Repositori privat",
+      "berkas": "repositori_privat.js",
+      "tujuan": "Menemukan, mengelompokkan, dan membuka repositori PlanetBintang. Fungsi repositori privat. Menyediakan tampilan khusus untuk daftar, rincian, dan tindakan yang relevan.",
+      "endpoint": "/users/planetbintang/repos?per_page=100&sort=updated",
+      "metode": "GET",
+      "urlKind": "api",
+      "apiNote": "Data publik dibaca melalui GitHub API. Operasi perubahan memerlukan autentikasi dan izin pemilik.",
+      "alamat": "pb://repositori/repositori_privat",
+      "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi.",
+      "berkas_pengendali": "repositori.js"
+    },
+    {
+      "id": "repositori_internal",
+      "nama": "Repositori internal",
+      "berkas": "repositori_internal.js",
+      "tujuan": "Menemukan, mengelompokkan, dan membuka repositori PlanetBintang. Fungsi repositori internal. Menyediakan tampilan khusus untuk daftar, rincian, dan tindakan yang relevan.",
+      "endpoint": "/users/planetbintang/repos?per_page=100&sort=updated",
+      "metode": "GET",
+      "urlKind": "api",
+      "apiNote": "Data publik dibaca melalui GitHub API. Operasi perubahan memerlukan autentikasi dan izin pemilik.",
+      "alamat": "pb://repositori/repositori_internal",
+      "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi.",
+      "berkas_pengendali": "repositori.js"
+    },
+    {
+      "id": "repositori_fork",
+      "nama": "Repositori fork",
+      "berkas": "repositori_fork.js",
+      "tujuan": "Menemukan, mengelompokkan, dan membuka repositori PlanetBintang. Fungsi repositori fork. Menyediakan tampilan khusus untuk daftar, rincian, dan tindakan yang relevan.",
+      "endpoint": "/users/planetbintang/repos?per_page=100&sort=updated",
+      "metode": "GET",
+      "urlKind": "api",
+      "apiNote": "Data publik dibaca melalui GitHub API. Operasi perubahan memerlukan autentikasi dan izin pemilik.",
+      "alamat": "pb://repositori/repositori_fork",
+      "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi.",
+      "berkas_pengendali": "repositori.js"
+    },
+    {
+      "id": "repositori_berbintang",
+      "nama": "Repositori berbintang",
+      "berkas": "repositori_berbintang.js",
+      "tujuan": "Menemukan, mengelompokkan, dan membuka repositori PlanetBintang. Fungsi repositori berbintang. Menyediakan tampilan khusus untuk daftar, rincian, dan tindakan yang relevan.",
+      "endpoint": "/users/planetbintang/repos?per_page=100&sort=updated",
+      "metode": "GET",
+      "urlKind": "api",
+      "apiNote": "Data publik dibaca melalui GitHub API. Operasi perubahan memerlukan autentikasi dan izin pemilik.",
+      "alamat": "pb://repositori/repositori_berbintang",
+      "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi.",
+      "berkas_pengendali": "repositori.js"
+    },
+    {
+      "id": "repositori_yang_diarsipkan",
+      "nama": "Repositori yang diarsipkan",
+      "berkas": "repositori_yang_diarsipkan.js",
+      "tujuan": "Menemukan, mengelompokkan, dan membuka repositori PlanetBintang. Fungsi repositori yang diarsipkan. Menyediakan tampilan khusus untuk daftar, rincian, dan tindakan yang relevan.",
+      "endpoint": "/users/planetbintang/repos?per_page=100&sort=updated",
+      "metode": "GET",
+      "urlKind": "api",
+      "apiNote": "Data publik dibaca melalui GitHub API. Operasi perubahan memerlukan autentikasi dan izin pemilik.",
+      "alamat": "pb://repositori/repositori_yang_diarsipkan",
+      "operasi": "Tindakan perubahan tersedia melalui antarmuka GitHub resmi dan memerlukan izin yang sesuai.",
+      "berkas_pengendali": "repositori.js"
+    },
+    {
+      "id": "kontribusi_saya",
+      "nama": "Kontribusi saya",
+      "berkas": "kontribusi_saya.js",
+      "tujuan": "Menemukan, mengelompokkan, dan membuka repositori PlanetBintang. Fungsi kontribusi saya. Menyediakan tampilan khusus untuk daftar, rincian, dan tindakan yang relevan.",
+      "endpoint": "/users/planetbintang/events?per_page=50",
+      "metode": "GET",
+      "urlKind": "api",
+      "apiNote": "Data publik dibaca melalui GitHub API. Operasi perubahan memerlukan autentikasi dan izin pemilik.",
+      "alamat": "pb://repositori/kontribusi_saya",
+      "operasi": "Baca data, tampilkan rincian, dan buka halaman pengelolaan resmi.",
+      "berkas_pengendali": "repositori.js"
+    },
+    {
+      "id": "impor_repositori",
+      "nama": "Impor repositori",
+      "berkas": "impor_repositori.js",
+      "tujuan": "Menemukan, mengelompokkan, dan membuka repositori PlanetBintang. Fungsi impor repositori. Menyediakan tampilan khusus untuk daftar, rincian, dan tindakan yang relevan.",
+      "endpoint": "/users/planetbintang/repos?per_page=100&sort=updated",
+      "metode": "GET",
+      "urlKind": "github",
+      "apiNote": "Data publik dibaca melalui GitHub API. Operasi perubahan memerlukan autentikasi dan izin pemilik.",
+      "alamat": "pb://repositori/impor_repositori",
+      "operasi": "Buat atau tambahkan melalui formulir resmi GitHub setelah autentikasi.",
+      "berkas_pengendali": "repositori.js"
+    },
+    {
+      "id": "buat_repositori_baru",
+      "nama": "Buat repositori baru",
+      "berkas": "buat_repositori_baru.js",
+      "tujuan": "Menemukan, mengelompokkan, dan membuka repositori PlanetBintang. Fungsi buat repositori baru. Menyediakan tampilan khusus untuk daftar, rincian, dan tindakan yang relevan.",
+      "endpoint": "/users/planetbintang/repos?per_page=100&sort=updated",
+      "metode": "GET",
+      "urlKind": "api",
+      "apiNote": "Data publik dibaca melalui GitHub API. Operasi perubahan memerlukan autentikasi dan izin pemilik.",
+      "alamat": "pb://repositori/buat_repositori_baru",
+      "operasi": "Buat atau tambahkan melalui formulir resmi GitHub setelah autentikasi.",
+      "berkas_pengendali": "repositori.js"
+    }
+  ],
+  "tujuan": "Menemukan, mengelompokkan, dan membuka repositori PlanetBintang."
+};

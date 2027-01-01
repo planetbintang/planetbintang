@@ -1,0 +1,37 @@
+{
+  "id": "plugin_16_pemeriksa_dns",
+  "nama": "√ Pemeriksa DNS",
+  "versi": "1.1.0",
+  "aktif": true,
+  "kelompok": "jaringan",
+  "izin": [
+    "baca",
+    "kelola"
+  ],
+  "operasi": [
+    {
+      "nama": "periksa_propagasi",
+      "metode": "GET",
+      "izin": "baca"
+    },
+    {
+      "nama": "cari_rekaman",
+      "metode": "GET",
+      "izin": "baca"
+    },
+    {
+      "nama": "periksa_ns",
+      "metode": "GET",
+      "izin": "baca"
+    },
+    {
+      "nama": "periksa_mx",
+      "metode": "GET",
+      "izin": "baca"
+    }
+  ],
+  "titik_api": "/api/planetbintang/plugin/plugin_16_pemeriksa_dns",
+  "timeout_ms": 15000,
+  "perlu_backend": true,
+  "rahasia_di_sisi_klien": false
+}

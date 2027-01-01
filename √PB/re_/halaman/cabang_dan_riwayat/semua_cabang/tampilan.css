@@ -1,0 +1,6 @@
+/* Gaya khusus halaman Semua cabang */
+:root{--aksen:#2468c5}
+.judul small{color:var(--aksen)}
+.panel:first-of-type{border-top:3px solid var(--aksen)}
+[data-judul]{letter-spacing:-.35px}
+[data-jumlah]{color:var(--aksen);font-size:11px}

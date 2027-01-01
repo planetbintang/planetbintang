@@ -1,0 +1,15 @@
+# PBKI — aturan gaya internal
+# Sintaks: variabel|nama|nilai
+variabel|--pb-biru-utama|#2368c8
+variabel|--pb-biru-gelap|#173d70
+variabel|--pb-biru-muda|#edf4ff
+variabel|--pb-putih|#ffffff
+variabel|--pb-teks-utama|#1c3554
+variabel|--pb-teks-sekunder|#718198
+variabel|--pb-garis|#dce6f2
+variabel|--pb-radius|9px
+variabel|--pb-jarak|12px
+variabel|--pb-bayangan|0 8px 24px rgba(26,55,94,.07)
+aturan|tema|putih_biru
+aturan|efek_neon|nonaktif
+aturan|kartu_kaca|nonaktif

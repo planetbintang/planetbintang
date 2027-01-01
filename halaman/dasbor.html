@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoutheastApp - Dasbor</title>
+    <link rel="stylesheet" href="../gaya/gaya_utama.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">SoutheastApp</div>
+            <ul class="navmenu">
+                <li><a href="homepage.html">Beranda</a></li>
+                <li><a href="dashboard.html" class="active">Dasbor</a></li>
+                <li><a href="documentation.html">Dokumentasi</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="dashboard">
+        <aside class="sidebar">
+            <ul class="sidemenu">
+                <li><a href="#overview">Ringkasan</a></li>
+                <li><a href="#analytics">Analitik</a></li>
+                <li><a href="#users">Pengguna</a></li>
+                <li><a href="#settings">Pengaturan</a></li>
+            </ul>
+        </aside>
+
+        <section class="dashboardcontent">
+            <h1>Ringkasan dasbor</h1>
+            
+            <div class="statcards">
+                <div class="statcard">
+                    <h3>Total Pengguna</h3>
+                    <p class="statnumber">15,234</p>
+                    <span class="stattrend positive">+12.5%</span>
+                </div>
+                <div class="statcard">
+                    <h3>Aktif Hari Ini</h3>
+                    <p class="statnumber">3,847</p>
+                    <span class="stattrend positive">+8.2%</span>
+                </div>
+                <div class="statcard">
+                    <h3>Transaksi</h3>
+                    <p class="statnumber">1,293</p>
+                    <span class="stattrend negative">-2.1%</span>
+                </div>
+            </div>
+
+            <section class="recentactivity">
+                <h2>Aktivitas terbaru</h2>
+                <table class="datatable">
+                    <thead>
+                        <tr>
+                            <th>Pengguna</th>
+                            <th>Aktivitas</th>
+                            <th>Waktu</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Budi Santoso</td>
+                            <td>Login berhasil</td>
+                            <td>5 menit lalu</td>
+                            <td><span class="statusbadge success">Aktif</span></td>
+                        </tr>
+                        <tr>
+                            <td>Maria Garcia</td>
+                            <td>Pembaruan profil</td>
+                            <td>12 menit lalu</td>
+                            <td><span class="statusbadge success">Aktif</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </section>
+    </main>
+
+    <script src="../skrip/aplikasi_utama.js"></script>
+</body>
+</html>

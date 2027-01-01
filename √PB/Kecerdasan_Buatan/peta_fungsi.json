@@ -1,0 +1,153 @@
+{
+  "nama_sistem": "√PB AI SYSTEM",
+  "versi_peta": "1.0",
+  "target": "planetbintang/planetbintang.com",
+  "bahasa": "id",
+  "kategori": [
+    {
+      "nama": "Kecerdasan Buatan",
+      "fungsi": [
+        "penalaran",
+        "percakapan",
+        "pembuatan teks",
+        "pemanggilan fungsi"
+      ],
+      "penyedia": [
+        {
+          "nama": "OpenAI",
+          "status": "memerlukan_adaptor",
+          "kemampuan": "Model AI dan pemanggilan fungsi melalui API sisi server"
+        }
+      ]
+    },
+    {
+      "nama": "Repositori dan Pengembangan",
+      "fungsi": [
+        "baca_berkas",
+        "tulis_berkas",
+        "cabang",
+        "perubahan_kode",
+        "pemeriksaan"
+      ],
+      "penyedia": [
+        {
+          "nama": "GitHub",
+          "status": "tersedia_di_sesi_chatgpt",
+          "kemampuan": "Operasi repositori melalui konektor ChatGPT; bukan koneksi langsung dari situs"
+        }
+      ]
+    },
+    {
+      "nama": "Penyimpanan dan Basis Data",
+      "fungsi": [
+        "berkas",
+        "dokumen",
+        "basis_data",
+        "pencarian_semantik"
+      ],
+      "penyedia": [
+        {
+          "nama": "Files",
+          "status": "tersedia_di_sesi_chatgpt",
+          "kemampuan": "Pencarian dan pengelolaan berkas melalui ChatGPT"
+        },
+        {
+          "nama": "Supabase",
+          "status": "memerlukan_koneksi",
+          "kemampuan": "Basis data, autentikasi, dan fungsi sisi server"
+        },
+        {
+          "nama": "Dropbox",
+          "status": "memerlukan_koneksi",
+          "kemampuan": "Penyimpanan dan sinkronisasi berkas"
+        },
+        {
+          "nama": "Notion",
+          "status": "memerlukan_koneksi",
+          "kemampuan": "Dokumen dan basis pengetahuan"
+        }
+      ]
+    },
+    {
+      "nama": "Web dan Riset",
+      "fungsi": [
+        "pencarian_web",
+        "pengambilan_halaman",
+        "peramban"
+      ],
+      "penyedia": [
+        {
+          "nama": "Browser",
+          "status": "tersedia_di_sesi_chatgpt",
+          "kemampuan": "Penelusuran dan interaksi peramban melalui ChatGPT"
+        },
+        {
+          "nama": "Firecrawl",
+          "status": "memerlukan_koneksi",
+          "kemampuan": "Pengambilan dan ekstraksi halaman web"
+        }
+      ]
+    },
+    {
+      "nama": "Pembangunan Aplikasi",
+      "fungsi": [
+        "rancangan_aplikasi",
+        "pembuatan_antarmuka",
+        "pembangunan_situs"
+      ],
+      "penyedia": [
+        {
+          "nama": "Coder",
+          "status": "tersedia_di_sesi_chatgpt",
+          "kemampuan": "Perencanaan dan penyiapan proyek pembangunan aplikasi"
+        },
+        {
+          "nama": "Floot",
+          "status": "memerlukan_koneksi",
+          "kemampuan": "Pembangunan aplikasi melalui penyedia eksternal"
+        }
+      ]
+    },
+    {
+      "nama": "Pemantauan",
+      "fungsi": [
+        "log",
+        "metrik",
+        "status_runtime",
+        "audit"
+      ],
+      "penyedia": [
+        {
+          "nama": "Pemantauan Internal",
+          "status": "lokal_saja",
+          "kemampuan": "Audit aktivitas antarmuka; metrik peladen belum tersedia"
+        }
+      ]
+    }
+  ],
+  "status": {
+    "tersedia_di_sesi_chatgpt": "Alat tersedia pada sesi ChatGPT dan tidak otomatis dapat dipanggil dari situs web.",
+    "memerlukan_koneksi": "Perlu koneksi penyedia dan adaptor sisi server.",
+    "memerlukan_adaptor": "Perlu API sisi server dan pengelolaan rahasia.",
+    "lokal_saja": "Hanya berfungsi pada peramban pengguna."
+  },
+  "komponen_plugin": [
+    "ruang_kerja_ai",
+    "pemetaan_fungsi",
+    "katalog_konektor",
+    "orkestrator_runtime",
+    "pengembangan_integrasi",
+    "penyimpanan_terpadu",
+    "analitik_pemantauan",
+    "pengelola_plugin"
+  ],
+  "kontrak_runtime": "kontrak_runtime.json",
+  "registri_fungsi": "registri_fungsi.json",
+  "status_integrasi": "pemetaan_lokal_memerlukan_backend_untuk_eksekusi",
+  "inventaris_alat": "inventaris_alat_gpt.json",
+  "katalog_keterampilan": "katalog_keterampilan_gpt.json",
+  "jumlah_penyedia_tersedia_di_sesi": 23,
+  "jumlah_alat_tersedia_di_sesi": 265,
+  "jumlah_keterampilan_tersedia_di_sesi": 141,
+  "catatan_cakupan": "Inventaris diambil dari alat dan keterampilan yang terpapar pada sesi GPT saat pembuatan; bukan daftar global akun atau direktori aplikasi."
+}

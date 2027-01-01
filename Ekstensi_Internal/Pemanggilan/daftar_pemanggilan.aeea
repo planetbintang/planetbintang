@@ -1,0 +1,23 @@
+# Susunan pemanggilan bagian antarmuka PlanetBintang
+# bagian|nama_bagian|sasaran_tampilan
+bagian|kerangka|.kerangka-utama
+bagian|kepala|.kepala-utama
+bagian|navigasi_utama|.navigasi-samping
+bagian|ruang_utama|.isi-utama
+bagian|pencarian|.pencarian-utama
+bagian|sambutan|.sambutan-utama
+bagian|daftar_aplikasi|.kisi-aplikasi
+bagian|ringkasan|.kartu-ringkas
+bagian|kaki|.kaki-utama
+bagian|modal|#lapisModal
+bagian|pemberitahuan|#notifikasiUtama
+# panggilan|nama_panggilan|id_komponen
+panggilan|menu_utama|menu/menu_utama
+panggilan|menu_samping|menu/menu_samping
+panggilan|kontainer|komponen_umum/kontainer
+panggilan|kartu_aplikasi|kartu/kartu_aplikasi
+panggilan|kartu_informasi|kartu/kartu_informasi
+panggilan|modal_utama|modal/modal_utama
+panggilan|navigasi_utama|navigasi/navigasi_utama
+panggilan|formulir_pencarian|formulir/formulir_pencarian
+panggilan|indikator_status|informasi/indikator_status

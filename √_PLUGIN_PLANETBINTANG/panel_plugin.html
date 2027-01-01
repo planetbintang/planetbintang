@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f8ff">
+<title>Panel Plugin | PLANETBINTANG</title>
+<link rel="stylesheet" href="./panel_plugin.css">
+</head>
+<body>
+<header class="kepala"><a href="../" class="merek"><b>√</b><span><strong>PLANETBINTANG</strong><small>PUSAT KENDALI PLUGIN</small></span></a><span id="statusLayanan" class="status">Memeriksa layanan…</span></header>
+<main>
+<section class="pengantar"><p>RUANG KENDALI SISTEM</p><h1>Pengelolaan 50 plugin inti</h1><div>Registri, pemeriksaan kesiapan, dan validasi lokal. Operasi infrastruktur hanya dijalankan melalui peladen yang terautentikasi.</div></section>
+<section class="alat"><label for="cariPlugin">Cari plugin atau kelompok</label><input id="cariPlugin" type="search" placeholder="Contoh: DNS, domain, penyimpanan"><button id="ujiLayanan" type="button">Uji koneksi peladen</button><button id="ujiSemuaPlugin" type="button">Periksa seluruh plugin</button></section>
+<section class="ringkasan" aria-live="polite"><article><strong id="jumlahPlugin">—</strong><span>Plugin terdaftar</span></article><article><strong id="jumlahKelompok">—</strong><span>Kelompok sistem</span></article><article><strong id="statusBackend">Belum diketahui</strong><span>Status backend</span></article></section>
+<section><div class="judul"><h2>Registri plugin</h2><span id="jumlahTampil"></span></div><div id="daftarPlugin" class="daftar" aria-live="polite"><p>Memuat registri plugin…</p></div></section>
+<section class="uji-lokal"><h2>Validasi lokal</h2><p>Validasi ini berjalan di peramban dan tidak mengubah DNS atau konfigurasi domain.</p><div class="baris"><label for="domainUji">Nama domain</label><input id="domainUji" placeholder="contoh.planetbintang.com"><button id="ujiDomain" type="button">Validasi domain</button></div><p id="hasilDomain" class="hasil" role="status"></p><div class="baris"><label for="ipUji">Alamat IPv4</label><input id="ipUji" placeholder="192.0.2.10"><button id="ujiIp" type="button">Validasi IPv4</button></div><p id="hasilIp" class="hasil" role="status"></p></section>
+<footer>PLANETBINTANG · √ OS INDONESIA · PANEL PLUGIN</footer>
+</main>
+<script type="module" src="./panel_plugin.js"></script>
+</body></html>

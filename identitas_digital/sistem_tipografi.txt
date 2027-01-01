@@ -1,0 +1,45 @@
+# SoutheastApp Typography System
+
+## Primary Font Family
+- Font: Inter, sans-serif
+- Fallback: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto
+
+## Font Weights
+- Light: 300
+- Regular: 400
+- Medium: 500
+- SemiBold: 600
+- Bold: 700
+
+## Font Sizes
+- xs: 12px (0.75rem)
+- sm: 14px (0.875rem)
+- base: 16px (1rem)
+- lg: 18px (1.125rem)
+- xl: 20px (1.25rem)
+- 2xl: 24px (1.5rem)
+- 3xl: 30px (1.875rem)
+- 4xl: 36px (2.25rem)
+
+## Line Heights
+- tight: 1.25
+- normal: 1.5
+- relaxed: 1.75
+
+## Letter Spacing
+- tight: -0.025em
+- normal: 0
+- wide: 0.025em
+
+## Heading Styles
+- H1: 4xl, Bold, tight
+- H2: 3xl, SemiBold, tight
+- H3: 2xl, SemiBold, normal
+- H4: xl, Medium, normal
+- H5: lg, Medium, normal
+- H6: base, SemiBold, normal
+
+## Body Text
+- Large: lg, Regular, relaxed
+- Base: base, Regular, relaxed
+- Small: sm, Regular, relaxed

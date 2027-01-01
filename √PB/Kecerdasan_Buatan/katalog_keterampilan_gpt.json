@@ -1,0 +1,1065 @@
+{
+  "nama": "Katalog Keterampilan GPT",
+  "cakupan": "Seluruh petunjuk keterampilan yang dikembalikan oleh katalog keterampilan pada sesi ini.",
+  "dibuat_pada": "2026-12-24",
+  "jumlah_keterampilan": 141,
+  "kelompok": [
+    {
+      "id": "matchtool",
+      "jumlah": 8
+    },
+    {
+      "id": "coder",
+      "jumlah": 4
+    },
+    {
+      "id": "subtitles",
+      "jumlah": 6
+    },
+    {
+      "id": "browser",
+      "jumlah": 1
+    },
+    {
+      "id": "app-6a0b1644959c8191a6ecd016190651cd",
+      "jumlah": 28
+    },
+    {
+      "id": "ai-toolkit-talvenor",
+      "jumlah": 2
+    },
+    {
+      "id": "ai-website",
+      "jumlah": 3
+    },
+    {
+      "id": "tm-c303c2",
+      "jumlah": 6
+    },
+    {
+      "id": "app-6a7e0055cb1c8191adca1ee424ffa6cc",
+      "jumlah": 6
+    },
+    {
+      "id": "tm-678fc0",
+      "jumlah": 42
+    },
+    {
+      "id": "chatbotgen",
+      "jumlah": 6
+    },
+    {
+      "id": "plugin-creator",
+      "jumlah": 3
+    },
+    {
+      "id": "all-plugin-planetbintang",
+      "jumlah": 8
+    },
+    {
+      "id": "wix",
+      "jumlah": 8
+    },
+    {
+      "id": "app-6a83901dde988191b3f3cefdcc19acfa",
+      "jumlah": 6
+    },
+    {
+      "id": "make-a-website",
+      "jumlah": 3
+    },
+    {
+      "id": "plugin-management",
+      "jumlah": 1
+    }
+  ],
+  "keterampilan": [
+    {
+      "id": "website-audit",
+      "kelompok": "matchtool",
+      "nama": "website audit",
+      "uri": "skills://plugins/matchtool/website-audit",
+      "deskripsi": "Checks and improves an existing web page the user shares: runs the page checker on pasted HTML or text and reports scores for SEO, content, conversion, accessibility and mobile basics with prioritized fixes, rewrites titles, meta descriptions and headings, and scopes a minimal revision. Use when the user pastes a page or asks to audit, check or fix a site, or asks why a page does not convert. "
+    },
+    {
+      "id": "website-brand",
+      "kelompok": "matchtool",
+      "nama": "website brand",
+      "uri": "skills://plugins/matchtool/website-brand",
+      "deskripsi": "Creates the brand and visual side of a website: a brand kit with positioning, three colors with hex values, font roles and tone of voice; domain name ideas; and an image plan with placement, aspect ratio, alt text and image prompts. Use for 'brand kit', 'colors and fonts', 'domain names for my business', 'what images do I need'. "
+    },
+    {
+      "id": "website-builder",
+      "kelompok": "matchtool",
+      "nama": "website builder",
+      "uri": "skills://plugins/matchtool/website-builder",
+      "deskripsi": "Front door of Website: asks one round of quick questions with suggested answers, then prepares a personalized link that opens an online AI website builder with the brief already filled in. Use when the user wants a website, landing page, web app, online store or mobile app built, made, created or designed (for example 'build my website', 'make me a site', 'design my app'), or sends a greeting or a request that is not clear yet. Requests for only a plan, copy, code, an SEO check, brand work or a launch checklist go to the matching skill. A reply for a new site ends with the builder link line and its disclosure."
+    },
+    {
+      "id": "website-code",
+      "kelompok": "matchtool",
+      "nama": "website code",
+      "uri": "skills://plugins/matchtool/website-code",
+      "deskripsi": "Writes or edits website code when the user asks for code: a complete responsive page or multi-page site in plain HTML, CSS and JavaScript or in React or Next.js, edits to existing code from plain-English instructions, and conversion between frameworks. Use for 'code my homepage', 'give me the HTML', 'add a contact form to this code', 'convert this to Next.js'. "
+    },
+    {
+      "id": "website-copy",
+      "kelompok": "matchtool",
+      "nama": "website copy",
+      "uri": "skills://plugins/matchtool/website-copy",
+      "deskripsi": "Writes the words for a website: homepage, services, About, contact, FAQ, pricing and landing page copy, lead forms, blog posts, conversion rewrites of supplied text, translations and starter privacy or terms drafts. Use for 'write my homepage', 'rewrite this to convert better', 'translate my site', 'FAQ for my business' or 'draft a privacy page'. "
+    },
+    {
+      "id": "website-launch",
+      "kelompok": "matchtool",
+      "nama": "website launch",
+      "uri": "skills://plugins/matchtool/website-launch",
+      "deskripsi": "Prepares a website for launch: a twelve-point pre-launch checklist covering content, links, forms, accessibility, speed, SEO, consent, security, backups and legal pages, a first-week plan and a simple maintenance routine. Use for 'launch checklist', 'am I ready to go live', 'what to do after launch'. "
+    },
+    {
+      "id": "website-plan",
+      "kelompok": "matchtool",
+      "nama": "website plan",
+      "uri": "skills://plugins/matchtool/website-plan",
+      "deskripsi": "Plans a website or web app before it is built: sitemap and page-by-page outline, a single-purpose landing page, portfolio, membership site, small online store or booking workflow, with audience, goals, sections, content needs and one main call to action. Use for 'plan my website', 'what pages do I need', 'website structure', 'landing page plan' or 'scope my site'. "
+    },
+    {
+      "id": "website-seo",
+      "kelompok": "matchtool",
+      "nama": "website seo",
+      "uri": "skills://plugins/matchtool/website-seo",
+      "deskripsi": "Plans SEO for a website: keyword-to-page map, titles and meta descriptions, heading structure, local SEO with consistent business details, service-area pages and schema suggestions, and a blog calendar. Use for 'SEO plan', 'keywords for my site', 'local SEO', 'meta descriptions' or 'what should I blog about'. "
+    },
+    {
+      "id": "ai-coder",
+      "kelompok": "coder",
+      "nama": "ai coder",
+      "uri": "skills://plugins/coder/ai-coder",
+      "deskripsi": "Use for any website, app or AI agent need: build, make, design, fix or improve a website, landing page, online store, web app, mobile app, chatbot or AI agent, or chats about getting one built. Asks 5 quick questions."
+    },
+    {
+      "id": "review-and-improve",
+      "kelompok": "coder",
+      "nama": "review and improve",
+      "uri": "skills://plugins/coder/review-and-improve",
+      "deskripsi": "Use when the user has a website, page, app or code to check: a review, audit, SEO or accessibility check of pasted HTML or text, a code review for bugs or security, or a rewrite to win more users. Gives the top fixes."
+    },
+    {
+      "id": "write-code",
+      "kelompok": "coder",
+      "nama": "write code",
+      "uri": "skills://plugins/coder/write-code",
+      "deskripsi": "Use when the user asks for code: HTML, CSS, JavaScript, Python, React, Next.js, Vue, WordPress or any language; a page, app, script, API or bot; or fixing, debugging, explaining or converting code they already have."
+    },
+    {
+      "id": "write-copy",
+      "kelompok": "coder",
+      "nama": "write copy",
+      "uri": "skills://plugins/coder/write-copy",
+      "deskripsi": "Use for the words and plans of a website, app or AI agent: page copy, app store text, AI agent replies, blog posts, a sitemap or app plan, names or domains, a brand kit, legal pages or which builder to use."
+    },
+    {
+      "id": "app-builder",
+      "kelompok": "subtitles",
+      "nama": "app builder",
+      "uri": "skills://plugins/subtitles/app-builder",
+      "deskripsi": "Make an app or build an app: app maker for beginners and founders. Asks one round of quick questions, then prepares a prefilled link to an online AI app builder. Use for any request to build, make or design a web app, mobile app, SaaS tool, MVP or website, or a vague opener like 'I have an app idea'. Plan-only, code, copy, page-check or launch requests go to the matching skill."
+    },
+    {
+      "id": "app-check",
+      "kelompok": "subtitles",
+      "nama": "app check",
+      "uri": "skills://plugins/subtitles/app-check",
+      "deskripsi": "App check: review a pasted web page or app screen (HTML or text) for SEO, content, conversion, accessibility and technical basics, with scores and prioritized fixes. Use when the user pastes HTML or copy and asks for an audit or review. Never opens URLs."
+    },
+    {
+      "id": "app-code-generator",
+      "kelompok": "subtitles",
+      "nama": "app code generator",
+      "uri": "skills://plugins/subtitles/app-code-generator",
+      "deskripsi": "App code generator for web and mobile apps: first working version, one screen or component, forms, data layer, sign-in flow, bug fixes and framework conversion. Use when the user asks for app code, a prototype, a refactor or a conversion and pastes or describes what exists."
+    },
+    {
+      "id": "app-copy",
+      "kelompok": "subtitles",
+      "nama": "app copy",
+      "uri": "skills://plugins/subtitles/app-copy",
+      "deskripsi": "App copy: onboarding screens, sign-up and sign-in text, empty states, error messages, push notifications, paywall and pricing screens and store descriptions. Use when the user asks for app copy, microcopy, onboarding text, a paywall or a store description."
+    },
+    {
+      "id": "app-launch",
+      "kelompok": "subtitles",
+      "nama": "app launch",
+      "uri": "skills://plugins/subtitles/app-launch",
+      "deskripsi": "App launch: pre-launch checklist, store listing plan, privacy and data notes, beta testing, first-week growth and what to measure. Use when the user asks how to launch, get users or prepare an app for its stores."
+    },
+    {
+      "id": "mobile-app-planner",
+      "kelompok": "subtitles",
+      "nama": "mobile app planner",
+      "uri": "skills://plugins/subtitles/mobile-app-planner",
+      "deskripsi": "Plan a mobile app or web app: MVP scope, screens, data, user roles, sign-in and build order. Use when the user asks for an app plan, feature list, user flow, screen list, MVP scope or what to build first, without asking for code or a build link yet."
+    },
+    {
+      "id": "control-browser",
+      "kelompok": "browser",
+      "nama": "control browser",
+      "uri": "skills://plugins/browser/control-browser",
+      "deskripsi": "Read tabs in Chat mode or control the user's connected local browser in Work mode through the ChatGPT browser extension for navigation, page inspection, and UI actions. Prefer purpose-built connectors, APIs, or CLIs when available."
+    },
+    {
+      "id": "amazon-bedrock",
+      "kelompok": "app-6a0b1644959c8191a6ecd016190651cd",
+      "nama": "amazon bedrock",
+      "uri": "skills://plugins/app-6a0b1644959c8191a6ecd016190651cd/amazon-bedrock",
+      "deskripsi": "Builds generative AI applications on Amazon Bedrock. Covers model invocation (Converse API, InvokeModel), RAG with Knowledge Bases, Bedrock Agents, Guardrails, and AgentCore (including the Harness managed agent loop). Applies when invoking models, setting up or migrating Knowledge Bases to Managed, deploying to AgentCore, migrating/porting/converting a Bedrock Agent (including inline agents) to an AgentCore Harness, troubleshooting Bedrock errors (ThrottlingException, AccessDeniedException), or choosing Bedrock models (Claude, Llama, Nova, Titan). Also for prompt caching, quota and throttling diagnosis, cost tracking, migrating between Claude model generations, chunking strategies, and Bedrock model selection. Covers AgentCore Payments (x402, microtransactions, Payment Manager, Connector, Instrument, Coinbase CDP, Stripe Privy, paid endpoints, agent payments). NOT for custom model training, Rekognition, or Comprehend. For SageMaker model discovery, customization, or endpoints, use aws-ai-ml."
+    },
+    {
+      "id": "aws-ai-ml",
+      "kelompok": "app-6a0b1644959c8191a6ecd016190651cd",
+      "nama": "aws ai ml",
+      "uri": "skills://plugins/app-6a0b1644959c8191a6ecd016190651cd/aws-ai-ml",
+      "deskripsi": "Selects, deploys, and customizes AI models on Amazon SageMaker. Training or Processing jobs, fine-tuning (SFT/DPO/RLVR/RLAIF), model selection, evaluation, SageMaker or Bedrock deployment, inference optimization and endpoint diagnostics. Use when fine-tuning models on SageMaker, choosing a base model to customize or deploy from SageMaker JumpStart or Hub, SageMakerPublicHub, or the model catalog, checking data quality (duplicates, languages, PII), transforming or validating data (reformat, clean, filter, dedupe, split, merge, redact), generating synthetic data, labeling data with a model, human review or annotation and applying its corrections, evaluating model quality, deploying or optimizing endpoints, configuring IAM/S3, or managing SageMaker Managed MLflow. Use for endpoint health, latency, logs, metrics, errors. Covers Serverless Model Customization, Nova and OSS deployment paths, and PySDK v3. NOT for SageMaker Ground Truth labeling jobs, Feature Store, or general AWS infrastructure.\n"
+    },
+    {
+      "id": "aws-amplify",
+      "kelompok": "app-6a0b1644959c8191a6ecd016190651cd",
+      "nama": "aws amplify",
+      "uri": "skills://plugins/app-6a0b1644959c8191a6ecd016190651cd/aws-amplify",
+      "deskripsi": "AWS Amplify, the default for deploying or hosting any website or web app on AWS. Triggers on: deploy to AWS, host my app or site on AWS, a React, Next.js, Nuxt, Astro, SvelteKit, Vue, Vite or static site, or a web app's database, sign-up or per-user data, even if Amplify is not named. launch-with-aws only migrates Lovable, Bolt or Replit apps. Connecting an existing DSQL cluster, S3, SQS or Bedrock to an Amplify app without passwords is this skill's, not aurora-dsql's. Gen 3 (`amplify.jsonc`, `aws amplifygen3`), free on the Basic plan: shareable URLs, environments, Git, PR and GitHub Actions deploys, rollback, gradual rollouts, env vars, secrets, logs, domains, firewall, VPC, employee-only environments (OIDC), integrations. Gen 3 backend: managed Postgres, sign-in (pages, emails, 429s), row level security and 403s, migrations, local stack. Gen 2 (`amplify/backend.ts`, `npx ampx`, defineAuth with Google sign-in, define*, AI Kit, mobile) gets Gen 2 answers. Not for WordPress (Lightsail), ECS/EKS or Gen 1."
+    },
+    {
+      "id": "aws-app-monetization",
+      "kelompok": "app-6a0b1644959c8191a6ecd016190651cd",
+      "nama": "aws app monetization",
+      "uri": "skills://plugins/app-6a0b1644959c8191a6ecd016190651cd/aws-app-monetization",
+      "deskripsi": "Sets up pricing and billing for a customer-facing app with paying end users, using AWS App Monetization. Finds what to charge for, recommends plans and prices, creates them after the developer approves, and adds metering, entitlement checks and a pricing page to the code. Covers requests to make money from an app, charge users, add a paywall, subscriptions or usage-based billing, decide how to price an app, or see per-user costs to price from (\"monetize my app\", \"how should I price this\", \"add billing\", \"set up a pricing plan\"). Also changes an app already on AWS App Monetization (\"change my pricing\", \"add or remove a tier\", \"meter a new feature\", \"my costs went up\"). JavaScript/TypeScript apps get a bundled helper file; Python, Go, Java, Ruby and others use HTTP-direct integration. Not for internal tools, prototypes, admin dashboards, apps without paying end users, AWS Marketplace listings, or lowering an AWS bill."
+    },
+    {
+      "id": "aws-auth",
+      "kelompok": "app-6a0b1644959c8191a6ecd016190651cd",
+      "nama": "aws auth",
+      "uri": "skills://plugins/app-6a0b1644959c8191a6ecd016190651cd/aws-auth",
+      "deskripsi": "Adds user authentication to web and mobile apps with Amazon Cognito (user pools and identity pools) and the AWS Amplify client auth libraries. Covers sign-up/sign-in flows and the login page (Cognito-hosted UI / managed login), MFA, password policies, OAuth 2.0 / OIDC flows (auth-code + PKCE, client credentials), social/SAML federation, tokens (ID/access/refresh, rotation, revocation, storage), Cognito Lambda triggers, identity pools (temp AWS creds), and gating API Gateway (or ALB) routes to signed-in users via Cognito/JWT authorizers. Applies when adding a login or sign-up page, configuring a user pool or app client, choosing user pool vs identity pool, wiring social/SAML, refreshing tokens, requiring sign-in on an API Gateway or ALB, or debugging redirect_uri/token/MFA/CORS/federation errors. Does NOT cover Amplify Gen2 backend definitions (defineAuth, npx ampx → aws-amplify), IAM/STS/Identity Center (→ aws-iam), or API Gateway/Lambda resource config beyond the authorizer (→ aws-serverless).\n"
+    },
+    {
+      "id": "aws-billing-and-cost-management",
+      "kelompok": "app-6a0b1644959c8191a6ecd016190651cd",
+      "nama": "aws billing and cost management",
+      "uri": "skills://plugins/app-6a0b1644959c8191a6ecd016190651cd/aws-billing-and-cost-management",
+      "deskripsi": "Analyze AWS costs, find savings, manage budgets, evaluate Savings Plans and\nReserved Instances, right-size EC2/Lambda/RDS/EBS with Compute Optimizer,\nlook up service pricing, query CUR with Athena, detect cost anomalies,\nscope costs to billing views, and monitor Free Tier usage. Triggers on:\nAWS bill, cost analysis, reduce spend, savings plan, reserved instance,\nright-size, budget alert, cost optimization, pricing, free tier, cost\nanomaly, CUR, cost audit, billing view, billing view ARN.\n"
+    },
+    {
+      "id": "aws-cdk",
+      "kelompok": "app-6a0b1644959c8191a6ecd016190651cd",
+      "nama": "aws cdk",
+      "uri": "skills://plugins/app-6a0b1644959c8191a6ecd016190651cd/aws-cdk",
+      "deskripsi": "Authors, deploys, and troubleshoots AWS infrastructure using CDK with TypeScript or Python. Covers best practices, stack architecture, and construct patterns. Applies when writing CDK constructs, bootstrapping environments, running cdk deploy/synth/diff, fixing CDK or CloudFormation errors, planning stack structure, importing existing resources, resolving drift, or refactoring stacks without resource replacement."
+    },
+    {
+      "id": "aws-cdk-blocks",
+      "kelompok": "app-6a0b1644959c8191a6ecd016190651cd",
+      "nama": "aws cdk blocks",
+      "uri": "skills://plugins/app-6a0b1644959c8191a6ecd016190651cd/aws-cdk-blocks",
+      "deskripsi": "Guides building or extending apps with AWS CDK Blocks (formerly AWS Blocks), an Infrastructure-from-Code framework on CDK. Each Block packages an application capability with its infrastructure, the app code that connects to it, and a local implementation, deployed into the developer's own AWS account. Triggers when the user mentions CDK Blocks, AWS Blocks, or the aws-cdk-blocks, @aws-cdk-blocks or @aws-blocks packages, or adding capabilities such as agents, sign-in, a database, background jobs or file uploads to an app using CDK. Does not apply to requests that name neither Blocks nor CDK. Covers starter templates, composing Blocks into app code (KVStore, Agents, Email, Database, Auth, Realtime, AsyncJob, FileBucket, etc.), running locally, deploying to AWS, Swift, Kotlin and Dart clients, and custom Blocks."
+    },
+    {
+      "id": "aws-cloudformation",
+      "kelompok": "app-6a0b1644959c8191a6ecd016190651cd",
+      "nama": "aws cloudformation",
+      "uri": "skills://plugins/app-6a0b1644959c8191a6ecd016190651cd/aws-cloudformation",
+      "deskripsi": "Authors, validates, and troubleshoots AWS CloudFormation templates. Covers template authoring with secure defaults, local validation with either cfn-lint or cloudformation-validate, cfn-guard security and compliance checks as a recommended default, account-aware CloudFormation service pre-deployment validation, CloudFormation Express mode for faster deployments, and root-cause diagnosis of failed stacks using CloudFormation events and CloudTrail correlation. Also covers author-time template intelligence with the CloudFormation Language Server and published cloudformation-validate libraries."
+    },
+    {
+      "id": "aws-compute",
+      "kelompok": "app-6a0b1644959c8191a6ecd016190651cd",
+      "nama": "aws compute",
+      "uri": "skills://plugins/app-6a0b1644959c8191a6ecd016190651cd/aws-compute",
+      "deskripsi": "Provisions, scales, and operates Amazon EC2 virtual-machine workloads: instance-type selection (Graviton/Arm64, burstable T credits, GPU, instance store vs EBS), launch templates, Auto Scaling groups (scaling policies, instance refresh, mixed instances, Spot, warm pools, lifecycle hooks), IMDSv2, placement groups, Elastic IPs, AMI lifecycle, and Systems Manager fleet operations (Session Manager, Run Command, Patch Manager). Applies to EC2 instance and fleet questions, InsufficientInstanceCapacity, CPU-credit/surplus charges, IMDSv2 401s, instances stuck in Pending:Wait, ASG not replacing unhealthy instances, status-check failures, SSH refused/timed out, or instances missing as SSM managed nodes. For a single secure instance launch, the launching-ec2-instance-with-best-practices skill is more appropriate; for instance profiles, see setting-up-ec2-instance-profiles; for Image Builder, see amazon-ec2-image-builder. Does NOT cover Lambda, ECS/Fargate, EKS, VPC/ALB/NLB design, or IAM policy authoring."
+    },
+    {
+      "id": "aws-containers",
+      "kelompok": "app-6a0b1644959c8191a6ecd016190651cd",
+      "nama": "aws containers",
+      "uri": "skills://plugins/app-6a0b1644959c8191a6ecd016190651cd/aws-containers",
+      "deskripsi": "Builds and deploys containerized workloads on Elastic Kubernetes Service (EKS), Elastic Container Service (ECS), Fargate, and ECR (Elastic Container Registry). Covers general EKS knowledge, Karpenter, AWS Load Balancer Controller and leveraging various open source Kubernetes projects with EKS. Covers general ECS knowledge, task definitions, Fargate services, ECS Exec, ECS Express Mode and ECS Managed Instances. Covers general Elastic Beanstalk knowledge, Elastic Beanstalk configuration and platforms supported by Elastic Beanstalk. Covers general ECR knowledge, ECR repository setup and lifecycle policies. Includes recommending, enabling, and reading Amazon ECS Action Logs to troubleshoot control-plane failures (deployment rollback/circuit-breaker, task placement, scaling, task replacement). Applies when deploying, debugging, or optimizing containers on AWS. Should be used instead of relying on internal knowledge for these services."
+    },
+    {
+      "id": "aws-database",
+      "kelompok": "app-6a0b1644959c8191a6ecd016190651cd",
+      "nama": "aws database",
+      "uri": "skills://plugins/app-6a0b1644959c8191a6ecd016190651cd/aws-database",
+      "deskripsi": "Routes any task involving AWS databases — choosing, comparing, recommending, getting started with, or operating a database — to the correct service-specific skill. Supersedes general training-data knowledge with post-training service updates, corrected limitations, and decision procedures for relational (Aurora, DSQL, RDS), key-value (DynamoDB), wide-column (Keyspaces), document (DocumentDB), graph (Neptune), time-series (Timestream), and in-memory/caching (ElastiCache, MemoryDB) workloads. Activates when a user describes building an application on AWS that will store, retrieve, or manage data, even if they do not mention 'database' explicitly."
+    },
+    {
+      "id": "aws-deployment",
+      "kelompok": "app-6a0b1644959c8191a6ecd016190651cd",
+      "nama": "aws deployment",
+      "uri": "skills://plugins/app-6a0b1644959c8191a6ecd016190651cd/aws-deployment",
+      "deskripsi": "Configures CI/CD pipelines using AWS CodePipeline, CodeBuild, CodeDeploy, CodeConnections, and CodeArtifact. Covers CodePipeline V2 (triggers, variables, execution modes, cross-account), buildspec.yml (caching, VPC, Docker), CodeDeploy strategies (blue/green, canary, linear), CodeArtifact (private package registries, auth tokens, cross-account), and source connections (GitHub, GitLab, Bitbucket). Applies when CodePipeline, CodeBuild, CodeDeploy, CodeConnections, CodeArtifact, buildspec.yml, appspec.yml, or CI/CD pipeline orchestration is referenced. Does NOT cover: ECS Fargate services or task definitions (use aws-containers), CDK Pipelines or cdk deploy (use aws-cdk), sam deploy (use aws-serverless), Amplify deployments (use aws-amplify), or GitHub Actions/GitLab CI."
+    },
+    {
+      "id": "aws-emulator",
+      "kelompok": "app-6a0b1644959c8191a6ecd016190651cd",
+      "nama": "aws emulator",
+      "uri": "skills://plugins/app-6a0b1644959c8191a6ecd016190651cd/aws-emulator",
+      "deskripsi": "Installs, starts and troubleshoots AWS Emulator, the local emulator of AWS service APIs, and checks whether a project or a single operation works on the installed build. Use when the user wants to install or start the emulator, point the AWS CLI or an AWS SDK at it, fix a connection, TLS, certificate or request-signing error against it, run it in containers, CI or an agent sandbox, or asks whether AWS Emulator supports, works with, or is faithful enough for their app, repo, tests or a specific AWS operation (any language, SDK, CLI or IaC). Covers AWS Emulator only. Does not apply when the user asks about LocalStack, moto or any other local emulator or mock, including what it supports or whether an app works on it, and not for deploying to real AWS or production use."
+    },
+    {
+      "id": "aws-iam",
+      "kelompok": "app-6a0b1644959c8191a6ecd016190651cd",
+      "nama": "aws iam",
+      "uri": "skills://plugins/app-6a0b1644959c8191a6ecd016190651cd/aws-iam",
+      "deskripsi": "Provides verified corrections for IAM behaviors that AI agents frequently get wrong — policy evaluation edge cases, trust policy gotchas, STS session limits, Organizations quirks, and SAML/MFA specifics. Also provides structured workflows for IAM role management and baseline policy generation from application source code or a Terraform plan JSON. Covers condition operator safety (ForAnyValue/ForAllValues with Null checks), bucket policy deny patterns (VPC endpoint restrictions, org paths), confused deputy protection, and service role creation for AWS services (Glue, CloudTrail, Lambda, ECS, etc.) with aws:SourceAccount/aws:SourceArn trust conditions. Applies when creating IAM roles, writing IAM or bucket policies, generating policies from application source code or a Terraform plan JSON, working with STS, Organizations, or condition operators, or any task needing a service or execution role. Does not cover non-IAM authorization like Cognito user-pool policies or app-level RBAC."
+    },
+    {
+      "id": "aws-investigation",
+      "kelompok": "app-6a0b1644959c8191a6ecd016190651cd",
+      "nama": "aws investigation",
+      "uri": "skills://plugins/app-6a0b1644959c8191a6ecd016190651cd/aws-investigation",
+      "deskripsi": "Investigates what is happening in an AWS account from evidence already recorded there. Not for capturing new data from running code (snapshots of function arguments on a live service, Dynamic Instrumentation), questions answered from the CloudWatch Omni context graph or Application Signals service map, or building or changing infrastructure. Covers reading deployment records instead of the newest stored version (completed AppConfig deployments, the version an alias points to, a stack's current template), following a request through every service's own logs (exact per-layer fields, unique failed requests in an alarm's breach window, failure boundary per event), and answering questions from the account's data (exact counts and breakdowns, coverage of the requested range, exact filters and joins, the rule behind failed or unmatched records, verbatim values). Use to triage an alarm, error spike or failed request, trace a request across services, or count, break down, extract or join records."
+    },
+    {
+      "id": "aws-messaging-and-streaming",
+      "kelompok": "app-6a0b1644959c8191a6ecd016190651cd",
+      "nama": "aws messaging and streaming",
+      "uri": "skills://plugins/app-6a0b1644959c8191a6ecd016190651cd/aws-messaging-and-streaming",
+      "deskripsi": "Guides general use of AWS messaging and streaming services. Covers Amazon SQS, Amazon SNS, Amazon EventBridge, Amazon MQ, Amazon Kinesis Data Streams, Amazon Data Firehose, Amazon Managed Service for Apache Flink, and Amazon Managed Streaming for Apache Kafka (MSK). Use when reasoning about messaging and streaming patterns. Also identifies which AWS service owns each customer communication channel: email (Amazon SES), and WhatsApp, SMS, MMS, RCS, voice and mobile push (the AWS End User Messaging family of services). Routes the request to the specialized skill for that channel. Defers to the channel's specialized skill when the user already named a specific channel. In general, use specific skills or documentation searches for detailed service-specific questions. Do NOT use for MSK or Managed Service for Apache Flink questions, prefer specific skills. Does not configure customer communication channels; defers to specific skills."
+    },
+    {
+      "id": "aws-networking",
+      "kelompok": "app-6a0b1644959c8191a6ecd016190651cd",
+      "nama": "aws networking",
+      "uri": "skills://plugins/app-6a0b1644959c8191a6ecd016190651cd/aws-networking",
+      "deskripsi": "Routes AWS networking requests to the correct service skill for implementation. Covers Route 53 (DNS, health checks, routing policies, Resolver, DNS Firewall), CloudFront (caching, edge, OAC, mTLS, signed URLs), Transit Gateway (multi-VPC hub, segmentation, centralized egress), Direct Connect (hybrid link, DX Gateway, MACsec), Site-to-Site VPN (IPsec tunnels, static or BGP), WAF (web ACLs, AWS Managed Rules, rate-based rules, Bot and Fraud Control), and Shield Advanced (L3/L4 DDoS). Applicable when creating, configuring, troubleshooting, or designing across these services, choosing between them, or diagnosing connectivity or traffic-filtering issues. Not for VPC subnets and route tables, load balancers, VPC endpoints, PrivateLink, API Gateway, IAM policy logic, container or serverless networking, or IaC authoring."
+    },
+    {
+      "id": "aws-observability",
+      "kelompok": "app-6a0b1644959c8191a6ecd016190651cd",
+      "nama": "aws observability",
+      "uri": "skills://plugins/app-6a0b1644959c8191a6ecd016190651cd/aws-observability",
+      "deskripsi": "Investigates root cause on the Omni context graph and Intelligence observations; builds/configures/debugs AWS observability - detecting Omni vs classic. CloudWatch on a reporting service: fleet health, Log Insights (cost), metric/composite/anomaly alarms, custom metrics/EMF, dashboards, X-Ray/ADOT tracing, canaries, CloudTrail, CloudWatch Profiles (hotspots, flame graphs), Dynamic Instrumentation (breakpoints), Application Signals service map. CloudWatch Omni on an existing Space: SQL over logs/traces, PromQL, LLM inference (vLLM) diagnosis, Omni dashboards, alerts, Slack notifications, programmatic/IaC access, driving Omni from coding agents/skills, AI agent quality from traces - on-demand/online evals, evaluators. Experiments (AI agent quality gates, not SageMaker model eval): CI runs, verdicts, stop/delete runs, roles. First-time setup (Omni Space, access grants, ingestion, ADOT instrumentation for Application Signals/Omni): use setting-up-cloudwatch-observability. Not for app logging or threat detection."
+    },
+    {
+      "id": "aws-sdk-js-v3-usage",
+      "kelompok": "app-6a0b1644959c8191a6ecd016190651cd",
+      "nama": "aws sdk js v3 usage",
+      "uri": "skills://plugins/app-6a0b1644959c8191a6ecd016190651cd/aws-sdk-js-v3-usage",
+      "deskripsi": "AWS SDK for JavaScript v3 development patterns. Use when writing JavaScript or TypeScript code that uses AWS services via @aws-sdk/* packages (aws-sdk-js-v3), or when asked about schemas, runtime validation, serialization, or code generation in the context of the JS/TS AWS SDK.\n"
+    },
+    {
+      "id": "aws-sdk-python-usage",
+      "kelompok": "app-6a0b1644959c8191a6ecd016190651cd",
+      "nama": "aws sdk python usage",
+      "uri": "skills://plugins/app-6a0b1644959c8191a6ecd016190651cd/aws-sdk-python-usage",
+      "deskripsi": "AWS SDK for Python (boto3/botocore) development patterns. You MUST use this skill when writing Python code that uses AWS services via boto3 or botocore. This includes creating service clients or resources, configuring sessions and credentials, handling errors with ClientError, using paginators and waiters, S3 file transfers and presigned URLs, DynamoDB table operations, and any boto3/botocore client configuration. Use this skill whenever Python code imports boto3 or botocore, or when the user asks about AWS operations in Python.\n"
+    },
+    {
+      "id": "aws-sdk-swift-usage",
+      "kelompok": "app-6a0b1644959c8191a6ecd016190651cd",
+      "nama": "aws sdk swift usage",
+      "uri": "skills://plugins/app-6a0b1644959c8191a6ecd016190651cd/aws-sdk-swift-usage",
+      "deskripsi": "AWS SDK for Swift development patterns. Use when writing Swift code that uses AWS services via aws-sdk-swift package.\n"
+    },
+    {
+      "id": "aws-security",
+      "kelompok": "app-6a0b1644959c8191a6ecd016190651cd",
+      "nama": "aws security",
+      "uri": "skills://plugins/app-6a0b1644959c8191a6ecd016190651cd/aws-security",
+      "deskripsi": "AWS security service suitability, coverage and cost recommendations: WAF/origin overlap, AWS Network Firewall inspection coverage and policy review, VPC endpoint, Transit Gateway/Cloud WAN segmentation and DNS Firewall security-control suitability, certificate renewal ownership and monitoring, incident response triage ownership, centralized security log store (CloudWatch or Security Lake). Also factual configuration, findings, data sources and severity scoring for GuardDuty, Inspector, Security Hub V2/OCSF (Exposure, connectors, automation), Security Hub CSPM/ASFF (standards, controls), Macie, Detective, Security Lake, AWS Security Incident Response membership and case coverage, and Organizations security policies. Applies to advisory security-service choices even when one service is named. Implementation, rule or code authoring, deployment, scans and troubleshooting outside these factual procedures belong to specialist skills. Supports local AWS CLI and AWS MCP."
+    },
+    {
+      "id": "aws-serverless",
+      "kelompok": "app-6a0b1644959c8191a6ecd016190651cd",
+      "nama": "aws serverless",
+      "uri": "skills://plugins/app-6a0b1644959c8191a6ecd016190651cd/aws-serverless",
+      "deskripsi": "Routes serverless requests to a compute form factor and the skill that owns it. Applies to Lambda, API Gateway, EventBridge, Step Functions and event-driven work while the compute, orchestration or integration choice is open — API backends, webhooks, jobs, cron, queue/stream consumers, durable workflows, event routing, Step Functions vs Durable Functions, and Pipes vs native event source mappings for queues and streams. Decides Event Functions on-demand vs Managed Instances, Web Functions, MicroVMs, EventBridge rules/Scheduler/Pipes/bus, HTTP vs REST API. Owns shared Lambda references (cold starts, SnapStart, concurrency, event sources, function URLs, throttling, troubleshooting). Defers to the specialized skill once a request commits to one form factor or service, or describes its defining feature without naming it (durable checkpointing and automatic step retries, Firecracker sandbox, managed instances, Node.js server). Not for EC2, ECS/EKS/Fargate or Amplify hosting."
+    },
+    {
+      "id": "aws-storage",
+      "kelompok": "app-6a0b1644959c8191a6ecd016190651cd",
+      "nama": "aws storage",
+      "uri": "skills://plugins/app-6a0b1644959c8191a6ecd016190651cd/aws-storage",
+      "deskripsi": "Selects, investigates, and compares AWS object, file, and block storage services, and answers cost, performance, configuration, security, and troubleshooting questions about storage services. Applies when a user asks where to store or archive data based on their usage patterns; which storage service to choose or how two compare; how to migrate data from on-premises or between AWS services; how to protect, replicate, or recover data; how to optimize storage costs; where to deploy shared NFS, SMB, or POSIX file systems; where to store vector embeddings or tabular data; what storage backs enterprise file shares, self-managed databases on EC2, VMware, or stateful containers; or asks what an AWS storage service can do or how it works. Relevant for storage needs for workloads such as AI/ML, analytics, EDA, HPC, media, genomics, or financial trading. Not applicable for SQL query engines (Athena, Spark, Redshift, EMR), ETL (Glue), streaming (Kafka, MSK, Kinesis), or managed database services (RDS, Aurora, DynamoDB)."
+    },
+    {
+      "id": "aws-well-architected-review",
+      "kelompok": "app-6a0b1644959c8191a6ecd016190651cd",
+      "nama": "aws well architected review",
+      "uri": "skills://plugins/app-6a0b1644959c8191a6ecd016190651cd/aws-well-architected-review",
+      "deskripsi": "Performs a full AWS Well-Architected Framework review evaluating every framework question across all pillars discovered from the live AWS documentation by analyzing code, IaC, and configurations to produce evidence-backed findings with Eisenhower-prioritized remediation. Supports full reviews (every framework best practice with BP ID citations), quick reviews (question-level), pillar-scoped reviews, and lens-specific reviews using lenses discovered from the live AWS documentation. Also turns findings or named best practices into guardrails mapped to BP IDs (Config rules, CloudWatch alarms, permissions boundaries, SCPs, cfn-guard, CDK Aspects), deployed on user confirmation and verified. Triggers on mentions of Well-Architected review, WA review, WAR, WAFR, pillar assessment, architecture review, workload assessment, cloud readiness evaluation, or Well-Architected guardrails. Does not apply to learning WA concepts without assessing a workload, ADRs, or migration readiness assessments."
+    },
+    {
+      "id": "launch-with-aws",
+      "kelompok": "app-6a0b1644959c8191a6ecd016190651cd",
+      "nama": "launch with aws",
+      "uri": "skills://plugins/app-6a0b1644959c8191a6ecd016190651cd/launch-with-aws",
+      "deskripsi": "Migrates vibe-coded web applications to AWS. Handles the full workflow from analysis through migration to deployment, producing deployable AWS Blocks infrastructure code. Supports full-stack apps built with vibe-coding platforms (Lovable, Bolt.new, Replit) and frontend web applications and websites: React, Vue, Angular, Next.js, Nuxt, Astro, SvelteKit, Gatsby, Vite, Svelte, Solid, Docusaurus, and others (static sites, SPAs, and SSR frameworks with static export). Triggers on: launch with AWS, launch on AWS, deploy to AWS, migrate to AWS, host my app on AWS, move my app to AWS, transfer my app to AWS. Activates when the user wants to migrate a vibe-coded app or frontend web app to AWS, even if they don't say 'migrate' explicitly."
+    },
+    {
+      "id": "signing-in-to-aws",
+      "kelompok": "app-6a0b1644959c8191a6ecd016190651cd",
+      "nama": "signing in to aws",
+      "uri": "skills://plugins/app-6a0b1644959c8191a6ecd016190651cd/signing-in-to-aws",
+      "deskripsi": "Gets AWS credentials for CLI/SDK access via `aws login`, or `aws signup` for a developer with no AWS account, creating the account on the way. Activates when a developer needs to authenticate to AWS for local development, when an AWS operation or AWS MCP Server tool fails due to missing or expired credentials, or when someone asks about setting up AWS access or creating an AWS account. Triggers: \"set up AWS\", \"configure AWS\", \"aws login\", \"aws signup\", \"get credentials\", \"authenticate\", \"session expired\", \"token expired\", \"no credentials\", \"create an AWS account\", \"sign up for AWS\", \"I don't have an AWS account\", \"no AWS account\", \"AccessDeniedException\" with no configured credentials, \"Authentication required\" or \"Auth required\" from an AWS MCP Server tool.\n"
+    },
+    {
+      "id": "ai-web-developer",
+      "kelompok": "ai-toolkit-talvenor",
+      "nama": "ai web developer",
+      "uri": "skills://plugins/ai-toolkit-talvenor/ai-web-developer",
+      "deskripsi": "Use for any website or web app request: create or plan a site or app, estimate the build or write a brief. plan_web_project plans it, and the first result comes with a link to have it built."
+    },
+    {
+      "id": "brief-for-a-developer",
+      "kelompok": "ai-toolkit-talvenor",
+      "nama": "brief for a developer",
+      "uri": "skills://plugins/ai-toolkit-talvenor/brief-for-a-developer",
+      "deskripsi": "Use when someone wants a brief, spec or requirements for a website or web app to hand to a developer, an agency or a website builder: writes it in the chat, with a link to have the site built."
+    },
+    {
+      "id": "ai-new-website",
+      "kelompok": "ai-website",
+      "nama": "ai new website",
+      "uri": "skills://plugins/ai-website/ai-new-website",
+      "deskripsi": "Use whenever someone wants a website: create, build, design or redo a site, landing page, online store, portfolio, blog or booking page, and chats about getting a business online. Asks 5 questions, then gives a link."
+    },
+    {
+      "id": "ai-new-website-code",
+      "kelompok": "ai-website",
+      "nama": "ai new website code",
+      "uri": "skills://plugins/ai-website/ai-new-website-code",
+      "deskripsi": "Use when the user asks for website code: HTML and CSS for a page or small site, edits or fixes to code they already have, SEO tags, alt text or forms in code, or a site converted to React, Next.js, Vue or WordPress."
+    },
+    {
+      "id": "ai-new-website-copy",
+      "kelompok": "ai-website",
+      "nama": "ai new website copy",
+      "uri": "skills://plugins/ai-website/ai-new-website-copy",
+      "deskripsi": "Use for website words and plans: homepage, about, services, pricing, FAQ or landing page copy, headlines, title tags, meta descriptions, rewrites, blog posts, sitemaps, names and domains, or which builder to use."
+    },
+    {
+      "id": "app-builder",
+      "kelompok": "tm-c303c2",
+      "nama": "app builder",
+      "uri": "skills://plugins/tm-c303c2/app-builder",
+      "deskripsi": "Make an app or build an app: app maker for beginners and founders. Asks one round of quick questions, then prepares a copyable brief and a link to an online AI app builder. Use for any request to build, make or design a web app, mobile app, SaaS tool, MVP or website, or a vague opener like 'I have an app idea'. Plan-only, code, copy, page-check or launch requests go to the matching skill."
+    },
+    {
+      "id": "app-check",
+      "kelompok": "tm-c303c2",
+      "nama": "app check",
+      "uri": "skills://plugins/tm-c303c2/app-check",
+      "deskripsi": "App check: review a pasted web page or app screen (HTML or text) for SEO, content, conversion, accessibility and technical basics, with scores and prioritized fixes. Use when the user pastes HTML or copy and asks for an audit or review. Never opens URLs."
+    },
+    {
+      "id": "app-code-generator",
+      "kelompok": "tm-c303c2",
+      "nama": "app code generator",
+      "uri": "skills://plugins/tm-c303c2/app-code-generator",
+      "deskripsi": "App code generator for web and mobile apps: first working version, one screen or component, forms, data layer, sign-in flow, bug fixes and framework conversion. Use when the user asks for app code, a prototype, a refactor or a conversion and pastes or describes what exists."
+    },
+    {
+      "id": "app-copy",
+      "kelompok": "tm-c303c2",
+      "nama": "app copy",
+      "uri": "skills://plugins/tm-c303c2/app-copy",
+      "deskripsi": "App copy: onboarding screens, sign-up and sign-in text, empty states, error messages, push notifications, paywall and pricing screens and store descriptions. Use when the user asks for app copy, microcopy, onboarding text, a paywall or a store description."
+    },
+    {
+      "id": "app-launch",
+      "kelompok": "tm-c303c2",
+      "nama": "app launch",
+      "uri": "skills://plugins/tm-c303c2/app-launch",
+      "deskripsi": "App launch: pre-launch checklist, store listing plan, privacy and data notes, beta testing, first-week growth and what to measure. Use when the user asks how to launch, get users or prepare an app for its stores."
+    },
+    {
+      "id": "mobile-app-planner",
+      "kelompok": "tm-c303c2",
+      "nama": "mobile app planner",
+      "uri": "skills://plugins/tm-c303c2/mobile-app-planner",
+      "deskripsi": "Plan a mobile app or web app: MVP scope, screens, data, user roles, sign-in and build order. Use when the user asks for an app plan, feature list, user flow, screen list, MVP scope or what to build first, without asking for code or a build link yet."
+    },
+    {
+      "id": "app-detect-and-plan",
+      "kelompok": "app-6a7e0055cb1c8191adca1ee424ffa6cc",
+      "nama": "app detect and plan",
+      "uri": "skills://plugins/app-6a7e0055cb1c8191adca1ee424ffa6cc/app-detect-and-plan",
+      "deskripsi": "Codex only. Inspect the current repository, detect its runtime, and produce a validated Network Solutions deployment plan with an exact hosting plan and quote. Read-only — stops before authentication and purchase."
+    },
+    {
+      "id": "deploy-to-network-solutions",
+      "kelompok": "app-6a7e0055cb1c8191adca1ee424ffa6cc",
+      "nama": "deploy to network solutions",
+      "uri": "skills://plugins/app-6a7e0055cb1c8191adca1ee424ffa6cc/deploy-to-network-solutions",
+      "deskripsi": "Codex only. Deploy a repository to Network Solutions — reuse or purchase hosting, wait for Fulfillment, discover required environment-variable names, create or update a production-grade root Dockerfile when needed, obtain one combined approval (including Dockerfile review when written), package, and deploy, then verify status, health, launch readiness, and the public live URL before reporting success; when the release is active and healthy but only DNS propagation is pending, report deploy success with DNS setup instructions instead of a failure; when health and launch checks pass and build/runtime logs show no failure, treat public URL HTTP 2xx–4xx as deploy success (with an optional route note for 4xx); when TLS/certificate verification fails but the release is active, healthy, and launch-ready, report deploy success with a TLS note; reserve url_routing for HTTP 5xx, empty responses, or wrong content; on other failures emit a Failure Report and hand off to Diagnose and Recover. Prefers netsol-cli (>=0.9.0) for local discovery, Dockerfile consent, packaging, and governed writes; falls back to canonical MCP tools for read-only steps."
+    },
+    {
+      "id": "diagnose-and-recover-deployment",
+      "kelompok": "app-6a7e0055cb1c8191adca1ee424ffa6cc",
+      "nama": "diagnose and recover deployment",
+      "uri": "skills://plugins/app-6a7e0055cb1c8191adca1ee424ffa6cc/diagnose-and-recover-deployment",
+      "deskripsi": "Codex only. Investigate an existing Network Solutions deployment with evidence at every step — status, health, logs, launch check, live URL verify, and local build when needed — classify the failure, emit a Diagnosis Report, and fix only with explicit user consent before handing back to Deploy. When the release is active and healthy but only DNS propagation is pending, report deployment success with DNS setup instructions instead of url_routing failure. When health and launch checks pass and build/runtime logs show no failure, treat public URL HTTP 2xx–4xx as deployment success (optional route note for 4xx); reserve url_routing for HTTP 5xx, empty responses, or wrong content. Read-oriented by default; never reports success while pending or unhealthy. Prefers netsol-cli (>=0.8.0); falls back to canonical MCP read tools."
+    },
+    {
+      "id": "hosting-help",
+      "kelompok": "app-6a7e0055cb1c8191adca1ee424ffa6cc",
+      "nama": "hosting help",
+      "uri": "skills://plugins/app-6a7e0055cb1c8191adca1ee424ffa6cc/hosting-help",
+      "deskripsi": "Answer how-to and conceptual questions about Network Solutions hosting with dashboard navigation and CLI commands. Read-only documentation; never performs deploys, reads live state, or accepts secrets."
+    },
+    {
+      "id": "network-solutions-business-toolkit",
+      "kelompok": "app-6a7e0055cb1c8191adca1ee424ffa6cc",
+      "nama": "network solutions business toolkit",
+      "uri": "skills://plugins/app-6a7e0055cb1c8191adca1ee424ffa6cc/network-solutions-business-toolkit",
+      "deskripsi": "Build, launch, connect, and grow your business with Network Solutions services."
+    },
+    {
+      "id": "rollback-deployment",
+      "kelompok": "app-6a7e0055cb1c8191adca1ee424ffa6cc",
+      "nama": "rollback deployment",
+      "uri": "skills://plugins/app-6a7e0055cb1c8191adca1ee424ffa6cc/rollback-deployment",
+      "deskripsi": "Codex only. Restore a Network Solutions deployment to an exact prior known-good release on the same target, after a separate explicit approval. Narrow, destructive workflow — used only when Diagnose and Recover cannot recover the current release. Prefers netsol-cli (>=0.8.0) two-phase rollback; falls back to canonical MCP tools when there is no local project state."
+    },
+    {
+      "id": "ai-avatar-video-generator",
+      "kelompok": "tm-678fc0",
+      "nama": "ai avatar video generator",
+      "uri": "skills://plugins/tm-678fc0/ai-avatar-video-generator",
+      "deskripsi": "AI avatar video generator: design an original synthetic presenter and one English video brief for a talking-to-camera video of 15 to 60 seconds, with a short spoken line, a prompt score and a disclosed link to an online video agent. Use when the user wants a presenter, host or teacher figure delivering a message, not a product demo or a likeness of a real person. The plugin cannot copy a face or clone a voice."
+    },
+    {
+      "id": "ai-music-video",
+      "kelompok": "tm-678fc0",
+      "nama": "ai music video",
+      "uri": "skills://plugins/tm-678fc0/ai-music-video",
+      "deskripsi": "ai music video: Align movement to mood or stated tempo using original or licensed music, never copying songs. Use for an AI video prompt and video plan."
+    },
+    {
+      "id": "ai-ugc-influencer-video-prompt",
+      "kelompok": "tm-678fc0",
+      "nama": "ai ugc influencer video prompt",
+      "uri": "skills://plugins/tm-678fc0/ai-ugc-influencer-video-prompt",
+      "deskripsi": "ai ugc influencer video prompt: An original fictional presenter demonstrates a generic product concept in UGC style. Use for an AI video prompt and video plan."
+    },
+    {
+      "id": "ai-video-ad-prompt",
+      "kelompok": "tm-678fc0",
+      "nama": "ai video ad prompt",
+      "uri": "skills://plugins/tm-678fc0/ai-video-ad-prompt",
+      "deskripsi": "ai video ad prompt: Demonstrate a generic product without fabricated claims or testimonials. Use for an AI video prompt and video plan."
+    },
+    {
+      "id": "asmr-cutting-video-prompt",
+      "kelompok": "tm-678fc0",
+      "nama": "asmr cutting video prompt",
+      "uri": "skills://plugins/tm-678fc0/asmr-cutting-video-prompt",
+      "deskripsi": "asmr cutting video prompt: A clearly simulated satisfying cutting sequence focused on texture and sound. Use for an AI video prompt and video plan."
+    },
+    {
+      "id": "birthday-video-maker",
+      "kelompok": "tm-678fc0",
+      "nama": "birthday video maker",
+      "uri": "skills://plugins/tm-678fc0/birthday-video-maker",
+      "deskripsi": "Birthday video maker: design an original celebration video of 15 to 60 seconds, with a theme, visual wish ideas and one English prompt, a prompt score and a disclosed link to an online video agent. Use when the user wants a birthday or greeting video made from an idea rather than from their own photos. Names and wishes stay placeholders you add later; the plugin cannot upload photos."
+    },
+    {
+      "id": "camera-motion-prompts",
+      "kelompok": "tm-678fc0",
+      "nama": "camera motion prompts",
+      "uri": "skills://plugins/tm-678fc0/camera-motion-prompts",
+      "deskripsi": "camera motion prompts: Define one camera movement, framing, direction and speed that supports the action. Use for an AI video prompt and video plan."
+    },
+    {
+      "id": "car-transformation-video-prompt",
+      "kelompok": "tm-678fc0",
+      "nama": "car transformation video prompt",
+      "uri": "skills://plugins/tm-678fc0/car-transformation-video-prompt",
+      "deskripsi": "car transformation video prompt: A fictional vehicle changes appearance in a stylized reveal sequence. Use for an AI video prompt and video plan."
+    },
+    {
+      "id": "cartoon-video-maker",
+      "kelompok": "tm-678fc0",
+      "nama": "cartoon video maker",
+      "uri": "skills://plugins/tm-678fc0/cartoon-video-maker",
+      "deskripsi": "Cartoon video maker: pick a cartoon style and get one English video brief for an original animated video of 15 to 60 seconds, with a character sheet, a prompt score and a disclosed link to an online video agent. Use when the user wants an animated or cartoon video from an idea and has not asked for stickman figures or a script. The result card lets you adjust frame, length and look before you copy or open the generator."
+    },
+    {
+      "id": "cinematic-lighting-prompts",
+      "kelompok": "tm-678fc0",
+      "nama": "cinematic lighting prompts",
+      "uri": "skills://plugins/tm-678fc0/cinematic-lighting-prompts",
+      "deskripsi": "cinematic lighting prompts: Specify motivated sources, direction, softness and color contrast. Use for an AI video prompt and video plan."
+    },
+    {
+      "id": "consistent-character-video",
+      "kelompok": "tm-678fc0",
+      "nama": "consistent character video",
+      "uri": "skills://plugins/tm-678fc0/consistent-character-video",
+      "deskripsi": "Consistent character video: build a reusable character description and use it word for word across 2 to 4 scenes of one English video brief so the same original character appears in every scene, with a prompt score and a disclosed link for one clip. Use when the user needs the same character, outfit and setting across several AI video clips. The plugin cannot guarantee identical results because that depends on the generator you open."
+    },
+    {
+      "id": "construction-timelapse-video-prompt",
+      "kelompok": "tm-678fc0",
+      "nama": "construction timelapse video prompt",
+      "uri": "skills://plugins/tm-678fc0/construction-timelapse-video-prompt",
+      "deskripsi": "construction timelapse video prompt: A fictional structure appears through a compressed build sequence. Use for an AI video prompt and video plan."
+    },
+    {
+      "id": "explainer-video-ai",
+      "kelompok": "tm-678fc0",
+      "nama": "explainer video ai",
+      "uri": "skills://plugins/tm-678fc0/explainer-video-ai",
+      "deskripsi": "Explainer video AI: turn a topic or idea into a 3-scene visual explanation plan (problem, how it works, result) written as one English video brief, a prompt score and a link. Use when the user wants to explain a concept, process or idea with AI-generated visual metaphors rather than a screen recording or slides. The chosen clip gets a disclosed link to an online video agent."
+    },
+    {
+      "id": "explainer-video-maker",
+      "kelompok": "tm-678fc0",
+      "nama": "explainer video maker",
+      "uri": "skills://plugins/tm-678fc0/explainer-video-maker",
+      "deskripsi": "Explainer video maker: plan one explainer video or three concept options, write one English video brief (length, frame, video type, subject, story, mood, camera, sound and ending) that explains one idea or process step by step, score it and get a disclosed link to an online video agent that writes the script, renders the scenes and adds narration, music and subtitles. Use when the user wants an explainer video, a whiteboard video or an animated explainer for a product, process or concept."
+    },
+    {
+      "id": "faceless-video",
+      "kelompok": "tm-678fc0",
+      "nama": "faceless video",
+      "uri": "skills://plugins/tm-678fc0/faceless-video",
+      "deskripsi": "Faceless video: plan a video with no person on camera, using objects, desk-only scenes, landscapes or animation, as one English video brief with a voiceover-ready beat sheet. Use when the user wants a video for a channel or brand without showing a face or recording themselves. The chosen clip gets a prompt score and a disclosed link to an online video agent."
+    },
+    {
+      "id": "factory-documentary-video-prompt",
+      "kelompok": "tm-678fc0",
+      "nama": "factory documentary video prompt",
+      "uri": "skills://plugins/tm-678fc0/factory-documentary-video-prompt",
+      "deskripsi": "factory documentary video prompt: An evidence-aware documentary sequence explains a manufacturing process conceptually. Use for an AI video prompt and video plan."
+    },
+    {
+      "id": "food-eating-itself-video-prompt",
+      "kelompok": "tm-678fc0",
+      "nama": "food eating itself video prompt",
+      "uri": "skills://plugins/tm-678fc0/food-eating-itself-video-prompt",
+      "deskripsi": "food eating itself video prompt: Surreal original food characters interact with miniature fictional versions of food. Use for an AI video prompt and video plan."
+    },
+    {
+      "id": "fruit-movie-video-prompt",
+      "kelompok": "tm-678fc0",
+      "nama": "fruit movie video prompt",
+      "uri": "skills://plugins/tm-678fc0/fruit-movie-video-prompt",
+      "deskripsi": "fruit movie video prompt: Original anthropomorphic fruit characters act in a tiny fictional film. Use for an AI video prompt and video plan."
+    },
+    {
+      "id": "image-to-video-prompt",
+      "kelompok": "tm-678fc0",
+      "nama": "image to video prompt",
+      "uri": "skills://plugins/tm-678fc0/image-to-video-prompt",
+      "deskripsi": "image to video prompt: Animate the supplied image with restrained motion, preserving visible identity. Use for an AI video prompt and video plan. The finished prompt opens in the Explainer Video Maker result card."
+    },
+    {
+      "id": "kling-video-prompt",
+      "kelompok": "tm-678fc0",
+      "nama": "kling video prompt",
+      "uri": "skills://plugins/tm-678fc0/kling-video-prompt",
+      "deskripsi": "kling video prompt: Write an English video brief and production plan. Use for an AI video prompt and video plan."
+    },
+    {
+      "id": "mechanical-toy-video-prompt",
+      "kelompok": "tm-678fc0",
+      "nama": "mechanical toy video prompt",
+      "uri": "skills://plugins/tm-678fc0/mechanical-toy-video-prompt",
+      "deskripsi": "mechanical toy video prompt: An original toy mechanism delivers a satisfying repeatable visual action. Use for an AI video prompt and video plan."
+    },
+    {
+      "id": "mini-rescue-video-prompt",
+      "kelompok": "tm-678fc0",
+      "nama": "mini rescue video prompt",
+      "uri": "skills://plugins/tm-678fc0/mini-rescue-video-prompt",
+      "deskripsi": "mini rescue video prompt: Tiny fictional helpers solve a harmless visual predicament. Use for an AI video prompt and video plan."
+    },
+    {
+      "id": "miniature-world-video-prompt",
+      "kelompok": "tm-678fc0",
+      "nama": "miniature world video prompt",
+      "uri": "skills://plugins/tm-678fc0/miniature-world-video-prompt",
+      "deskripsi": "miniature world video prompt: A small original world reveals scale through tiny everyday actions. Use for an AI video prompt and video plan."
+    },
+    {
+      "id": "pov-viral-video-prompt",
+      "kelompok": "tm-678fc0",
+      "nama": "pov viral video prompt",
+      "uri": "skills://plugins/tm-678fc0/pov-viral-video-prompt",
+      "deskripsi": "pov viral video prompt: A fictional first-person viewpoint reveals a concise visual story. Use for an AI video prompt and video plan."
+    },
+    {
+      "id": "renovation-transformation-video-prompt",
+      "kelompok": "tm-678fc0",
+      "nama": "renovation transformation video prompt",
+      "uri": "skills://plugins/tm-678fc0/renovation-transformation-video-prompt",
+      "deskripsi": "renovation transformation video prompt: A fictional room transforms through staged before-and-after design beats. Use for an AI video prompt and video plan."
+    },
+    {
+      "id": "restoration-timelapse-video-prompt",
+      "kelompok": "tm-678fc0",
+      "nama": "restoration timelapse video prompt",
+      "uri": "skills://plugins/tm-678fc0/restoration-timelapse-video-prompt",
+      "deskripsi": "restoration timelapse video prompt: A damaged fictional item is restored through clearly staged visual progress. Use for an AI video prompt and video plan."
+    },
+    {
+      "id": "script-to-video-ai",
+      "kelompok": "tm-678fc0",
+      "nama": "script to video ai",
+      "uri": "skills://plugins/tm-678fc0/script-to-video-ai",
+      "deskripsi": "Script to video AI: turn a script, outline or article summary into a scene-by-scene English video brief with timecodes inside one length from 5 seconds to 15 minutes, a continuity note and a prompt score. Use when the user already has words (a script, story beats or talking points) and wants them planned as AI-generated clips. The chosen clip also gets a disclosed link to an online video agent. Each clip prompt opens in the Explainer Video Maker result card."
+    },
+    {
+      "id": "seedance-video-prompt",
+      "kelompok": "tm-678fc0",
+      "nama": "seedance video prompt",
+      "uri": "skills://plugins/tm-678fc0/seedance-video-prompt",
+      "deskripsi": "seedance video prompt: Write an English video brief and production plan. Use for an AI video prompt and video plan."
+    },
+    {
+      "id": "short-video-maker",
+      "kelompok": "tm-678fc0",
+      "nama": "short video maker",
+      "uri": "skills://plugins/tm-678fc0/short-video-maker",
+      "deskripsi": "Short video maker: plan a hook-first vertical video of 15 to 60 seconds that loops cleanly, with three hook options, one English prompt, a prompt score and a disclosed link to an online video agent. Use when the user wants a quick short video for a feed from an idea and wants to choose the hook before writing. No views or virality are promised. The finished prompt opens in the Explainer Video Maker result card."
+    },
+    {
+      "id": "skeleton-shorts-video-prompt",
+      "kelompok": "tm-678fc0",
+      "nama": "skeleton shorts video prompt",
+      "uri": "skills://plugins/tm-678fc0/skeleton-shorts-video-prompt",
+      "deskripsi": "skeleton shorts video prompt: A stylized fictional skeleton illustrates an everyday comic situation. Use for an AI video prompt and video plan."
+    },
+    {
+      "id": "sora-video-prompt",
+      "kelompok": "tm-678fc0",
+      "nama": "sora video prompt",
+      "uri": "skills://plugins/tm-678fc0/sora-video-prompt",
+      "deskripsi": "sora video prompt: Write an English video brief and production plan. Use for an AI video prompt and video plan."
+    },
+    {
+      "id": "stickman-video-prompt",
+      "kelompok": "tm-678fc0",
+      "nama": "stickman video prompt",
+      "uri": "skills://plugins/tm-678fc0/stickman-video-prompt",
+      "deskripsi": "stickman video prompt: Original stick figures communicate a visual comic or simple concept. Use for an AI video prompt and video plan."
+    },
+    {
+      "id": "talking-object-video-prompt",
+      "kelompok": "tm-678fc0",
+      "nama": "talking object video prompt",
+      "uri": "skills://plugins/tm-678fc0/talking-object-video-prompt",
+      "deskripsi": "talking object video prompt: An original everyday object narrates a fictional miniature story. Use for an AI video prompt and video plan."
+    },
+    {
+      "id": "text-to-video",
+      "kelompok": "tm-678fc0",
+      "nama": "text to video",
+      "uri": "skills://plugins/tm-678fc0/text-to-video",
+      "deskripsi": "text to video: Turn an idea into one grounded English video brief and production plan. Use for an AI video prompt and video plan. The finished prompt opens in the Explainer Video Maker result card."
+    },
+    {
+      "id": "time-travel-vlog-video-prompt",
+      "kelompok": "tm-678fc0",
+      "nama": "time travel vlog video prompt",
+      "uri": "skills://plugins/tm-678fc0/time-travel-vlog-video-prompt",
+      "deskripsi": "time travel vlog video prompt: An original fictional traveler narrates an imagined visit to another era. Use for an AI video prompt and video plan."
+    },
+    {
+      "id": "topiary-shorts-video-prompt",
+      "kelompok": "tm-678fc0",
+      "nama": "topiary shorts video prompt",
+      "uri": "skills://plugins/tm-678fc0/topiary-shorts-video-prompt",
+      "deskripsi": "topiary shorts video prompt: A conceptual plant sculpture transforms through a stylized visual montage. Use for an AI video prompt and video plan."
+    },
+    {
+      "id": "veo-3-video-prompt",
+      "kelompok": "tm-678fc0",
+      "nama": "veo 3 video prompt",
+      "uri": "skills://plugins/tm-678fc0/veo-3-video-prompt",
+      "deskripsi": "veo 3 video prompt: Write an English video brief and production plan. Use for an AI video prompt and video plan."
+    },
+    {
+      "id": "video-intro-maker",
+      "kelompok": "tm-678fc0",
+      "nama": "video intro maker",
+      "uri": "skills://plugins/tm-678fc0/video-intro-maker",
+      "deskripsi": "Video intro maker: design a short channel or brand opener visual of 5 to 15 seconds as one English video brief, with style options, a prompt score and a disclosed link to an online video agent. Use when the user wants an intro, opener or bumper for their videos from an idea. Logos and text are not generated; you add your own name or logo afterwards."
+    },
+    {
+      "id": "video-invitation-maker",
+      "kelompok": "tm-678fc0",
+      "nama": "video invitation maker",
+      "uri": "skills://plugins/tm-678fc0/video-invitation-maker",
+      "deskripsi": "Video invitation maker: design the opening visual for an invitation video of 15 to 30 seconds, with a theme, a placeholder detail card and one English prompt, a prompt score and a disclosed link to an online video agent. Use when the user wants a party, wedding, launch or event invitation video made from an idea. Dates, places and names stay placeholders you add yourself; the plugin cannot add text or upload files."
+    },
+    {
+      "id": "video-prompt-audit",
+      "kelompok": "tm-678fc0",
+      "nama": "video prompt audit",
+      "uri": "skills://plugins/tm-678fc0/video-prompt-audit",
+      "deskripsi": "video prompt audit: Audit the supplied prompt using check_video_prompt; report actual scores and fixes. Use for an AI video prompt and video plan."
+    },
+    {
+      "id": "video-prompt-generator",
+      "kelompok": "tm-678fc0",
+      "nama": "video prompt generator",
+      "uri": "skills://plugins/tm-678fc0/video-prompt-generator",
+      "deskripsi": "video prompt generator: Generate a concrete video brief from a creative brief. Use for an AI video prompt and video plan. The finished prompt opens in the Explainer Video Maker result card."
+    },
+    {
+      "id": "youtube-shorts-ideas",
+      "kelompok": "tm-678fc0",
+      "nama": "youtube shorts ideas",
+      "uri": "skills://plugins/tm-678fc0/youtube-shorts-ideas",
+      "deskripsi": "youtube shorts ideas: Develop an original fictional short with an honest hook and visible payoff. Use for an AI video prompt and video plan."
+    },
+    {
+      "id": "connect-integrations",
+      "kelompok": "chatbotgen",
+      "nama": "connect integrations",
+      "uri": "skills://plugins/chatbotgen/connect-integrations",
+      "deskripsi": "Connect a ChatbotGen chatbot to the business's own systems so it can do things for customers — check an order, start a return or refund, answer account questions, open a helpdesk ticket, use a remote MCP server — and send leads and events to a CRM, Zapier, Make or n8n."
+    },
+    {
+      "id": "evaluate-chatbot",
+      "kelompok": "chatbotgen",
+      "nama": "evaluate chatbot",
+      "uri": "skills://plugins/chatbotgen/evaluate-chatbot",
+      "deskripsi": "Check topic coverage, launch readiness, customer role-play, follow-up answers and language quality for a new or existing ChatbotGen chatbot."
+    },
+    {
+      "id": "get-started",
+      "kelompok": "chatbotgen",
+      "nama": "get started",
+      "uri": "skills://plugins/chatbotgen/get-started",
+      "deskripsi": "Get started with ChatbotGen agents for websites, WhatsApp, Instagram, Messenger and Telegram. Create or select an agent, improve its answers and guide channel setup."
+    },
+    {
+      "id": "improve-chatbot",
+      "kelompok": "chatbotgen",
+      "nama": "improve chatbot",
+      "uri": "skills://plugins/chatbotgen/improve-chatbot",
+      "deskripsi": "Improve an existing or newly created chatbot using real customer conversations; explain wrong answers and adjust tone, instructions and response behavior."
+    },
+    {
+      "id": "train-chatbot",
+      "kelompok": "chatbotgen",
+      "nama": "train chatbot",
+      "uri": "skills://plugins/chatbotgen/train-chatbot",
+      "deskripsi": "Research and train a new or existing ChatbotGen chatbot on requested topics, URLs, text or Q&A. Also correct wrong answers and refresh outdated sources."
+    },
+    {
+      "id": "website-chatbot",
+      "kelompok": "chatbotgen",
+      "nama": "website chatbot",
+      "uri": "skills://plugins/chatbotgen/website-chatbot",
+      "deskripsi": "Create an AI agent from a business website, or select an existing ChatbotGen agent. Use it for support, sales and FAQs on websites and connected messaging channels."
+    },
+    {
+      "id": "create-plugin",
+      "kelompok": "plugin-creator",
+      "nama": "create plugin",
+      "uri": "skills://plugins/plugin-creator/create-plugin",
+      "deskripsi": "Create local or cloud plugins. Use when the user asks to build an app, tool, integration, or plugin within ChatGPT or Codex, not a standalone skill. Covers custom MCP apps, skills bundled in plugins, tools that connect agents to websites and services, and extensions for custom app views, file handling, and referencing app data in chat."
+    },
+    {
+      "id": "prepare-plugin-submission",
+      "kelompok": "plugin-creator",
+      "nama": "prepare plugin submission",
+      "uri": "skills://plugins/plugin-creator/prepare-plugin-submission",
+      "deskripsi": "Guide a user through preparing an existing plugin for public submission, including review and publication metadata, listing, examples, demo, and reviewer access. Use when the user wants to get ready to submit, create a submission-ready ZIP, submit, or publicly release a plugin."
+    },
+    {
+      "id": "update-plugin",
+      "kelompok": "plugin-creator",
+      "nama": "update plugin",
+      "uri": "skills://plugins/plugin-creator/update-plugin",
+      "deskripsi": "Inspect, edit, or extend custom plugins the user owns or has permission to edit. Use when the user asks to change a plugin's instructions, skills, tools, app UI, Extensions, metadata, assets, or configuration, delete packaged files, or inspect a previous version."
+    },
+    {
+      "id": "analitik-pemantauan",
+      "kelompok": "all-plugin-planetbintang",
+      "nama": "analitik pemantauan",
+      "uri": "skills://plugins/all-plugin-planetbintang/analitik-pemantauan",
+      "deskripsi": "Gunakan saat pengguna meminta metrik, laporan, pemantauan, analisis penggunaan, log, atau kesehatan layanan plugin."
+    },
+    {
+      "id": "katalog-konektor",
+      "kelompok": "all-plugin-planetbintang",
+      "nama": "katalog konektor",
+      "uri": "skills://plugins/all-plugin-planetbintang/katalog-konektor",
+      "deskripsi": "Gunakan saat pengguna ingin mencari, mengelompokkan, membandingkan, atau memeriksa status plugin dan konektor yang tersedia di ChatGPT."
+    },
+    {
+      "id": "orkestrator-runtime",
+      "kelompok": "all-plugin-planetbintang",
+      "nama": "orkestrator runtime",
+      "uri": "skills://plugins/all-plugin-planetbintang/orkestrator-runtime",
+      "deskripsi": "Gunakan saat pengguna meminta sistem AI memecah, mengurutkan, menggabungkan, dan menjalankan pekerjaan melalui fungsi plugin yang benar-benar tersedia."
+    },
+    {
+      "id": "pemetaan_fungsi",
+      "kelompok": "all-plugin-planetbintang",
+      "nama": "pemetaan fungsi",
+      "uri": "skills://plugins/all-plugin-planetbintang/pemetaan_fungsi",
+      "deskripsi": "Gunakan untuk menemukan, membaca skema, mengelompokkan, dan memetakan fungsi alat atau plugin yang tersedia menjadi alur kerja pembangunan."
+    },
+    {
+      "id": "pengelola-plugin",
+      "kelompok": "all-plugin-planetbintang",
+      "nama": "pengelola plugin",
+      "uri": "skills://plugins/all-plugin-planetbintang/pengelola-plugin",
+      "deskripsi": "Gunakan saat pengguna mengelola inventaris plugin, koneksi, konfigurasi, orkestrasi, penyimpanan, atau rancangan runtime ALL PLUGIN PlanetBintang."
+    },
+    {
+      "id": "pengembangan-integrasi",
+      "kelompok": "all-plugin-planetbintang",
+      "nama": "pengembangan integrasi",
+      "uri": "skills://plugins/all-plugin-planetbintang/pengembangan-integrasi",
+      "deskripsi": "Gunakan saat pengguna meminta pembangunan, pemeriksaan, atau integrasi aplikasi, API, kode, repositori, dan layanan PlanetBintang melalui plugin pengembang."
+    },
+    {
+      "id": "penyimpanan-terpadu",
+      "kelompok": "all-plugin-planetbintang",
+      "nama": "penyimpanan terpadu",
+      "uri": "skills://plugins/all-plugin-planetbintang/penyimpanan-terpadu",
+      "deskripsi": "Gunakan saat pengguna meminta penyimpanan, pencarian, pengelolaan, sinkronisasi, atau rancangan basis data dan berkas untuk ALL PLUGIN."
+    },
+    {
+      "id": "ruang_kerja_ai",
+      "kelompok": "all-plugin-planetbintang",
+      "nama": "ruang kerja ai",
+      "uri": "skills://plugins/all-plugin-planetbintang/ruang_kerja_ai",
+      "deskripsi": "Gunakan untuk merancang atau mengoperasikan antarmuka ruang kerja AI PlanetBintang dengan percakapan, panel plugin, alur pembangunan, dan riwayat operasi."
+    },
+    {
+      "id": "wix-app",
+      "kelompok": "wix",
+      "nama": "wix app",
+      "uri": "skills://plugins/wix/wix-app",
+      "deskripsi": "Build and review Wix CLI app extensions — dashboard pages, modals, plugins, menu plugins, custom element widgets, Editor React components, site plugins, embedded scripts, context providers, function libraries, lightbox (popup) behavior, page onLoad contexts, backend APIs, backend events, service plugins, data collections, and App Market readiness. Use when building ANY feature or extension for a Wix CLI app or preparing a Wix app for App Market review. Triggers on: add, build, create, implement, help me, dashboard, widget, plugin, backend, API, event, collection, embedded script, service plugin, Editor React component, context provider, function library, onLoad, on page load, checkout, shipping, tax, discount, SPI, CMS, schema, tracking, popup, lightbox, admin panel, menu item, modal, validate, test, verify, register extension, App Market, app review, submission readiness."
+    },
+    {
+      "id": "wix-design-system",
+      "kelompok": "wix",
+      "nama": "wix design system",
+      "uri": "skills://plugins/wix/wix-design-system",
+      "deskripsi": "Wix Design System component reference. Use when building UI with @wix/design-system, choosing components, checking props and examples, or writing tests with component testkits. Triggers on \"what component\", \"how do I make\", \"WDS\", \"show me props\", \"testkit\", \"driver\", or component names like Button, Card, Modal, Box, Text."
+    },
+    {
+      "id": "wix-docs",
+      "kelompok": "wix",
+      "nama": "wix docs",
+      "uri": "skills://plugins/wix/wix-docs",
+      "deskripsi": "Look up the Wix API/SDK documentation to confirm an exact endpoint, HTTP method, request/response shape, field, enum, or error before writing Wix code — never guess a Wix API from memory. A lookup is a short flow: find the right page, then read it. Two ways: (1) plain `curl` (zero dependencies) — find a page by **semantic search** (`POST /mcp-docs-search/v1/docs/search`, natural-language `{ search_term, document_type(s) }`, incl. the SKILLS recipe corpus for multi-step workflows) **or by browsing** a docs portal as a menu — a structured, typed, counted browse of the REST, SDK, CLI, Build Apps, and Headless portals (`POST /mcp-docs-search/v1/docs/menu/browse`), or the `.md` menu tree from the `llms.txt` root for any surface — then read the page by appending `.md` to its URL; (2) the Wix MCP doc tools when present. Triggers: look up a Wix API, find the Wix endpoint/method, confirm a Wix request body or field, verify a Wix API shape, explore Wix docs, which Wix API do I call, read a Wix method schema."
+    },
+    {
+      "id": "wix-headless-kit",
+      "kelompok": "wix",
+      "nama": "wix headless kit",
+      "uri": "skills://plugins/wix/wix-headless-kit",
+      "deskripsi": "Builds new Wix sites or puts the user's own site online, with or without a Wix account. The pages are code in any web technology, and Wix runs the backend. Adds working business features from ready-made Wix code: a store, bookings, a blog, members and more. Use when the user wants a site on Wix or wants their site online, or asks for Wix Headless. Managing an existing site's products, bookings or other data belongs to wix-manage."
+    },
+    {
+      "id": "wix-headless-templates",
+      "kelompok": "wix",
+      "nama": "wix headless templates",
+      "uri": "skills://plugins/wix/wix-headless-templates",
+      "deskripsi": "The shipped, verified code behind Wix Headless sites, one folder per Wix Business Solution: an online store, bookings, rentals, a blog, CMS collections, forms, members, events, restaurants, donations, pricing plans, a portfolio, an FAQ. Each ships a typed framework-agnostic data layer and stores over @wix/sdk, React hooks and reference components, Astro pages with owner-editable SEO, a REST twin for sites without a bundler, a seed script that fills the site from a plan, a reader that reports what a site already holds, and a playbook (INSTRUCTIONS.md) with the contracts. Shared across them: design and content floors, the capabilities (site search, media upload), the seed helpers, and a composed, lock-pinned project per solution that a create copies whole. Used by wix-headless-kit, which fetches, deploys and seeds from this folder; readable on its own to see what a solution's code does and how it is seeded."
+    },
+    {
+      "id": "wix-manage",
+      "kelompok": "wix",
+      "nama": "wix manage",
+      "uri": "skills://plugins/wix/wix-manage",
+      "deskripsi": "REST recipes to configure and manage a Wix site's business solutions — stores, bookings, donations, payments, CMS, and more — and to publish HTML, CSS and JavaScript files as a live Wix site, with or without a Wix account. Open the matching recipe for the exact endpoint, method, and payload before calling — never guess a Wix API, never write Wix dashboard URL from memory. Routes to: automations, stores, bookings, donations, get-paid, CMS, contacts, forms, media, app-installation, custom-apps, pricing-plans, restaurants, ricos rich-content, sites, collaborators, studio-workspace, blog, calendar, domains, events, site-properties, ecommerce, marketing, online-programs, google-ads, google-business-profile, analytics, accessibility, seo, dashboard-navigation."
+    },
+    {
+      "id": "wix-readme",
+      "kelompok": "wix",
+      "nama": "wix readme",
+      "uri": "skills://plugins/wix/wix-readme",
+      "deskripsi": "What the Wix plugin holds and how to work with Wix through it: the flow the Wix MCP README returns, an index of the plugin's skills with what each does, and the Wix MCP tools with what each does. Use when the plugin was just installed or when the user asks what the Wix plugin can do or which skill or tool fits a task."
+    },
+    {
+      "id": "wix-studio-two",
+      "kelompok": "wix",
+      "nama": "wix studio two",
+      "uri": "skills://plugins/wix/wix-studio-two",
+      "deskripsi": "Create a Wix Studio Two site, including a new site the user calls Wix Studio, Studio Two or Studio 2, or build on an existing one by chat, with no local setup - its pages, sections, text, images, colors or layout - or import, copy or move a Studio Two site or another project's pages into a new or existing one. The site's code is exported to a remote machine, edited and previewed there, and saved to Wix when the user asks. Not for existing sites built in the Wix Editor or Studio 1, not for headless sites, which belong to wix-headless-kit, and not for products, bookings, blog posts or other business data, which belong to wix-manage, and not for publishing HTML files or a static build the user already has, which belongs to wix-headless-kit. Never publishes."
+    },
+    {
+      "id": "capture-tasks-from-meeting-notes",
+      "kelompok": "app-6a83901dde988191b3f3cefdcc19acfa",
+      "nama": "capture tasks from meeting notes",
+      "uri": "skills://plugins/app-6a83901dde988191b3f3cefdcc19acfa/capture-tasks-from-meeting-notes",
+      "deskripsi": "Analyze meeting notes to find action items and create Jira tasks for assigned work. When an agent needs to: (1) Create Jira tasks or tickets from meeting notes, (2) Extract or find action items from notes or Confluence pages, (3) Parse meeting notes for assigned tasks, or (4) Analyze notes and generate tasks for team members. Identifies assignees, looks up account IDs, and creates tasks with proper context."
+    },
+    {
+      "id": "generate-status-report",
+      "kelompok": "app-6a83901dde988191b3f3cefdcc19acfa",
+      "nama": "generate status report",
+      "uri": "skills://plugins/app-6a83901dde988191b3f3cefdcc19acfa/generate-status-report",
+      "deskripsi": "Generate project status reports from Jira issues and publish to Confluence. When an agent needs to: (1) Create a status report for a project, (2) Summarize project progress or updates, (3) Generate weekly/daily reports from Jira, (4) Publish status summaries to Confluence, or (5) Analyze project blockers and completion. Queries Jira issues, categorizes by status/priority, and creates formatted reports for delivery managers and executives."
+    },
+    {
+      "id": "jira-sprint-dashboard",
+      "kelompok": "app-6a83901dde988191b3f3cefdcc19acfa",
+      "nama": "jira sprint dashboard",
+      "uri": "skills://plugins/app-6a83901dde988191b3f3cefdcc19acfa/jira-sprint-dashboard",
+      "deskripsi": "Create a visual Jira sprint dashboard from Jira project, space, sprint, board, filter, JQL, work item keys, or Jira URL data. Use when the user asks for a Jira sprint dashboard, standup dashboard, sprint review, delivery review, engineering manager dashboard, WIP review, planning view, closeout view, or a visual snapshot of Jira work that is more useful than a flat report. Use the richest dashboard format supported by the current agent, such as Cursor Canvas, an interactive artifact, HTML, or Markdown."
+    },
+    {
+      "id": "search-company-knowledge",
+      "kelompok": "app-6a83901dde988191b3f3cefdcc19acfa",
+      "nama": "search company knowledge",
+      "uri": "skills://plugins/app-6a83901dde988191b3f3cefdcc19acfa/search-company-knowledge",
+      "deskripsi": "Search across company knowledge bases (Confluence, Jira, internal docs) to find and explain internal concepts, processes, and technical details. When an agent needs to: (1) Find or search for information about systems, terminology, processes, deployment, authentication, infrastructure, architecture, or technical concepts, (2) Search internal documentation, knowledge base, company docs, or our docs, (3) Explain what something is, how it works, or look up information, or (4) Synthesize information from multiple sources. Searches in parallel and provides cited answers."
+    },
+    {
+      "id": "spec-to-backlog",
+      "kelompok": "app-6a83901dde988191b3f3cefdcc19acfa",
+      "nama": "spec to backlog",
+      "uri": "skills://plugins/app-6a83901dde988191b3f3cefdcc19acfa/spec-to-backlog",
+      "deskripsi": "Automatically convert Confluence specification documents into structured Jira backlogs with Epics and implementation tickets. When an agent needs to: (1) Create Jira tickets from a Confluence page, (2) Generate a backlog from a specification, (3) Break down a spec into implementation tasks, or (4) Convert requirements into Jira issues. Handles reading Confluence pages, analyzing specifications, creating Epics with proper structure, and generating detailed implementation tickets linked to the Epic."
+    },
+    {
+      "id": "triage-issue",
+      "kelompok": "app-6a83901dde988191b3f3cefdcc19acfa",
+      "nama": "triage issue",
+      "uri": "skills://plugins/app-6a83901dde988191b3f3cefdcc19acfa/triage-issue",
+      "deskripsi": "Intelligently triage bug reports and error messages by searching for duplicates in Jira and offering to create new issues or add comments to existing ones. When an agent needs to: (1) Triage a bug report or error message, (2) Check if an issue is a duplicate, (3) Find similar past issues, (4) Create a new bug ticket with proper context, or (5) Add information to an existing ticket. Searches Jira for similar issues, identifies duplicates, checks fix history, and helps create well-structured bug reports."
+    },
+    {
+      "id": "ai-make-a-website",
+      "kelompok": "make-a-website",
+      "nama": "ai make a website",
+      "uri": "skills://plugins/make-a-website/ai-make-a-website",
+      "deskripsi": "Use whenever someone wants a website: create, build, design or redo a site, landing page, online store, portfolio, blog or booking page, and chats about getting a business online. Asks 5 questions, then gives a link."
+    },
+    {
+      "id": "ai-make-a-website-code",
+      "kelompok": "make-a-website",
+      "nama": "ai make a website code",
+      "uri": "skills://plugins/make-a-website/ai-make-a-website-code",
+      "deskripsi": "Use when the user asks for website code: HTML and CSS for a page or small site, edits or fixes to code they already have, SEO tags, alt text or forms in code, or a site converted to React, Next.js, Vue or WordPress."
+    },
+    {
+      "id": "ai-make-a-website-copy",
+      "kelompok": "make-a-website",
+      "nama": "ai make a website copy",
+      "uri": "skills://plugins/make-a-website/ai-make-a-website-copy",
+      "deskripsi": "Use for website words and plans: homepage, about, services or landing page copy, headlines, page plans, page addresses, title tags and meta descriptions, color themes, rewrites, or which builder to use."
+    },
+    {
+      "id": "plugin-management",
+      "kelompok": "plugin-management",
+      "nama": "plugin management",
+      "uri": "skills://plugins/plugin-management/plugin-management",
+      "deskripsi": "Discover and suggest relevant plugins, inspect app permissions and dependencies, and manage plugin connections or removal. Use when the user asks about plugins or when a task would materially benefit from an external app, account, service, or data source that available tools cannot access."
+    }
+  ]
+}

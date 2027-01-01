@@ -1,0 +1,14 @@
+# PBKI — aturan integrasi ekstensi
+# Sintaks: perintah|kelompok|nama|metode
+perintah|komponen|buat|buatKomponen
+perintah|komponen|daftar|daftarKomponen
+perintah|komponen|ambil|ambilKomponen
+perintah|tampilan|tema|aturTema
+perintah|tampilan|kerapatan|aturKerapatan
+perintah|tampilan|kontras|aturKontras
+jalur|beranda|beranda
+jalur|aplikasi|direktori
+jalur|pbki|pbki
+jalur|dokumentasi|dokumentasi
+jalur|pengaturan|pengaturan
+jalur|pengelola|pengelola

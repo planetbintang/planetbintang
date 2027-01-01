@@ -1,0 +1,14 @@
+ekstensi|peramban|Mesin Peramban Internal|aktif
+mesin|nama|POLISTIK
+mesin|lapisan|PBKI dan sumber Rust
+mesin|runtime|Mesin_Peramban/POLISTIK/polistik.wasm
+mesin|sumber|Mesin_Peramban/POLISTIK/src
+mesin|status|inti_pbki_aktif_webassembly_menunggu_pembangunan
+mesin|batas|Peramban internal hanya membuka alamat pb:// yang terdaftar
+jalur|pb://beranda|Beranda PlanetBintang
+jalur|pb://direktori|Direktori Aplikasi
+jalur|pb://pbki|Ruang Pembangunan PBKI
+jalur|pb://dokumentasi|Dokumentasi Sistem
+jalur|pb://pengaturan|Pengaturan Sistem
+jalur|pb://pengelola|Pengelola Sistem
+jalur|pb://polistik|Mesin POLISTIK

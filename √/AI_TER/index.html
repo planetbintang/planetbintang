@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b4fc4">
+<title>AI TER · Berinti √</title>
+<link rel="stylesheet" href="./ai-ter.css">
+</head>
+<body>
+<div class="shell">
+<header class="topbar">
+ <a class="brand" href="../../index.html" aria-label="Kembali ke desktop √OS"><span class="mark">√</span><span><b>AI TER</b><small>SISTEM AI BERINTI √ · √OS</small></span></a>
+ <div class="top-actions"><span class="online"><i></i> KERNEL √ AKTIF</span><button id="clear-chat" class="ghost">Percakapan baru</button></div>
+</header>
+<main class="layout">
+ <aside class="sidebar">
+  <div class="kernel-card"><span class="eyebrow">PUSAT PEMROSESAN</span><div class="kernel-mark">√</div><h2>Kernel √</h2><p>Seluruh alur jawaban dikoordinasikan melalui sistem inti √.</p><div class="kernel-state"><i></i><span id="kernel-state">Siap menerima prompt</span></div></div>
+  <section class="module-card"><span class="eyebrow">MODUL TERHUBUNG</span>
+   <div class="module"><b>KATA</b><span>Normalisasi · token · kamus</span><em id="kata-state">Siap</em></div>
+   <div class="module"><b>LOGISI_LOGIKA</b><span>Operasi · syarat · batasan</span><em id="logic-state">Siap</em></div>
+   <div class="module"><b>SIMBOLIKOS</b><span>IK:IQ · EK:EQ · SK:SQ</span><em id="symbol-state">Siap</em></div>
+   <div class="module"><b>_PENGETAHUAN</b><span>Referensi pengetahuan lokal</span><em id="knowledge-state">Siap</em></div>
+   <div class="module"><b>PEBA</b><span>Katalog komponen UI</span><em id="peba-state">Siap</em></div>
+  </section>
+  <section class="axis-card"><span class="eyebrow">TIGA LENSA √</span><div class="axis"><b>IK : IQ</b><span>Informasi & nalar</span><strong id="ik-score">—</strong></div><div class="meter"><i id="ik-bar"></i></div><div class="axis"><b>EK : EQ</b><span>Emosi & konteks</span><strong id="ek-score">—</strong></div><div class="meter"><i id="ek-bar"></i></div><div class="axis"><b>SK : SQ</b><span>Tujuan & signifikansi</span><strong id="sk-score">—</strong></div><div class="meter"><i id="sk-bar"></i></div></section>
+  <div class="disclaimer">Mode saat ini: pemrosesan lokal berbasis aturan dan basis pengetahuan yang tersedia. Bukan model bahasa besar dan tidak mengarang sumber.</div>
+ </aside>
+ <section class="workspace">
+  <div class="intro"><span class="eyebrow">RUANG JAWAB AI TER</span><h1>Tanyakan. <em>√ memproses.</em></h1><p>Tulis pertanyaan atau instruksi. AI TER menghubungkan mesin KATA, LOGISI_LOGIKA, SIMBOLIKOS, _PENGETAHUAN, dan katalog PEBA untuk menyusun jawaban yang dapat ditelusuri.</p></div>
+  <div id="conversation" class="conversation" aria-live="polite"><div class="welcome-message"><span class="welcome-icon">√</span><div><b>AI TER siap membantu</b><p>Mulai dengan pertanyaan atau instruksi. Jawaban akan menampilkan dasar pengetahuan dan tahapan pemrosesan yang benar-benar ditemukan oleh sistem.</p><div class="suggestions"><button data-prompt="Jelaskan bagaimana sistem √ menjadi inti AI TER.">Jelaskan sistem √</button><button data-prompt="Analisis fungsi IK:IQ, EK:EQ, dan SK:SQ.">Analisis tiga lensa √</button><button data-prompt="Bagaimana AI TER mencari pengetahuan lokal?">Pencarian pengetahuan</button></div></div></div></div>
+  <form id="prompt-form" class="composer">
+   <label class="sr-only" for="prompt">Tulis prompt untuk AI TER</label>
+   <textarea id="prompt" rows="3" placeholder="Tulis pertanyaan atau instruksi di sini..." required></textarea>
+   <div class="composer-footer"><span>Enter untuk baris baru · Ctrl + Enter untuk memproses</span><div><button type="button" id="reset-prompt" class="ghost">Bersihkan</button><button type="submit" id="send" class="send">Proses dengan √ <span>→</span></button></div></div>
+  </form>
+  <div class="workspace-foot"><span id="run-status">√ menunggu prompt</span><span id="token-status">0 token diproses</span></div>
+ </section>
+</main>
+</div>
+<script type="module" src="./ai-ter.js"></script>
+</body></html>

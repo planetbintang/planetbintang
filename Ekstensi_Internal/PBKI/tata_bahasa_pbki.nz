@@ -1,0 +1,21 @@
+# Tata bahasa sumber PBKI
+# Seluruh program PBKI ditulis dengan kata perintah Bahasa Indonesia.
+# situs "Nama" { ... } menjadi wadah program.
+# fungsi mulai() { ... } menjadi titik awal pelaksanaan.
+# variabel nama = nilai; membuat nilai yang dapat diubah.
+# tetap nama = nilai; membuat nilai yang tidak dapat diubah.
+# tampilkan(nilai); menampilkan hasil.
+# jika (syarat) { ... } menjalankan bagian bersyarat.
+# selain { ... } menjalankan bagian pilihan lain.
+# ulangi (jumlah) { ... } mengulang bagian sesuai jumlah.
+# selama (syarat) { ... } mengulang selama syarat benar.
+# gunakan_komponen("id"); memanggil komponen terdaftar.
+# pasang_komponen("id", ".sasaran"); memasang komponen ke bagian tampilan.
+# buka_peramban("pb://beranda"); membuka lingkungan peramban internal.
+# ubah_teks(".sasaran", nilai); mengubah isi teks bagian tampilan.
+# atur_gaya(".sasaran", "warna", "biru"); mengatur gaya bagian tampilan.
+# atur_atribut(".sasaran", "label", "Keterangan"); mengatur atribut aman.
+# buat_bagian("bagian", "kelas", "Isi", ".sasaran"); membuat bagian baru.
+# jalankan_fungsi("nama_fungsi"); menjalankan fungsi terdaftar.
+# kembali; menghentikan pelaksanaan fungsi utama.
+# Simbol umum: { } ( ) [ ] ; : , . = + - * / % ! < > <= >= == != && ||

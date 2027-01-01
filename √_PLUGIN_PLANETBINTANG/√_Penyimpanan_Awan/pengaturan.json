@@ -1,0 +1,37 @@
+{
+  "id": "plugin_04_penyimpanan_awan",
+  "nama": "√ Penyimpanan awan",
+  "versi": "1.1.0",
+  "aktif": true,
+  "kelompok": "penyimpanan",
+  "izin": [
+    "baca",
+    "kelola"
+  ],
+  "operasi": [
+    {
+      "nama": "hubungkan_penyimpanan",
+      "metode": "POST",
+      "izin": "kelola"
+    },
+    {
+      "nama": "daftar_objek",
+      "metode": "GET",
+      "izin": "baca"
+    },
+    {
+      "nama": "ambil_objek",
+      "metode": "GET",
+      "izin": "baca"
+    },
+    {
+      "nama": "hapus_objek",
+      "metode": "DELETE",
+      "izin": "kelola"
+    }
+  ],
+  "titik_api": "/api/planetbintang/plugin/plugin_04_penyimpanan_awan",
+  "timeout_ms": 15000,
+  "perlu_backend": true,
+  "rahasia_di_sisi_klien": false
+}

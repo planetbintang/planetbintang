@@ -2,99 +2,205 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#071426">
-<meta name="description" content="PB INTI PATTEREN File Manager mandiri">
-<title>PB INTI √ PATTEREN</title>
-<link rel="stylesheet" href="/pb_inti.css">
-</head>
-<body>
-<header class="kepala">
-<a class="merek" href="#"><span class="lambang">√</span><span><b>PB INTI</b><small>PATTEREN · FILE MANAGER MANDIRI</small></span></a>
-<a href="PB_LANDING_PERUSAHAAN.html" style="margin-left:auto;margin-right:14px;padding:9px 13px;border:1px solid #b9d2f2;border-radius:10px;color:#155fc4;background:#fff;text-decoration:none;font-size:12px;font-weight:800">√ Pusat Perusahaan</a><div class="status"><i></i><span id="statusText">Penyimpanan lokal</span></div>
-</header>
-<main class="wadah">
-<section id="setupPanel" class="panel masuk" hidden>
-<div class="simbolBesar">√</div><p class="alis">AKTIVASI PEMILIK PERTAMA</p><h1>Siapkan kunci akses</h1>
-<p class="redup">Identitas pemilik telah ditetapkan. Buat kata sandi pribadi untuk perangkat ini.</p>
-<form id="setupForm">
-<label for="setupId">Identitas pemilik</label><input id="setupId" value="PBPEMILIK" readonly>
-<label for="setupPass">Kata sandi baru</label><input id="setupPass" type="password" minlength="8" autocomplete="new-password" required>
-<label for="setupPass2">Ulangi kata sandi</label><input id="setupPass2" type="password" minlength="8" autocomplete="new-password" required>
-<button class="tombol utama lebar" type="submit">Aktifkan sistem √</button><p id="setupPesan" class="pesan" role="alert"></p>
-</form><p class="catatan">Kunci disimpan sebagai turunan kriptografis pada penyimpanan browser. Simpan kata sandi Anda.</p>
-</section>
-<section id="loginPanel" class="panel masuk" hidden>
-<div class="simbolBesar">√</div><p class="alis">PUSAT KENDALI PLANETBINTANG</p><h1>Masuk ke sistem</h1>
-<p class="redup">Akses lokal untuk pemilik perangkat.</p>
-<form id="loginForm">
-<label for="identitas">Identitas masuk</label><input id="identitas" value="PBPEMILIK" autocomplete="username" required>
-<label for="kataSandi">Kata sandi</label><input id="kataSandi" type="password" autocomplete="current-password" required>
-<button class="tombol utama lebar" type="submit">Masuk √</button><p id="loginPesan" class="pesan" role="alert"></p>
-</form>
-</section>
-<section id="appPanel" hidden>
-<div class="sambutan"><div><p class="alis">RUANG KERJA LOKAL</p><h1>File Manager √</h1><p class="redup">Folder dan berkas tersimpan di perangkat ini.</p></div><button id="keluarBtn" class="tombol tipis">Keluar</button></div>
-<nav class="menu" aria-label="Menu utama">
-<button class="menuItem aktif" data-tab="terminal">Terminal √</button><button class="menuItem" data-tab="berkas">Berkas</button><button class="menuItem" data-tab="pola">Pola √</button><button class="menuItem" data-tab="github">GitHub</button><button class="menuItem" data-tab="sistem">Sistem</button>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b4fc4">
+<title>√OS · Sistem Operasi PlanetBintang</title>
+<style>
+:root{color-scheme:light;--blue:#1769e0;--deep:#0b3d91;--ink:#14233b;--muted:#6b7b94;--line:#dce7f6;--glass:rgba(255,255,255,.84);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden}body{color:var(--ink);background:#dbeaff}
+.desktop{position:relative;width:100%;height:100%;min-height:420px;overflow:hidden;background:radial-gradient(ellipse at 76% 22%,#fff 0,rgba(255,255,255,.5) 18%,transparent 43%),radial-gradient(ellipse at 25% 78%,#7eb4ff 0,transparent 42%),linear-gradient(135deg,#eaf4ff 0%,#bcd9ff 44%,#5f9df2 100%)}
+.desktop:before,.desktop:after{content:"";position:absolute;pointer-events:none;border:1px solid rgba(255,255,255,.48);border-radius:50%;width:72vw;height:72vw;min-width:600px;min-height:600px;right:-25vw;top:-34vw;box-shadow:0 0 0 36px rgba(255,255,255,.07),0 0 0 90px rgba(255,255,255,.06)}
+.desktop:after{width:50vw;height:50vw;right:-17vw;top:-24vw;box-shadow:0 0 0 22px rgba(255,255,255,.07)}
+.brand{position:absolute;top:22px;left:26px;display:flex;align-items:center;gap:11px;color:#123b78;text-shadow:0 1px 12px #fff8}.brand-mark{width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,#fff,#cfe3ff);display:grid;place-items:center;font-size:28px;font-weight:900;color:var(--blue);box-shadow:0 8px 24px #164b9c24}.brand strong{display:block;font-size:15px;letter-spacing:.08em}.brand small{font-size:10px;letter-spacing:.16em;color:#42638e}
+.icons{position:absolute;top:92px;left:20px;display:grid;grid-template-columns:repeat(2,88px);gap:12px 8px;z-index:1}.app-icon{width:82px;min-height:88px;border:1px solid transparent;border-radius:13px;background:transparent;color:#12345e;text-shadow:0 1px 5px #fff;text-align:center;padding:8px 4px;cursor:pointer;font:inherit}.app-icon:hover,.app-icon:focus-visible{outline:none;background:#ffffff75;border-color:#fff9;box-shadow:0 5px 20px #285c9a1c}.glyph{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 6px;border-radius:15px;background:linear-gradient(145deg,#fff,#d8eaff);color:#1769e0;font-size:24px;font-weight:800;box-shadow:0 7px 18px #174b9428;border:1px solid #ffffffc9}.app-icon span:last-child{font-size:11px;font-weight:700}
+.welcome{position:absolute;right:7%;top:22%;width:min(390px,42vw);padding:26px;border:1px solid #ffffffa8;border-radius:24px;background:linear-gradient(145deg,#ffffffd9,#f3f8ffad);box-shadow:0 22px 70px #164c9220;backdrop-filter:blur(18px);z-index:1}.welcome .eyebrow{font-size:10px;letter-spacing:.19em;color:var(--blue);font-weight:850}.welcome-owner{margin-top:12px;color:#173f78;font-size:12px;font-weight:900;letter-spacing:.16em}.welcome h1{margin-top:8px}.welcome h1{font-size:clamp(26px,4vw,43px);letter-spacing:-.05em;line-height:1.02;margin:12px 0}.welcome p{font-size:13px;line-height:1.65;color:#60728d;margin:0 0 18px}.primary{border:0;border-radius:11px;background:linear-gradient(120deg,#1769e0,#398cff);color:#fff;padding:11px 16px;font-weight:750;cursor:pointer;box-shadow:0 8px 18px #1769e03b}.primary:hover{filter:brightness(1.06)}
+.taskbar{position:absolute;left:12px;right:12px;bottom:10px;height:58px;border:1px solid #ffffffc9;border-radius:18px;background:#f8fbffe0;box-shadow:0 8px 30px #174b9425;backdrop-filter:blur(22px);display:flex;align-items:center;gap:9px;padding:7px 12px;z-index:1000}.start{width:42px;height:42px;border:0;border-radius:12px;background:linear-gradient(145deg,#fff,#d9eaff);color:var(--blue);font-size:24px;font-weight:900;cursor:pointer;box-shadow:0 3px 10px #174b9422}.task-apps{display:flex;align-items:center;gap:5px;flex:1;min-width:0}.task-app{height:40px;min-width:40px;padding:0 10px;border:0;border-radius:11px;background:transparent;color:#24466f;cursor:pointer;font-size:19px}.task-app:hover,.task-app.active{background:#dcecff}.tray{display:flex;align-items:center;gap:12px;color:#35516f;font-size:11px}.clock{text-align:right;line-height:1.35;font-variant-numeric:tabular-nums}.clock strong{display:block;font-size:13px;color:#172d4c}.calendar-view{max-width:420px}.cal-head{display:flex;align-items:center;justify-content:space-between;margin:12px 0}.cal-head button{border:1px solid #dce7f6;border-radius:8px;background:white;padding:7px 11px;cursor:pointer}.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.cal-grid span{display:grid;place-items:center;min-height:37px;border-radius:9px;font-size:12px}.cal-grid .day{color:#71839a;font-weight:800}.cal-grid .today{background:#1769e0;color:white;font-weight:850}.cal-grid .muted-day{color:#aab6c5}.fm-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}.fm-toolbar #fm-path{font-size:12px;color:#526985;overflow-wrap:anywhere}.fm-list{display:grid;gap:6px}.fm-row{display:flex;align-items:center;gap:11px;width:100%;padding:11px 12px;border:1px solid #e0e9f6;border-radius:10px;background:#fff;color:#203b5d;text-align:left;cursor:pointer;font:inherit}.fm-row:hover{background:#edf5ff;border-color:#a9cbfa}.fm-row b{font-size:18px}.fm-row span{flex:1;overflow-wrap:anywhere;font-size:12px;font-weight:700}.fm-row small{color:#74849a;font-size:10px}.clock{cursor:pointer;border:0;background:transparent;color:inherit;padding:3px 5px;border-radius:8px}.clock:hover{background:#e5f0ff}.start-menu{display:none;position:absolute;left:12px;bottom:78px;width:min(340px,calc(100vw - 24px));padding:17px;border:1px solid #fff;border-radius:19px;background:#f8fbfff0;box-shadow:0 18px 55px #153f752c;backdrop-filter:blur(22px);z-index:1002}.start-menu.open{display:block}.start-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.start-head strong{font-size:14px}.search{width:100%;padding:11px 13px;border:1px solid #d8e5f7;border-radius:11px;background:#fff;outline:none;font:inherit;font-size:13px;margin-bottom:12px}.search:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769e01a}.start-list{display:grid;grid-template-columns:1fr 1fr;gap:7px}.start-item{border:0;border-radius:11px;background:#edf4ff;text-align:left;padding:11px;color:#24466f;cursor:pointer;font:inherit;font-size:12px}.start-item:hover{background:#dceaff}.start-item b{font-size:18px;margin-right:7px}
+.system-frame{display:block;width:100%;height:100%;min-height:540px;border:0;background:#f5f9ff}.system-frame-wrap{height:100%;min-height:540px;margin:-22px;overflow:auto;background:#f5f9ff}.window:has(.system-frame){width:min(1180px,calc(100vw - 24px));height:min(850px,calc(100vh - 92px))}.window:has(.system-frame).max{width:calc(100vw - 18px);height:calc(100vh - 82px)}
+.window{display:none;position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:min(680px,calc(100vw - 30px));height:min(470px,calc(100vh - 105px));min-height:230px;border:1px solid #fff;border-radius:17px;background:#f9fbfff2;box-shadow:0 24px 80px #123e762e;backdrop-filter:blur(22px);overflow:hidden;z-index:20}.window.open{display:flex;flex-direction:column}.window.max{width:calc(100vw - 28px);height:calc(100vh - 94px);top:calc(50% - 2px)}.winbar{height:48px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 13px;background:#edf4ff;border-bottom:1px solid #dce8f7;cursor:move;touch-action:none}.win-title{font-size:13px;font-weight:800}.win-controls{display:flex;gap:6px}.win-controls button{width:27px;height:27px;border:0;border-radius:8px;background:#fff;color:#315276;cursor:pointer}.win-controls .close{background:#ffe5e5;color:#b42332}.winbody{padding:22px;overflow:auto;flex:1}.winbody h2{margin:0 0 9px;font-size:23px}.winbody p{color:var(--muted);font-size:13px;line-height:1.65}.quick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:17px}.quick{padding:15px;border:1px solid var(--line);border-radius:13px;background:#fff;text-align:left;color:var(--ink);cursor:pointer}.quick b{display:block;font-size:20px;margin-bottom:7px;color:var(--blue)}.quick small{color:var(--muted)}.linkbtn{display:inline-block;text-decoration:none;background:#1769e0;color:white;padding:10px 14px;border-radius:10px;font-size:12px;font-weight:750;margin:5px 5px 0 0}.status{position:absolute;left:26px;bottom:82px;color:#214a7c;font-size:10px;text-shadow:0 1px 6px white}.hidden{display:none!important}
+
+.live-info{margin-top:19px;padding:15px 16px;border:1px solid #dceaff;border-radius:16px;background:#ffffffc9;box-shadow:0 8px 22px #245b9910}
+.live-top{display:flex;justify-content:space-between;gap:14px}
+.live-top>div{display:flex;flex-direction:column;gap:4px}
+.live-top small{font-size:9px;letter-spacing:.13em;font-weight:850;color:#68809f}
+.live-top strong{font-size:clamp(22px,2.5vw,30px);letter-spacing:-.04em;color:#124b9e;font-variant-numeric:tabular-nums}
+.live-top span{font-size:11px;color:#637894}
+.live-temp{text-align:right;align-items:flex-end}
+.live-bottom{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #dce8f7;margin-top:12px;padding-top:10px}
+.live-bottom div{display:flex;align-items:baseline;gap:8px}
+.live-bottom b{font-size:22px;color:#1769e0}
+.live-bottom span{font-size:11px;color:#637894}
+.live-bottom button{border:1px solid #c8dcf8;background:#edf5ff;color:#1556ad;border-radius:8px;padding:8px 10px;font:inherit;font-size:11px;font-weight:800;cursor:pointer}
+.weather-status{display:block;margin-top:8px;color:#8291a5;font-size:10px}
+.scale-setup{margin-top:24px;padding:17px;border:1px solid #dce7f6;border-radius:14px;background:#fff}
+.scale-setup h3{margin:0 0 7px;font-size:15px;color:#173f76}
+.scale-setup p{font-size:12px;color:#687b95;line-height:1.55}
+.scale-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.scale-form label{display:grid;gap:5px;font-size:11px;font-weight:750;color:#526985}
+.scale-form input{width:100%;min-width:0;padding:10px;border:1px solid #d8e5f7;border-radius:9px;background:#fbfdff;font:inherit;color:#18375d}
+.scale-form .primary,.scale-reset{grid-column:span 2}
+.scale-reset{padding:9px;border:1px solid #dce7f6;border-radius:9px;background:#f5f8fd;color:#49617f;font-weight:700;cursor:pointer}
+#oknelz-status{display:block;margin-top:10px;color:#627894;font-size:11px}
+
+@media(max-width:650px){.brand{top:14px;left:14px}.icons{top:82px;left:9px;grid-template-columns:repeat(2,68px);gap:5px}.app-icon{width:66px;min-height:78px}.glyph{width:42px;height:42px}.app-icon span:last-child{font-size:10px}.welcome{top:auto;bottom:88px;right:12px;width:calc(100% - 170px);min-width:160px;padding:15px;border-radius:17px}.welcome h1{font-size:25px}.welcome p{font-size:11px;margin-bottom:10px}.welcome .primary{font-size:11px;padding:9px}.live-info{margin-top:17px;padding:13px 14px;border:1px solid #dceaff;border-radius:15px;background:#ffffffc9;box-shadow:0 8px 22px #245b9910}.live-top{display:flex;justify-content:space-between;gap:12px}.live-top>div{display:flex;flex-direction:column;gap:3px}.live-top small{font-size:8px;letter-spacing:.12em;font-weight:850;color:#68809f}.live-top strong{font-size:clamp(18px,2.5vw,25px);letter-spacing:-.04em;color:#124b9e;font-variant-numeric:tabular-nums}.live-top span{font-size:10px;color:#637894}.live-temp{text-align:right;align-items:flex-end}.live-bottom{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #dce8f7;margin-top:10px;padding-top:9px}.live-bottom div{display:flex;align-items:baseline;gap:7px}.live-bottom b{font-size:19px;color:#1769e0}.live-bottom span{font-size:10px;color:#637894}.live-bottom button{border:1px solid #c8dcf8;background:#edf5ff;color:#1556ad;border-radius:8px;padding:7px 9px;font:inherit;font-size:10px;font-weight:800;cursor:pointer}.weather-status{display:block;margin-top:7px;color:#8291a5;font-size:9px}.taskbar{left:7px;right:7px;bottom:6px;height:53px;padding:5px 8px}.tray{gap:6px}.status{display:none}.window{top:45%}.window.max{height:calc(100vh - 82px)}}
+@media(max-width:390px){.icons{grid-template-columns:repeat(2,58px)}.app-icon{width:58px}.welcome{width:calc(100% - 145px)}.welcome h1{font-size:21px}.brand strong{font-size:12px}.brand small{font-size:8px}}
+
+/* √OS refresh: hierarchy, touch targets, and responsive workspace */
+.brand{z-index:2}.brand-mark{border:1px solid #ffffffd9}.welcome{width:min(440px,46vw);padding:28px;border-color:#ffffffd9;box-shadow:0 24px 80px #123e7628}.welcome .eyebrow{display:inline-flex;padding:6px 9px;border-radius:999px;background:#e8f2ff;color:#1556ad}.welcome-owner{letter-spacing:.18em}.live-info{border-color:#d5e6fb;background:#ffffffdc}.app-icon{transition:background .18s ease,border-color .18s ease,transform .18s ease}.app-icon:active,.task-app:active,.start:active{transform:scale(.96)}.window{border-color:#d8e7fa;box-shadow:0 28px 90px #0d32602e}.winbar{background:linear-gradient(110deg,#f7fbff,#e8f2ff)}.quick{transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}.quick:hover{transform:translateY(-2px);border-color:#b7d3f7;box-shadow:0 9px 22px #174b9415}.fm-row:focus-visible,.app-icon:focus-visible,.quick:focus-visible,.start-item:focus-visible{outline:3px solid #1769e0;outline-offset:2px}
+@media(max-width:650px){.welcome{width:calc(100% - 158px);min-width:168px;padding:14px;right:9px}.welcome-owner{font-size:10px}.live-info{padding:11px}.live-bottom button{white-space:nowrap}.window{width:calc(100vw - 16px);height:min(560px,calc(100vh - 88px));border-radius:15px}.winbody{padding:15px}.taskbar{gap:5px}.tray{gap:4px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Jam utama √OS: jelas, stabil, dan mudah dibaca. */
+.live-info .live-top>div:first-child{min-width:0}.live-info #mainClock{display:block;font-size:clamp(30px,4.2vw,42px);font-weight:900;line-height:1.12;letter-spacing:.015em;color:#104b9d;font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}.live-info #mainDate{display:block;min-height:1.4em;font-size:12px;font-weight:650;color:#526b8c}.clock strong{font-variant-numeric:tabular-nums}
+@media(max-width:390px){.live-info #mainClock{font-size:27px}.live-info #mainDate{font-size:10px}}
+
+/* Standarisasi tampilan √OS: putih-biru, bidang tegas, dan komponen persegi. */
+:root{--line:#d5e3f4;--blue:#145fca}
+.brand-mark,.glyph,.start,.taskbar,.welcome,.window,.start-menu,.app-icon,.task-app,.primary,.linkbtn,.quick,.fm-row{border-radius:6px!important}
+.desktop{background:radial-gradient(ellipse at 78% 18%,#fff 0,rgba(255,255,255,.6) 22%,transparent 48%),linear-gradient(135deg,#f8fbff 0%,#dcecff 54%,#a9ccf5 100%)}
+.welcome{backdrop-filter:none;background:#ffffffed;border:1px solid #d5e3f4;box-shadow:0 12px 34px #174b9414}
+.taskbar{backdrop-filter:none;background:#ffffffed;border-color:#d5e3f4}
+.glyph{box-shadow:none;border:1px solid #c9dcf4}
+.app-icon{color:#123f79;text-shadow:none}
+.window{border:1px solid #cbdcf0;box-shadow:0 18px 55px #173f751f}
+@media(max-width:620px){.icons{grid-template-columns:repeat(2,76px);left:8px;top:78px}.app-icon{width:72px;min-height:78px}.glyph{width:42px;height:42px}}
+
+</style>
+<style id="pb-tampilan-bersama">#pb-tampilan-bersama{font-family:Arial,sans-serif;background:linear-gradient(135deg,#edf5ff,#fff);color:#102b59;padding:24px;border-bottom:3px solid #0646b8}#pb-tampilan-bersama *{box-sizing:border-box}#pb-tampilan-bersama .pb-kepala{display:flex;align-items:center;gap:16px;margin:0 auto 22px;max-width:1500px}#pb-tampilan-bersama .pb-merek{display:flex;align-items:center;gap:12px}#pb-tampilan-bersama .pb-logo{display:grid;place-items:center;width:54px;height:54px;background:#0646b8;color:white;font-size:42px;font-weight:900;border-radius:8px}#pb-tampilan-bersama h1{font-size:clamp(20px,3vw,34px);margin:0;color:#07377f}#pb-tampilan-bersama .pb-slogan{font-size:11px;font-weight:800;letter-spacing:1.2px;margin-top:5px;color:#1760bd}#pb-tampilan-bersama .pb-judul{font-weight:900;color:#07377f;border-left:5px solid #0646b8;padding:8px 14px;margin:0 auto 16px;max-width:1500px}#pb-tampilan-bersama .pb-kisi{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;max-width:1500px;margin:auto}#pb-tampilan-bersama .pb-kartu{min-height:88px;border:1px solid #9dc3f5;border-radius:9px;background:#fff;box-shadow:0 3px 12px #063b8612;padding:16px 12px;display:flex;align-items:center;gap:10px;color:#07377f;font-weight:850}#pb-tampilan-bersama .pb-simbol{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;background:#e4efff;border:1px solid #9dc3f5;border-radius:7px;color:#0646b8;font-size:19px;font-weight:900}#pb-tampilan-bersama .pb-bawah{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin:18px auto 0;max-width:1500px;color:#07377f;font-weight:900}#pb-tampilan-bersama .pb-bendera{width:48px;height:30px;border:1px solid #ccd7e8;background:linear-gradient(to bottom,#ed1c24 50%,#fff 50%)}@media(max-width:900px){#pb-tampilan-bersama .pb-kisi{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){#pb-tampilan-bersama{padding:12px}#pb-tampilan-bersama .pb-kisi{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#pb-tampilan-bersama .pb-kartu{padding:10px 7px;font-size:12px;min-height:70px}#pb-tampilan-bersama .pb-simbol{flex-basis:30px;width:30px;height:30px}#pb-tampilan-bersama .pb-logo{width:44px;height:44px;font-size:34px}}</style></head>
+<body><section id="pb-tampilan-bersama" aria-label="Tampilan utama PlanetBintang"><header class="pb-kepala"><div class="pb-merek"><div class="pb-logo">√</div><div><h1>PLANETBINTANG</h1><div class="pb-slogan">PUTIH BIRU · INOVASI · TEKNOLOGI</div></div></div></header><h2 class="pb-judul">SISTEM DAN LAYANAN PLANETBINTANG</h2><div class="pb-kisi"><div class="pb-kartu"><span class="pb-simbol">√</span><span>√OS</span></div><div class="pb-kartu"><span class="pb-simbol">EL</span><span>EL</span></div><div class="pb-kartu"><span class="pb-simbol">03</span><span>RILE Manager</span></div><div class="pb-kartu"><span class="pb-simbol">√</span><span>√PB</span></div><div class="pb-kartu"><span class="pb-simbol">05</span><span>PB Dokumentasi</span></div><div class="pb-kartu"><span class="pb-simbol">06</span><span>PB Pencarian</span></div><div class="pb-kartu"><span class="pb-simbol">07</span><span>Baca Berita</span></div><div class="pb-kartu"><span class="pb-simbol">08</span><span>ChatGPT App</span></div><div class="pb-kartu"><span class="pb-simbol">09</span><span>Aplikasi Web</span></div><div class="pb-kartu"><span class="pb-simbol">10</span><span>VendorDomain</span></div><div class="pb-kartu"><span class="pb-simbol">11</span><span>PB Server</span></div><div class="pb-kartu"><span class="pb-simbol">12</span><span>PB Security</span></div><div class="pb-kartu"><span class="pb-simbol">13</span><span>PB Database</span></div><div class="pb-kartu"><span class="pb-simbol">14</span><span>PB Network</span></div><div class="pb-kartu"><span class="pb-simbol">15</span><span>PB Cloud</span></div><div class="pb-kartu"><span class="pb-simbol">16</span><span>PB Multimedia</span></div><div class="pb-kartu"><span class="pb-simbol">17</span><span>PB Office</span></div><div class="pb-kartu"><span class="pb-simbol">18</span><span>PB Pendidikan</span></div><div class="pb-kartu"><span class="pb-simbol">19</span><span>PB Bisnis</span></div><div class="pb-kartu"><span class="pb-simbol">20</span><span>PB Pemerintahan</span></div><div class="pb-kartu"><span class="pb-simbol">21</span><span>PB Keuangan</span></div><div class="pb-kartu"><span class="pb-simbol">22</span><span>PB Perusahaan</span></div><div class="pb-kartu"><span class="pb-simbol">23</span><span>PB Kesehatan</span></div><div class="pb-kartu"><span class="pb-simbol">24</span><span>PB Lingkungan</span></div><div class="pb-kartu"><span class="pb-simbol">25</span><span>PB Masa Depan</span></div></div><footer class="pb-bawah"><span>Dirilis 2027</span><span class="pb-bendera" role="img" aria-label="Bendera Indonesia"></span></footer></section>
+<main class="desktop" id="desktop">
+<header class="brand"><div class="brand-mark">√</div><div><strong>√OS AI TER</strong><small>DESKTOP ENVIRONMENT</small></div></header>
+<nav class="icons" aria-label="Aplikasi desktop">
+<button class="app-icon" data-app="ai"><span class="glyph">√</span><span>AI TER</span></button><button class="app-icon" data-app="ecosystem"><span class="glyph">√</span><span>Pusat Ekosistem</span></button><button class="app-icon" data-app="system"><span class="glyph">✧</span><span>Sistem √ Lengkap</span></button>
+<button class="app-icon" data-app="symbol"><span class="glyph">◈</span><span>SIMBOLIKOS</span></button>
+<button class="app-icon" data-app="files"><span class="glyph">▤</span><span>File Manager</span></button>
+<button class="app-icon" data-app="apps"><span class="glyph">▦</span><span>Semua Aplikasi</span></button>
+<button class="app-icon" data-app="settings"><span class="glyph">⚙</span><span>Pengaturan</span></button>
+<button class="app-icon" data-app="calendar"><span class="glyph">▦</span><span>Kalender</span></button><button class="app-icon" data-app="about"><span class="glyph">ⓘ</span><span>Tentang √OS</span></button>
+<button class="app-icon" data-app="github-repositori"><span class="glyph">⌘</span><span>GitHub Repositori</span></button><button class="app-icon" data-app="github-issues"><span class="glyph">◇</span><span>GitHub Issues</span></button><button class="app-icon" data-app="github-pull"><span class="glyph">⇄</span><span>GitHub Pull Request</span></button><button class="app-icon" data-app="github-kode"><span class="glyph">‹›</span><span>GitHub Kode</span></button><button class="app-icon" data-app="github-commit"><span class="glyph">◉</span><span>GitHub Commit</span></button><button class="app-icon" data-app="github-branch"><span class="glyph">⑂</span><span>GitHub Branch</span></button>
 </nav>
-<section id="terminalTab" class="panel area terminalArea">
-<div class="barisJudul"><div><h2>Terminal utama √</h2><p class="redup">Pusat terminal eksternal PB INTI.</p></div><a class="tombol" href="https://83302ad2-49a7-4760-8230-615d7ef5922c--4173.eastus.adcproxy.io" target="_blank" rel="noopener noreferrer">Buka terpisah ↗</a></div>
-<div class="terminalBingkai"><iframe id="terminalUtama" title="Terminal utama PB INTI" src="https://83302ad2-49a7-4760-8230-615d7ef5922c--4173.eastus.adcproxy.io" loading="eager" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads"></iframe></div>
-<p class="catatan">Jika terminal tidak tampil karena kebijakan keamanan situs tujuan atau alamat sementara tidak aktif, gunakan tombol Buka terpisah.</p>
-</section>
-<section id="berkasTab" class="panel area">
-<div class="barisJudul"><div><h2>Pengelola berkas</h2><p class="redup">Buat folder, simpan, dan atur berkas lokal.</p></div><span id="jumlahBerkas" class="tag">0 item</span></div>
-<div class="alatAtas"><input id="cariBerkas" type="search" placeholder="Cari nama folder atau berkas…"><button id="folderBaru" class="tombol">Folder baru</button><button id="berkasBaru" class="tombol">Berkas baru</button><label class="tombol pilihFile" for="unggahFile">Unggah berkas</label><input id="unggahFile" type="file" multiple hidden></div>
-<div class="jejak" id="jejak"></div>
-<div id="daftarBerkas" class="daftar"><p class="redup">Membuka penyimpanan…</p></div>
-<div class="pilihan" id="pilihanPanel" hidden>
-<strong id="pilihanNama"></strong><div class="aksiPilihan">
-<button id="bukaBerkas" class="tombol">Buka / sunting</button><button id="unduhBerkas" class="tombol">Unduh</button><button id="ubahNama" class="tombol">Ubah nama</button><button id="pindahBerkas" class="tombol">Pindah</button><button id="hapusBerkas" class="tombol bahaya">Hapus</button>
-</div></div>
-<div id="editorPanel" class="editor" hidden><div class="barisJudul"><h3 id="editorJudul">Editor teks</h3><button id="tutupEditor" class="tombol tipis">Tutup</button></div><textarea id="editorIsi" spellcheck="false"></textarea><button id="simpanIsi" class="tombol utama">Simpan perubahan</button><span id="editorPesan" class="pesan"></span></div>
-</section>
-<section id="polaTab" class="panel area" hidden>
-<h2>Katalog pola √</h2><p class="redup">Acuan visual garis, bentuk, kisi, dan simbol.</p>
-<div class="katalog">
-<article class="contoh"><div class="garis garisSatu"></div><b>Garis sejajar</b><small>Susunan berulang</small></article>
-<article class="contoh"><div class="garis garisDua"></div><b>Garis silang</b><small>Persilangan pola</small></article>
-<article class="contoh"><div class="bentuk lingkaran"></div><b>Lingkaran</b><small>Bentuk melingkar</small></article>
-<article class="contoh"><div class="bentuk segitiga"></div><b>Segitiga</b><small>Bentuk bersudut</small></article>
-<article class="contoh"><div class="bentuk kotak"></div><b>Persegi</b><small>Bidang seimbang</small></article>
-<article class="contoh"><div class="bentuk belah"></div><b>Belah ketupat</b><small>Bidang diagonal</small></article>
-<article class="contoh"><div class="polaKisi"></div><b>Kisi</b><small>Susunan kotak</small></article>
-<article class="contoh"><div class="simbolContoh">√ + × ○</div><b>Simbol inti</b><small>Bahasa pola PB</small></article>
-</div></section>
-<section id="githubTab" class="panel area" hidden>
-<h2>Pusat GitHub √</h2>
-<p class="redup">Repositori sumber PB INTI PATTEREN. Tautan berikut membuka GitHub resmi pada tab baru.</p>
-<div class="infoGrid">
-<div class="info"><small>Repositori</small><b>planetbintang/PB_INTI_CIPTAAN</b></div>
-<div class="info"><small>Cabang aktif</small><b>io</b></div>
-<div class="info"><small>Status akses</small><b>Repositori privat</b></div>
-<div class="info"><small>Integrasi API</small><b>Belum dihubungkan</b></div>
+<section class="welcome"><div class="eyebrow">SISTEM PERANGKAT INDONESIA</div><h1>Selamat datang di √OS.</h1><p>Ruang kerja digital putih-biru. Buka aplikasi dari desktop atau menu Start untuk mulai bekerja.</p><button class="primary" id="welcomeStart">Buka menu Start&nbsp; →</button>
+<div class="live-info" aria-label="Informasi waktu dan cuaca">
+ <div class="live-top"><div><small>WAKTU SEKARANG</small><strong id="mainClock">--:--:--</strong><span id="mainDate">Memuat tanggal...</span></div><div class="live-temp"><small>SUHU · SKALA OKNELZ</small><strong id="mainTemp">-- °N</strong><span id="mainTempC">Mengambil data cuaca...</span></div></div>
+ <div class="live-bottom"><div><b id="mainDay">—</b><span id="mainMonth">Kalender</span></div><button type="button" id="mainCalendar">Buka kalender ↗</button></div>
+ <small class="weather-status" id="weatherStatus">Cuaca: menunggu data lokasi.</small>
 </div>
-<div class="aksiPilihan">
-<a class="tombol utama" href="https://github.com/planetbintang/PB_INTI_CIPTAAN" target="_blank" rel="noopener noreferrer">Buka repositori ↗</a>
-<a class="tombol" href="https://github.com/planetbintang/PB_INTI_CIPTAAN/tree/io" target="_blank" rel="noopener noreferrer">Lihat berkas cabang io ↗</a>
-</div>
-<p class="catatan">Panel ini menyediakan akses ke repositori. Pengelolaan berkas GitHub langsung dari situs memerlukan autentikasi OAuth dan layanan peladen aman; token akses tidak boleh ditanam di halaman web. Repositori ini tetap menjadi tempat kode sumber, bukan penyimpanan berkas pengguna tanpa batas.</p>
+<div id="sqrt-center-identity"></div>
 </section>
-<section id="sistemTab" class="panel area" hidden>
-<h2>Pengaturan sistem</h2><p class="redup">Pengelolaan cadangan dan penyimpanan mandiri.</p>
-<div class="infoGrid"><div class="info"><small>Identitas</small><b>PBPEMILIK</b></div><div class="info"><small>Penyimpanan</small><b>IndexedDB lokal</b></div><div class="info"><small>Koneksi luar</small><b>Tidak digunakan</b></div><div class="info"><small>Mode kerja</small><b>Mandiri / luring setelah dibuka</b></div></div>
-<div class="alatAtas"><button id="eksporCadangan" class="tombol utama">Ekspor cadangan</button><label class="tombol pilihFile" for="imporCadangan">Pulihkan cadangan</label><input id="imporCadangan" type="file" accept=".json,application/json" hidden></div>
-<p id="cadanganPesan" class="pesan"></p><p class="catatan">Data tersimpan pada profil browser dan perangkat ini. Hapus data browser atau mengganti perangkat dapat menghilangkan data. Ekspor cadangan secara berkala.</p>
+<div class="status">√OS DESKTOP · SISTEM AKTIF</div>
+<section class="start-menu" id="startMenu" aria-label="Menu Start"><div class="start-head"><strong>Menu aplikasi</strong><span style="font-size:11px;color:#6b7b94">√OS</span></div><input class="search" id="appSearch" placeholder="Cari aplikasi..." aria-label="Cari aplikasi"><div class="start-list" id="startList"></div></section>
+<section class="window" id="appWindow" aria-label="Jendela aplikasi">
+<header class="winbar" id="winbar"><span class="win-title" id="winTitle">Aplikasi</span><div class="win-controls"><button id="minWin" aria-label="Minimalkan">—</button><button id="maxWin" aria-label="Maksimalkan">□</button><button class="close" id="closeWin" aria-label="Tutup">×</button></div></header>
+<div class="winbody" id="winBody"></div>
 </section>
-</section>
+<footer class="taskbar"><button class="start" id="startButton" aria-label="Menu Start">√</button><div class="task-apps"><button class="task-app" data-app="ai" title="AI TER">√</button><button class="task-app" data-app="ecosystem" title="Pusat Ekosistem">⌘</button><button class="task-app" data-app="symbol" title="SIMBOLIKOS">◈</button><button class="task-app" data-app="files" title="File Manager">▤</button></div><div class="tray"><span>◉</span><span>◧</span><button class="clock" id="clockButton" title="Buka kalender"><strong id="clockTime">--:--</strong><span id="clockDate">--</span></button></div></footer>
 </main>
-<footer>PB INTI √ · PATTEREN · SISTEM BERDIRI SENDIRI · <a href="PB_LANDING_PERUSAHAAN.html" style="color:#65b7ff;text-decoration:none">Pusat Perusahaan planetbintang √</a></footer>
-<script src="/pb_inti.js" defer></script>
+<script>
+(()=>{
+const apps=[
+{id:'ai',name:'AI TER',icon:'√',desc:'Mesin pemrosesan lokal √OS.',body:'<div class="system-frame-wrap"><iframe class="system-frame" title="AI TER · Sistem pemrosesan √OS" src="./√/AI_TER/index.html"></iframe></div>'},
+{id:'ecosystem',name:'Pusat Ekosistem √',icon:'√',desc:'Pusat pengelolaan lima repositori, penjelajah folder dan file, arsitektur, serta AI TER.',body:'<div class="system-frame-wrap"><iframe class="system-frame" title="Pusat Ekosistem √OS" src="./√/PUSAT_EKOSISTEM/pusat_ekosistem.html"></iframe></div>'},
+{id:'system',name:'Sistem √ Lengkap',icon:'✧',desc:'Seluruh sistem KATA, LOGISI_LOGIKA, SIMBOLIKOS, PEBA, akun, monitoring, dan pengetahuan.',body:'<div class="system-frame-wrap"><iframe class="system-frame" title="Sistem √OS lengkap" src="./√/ISI_KOMPONEN/aplikasi.html"></iframe></div>'},
+{id:'symbol',name:'SIMBOLIKOS',icon:'◈',desc:'Pusat simbol dan komponen √OS.',body:'<h2>SIMBOLIKOS √OS</h2><p>Pusat simbolik √ · IK:IQ · EK:EQ · SK:SQ. Buka aplikasi komponen untuk mengakses modul yang telah tersedia.</p><a class="linkbtn" href="./√/ISI_KOMPONEN/aplikasi.html">Buka SIMBOLIKOS →</a>'},
+{id:'files',name:'File Manager',icon:'▤',desc:'Ruang pengelolaan berkas desktop.',body:'<h2>File Manager</h2><p>Telusuri direktori dan file branch io. Pilih folder untuk masuk, atau pilih file untuk membuka sumbernya.</p><div class="fm-toolbar"><button class="linkbtn" id="fm-up">↑ Kembali</button><span id="fm-path">/</span><a class="linkbtn" href="https://github.com/planetbintang/planetbintang.putihbiru/tree/io" target="_blank" rel="noopener">GitHub ↗</a></div><input id="fm-search" class="search" placeholder="Cari file atau folder..."><div id="fm-status" class="security-note">Memuat direktori...</div><div id="fm-list" class="fm-list"></div>'},
+{id:'apps',name:'Semua Aplikasi',icon:'▦',desc:'Daftar aplikasi desktop.',body:'<h2>Semua Aplikasi</h2><p>Pilih aplikasi untuk membuka jendelanya.</p><div class="quick-grid" id="all-apps-grid"></div>'},
+{id:'settings',name:'Pengaturan',icon:'⚙',desc:'Preferensi tampilan desktop.',body:'<h2>Pengaturan desktop</h2><p>Tampilan menggunakan tema putih-biru, panel transparan, dan tata letak adaptif untuk layar desktop maupun ponsel.</p><div class="quick-grid"><button class="quick" id="wallpaperBtn"><b>◐</b><strong>Wallpaper</strong><br><small>Ganti nuansa latar</small></button><button class="quick" id="fullscreenBtn"><b>⛶</b><strong>Layar penuh</strong><br><small>Aktifkan fullscreen</small></button></div>'},
+{id:'calendar',name:'Kalender',icon:'▦',desc:'Jam, tanggal, dan kalender bulanan.',body:'<h2>Kalender</h2><div id="calendar-view" class="calendar-view"></div><div class="quick-grid"><button class="quick" id="calendar-today"><b>◷</b><strong>Hari ini</strong><br><small>Kembali ke bulan sekarang</small></button></div><section class="scale-setup"><h3>Pengaturan Skala Suhu Oknelz (°N)</h3><p>Masukkan dua titik kalibrasi resmi untuk mengaktifkan konversi otomatis. Sistem menghitung interpolasi linear dari dua pasangan nilai °C dan °N.</p><form id="oknelz-form" class="scale-form"><label>Titik 1 · °C<input id="ok-c1" type="number" step="any" required></label><label>Titik 1 · °N<input id="ok-n1" type="number" step="any" required></label><label>Titik 2 · °C<input id="ok-c2" type="number" step="any" required></label><label>Titik 2 · °N<input id="ok-n2" type="number" step="any" required></label><button class="primary" type="submit">Simpan kalibrasi</button><button class="scale-reset" id="ok-reset" type="button">Hapus kalibrasi</button></form><small id="oknelz-status" role="status">Skala belum dikalibrasi. Tampilan °N akan menunggu data acuan.</small></section>'},{id:'about',name:'Tentang √OS',icon:'ⓘ',desc:'Identitas dan informasi sistem.',body:'<h2>√OS AI TER</h2><p><b>Sistem Perangkat Indonesia</b></p><p>Lingkungan desktop √OS dengan aksen putih-biru, antarmuka modular, jendela aplikasi, menu Start, dan taskbar. Semua aset antarmuka menggunakan jalur relatif bila berada di dalam situs.</p><p>Versi antarmuka: Desktop Shell 1.0</p><div id="sqrt-about-identity"></div>'},
+{id:'github-repositori',name:'GitHub Repositori',icon:'⌘',desc:'Kelola dan telusuri repositori PlanetBintang melalui GitHub.',body:'<h2>GitHub Repositori</h2><p>Pusat repositori PlanetBintang. Pilih repositori untuk membuka berkas, cabang, dan pengaturan sumber pada GitHub.</p><div class="quick-grid"><a class="quick" href="https://github.com/planetbintang/planetbintang.putihbiru" target="_blank" rel="noopener"><b>⌘</b><strong>planetbintang.putihbiru</strong><br><small>Repositori √OS utama</small></a><a class="quick" href="https://github.com/planetbintang/planetbintang.com" target="_blank" rel="noopener"><b>⌘</b><strong>planetbintang.com</strong><br><small>Repositori domain</small></a><a class="quick" href="https://github.com/planetbintang/planetbintang.io" target="_blank" rel="noopener"><b>⌘</b><strong>planetbintang.io</strong><br><small>Repositori situs</small></a><a class="quick" href="https://github.com/planetbintang/pb.planetbintang" target="_blank" rel="noopener"><b>⌘</b><strong>pb.planetbintang</strong><br><small>Repositori PB</small></a></div>'},
+{id:'github-issues',name:'GitHub Issues',icon:'◇',desc:'Lihat dan kelola laporan masalah serta tugas repositori.',body:'<h2>GitHub Issues</h2><p>Buka daftar isu untuk pelacakan masalah, permintaan fitur, dan pekerjaan repositori.</p><a class="linkbtn" href="https://github.com/planetbintang/planetbintang.putihbiru/issues" target="_blank" rel="noopener">Issues √OS ↗</a><a class="linkbtn" href="https://github.com/planetbintang/planetbintang.com/issues" target="_blank" rel="noopener">Issues planetbintang.com ↗</a>'},
+{id:'github-pull',name:'GitHub Pull Request',icon:'⇄',desc:'Tinjau perubahan dan penggabungan kode.',body:'<h2>GitHub Pull Request</h2><p>Kelola usulan perubahan kode dan tinjauan sebelum penggabungan.</p><a class="linkbtn" href="https://github.com/planetbintang/planetbintang.putihbiru/pulls" target="_blank" rel="noopener">Pull Request √OS ↗</a><a class="linkbtn" href="https://github.com/planetbintang/planetbintang.io/pulls" target="_blank" rel="noopener">Pull Request planetbintang.io ↗</a>'},
+{id:'github-kode',name:'GitHub Kode',icon:'‹›',desc:'Telusuri sumber kode dan struktur berkas.',body:'<h2>GitHub Kode</h2><p>Penjelajah kode sumber repositori. GitHub membuka pohon berkas dan pratinjau sumber sesuai hak akses akun.</p><a class="linkbtn" href="https://github.com/planetbintang/planetbintang.putihbiru/tree/io" target="_blank" rel="noopener">Jelajahi kode √OS ↗</a><a class="linkbtn" href="https://github.com/planetbintang/planetbintang.putihbiru/search" target="_blank" rel="noopener">Cari kode ↗</a>'},
+{id:'github-commit',name:'GitHub Commit',icon:'◉',desc:'Periksa riwayat dan perubahan commit.',body:'<h2>GitHub Commit</h2><p>Lihat riwayat commit, pesan perubahan, dan detail berkas yang diperbarui.</p><a class="linkbtn" href="https://github.com/planetbintang/planetbintang.putihbiru/commits/io" target="_blank" rel="noopener">Riwayat commit √OS ↗</a>'},
+{id:'github-branch',name:'GitHub Branch',icon:'⑂',desc:'Lihat cabang pengembangan repositori.',body:'<h2>GitHub Branch</h2><p>Pantau dan buka cabang repositori. Cabang aktif yang digunakan untuk perubahan √OS adalah io.</p><a class="linkbtn" href="https://github.com/planetbintang/planetbintang.putihbiru/branches" target="_blank" rel="noopener">Daftar cabang √OS ↗</a>'}
+];
+const menu=document.getElementById('startMenu'),win=document.getElementById('appWindow'),body=document.getElementById('winBody'),title=document.getElementById('winTitle'),search=document.getElementById('appSearch');
+function renderAppLauncher(){const grid=body.querySelector('#all-apps-grid');if(!grid)return;grid.replaceChildren();apps.filter(a=>a.id!=='apps').forEach(a=>{const button=document.createElement('button');button.className='quick';button.dataset.app=a.id;const icon=document.createElement('b'),name=document.createElement('strong'),desc=document.createElement('small');icon.textContent=a.icon;name.textContent=a.name;desc.textContent=a.desc;button.append(icon,name,document.createElement('br'),desc);grid.append(button);});}
+function openApp(id){const a=apps.find(x=>x.id===id);if(!a)return;title.textContent=a.name;body.innerHTML=a.body;if(id==='apps'){renderAppLauncher();window.SqrtAllApps?.mount(body.querySelector('#all-apps-grid'));}if(id==='files')initFileManager();if(id==='calendar')initCalendar();win.classList.add('open');win.classList.remove('max');menu.classList.remove('open');document.querySelectorAll('.task-app').forEach(b=>b.classList.toggle('active',b.dataset.app===id));body.querySelectorAll('[data-app]').forEach(b=>b.addEventListener('click',()=>openApp(b.dataset.app)));body.querySelectorAll('[data-link]').forEach(b=>b.addEventListener('click',()=>location.href=b.dataset.link));const wall=body.querySelector('#wallpaperBtn');if(wall)wall.onclick=()=>document.getElementById('desktop').style.background='radial-gradient(ellipse at 70% 20%,#fff,transparent 45%),linear-gradient(135deg,#f7fbff,#9fc8ff)';const full=body.querySelector('#fullscreenBtn');if(full)full.onclick=()=>document.documentElement.requestFullscreen?.();}
+document.querySelectorAll('[data-app]').forEach(b=>b.addEventListener('click',()=>openApp(b.dataset.app)));
+document.getElementById('startButton').onclick=()=>menu.classList.toggle('open');document.getElementById('welcomeStart').onclick=()=>menu.classList.toggle('open');
+document.getElementById('closeWin').onclick=()=>{win.classList.remove('open');document.querySelectorAll('.task-app').forEach(b=>b.classList.remove('active'))};
+document.getElementById('minWin').onclick=()=>win.classList.remove('open');document.getElementById('maxWin').onclick=()=>win.classList.toggle('max');
+ 
+ 
+function initCalendar(){
+ const host=document.getElementById('calendar-view');if(!host)return;host.dataset.live='true';let shown=new Date();
+ const draw=()=>{const now=new Date(),y=shown.getFullYear(),m=shown.getMonth(),first=new Date(y,m,1),days=new Date(y,m+1,0).getDate(),offset=(first.getDay()+6)%7,today=now;host.innerHTML='';
+ const head=document.createElement('div');head.className='cal-head';const prev=document.createElement('button'),next=document.createElement('button'),label=document.createElement('b');prev.textContent='‹';next.textContent='›';label.textContent=shown.toLocaleDateString('id-ID',{month:'long',year:'numeric'});prev.onclick=()=>{shown=new Date(y,m-1,1);draw()};next.onclick=()=>{shown=new Date(y,m+1,1);draw()};head.append(prev,label,next);
+ const grid=document.createElement('div');grid.className='cal-grid';['Sen','Sel','Rab','Kam','Jum','Sab','Min'].forEach(d=>{const s=document.createElement('span');s.className='day';s.textContent=d;grid.append(s)});
+ for(let i=0;i<offset;i++){const s=document.createElement('span');s.textContent='';grid.append(s)}
+ for(let d=1;d<=days;d++){const s=document.createElement('span');s.textContent=d;if(d===today.getDate()&&m===today.getMonth()&&y===today.getFullYear())s.className='today';grid.append(s)}
+ const caption=document.createElement('p');caption.className='security-note';caption.textContent='Hari ini: '+today.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});host.append(head,grid,caption);
+ };draw();host.addEventListener('sqrt:calendar-tick',()=>{if(shown.getFullYear()===new Date().getFullYear()&&shown.getMonth()===new Date().getMonth())draw();});const todayBtn=document.getElementById('calendar-today');if(todayBtn)todayBtn.onclick=()=>{shown=new Date();draw()};
+ const form=document.getElementById('oknelz-form'),status=document.getElementById('oknelz-status');
+ const saved=readOknelzScale();
+ if(saved){['c1','n1','c2','n2'].forEach(k=>{const field=document.getElementById('ok-'+k);if(field)field.value=saved[k]});if(status)status.textContent='Kalibrasi aktif: konversi °N dihitung dari dua titik acuan tersimpan.';}
+ if(form)form.onsubmit=e=>{e.preventDefault();const cfg={c1:Number(document.getElementById('ok-c1').value),n1:Number(document.getElementById('ok-n1').value),c2:Number(document.getElementById('ok-c2').value),n2:Number(document.getElementById('ok-n2').value)};if(!Object.values(cfg).every(Number.isFinite)||cfg.c1===cfg.c2){if(status)status.textContent='Gagal: nilai harus berupa angka dan kedua titik °C harus berbeda.';return;}try{localStorage.setItem('sqrtos-oknelz-scale',JSON.stringify(cfg));if(status)status.textContent='Kalibrasi tersimpan pada perangkat ini. Tampilan °N diperbarui otomatis.';refreshOknelzDisplay();window.dispatchEvent(new Event('sqrt:oknelz-calibration'));}catch(err){if(status)status.textContent='Penyimpanan lokal tidak tersedia pada browser ini.';}};
+ const reset=document.getElementById('ok-reset');if(reset)reset.onclick=()=>{localStorage.removeItem('sqrtos-oknelz-scale');form?.reset();if(status)status.textContent='Kalibrasi dihapus. Nilai °N menunggu dua titik acuan.';refreshOknelzDisplay();window.dispatchEvent(new Event('sqrt:oknelz-calibration'));};
+}
+
+async function initFileManager(){
+ const root=document.getElementById('fm-list'),status=document.getElementById('fm-status'),pathLabel=document.getElementById('fm-path'),searchBox=document.getElementById('fm-search'),up=document.getElementById('fm-up');
+ if(!root)return;
+ const owner='planetbintang',repo='planetbintang.putihbiru',branch='io';let path='';
+ const apiPath=()=> 'https://api.github.com/repos/'+owner+'/'+repo+'/contents/'+path.split('/').filter(Boolean).map(encodeURIComponent).join('/')+'?ref='+branch;
+ async function load(){
+  status.textContent='Memuat '+(path||'/')+' ...';root.innerHTML='';pathLabel.textContent='/'+path;
+  try{
+   const response=await fetch(apiPath(),{headers:{Accept:'application/vnd.github+json'}});
+   if(!response.ok)throw new Error('GitHub API: '+response.status+' '+response.statusText);
+   const data=await response.json();if(!Array.isArray(data))throw new Error('Isi direktori tidak valid.');
+   data.sort((a,b)=>(a.type==='dir'?-1:1)-(b.type==='dir'?-1:1)||a.name.localeCompare(b.name));
+   root.dataset.items=JSON.stringify(data);render();
+   status.textContent=data.length+' item · branch '+branch;
+  }catch(error){status.textContent='Daftar otomatis tidak tersedia dari browser ini ('+error.message+'). Jika repositori bersifat privat, buka GitHub dan masuk dengan akun yang memiliki akses.';root.innerHTML='<a class="linkbtn" href="https://github.com/'+owner+'/'+repo+'/tree/'+branch+'/'+path+'" target="_blank" rel="noopener">Buka folder di GitHub ↗</a>'}
+ }
+ function render(){
+  const items=JSON.parse(root.dataset.items||'[]'),q=(searchBox.value||'').toLowerCase();root.innerHTML='';
+  items.filter(item=>item.name.toLowerCase().includes(q)).forEach(item=>{
+   const row=document.createElement('button');row.className='fm-row';row.type='button';
+   const icon=document.createElement('b');icon.textContent=item.type==='dir'?'📁':(item.name.endsWith('.md')?'▤':'📄');
+   const label=document.createElement('span');label.textContent=item.name;
+   const meta=document.createElement('small');meta.textContent=item.type==='dir'?'Folder':(item.size||0)+' byte';
+   row.append(icon,label,meta);row.addEventListener('click',()=>{if(item.type==='dir'){path=item.path;searchBox.value='';load()}else window.open(item.html_url,'_blank','noopener')});root.append(row);
+  });
+  if(!root.children.length){const empty=document.createElement('p');empty.className='security-note';empty.textContent='Tidak ada item yang cocok.';root.append(empty)}
+ }
+ up.onclick=()=>{if(!path)return;path=path.split('/').slice(0,-1).join('/');searchBox.value='';load()};
+ searchBox.oninput=render;await load();
+}
+
+function renderMenu(q=''){document.getElementById('startList').innerHTML=apps.filter(a=>(a.name+' '+a.desc).toLowerCase().includes(q.toLowerCase())).map(a=>'<button class="start-item" data-menu-app="'+a.id+'"><b>'+a.icon+'</b>'+a.name+'</button>').join('');document.querySelectorAll('[data-menu-app]').forEach(b=>b.onclick=()=>openApp(b.dataset.menuApp));}
+renderMenu();search.addEventListener('input',()=>renderMenu(search.value));
+document.addEventListener('click',e=>{if(!menu.contains(e.target)&&!e.target.closest('#startButton')&&!e.target.closest('#welcomeStart'))menu.classList.remove('open')});
+// Jam desktop, taskbar, tanggal, dan kalender disinkronkan oleh modul inti √ WAKTU & CUACA.
+const mainCal=document.getElementById('mainCalendar');if(mainCal)mainCal.onclick=()=>openApp('calendar');
+let latestCelsius=null;
+function readOknelzScale(){try{const cfg=JSON.parse(localStorage.getItem('sqrtos-oknelz-scale')||'null');if(!cfg||![cfg.c1,cfg.n1,cfg.c2,cfg.n2].every(v=>typeof v==='number'&&Number.isFinite(v))||cfg.c1===cfg.c2)return null;return cfg;}catch(e){return null;}}
+function refreshOknelzDisplay(){const out=document.getElementById('mainTemp');if(!out)return;const cfg=readOknelzScale();if(latestCelsius===null||!cfg){out.textContent='— °N';return;}const value=cfg.n1+(latestCelsius-cfg.c1)*(cfg.n2-cfg.n1)/(cfg.c2-cfg.c1);out.textContent=(Object.is(value,-0)?0:value).toFixed(2)+' °N';}
+async function loadMainTemperature(lat,lon,place){const status=document.getElementById('weatherStatus');try{if(status)status.textContent='Cuaca: mengambil suhu '+place+'...';const url='https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m&timezone=Asia%2FJakarta';const response=await fetch(url);if(!response.ok)throw new Error('HTTP '+response.status);const data=await response.json();const celsius=data.current?.temperature_2m;if(typeof celsius!=='number'||!Number.isFinite(celsius))throw new Error('Data suhu tidak tersedia');latestCelsius=celsius;document.getElementById('mainTempC').textContent=celsius.toFixed(1)+' °C · '+place;refreshOknelzDisplay();const cfg=readOknelzScale();if(status)status.textContent=cfg?'Data suhu diperbarui otomatis · Skala Oknelz aktif dari kalibrasi perangkat.':'Data suhu tersedia · atur dua titik kalibrasi Skala Oknelz melalui aplikasi Kalender.';}catch(error){if(status)status.textContent='Suhu belum tersedia. Periksa koneksi internet.';document.getElementById('mainTempC').textContent='Data cuaca gagal dimuat';}}
+function initMainWeather(){const fallback=()=>loadMainTemperature(-7.875,110.358,'Yogyakarta');if(navigator.geolocation){navigator.geolocation.getCurrentPosition(p=>loadMainTemperature(p.coords.latitude,p.coords.longitude,'lokasi perangkat'),fallback,{timeout:7000,maximumAge:600000});}else fallback();}
+// Pengambilan cuaca ditangani modul inti √ WAKTU & CUACA.
+document.getElementById('clockButton').addEventListener('click',()=>openApp('calendar'));
+const bar=document.getElementById('winbar');let drag=null;bar.addEventListener('pointerdown',e=>{if(e.target.closest('button')||win.classList.contains('max'))return;const r=win.getBoundingClientRect();drag={x:e.clientX-r.left,y:e.clientY-r.top};bar.setPointerCapture(e.pointerId)});bar.addEventListener('pointermove',e=>{if(!drag)return;win.style.left=(e.clientX-drag.x+win.offsetWidth/2)+'px';win.style.top=(e.clientY-drag.y+win.offsetHeight/2)+'px';win.style.transform='translate(-50%,-50%)'});bar.addEventListener('pointerup',()=>drag=null);bar.addEventListener('pointercancel',()=>drag=null);
+})();
+</script>
+<script>
+/* √OS clock fallback: jam tetap tampil walau modul cuaca gagal dimuat. */
+(()=>{const zone='Asia/Jakarta';const timeFmt=new Intl.DateTimeFormat('id-ID',{timeZone:zone,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});const dateFmt=new Intl.DateTimeFormat('id-ID',{timeZone:zone,weekday:'long',day:'numeric',month:'long',year:'numeric'});const dayFmt=new Intl.DateTimeFormat('id-ID',{timeZone:zone,day:'numeric'});const monthFmt=new Intl.DateTimeFormat('id-ID',{timeZone:zone,month:'long',year:'numeric'});const shortDateFmt=new Intl.DateTimeFormat('id-ID',{timeZone:zone,day:'2-digit',month:'short',year:'numeric'});function tick(){const now=new Date();const put=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};put('mainClock',timeFmt.format(now));put('mainDate',dateFmt.format(now));put('mainDay',dayFmt.format(now));put('mainMonth',monthFmt.format(now));put('clockTime',timeFmt.format(now).slice(0,5));put('clockDate',shortDateFmt.format(now));}tick();window.setInterval(tick,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick();});})();
+</script>
+<script type="module">import WaktuCuaca from './√/ISI_KOMPONEN/√AEEA_WAKTU_CUACA/waktu-cuaca.js';window.SqrtTimeWeather=WaktuCuaca;WaktuCuaca.mount();</script>
+<script type="module">import IdentitasPusat from './√/ISI_KOMPONEN/√IDENTITAS_PUSAT/identitas-pusat.js';IdentitasPusat.mount();</script>
+<script type="module">import './√/ISI_KOMPONEN/semua-aplikasi.js';</script>
+<nav id="pb-menu-pusat" aria-label="Menu pusat PlanetBintang"><a href="https://planetbintang.com/" target="_top">√ PUSAT UTAMA</a><a href="https://83302ad2-49a7-4760-8230-615d7ef5922c--4173.eastus.adcproxy.io/" target="_blank" rel="noopener noreferrer">TERMINAL √</a><a href="https://github.com/planetbintang" target="_blank" rel="noopener noreferrer">GITHUB</a><a href="https://planetbintang.com/PUSAT_KENDALI_SISTEM.html" target="_top">PUSAT KENDALI √</a><a href="https://github.com/planetbintang/planetbintang.pb" target="_blank" rel="noopener noreferrer">REPOSITORI PUSAT</a></nav><style>#pb-menu-pusat{position:fixed;z-index:2147483000;top:10px;right:12px;display:flex;flex-wrap:wrap;gap:7px;max-width:calc(100vw - 24px);padding:8px;background:#071a35ed;border:1px solid #6ea9ff;border-radius:8px;box-shadow:0 8px 24px #00152b55;font:700 11px/1.2 Arial,sans-serif}#pb-menu-pusat a{color:#fff;text-decoration:none;padding:8px 10px;border:1px solid #467dc0;border-radius:5px}#pb-menu-pusat a:first-child{background:#145fca;border-color:#8dbdff}#pb-menu-pusat a:focus-visible{outline:3px solid #ffd54a;outline-offset:2px}@media(max-width:560px){#pb-menu-pusat{left:8px;right:8px;top:8px;justify-content:center;gap:4px;padding:5px}#pb-menu-pusat a{font-size:9px;padding:7px 8px}}</style>
+<script defer src="https://raw.githubusercontent.com/planetbintang/pb_/io/PB_PENGHUBUNG_MODUL.js" data-repositori="planetbintang.pb"></script>
 
 <!-- √ IDENTITAS PEMILIK TERPADU -->
 
 
+
+<!-- √ PUSAT IDENTITAS PT PLANETBINTANG · PT PUTIHBIRU -->
+
+
 <!-- √ PUSAT IDENTITAS PT PLANETBINTANG · PT PUTIHBIRU -->
 <style id="pb-identitas-pusat-gaya">#pb-identitas-pusat{position:fixed;z-index:2147483000;top:14px;right:16px;display:flex;align-items:center;gap:10px;max-width:min(330px,calc(100vw - 24px));padding:8px 15px 8px 8px;border:1px solid #b8d4fa;border-radius:18px;background:rgba(255,255,255,.97);box-shadow:0 8px 28px rgba(20,75,150,.14);color:#123c78;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;pointer-events:none;user-select:none;backdrop-filter:blur(12px)}#pb-identitas-pusat img{display:block;width:42px;height:42px;flex:0 0 42px;border:2px solid #2674dc;border-radius:50%;object-fit:cover;background:#edf5ff}#pb-identitas-pusat .pb-identitas-teks{display:flex;min-width:0;flex-direction:column;gap:3px}#pb-identitas-pusat .pb-identitas-utama{font-size:12px;font-weight:800;letter-spacing:.045em;line-height:1.25;color:#12458a;white-space:nowrap}#pb-identitas-pusat .pb-identitas-kedua{font-size:10px;font-weight:700;letter-spacing:.035em;line-height:1.25;color:#5276a6;white-space:nowrap}@media(max-width:520px){#pb-identitas-pusat{top:8px;right:8px;gap:7px;padding:6px 9px 6px 6px;border-radius:14px}#pb-identitas-pusat img{width:34px;height:34px;flex-basis:34px}#pb-identitas-pusat .pb-identitas-utama{font-size:10px}#pb-identitas-pusat .pb-identitas-kedua{font-size:9px}}</style><div id="pb-identitas-pusat" role="img" aria-label="Identitas pusat PT PLANETBINTANG dan PT PUTIHBIRU"><img src="https://avatars.githubusercontent.com/u/290618517?v=4" alt="Lambang visual pemilik sistem" referrerpolicy="no-referrer"><span class="pb-identitas-teks"><span class="pb-identitas-utama">PT PLANETBINTANG</span><span class="pb-identitas-kedua">PT PUTIHBIRU · √ PUSAT IDENTITAS</span></span></div>
-</body></html>
+</body>
+</html>
