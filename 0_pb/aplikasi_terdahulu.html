@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem RAG Biner - Kamus Digital</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Courier New', monospace;
+            background: #0a0a0a;
+            color: #00ff00;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            padding: 30px;
+            border-bottom: 2px solid #00ff00;
+            margin-bottom: 30px;
+        }
+        h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px #00ff00;
+        }
+        .binary-display {
+            font-size: 1.2em;
+            letter-spacing: 5px;
+            margin: 20px 0;
+        }
+        .search-section {
+            background: #111;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border: 1px solid #00ff00;
+        }
+        .search-box {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1em;
+            background: #000;
+            border: 2px solid #00ff00;
+            color: #00ff00;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        .search-box:focus {
+            outline: none;
+            box-shadow: 0 0 15px #00ff00;
+        }
+        .btn {
+            padding: 12px 30px;
+            background: #00ff00;
+            color: #000;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            margin: 5px;
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            background: #00cc00;
+            box-shadow: 0 0 20px #00ff00;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: #111;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #00ff00;
+        }
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .folder-tree {
+            background: #111;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #00ff00;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .folder-item {
+            padding: 8px;
+            margin: 5px 0;
+            cursor: pointer;
+            border-left: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        .folder-item:hover {
+            border-left-color: #00ff00;
+            background: rgba(0, 255, 0, 0.1);
+        }
+        .binary-code {
+            font-family: 'Courier New', monospace;
+            color: #00ffff;
+            margin-left: 10px;
+        }
+        .result-area {
+            background: #111;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #00ff00;
+            margin-top: 30px;
+            min-height: 200px;
+        }
+        .lang-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            margin: 5px;
+        }
+        .lang-id {
+            background: #ff4444;
+            color: white;
+        }
+        .lang-en {
+            background: #4444ff;
+            color: white;
+        }
+        .binary-mapping {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .binary-digit {
+            background: #000;
+            padding: 15px;
+            text-align: center;
+            border-radius: 5px;
+            border: 1px solid #00ff00;
+        }
+        .digit-value {
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+        .digit-binary {
+            color: #00ffff;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚡ SISTEM RAG BINER PUSAT ⚡</h1>
+            <p>Kamus Digital Indonesia - Inggris dengan Representasi Biner</p>
+            <div class="binary-display" id="systemBinary">01001000 01000101 01001100 01001100 01001111</div>
+        </header>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number" id="totalFolders">0</div>
+                <div>Total Folder</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalWords">0</div>
+                <div>Kata Terindeks</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="binaryMappings">10</div>
+                <div>Peta Biner (0-9)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="languages">2</div>
+                <div>Bahasa</div>
+            </div>
+        </div>
+
+        <div class="search-section">
+            <h2>🔍 Pencarian Kata</h2>
+            <input type="text" class="search-box" id="searchInput" placeholder="Masukkan kata dalam Bahasa Indonesia atau Inggris...">
+            <div>
+                <button class="btn" onclick="searchWord()">CARI</button>
+                <button class="btn" onclick="randomWord()">KATA ACAK</button>
+                <button class="btn" onclick="exploreFolders()">JELAJAHI FOLDER</button>
+            </div>
+        </div>
+
+        <div class="binary-mapping">
+            <div class="binary-digit"><div class="digit-value">0</div><div class="digit-binary">0000</div></div>
+            <div class="binary-digit"><div class="digit-value">1</div><div class="digit-binary">0001</div></div>
+            <div class="binary-digit"><div class="digit-value">2</div><div class="digit-binary">0010</div></div>
+            <div class="binary-digit"><div class="digit-value">3</div><div class="digit-binary">0011</div></div>
+            <div class="binary-digit"><div class="digit-value">4</div><div class="digit-binary">0100</div></div>
+            <div class="binary-digit"><div class="digit-value">5</div><div class="digit-binary">0101</div></div>
+            <div class="binary-digit"><div class="digit-value">6</div><div class="digit-binary">0110</div></div>
+            <div class="binary-digit"><div class="digit-value">7</div><div class="digit-binary">0111</div></div>
+            <div class="binary-digit"><div class="digit-value">8</div><div class="digit-binary">1000</div></div>
+            <div class="binary-digit"><div class="digit-value">9</div><div class="digit-binary">1001</div></div>
+        </div>
+
+        <div class="folder-tree" id="folderTree">
+            <h3>📁 Struktur Folder Biner</h3>
+            <div id="folderList"></div>
+        </div>
+
+        <div class="result-area" id="resultArea">
+            <h3>📊 Hasil Pencarian</h3>
+            <div id="searchResult">Hasil pencarian akan muncul di sini...</div>
+        </div>
+    </div>
+
+    <script>
+        // Sistem Biner Inti - Mapping angka 0-9 ke biner
+        const binaryMap = {
+            '0': '0000', '1': '0001', '2': '0010', '3': '0011',
+            '4': '0100', '5': '0101', '6': '0110', '7': '0111',
+            '8': '1000', '9': '1001'
+        };
+
+        // Database kata contoh (simulasi ratusan ribu kata)
+        const dictionary = {
+            // Bahasa Indonesia
+            'apa': { en: 'what', category: 'pronoun', binary: '00000001' },
+            'siapa': { en: 'who', category: 'pronoun', binary: '00000010' },
+            'di mana': { en: 'where', category: 'adverb', binary: '00000011' },
+            'kapan': { en: 'when', category: 'adverb', binary: '00000100' },
+            'mengapa': { en: 'why', category: 'adverb', binary: '00000101' },
+            'bagaimana': { en: 'how', category: 'adverb', binary: '00000110' },
+            'ya': { en: 'yes', category: 'affirmation', binary: '00000111' },
+            'tidak': { en: 'no', category: 'negation', binary: '00001000' },
+            'baik': { en: 'good', category: 'adjective', binary: '00001001' },
+            'buruk': { en: 'bad', category: 'adjective', binary: '00001010' },
+            'besar': { en: 'big', category: 'adjective', binary: '00001011' },
+            'kecil': { en: 'small', category: 'adjective', binary: '00001100' },
+            'cepat': { en: 'fast', category: 'adjective', binary: '00001101' },
+            'lambat': { en: 'slow', category: 'adjective', binary: '00001110' },
+            'panas': { en: 'hot', category: 'adjective', binary: '00001111' },
+            'dingin': { en: 'cold', category: 'adjective', binary: '00010000' },
+            'makan': { en: 'eat', category: 'verb', binary: '00010001' },
+            'minum': { en: 'drink', category: 'verb', binary: '00010010' },
+            'tidur': { en: 'sleep', category: 'verb', binary: '00010011' },
+            'jalan': { en: 'walk', category: 'verb', binary: '00010100' },
+            'lari': { en: 'run', category: 'verb', binary: '00010101' },
+            'baca': { en: 'read', category: 'verb', binary: '00010110' },
+            'tulis': { en: 'write', category: 'verb', binary: '00010111' },
+            'bicara': { en: 'speak', category: 'verb', binary: '00011000' },
+            'dengar': { en: 'hear', category: 'verb', binary: '00011001' },
+            'lihat': { en: 'see', category: 'verb', binary: '00011010' },
+            'rumah': { en: 'house', category: 'noun', binary: '00011011' },
+            'mobil': { en: 'car', category: 'noun', binary: '00011100' },
+            'air': { en: 'water', category: 'noun', binary: '00011101' },
+            'api': { en: 'fire', category: 'noun', binary: '00011110' },
+            'tanah': { en: 'earth', category: 'noun', binary: '00011111' },
+            'udara': { en: 'air', category: 'noun', binary: '00100000' },
+            'matahari': { en: 'sun', category: 'noun', binary: '00100001' },
+            'bulan': { en: 'moon', category: 'noun', binary: '00100010' },
+            'bintang': { en: 'star', category: 'noun', binary: '00100011' },
+            'pohon': { en: 'tree', category: 'noun', binary: '00100100' },
+            'bunga': { en: 'flower', category: 'noun', binary: '00100101' },
+            'hewan': { en: 'animal', category: 'noun', binary: '00100110' },
+            'manusia': { en: 'human', category: 'noun', binary: '00100111' },
+            'teman': { en: 'friend', category: 'noun', binary: '00101000' },
+            'keluarga': { en: 'family', category: 'noun', binary: '00101001' },
+            
+            // Bahasa Inggris tambahan
+            'hello': { id: 'halo', category: 'greeting', binary: '00101010' },
+            'goodbye': { id: 'selamat tinggal', category: 'greeting', binary: '00101011' },
+            'please': { id: 'tolong', category: 'politeness', binary: '00101100' },
+            'thank you': { id: 'terima kasih', category: 'politeness', binary: '00101101' },
+            'sorry': { id: 'maaf', category: 'politeness', binary: '00101110' },
+            'love': { id: 'cinta', category: 'emotion', binary: '00101111' },
+            'happy': { id: 'senang', category: 'emotion', binary: '00110000' },
+            'sad': { id: 'sedih', category: 'emotion', binary: '00110001' },
+            'angry': { id: 'marah', category: 'emotion', binary: '00110010' },
+            'fear': { id: 'takut', category: 'emotion', binary: '00110011' },
+            'time': { id: 'waktu', category: 'noun', binary: '00110100' },
+            'day': { id: 'hari', category: 'noun', binary: '00110101' },
+            'night': { id: 'malam', category: 'noun', binary: '00110110' },
+            'morning': { id: 'pagi', category: 'noun', binary: '00110111' },
+            'evening': { id: 'sore', category: 'noun', binary: '00111000' },
+            'today': { id: 'hari ini', category: 'adverb', binary: '00111001' },
+            'tomorrow': { id: 'besok', category: 'adverb', binary: '00111010' },
+            'yesterday': { id: 'kemarin', category: 'adverb', binary: '00111011' },
+            'now': { id: 'sekarang', category: 'adverb', binary: '00111100' },
+            'later': { id: 'nanti', category: 'adverb', binary: '00111101' }
+        };
+
+        // Generate folder structure simulation
+        function generateFolders() {
+            const folders = [];
+            const languages = ['indonesia', 'english'];
+            
+            // Generate folder berdasarkan huruf awal
+            for (let lang of languages) {
+                for (let charCode = 97; charCode <= 122; charCode++) {
+                    const letter = String.fromCharCode(charCode);
+                    const folderName = `${lang}/${letter}/`;
+                    const binaryPath = stringToBinary(folderName);
+                    folders.push({ name: folderName, binary: binaryPath });
+                }
+                
+                // Tambahkan folder numerik (0-9)
+                for (let num = 0; num <= 9; num++) {
+                    const folderName = `${lang}/${num}/`;
+                    const binaryPath = stringToBinary(folderName);
+                    folders.push({ name: folderName, binary: binaryPath });
+                }
+            }
+            
+            return folders;
+        }
+
+        // Konversi string ke representasi biner
+        function stringToBinary(str) {
+            return str.split('').map(char => {
+                if (char >= '0' && char <= '9') {
+                    return binaryMap[char];
+                }
+                return char.charCodeAt(0).toString(2).padStart(8, '0');
+            }).join(' ');
+        }
+
+        // Konversi kata ke ID biner unik
+        function wordToBinaryID(word) {
+            let hash = 0;
+            for (let i = 0; i < word.length; i++) {
+                hash = ((hash << 5) - hash) + word.charCodeAt(i);
+                hash |= 0;
+            }
+            return Math.abs(hash).toString(2).padStart(32, '0');
+        }
+
+        // Tampilkan folder tree
+        function displayFolders() {
+            const folders = generateFolders();
+            const folderList = document.getElementById('folderList');
+            
+            // Update statistik
+            document.getElementById('totalFolders').textContent = folders.length;
+            document.getElementById('totalWords').textContent = Object.keys(dictionary).length * 1000; // Simulasi
+            
+            let html = '';
+            folders.slice(0, 50).forEach(folder => {
+                html += `<div class="folder-item" onclick="selectFolder('${folder.name}')">
+                    📁 ${folder.name}
+                    <span class="binary-code">${folder.binary.substring(0, 50)}...</span>
+                </div>`;
+            });
+            
+            html += `<div style="padding: 10px; color: #00ffff;">... dan ${folders.length - 50} folder lainnya</div>`;
+            folderList.innerHTML = html;
+        }
+
+        // Fungsi pencarian
+        function searchWord() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            const resultDiv = document.getElementById('searchResult');
+            
+            if (!query) {
+                resultDiv.innerHTML = '<p style="color: #ff4444;">Masukkan kata untuk mencari!</p>';
+                return;
+            }
+            
+            let found = null;
+            let searchLang = null;
+            
+            // Cari di dictionary
+            for (let [word, data] of Object.entries(dictionary)) {
+                if (word === query) {
+                    found = data;
+                    searchLang = 'id';
+                    break;
+                }
+                if (data.en && data.en.toLowerCase() === query) {
+                    found = { ...data, originalWord: word };
+                    searchLang = 'en';
+                    break;
+                }
+                if (data.id && data.id.toLowerCase() === query) {
+                    found = { ...data, originalWord: word };
+                    searchLang = 'en';
+                    break;
+                }
+            }
+            
+            if (found) {
+                const binaryID = wordToBinaryID(query);
+                resultDiv.innerHTML = `
+                    <div style="margin-bottom: 20px;">
+                        <span class="lang-badge lang-${searchLang}">${searchLang === 'id' ? 'INDONESIA' : 'ENGLISH'}</span>
+                        <strong style="font-size: 1.5em;">${query.toUpperCase()}</strong>
+                    </div>
+                    <div style="background: #000; padding: 15px; border-radius: 5px; margin: 15px 0;">
+                        <p><strong>Terjemahan:</strong> ${found.en || found.id}</p>
+                        <p><strong>Kategori:</strong> ${found.category}</p>
+                        <p><strong>ID Biner:</strong> <span style="color: #00ffff; font-family: monospace;">${binaryID}</span></p>
+                        <p><strong>Kode Biner:</strong> <span style="color: #00ffff; font-family: monospace;">${found.binary}</span></p>
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <p><strong>Lokasi Folder:</strong></p>
+                        <code style="background: #000; padding: 10px; display: block; border-radius: 5px;">
+                            /${searchLang === 'id' ? 'indonesia' : 'english'}/${query[0]}/${query}/index.html
+                        </code>
+                    </div>
+                    <div style="margin-top: 15px; padding: 10px; background: rgba(0, 255, 0, 0.1); border-left: 3px solid #00ff00;">
+                        <p><strong>💡 Info:</strong> Kata ini terhubung dalam sistem RAG biner dan dapat diakses melalui path numerik.</p>
+                    </div>
+                `;
+            } else {
+                resultDiv.innerHTML = `
+                    <p style="color: #ff4444;">Kata tidak ditemukan dalam kamus.</p>
+                    <p style="margin-top: 10px;">Coba kata lain atau klik "KATA ACAK" untuk eksplorasi.</p>
+                    <div style="margin-top: 15px;">
+                        <p><strong>Saran:</strong></p>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            ${Object.keys(dictionary).slice(0, 5).map(word => `<li>${word}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            }
+        }
+
+        // Kata acak
+        function randomWord() {
+            const words = Object.keys(dictionary);
+            const randomWord = words[Math.floor(Math.random() * words.length)];
+            document.getElementById('searchInput').value = randomWord;
+            searchWord();
+        }
+
+        // Pilih folder
+        function selectFolder(folderName) {
+            const resultDiv = document.getElementById('searchResult');
+            resultDiv.innerHTML = `
+                <div style="margin-bottom: 20px;">
+                    <span class="lang-badge" style="background: #00ff00; color: #000;">FOLDER</span>
+                    <strong style="font-size: 1.2em;">${folderName}</strong>
+                </div>
+                <div style="background: #000; padding: 15px; border-radius: 5px;">
+                    <p><strong>Path Biner:</strong> <span style="color: #00ffff; font-family: monospace;">${stringToBinary(folderName)}</span></p>
+                    <p style="margin-top: 10px;"><strong>Status:</strong> Aktif</p>
+                    <p><strong>File:</strong> index.html (Sistem Biner)</p>
+                    <p><strong>Fungsi:</strong> Menghubungkan kata-kata dalam kamus sesuai bahasa</p>
+                </div>
+                <div style="margin-top: 15px; padding: 10px; background: rgba(0, 255, 255, 0.1); border-left: 3px solid #00ffff;">
+                    <p>📁 Folder ini berisi file index.html yang berfungsi sebagai node dalam sistem RAG biner.</p>
+                </div>
+            `;
+        }
+
+        // Jelajahi folder
+        function exploreFolders() {
+            displayFolders();
+            const resultDiv = document.getElementById('searchResult');
+            resultDiv.innerHTML = `
+                <div style="padding: 20px; text-align: center;">
+                    <p style="font-size: 1.2em; margin-bottom: 15px;">🗂️ Menjelajahi Struktur Folder Biner</p>
+                    <p>Sistem ini menggunakan representasi biner dari angka 0-9 sebagai inti untuk mengorganisir ratusan ribu folder bahasa.</p>
+                    <div style="margin-top: 20px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+                        <div style="background: #000; padding: 15px; border-radius: 5px; border: 1px solid #00ff00;">
+                            <strong>Indonesia</strong><br>
+                            <span style="color: #00ffff;">/indonesia/[a-z0-9]/[kata]/</span>
+                        </div>
+                        <div style="background: #000; padding: 15px; border-radius: 5px; border: 1px solid #4444ff;">
+                            <strong>English</strong><br>
+                            <span style="color: #00ffff;">/english/[a-z0-9]/[word]/</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Inisialisasi
+        document.addEventListener('DOMContentLoaded', () => {
+            displayFolders();
+            
+            // Animasi binary display
+            setInterval(() => {
+                const binaryDisplay = document.getElementById('systemBinary');
+                const messages = ['HELLO', 'WORLD', 'BINARY', 'SYSTEM', 'RAG', 'KAMUS'];
+                const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+                const binaryText = randomMsg.split('').map(char => 
+                    char.charCodeAt(0).toString(2).padStart(8, '0')
+                ).join(' ');
+                binaryDisplay.textContent = binaryText;
+            }, 2000);
+            
+            // Enter key untuk search
+            document.getElementById('searchInput').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    searchWord();
+                }
+            });
+        });
+    </script>
+<script defer src="https://planetbintang.github.io/.L/assets/planetbintang-system.js"></script>
+</body>
+</html>
