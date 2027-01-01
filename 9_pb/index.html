@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem RAG Biner - Kamus Digital</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Courier New', monospace;
+            background: #0a0a0a;
+            color: #00ff00;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            border-bottom: 2px solid #00ff00;
+            margin-bottom: 30px;
+        }
+        h1 {
+            font-size: 2.5em;
+            text-shadow: 0 0 10px #00ff00;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #00aa00;
+            font-size: 1.2em;
+        }
+        .inti_biner {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 10px;
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(0, 255, 0, 0.1);
+            border-radius: 10px;
+            border: 1px solid #00ff00;
+        }
+        .angka_biner {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            font-weight: bold;
+            background: #000;
+            border: 2px solid #00ff00;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .angka_biner:hover,
+        .angka_biner.active {
+            background: #00ff00;
+            color: #000;
+            box-shadow: 0 0 20px #00ff00;
+        }
+        .bagian_pencarian {
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(0, 255, 0, 0.05);
+            border-radius: 10px;
+        }
+        .kotak_pencarian {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        input[type="text"] {
+            flex: 1;
+            padding: 15px;
+            font-size: 1.1em;
+            background: #000;
+            border: 2px solid #00ff00;
+            color: #00ff00;
+            border-radius: 5px;
+            font-family: inherit;
+        }
+        input[type="text"]:focus {
+            outline: none;
+            box-shadow: 0 0 10px #00ff00;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 1.1em;
+            background: #00ff00;
+            color: #000;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        button:hover {
+            background: #00aa00;
+            box-shadow: 0 0 15px #00ff00;
+        }
+        .pemilih_bahasa {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .tombol_bahasa {
+            flex: 1;
+            padding: 10px;
+            background: transparent;
+            border: 2px solid #00ff00;
+            color: #00ff00;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        .tombol_bahasa.active,
+        .tombol_bahasa:hover {
+            background: #00ff00;
+            color: #000;
+        }
+        .kisi_hasil {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .kartu_hasil {
+            background: rgba(0, 255, 0, 0.05);
+            border: 1px solid #00ff00;
+            border-radius: 5px;
+            padding: 15px;
+            transition: all 0.3s ease;
+        }
+        .kartu_hasil:hover {
+            background: rgba(0, 255, 0, 0.1);
+            box-shadow: 0 0 10px #00ff00;
+        }
+        .kata_biner {
+            font-size: 0.9em;
+            color: #00aa00;
+            margin-bottom: 10px;
+            word-break: break-all;
+        }
+        .makna_kata {
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+        .terjemahan_kata {
+            color: #00aa00;
+            font-style: italic;
+        }
+        .panel_statistik {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+        }
+        .kartu_statistik {
+            background: rgba(0, 255, 0, 0.05);
+            border: 1px solid #00ff00;
+            border-radius: 5px;
+            padding: 20px;
+            text-align: center;
+        }
+        .angka_statistik {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .label_statistik {
+            color: #00aa00;
+            font-size: 0.9em;
+        }
+        .pohon_folder {
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(0, 255, 0, 0.05);
+            border-radius: 10px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .butir_folder {
+            padding: 5px 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .butir_folder:hover {
+            background: rgba(0, 255, 0, 0.1);
+        }
+        .ikon_folder {
+            margin-right: 5px;
+        }
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #00ff00;
+            border-radius: 5px;
+        }
+        @media (max-width: 768px) {
+            .inti_biner {
+                grid-template-columns: repeat(5, 1fr);
+            }
+            .panel_statistik {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+<style id="pb-gaya-tampilan-bersama">#pb-tampilan-bersama{font-family:Arial,sans-serif;background:linear-gradient(135deg,#edf5ff,#fff);color:#102b59;padding:24px;border-bottom:3px solid #0646b8}#pb-tampilan-bersama *{box-sizing:border-box}#pb-tampilan-bersama .pb-kepala{display:flex;align-items:center;gap:16px;margin:0 auto 22px;max-width:1500px}#pb-tampilan-bersama .pb-merek{display:flex;align-items:center;gap:12px}#pb-tampilan-bersama .pb-logo{display:grid;place-items:center;width:54px;height:54px;background:#0646b8;color:white;font-size:42px;font-weight:900;border-radius:8px}#pb-tampilan-bersama h1{font-size:clamp(20px,3vw,34px);margin:0;color:#07377f}#pb-tampilan-bersama .pb-slogan{font-size:11px;font-weight:800;letter-spacing:1.2px;margin-top:5px;color:#1760bd}#pb-tampilan-bersama .pb-judul{font-weight:900;color:#07377f;border-left:5px solid #0646b8;padding:8px 14px;margin:0 auto 16px;max-width:1500px}#pb-tampilan-bersama .pb-kisi{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;max-width:1500px;margin:auto}#pb-tampilan-bersama .pb-kartu{min-height:88px;border:1px solid #9dc3f5;border-radius:9px;background:#fff;box-shadow:0 3px 12px #063b8612;padding:16px 12px;display:flex;align-items:center;gap:10px;color:#07377f;font-weight:850}#pb-tampilan-bersama .pb-simbol{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;background:#e4efff;border:1px solid #9dc3f5;border-radius:7px;color:#0646b8;font-size:19px;font-weight:900}#pb-tampilan-bersama .pb-bawah{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin:18px auto 0;max-width:1500px;color:#07377f;font-weight:900}#pb-tampilan-bersama .pb-bendera{width:48px;height:30px;border:1px solid #ccd7e8;background:linear-gradient(to bottom,#ed1c24 50%,#fff 50%)}@media(max-width:900px){#pb-tampilan-bersama .pb-kisi{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){#pb-tampilan-bersama{padding:12px}#pb-tampilan-bersama .pb-kisi{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#pb-tampilan-bersama .pb-kartu{padding:10px 7px;font-size:12px;min-height:70px}#pb-tampilan-bersama .pb-simbol{flex-basis:30px;width:30px;height:30px}#pb-tampilan-bersama .pb-logo{width:44px;height:44px;font-size:34px}}</style></head>
+<body><section id="pb-tampilan-bersama" aria-label="Tampilan utama PlanetBintang"><header class="pb-kepala"><div class="pb-merek"><div class="pb-logo">√</div><div><h1>PLANETBINTANG</h1><div class="pb-slogan">PUTIH BIRU · INOVASI · TEKNOLOGI</div></div></div></header><h2 class="pb-judul">SISTEM DAN LAYANAN PLANETBINTANG</h2><div class="pb-kisi"><div class="pb-kartu"><span class="pb-simbol">√</span><span>√OS</span></div><div class="pb-kartu"><span class="pb-simbol">EL</span><span>EL</span></div><div class="pb-kartu"><span class="pb-simbol">03</span><span>Pengelola RILE</span></div><div class="pb-kartu"><span class="pb-simbol">√</span><span>√PB</span></div><div class="pb-kartu"><span class="pb-simbol">05</span><span>Dokumentasi PB</span></div><div class="pb-kartu"><span class="pb-simbol">06</span><span>Pencarian PB</span></div><div class="pb-kartu"><span class="pb-simbol">07</span><span>Baca Berita</span></div><div class="pb-kartu"><span class="pb-simbol">08</span><span>Aplikasi ChatGPT</span></div><div class="pb-kartu"><span class="pb-simbol">09</span><span>Aplikasi Web</span></div><div class="pb-kartu"><span class="pb-simbol">10</span><span>Pengelola Domain</span></div><div class="pb-kartu"><span class="pb-simbol">11</span><span>Peladen PB</span></div><div class="pb-kartu"><span class="pb-simbol">12</span><span>Keamanan PB</span></div><div class="pb-kartu"><span class="pb-simbol">13</span><span>Basis Data PB</span></div><div class="pb-kartu"><span class="pb-simbol">14</span><span>Jaringan PB</span></div><div class="pb-kartu"><span class="pb-simbol">15</span><span>Komputasi Awan PB</span></div><div class="pb-kartu"><span class="pb-simbol">16</span><span>Multimedia PB</span></div><div class="pb-kartu"><span class="pb-simbol">17</span><span>Perkantoran PB</span></div><div class="pb-kartu"><span class="pb-simbol">18</span><span>Pendidikan PB</span></div><div class="pb-kartu"><span class="pb-simbol">19</span><span>Bisnis PB</span></div><div class="pb-kartu"><span class="pb-simbol">20</span><span>Pemerintahan PB</span></div><div class="pb-kartu"><span class="pb-simbol">21</span><span>Keuangan PB</span></div><div class="pb-kartu"><span class="pb-simbol">22</span><span>Perusahaan PB</span></div><div class="pb-kartu"><span class="pb-simbol">23</span><span>Kesehatan PB</span></div><div class="pb-kartu"><span class="pb-simbol">24</span><span>Lingkungan PB</span></div><div class="pb-kartu"><span class="pb-simbol">25</span><span>Masa Depan PB</span></div></div><footer class="pb-bawah"><span>Dirilis 2027</span><span class="pb-bendera" role="img" aria-label="Bendera Indonesia"></span></footer></section>
+    <div class="container">
+        <header>
+            <h1>🔢 SISTEM RAG BINER</h1>
+            <p class="subtitle">Kamus Digital Indonesia–Inggris dengan Pengodean Biner 0–9</p>
+        </header>
+
+        <div class="inti_biner" id="intiBiner">
+            <!-- Binary digits will be generated here -->
+        </div>
+
+        <div class="panel_statistik">
+            <div class="kartu_statistik">
+                <div class="angka_statistik" id="jumlahKata">0</div>
+                <div class="label_statistik">Jumlah Kata</div>
+            </div>
+            <div class="kartu_statistik">
+                <div class="angka_statistik" id="jumlahKataIndonesia">0</div>
+                <div class="label_statistik">Kata Indonesia</div>
+            </div>
+            <div class="kartu_statistik">
+                <div class="angka_statistik" id="jumlahKataInggris">0</div>
+                <div class="label_statistik">Kata Bahasa Inggris</div>
+            </div>
+            <div class="kartu_statistik">
+                <div class="angka_statistik" id="folderAktif">0</div>
+                <div class="label_statistik">Folder Aktif</div>
+            </div>
+        </div>
+
+        <div class="bagian_pencarian">
+            <div class="pemilih_bahasa">
+                <button class="tombol_bahasa active" data-lang="all">SEMUA BAHASA</button>
+                <button class="tombol_bahasa" data-lang="id">BAHASA INDONESIA</button>
+                <button class="tombol_bahasa" data-lang="en">BAHASA INGGRIS</button>
+            </div>
+            <div class="kotak_pencarian">
+                <input type="text" id="masukanPencarian" placeholder="Cari kata">
+                <button onclick="cariKata()">CARI</button>
+                <button onclick="hasilkanBiner()">HASILKAN BINER</button>
+            </div>
+        </div>
+
+        <div class="pohon_folder" id="pohonFolder">
+            <h3>📁 Struktur Folder Biner</h3>
+            <div id="isiFolder"></div>
+        </div>
+
+        <div class="kisi_hasil" id="kisiHasil">
+            <!-- Results will be displayed here -->
+        </div>
+    </div>
+
+    <script>
+        // Kamus kata dasar Indonesia-Inggris
+        const kamus = {
+            // Kata dasar Indonesia
+            "aku": { terjemahan: "I", lang: "id" },
+            "kamu": { terjemahan: "you", lang: "id" },
+            "dia": { terjemahan: "he/she", lang: "id" },
+            "kami": { terjemahan: "we", lang: "id" },
+            "mereka": { terjemahan: "they", lang: "id" },
+            "makan": { terjemahan: "eat", lang: "id" },
+            "minum": { terjemahan: "drink", lang: "id" },
+            "tidur": { terjemahan: "sleep", lang: "id" },
+            "jalan": { terjemahan: "walk", lang: "id" },
+            "lari": { terjemahan: "run", lang: "id" },
+            "baca": { terjemahan: "read", lang: "id" },
+            "tulis": { terjemahan: "write", lang: "id" },
+            "bicara": { terjemahan: "speak", lang: "id" },
+            "dengar": { terjemahan: "hear", lang: "id" },
+            "lihat": { terjemahan: "see", lang: "id" },
+            "rumah": { terjemahan: "house", lang: "id" },
+            "sekolah": { terjemahan: "school", lang: "id" },
+            "kerja": { terjemahan: "work", lang: "id" },
+            "uang": { terjemahan: "money", lang: "id" },
+            "air": { terjemahan: "water", lang: "id" },
+            "api": { terjemahan: "fire", lang: "id" },
+            "tanah": { terjemahan: "earth/land", lang: "id" },
+            "angin": { terjemahan: "wind", lang: "id" },
+            "matahari": { terjemahan: "sun", lang: "id" },
+            "bulan": { terjemahan: "moon", lang: "id" },
+            "bintang": { terjemahan: "star", lang: "id" },
+            "pohon": { terjemahan: "tree", lang: "id" },
+            "bunga": { terjemahan: "flower", lang: "id" },
+            "hewan": { terjemahan: "animal", lang: "id" },
+            "manusia": { terjemahan: "human", lang: "id" },
+            
+            // English words
+            "hello": { terjemahan: "halo", lang: "en" },
+            "world": { terjemahan: "dunia", lang: "en" },
+            "love": { terjemahan: "cinta", lang: "en" },
+            "peace": { terjemahan: "damai", lang: "en" },
+            "hope": { terjemahan: "harapan", lang: "en" },
+            "dream": { terjemahan: "mimpi", lang: "en" },
+            "life": { terjemahan: "kehidupan", lang: "en" },
+            "time": { terjemahan: "waktu", lang: "en" },
+            "day": { terjemahan: "hari", lang: "en" },
+            "night": { terjemahan: "malam", lang: "en" },
+            "morning": { terjemahan: "pagi", lang: "en" },
+            "evening": { terjemahan: "sore", lang: "en" },
+            "friend": { terjemahan: "teman", lang: "en" },
+            "family": { terjemahan: "keluarga", lang: "en" },
+            "home": { terjemahan: "rumah", lang: "en" },
+            "city": { terjemahan: "kota", lang: "en" },
+            "country": { terjemahan: "negara", lang: "en" },
+            "book": { terjemahan: "buku", lang: "en" },
+            "pen": { terjemahan: "pulpen", lang: "en" },
+            "computer": { terjemahan: "komputer", lang: "en" },
+            "internet": { terjemahan: "internet", lang: "en" },
+            "data": { terjemahan: "data", lang: "en" },
+            "system": { terjemahan: "sistem", lang: "en" },
+            "binary": { terjemahan: "biner", lang: "en" },
+            "digital": { terjemahan: "digital", lang: "en" },
+            "code": { terjemahan: "kode", lang: "en" },
+            "program": { terjemahan: "program", lang: "en" },
+            "algorithm": { terjemahan: "algoritma", lang: "en" },
+            "database": { terjemahan: "basis data", lang: "en" },
+            "network": { terjemahan: "jaringan", lang: "en" }
+        };
+
+        let bahasaAktif = 'all';
+        let pemetaanBiner = {};
+
+        // Inisialisasi sistem
+        function inisialisasi() {
+            bangunIntiBiner();
+            perbaruiStatistik();
+            tampilkanPohonFolder();
+            tampilkanSemuaKata();
+        }
+
+        // Bangun inti biner (0–9)
+        function bangunIntiBiner() {
+            const core = document.getElementById('intiBiner');
+            core.innerHTML = '';
+            
+            for (let i = 0; i <= 9; i++) {
+                const digit = document.createElement('div');
+                digit.className = 'angka_biner';
+                digit.textContent = i;
+                digit.onclick = () => saringBerdasarkanAngka(i);
+                core.appendChild(digit);
+            }
+        }
+
+        // Convert kata to binary representation using 0-9
+        function kataKeBiner(kata) {
+            let binary = '';
+            for (let char of kata.toLowerCase()) {
+                const code = char.charCodeAt(0);
+                // Petakan karakter menjadi angka 0–9
+                const digit = code % 10;
+                binary += digit;
+            }
+            return binary;
+        }
+
+        // Hasilkan pemetaan biner untuk seluruh kata
+        function hasilkanBiner() {
+            pemetaanBiner = {};
+            for (const [kata, data] of Object.entries(kamus)) {
+                const binary = kataKeBiner(kata);
+                pemetaanBiner[kata] = {
+                    binary: binary,
+                    ...data
+                };
+            }
+            
+            alert(`Biner dihasilkan untuk ${Object.keys(pemetaanBiner).length} kata!`);
+            tampilkanSemuaKata();
+        }
+
+        // Saring kata berdasarkan angka biner
+        function saringBerdasarkanAngka(digit) {
+            const digits = document.querySelectorAll('.angka_biner');
+            digits.forEach((d, i) => {
+                d.classList.toggle('active', i === digit);
+            });
+
+            const results = document.getElementById('kisiHasil');
+            results.innerHTML = '';
+
+            const filtered = Object.entries(pemetaanBiner).filter(([kata, data]) => 
+                data.binary.includes(digit.toString())
+            );
+
+            filtered.slice(0, 50).forEach(([kata, data]) => {
+                results.innerHTML += buatKartuHasil(kata, data);
+            });
+        }
+
+        // Buat kartu hasil
+        function buatKartuHasil(kata, data) {
+            return `
+                <div class="kartu_hasil">
+                    <div class="kata_biner">BINER: ${data.binary || kataKeBiner(kata)}</div>
+                    <div class="makna_kata">${kata}</div>
+                    <div class="terjemahan_kata">${data.terjemahan} (${data.lang.toUpperCase()})</div>
+                </div>
+            `;
+        }
+
+        // Cari kata
+        function cariKata() {
+            const query = document.getElementById('masukanPencarian').value.toLowerCase().trim();
+            const results = document.getElementById('kisiHasil');
+            results.innerHTML = '';
+
+            if (!query) {
+                tampilkanSemuaKata();
+                return;
+            }
+
+            const matches = Object.entries(kamus).filter(([kata, data]) => {
+                const cocokKata = kata.toLowerCase().includes(query);
+                const cocokTerjemahan = data.terjemahan.toLowerCase().includes(query);
+                const cocokBahasa = bahasaAktif === 'all' || data.lang === bahasaAktif;
+                return (cocokKata || cocokTerjemahan) && cocokBahasa;
+            });
+
+            matches.forEach(([kata, data]) => {
+                const binary = pemetaanBiner[kata]?.binary || kataKeBiner(kata);
+                results.innerHTML += buatKartuHasil(kata, { ...data, binary });
+            });
+
+            if (matches.length === 0) {
+                results.innerHTML = '<p style="grid-column: 1/-1; text-align: center;">Tidak ada hasil yang ditemukan</p>';
+            }
+        }
+
+        // Tampilkan seluruh kata
+        function tampilkanSemuaKata() {
+            const results = document.getElementById('kisiHasil');
+            results.innerHTML = '';
+
+            const filtered = Object.entries(kamus).filter(([kata, data]) => 
+                bahasaAktif === 'all' || data.lang === bahasaAktif
+            );
+
+            filtered.slice(0, 100).forEach(([kata, data]) => {
+                const binary = pemetaanBiner[kata]?.binary || kataKeBiner(kata);
+                results.innerHTML += buatKartuHasil(kata, { ...data, binary });
+            });
+        }
+
+        // Perbarui statistik
+        function perbaruiStatistik() {
+            const jumlah = Object.keys(kamus).length;
+            const indonesia = Object.values(kamus).filter(d => d.lang === 'id').length;
+            const inggris = Object.values(kamus).filter(d => d.lang === 'en').length;
+            const jumlahFolder = Math.ceil(jumlah / 100);
+
+            document.getElementById('jumlahKata').textContent = jumlah;
+            document.getElementById('jumlahKataIndonesia').textContent = indonesia;
+            document.getElementById('jumlahKataInggris').textContent = inggris;
+            document.getElementById('folderAktif').textContent = jumlahFolder;
+        }
+
+        // Tampilkan struktur pohon folder
+        function tampilkanPohonFolder() {
+            const isiFolder = document.getElementById('isiFolder');
+            isiFolder.innerHTML = '';
+
+            // Susun struktur folder
+            const daftarBahasa = ['bahasa_indonesia', 'bahasa_inggris'];
+            const kategoriKata = ['kata_dasar', 'kata_kerja', 'kata_benda', 'kata_sifat', 'istilah_teknologi'];
+
+            daftarBahasa.forEach(lang => {
+                const wadahBahasa = document.createElement('div');
+                wadahBahasa.innerHTML = `<div class="butir_folder">📁 /${lang}/</div>`;
+                
+                kategoriKata.forEach(cat => {
+                    const wadahKategori = document.createElement('div');
+                    wadahKategori.style.paddingLeft = '20px';
+                    wadahKategori.className = 'butir_folder';
+                    wadahKategori.innerHTML = `├── 📁 ${cat}/`;
+                    
+                    // Tambahkan nama berkas indeks pada tampilan
+                    const wadahBerkas = document.createElement('div');
+                    wadahBerkas.style.paddingLeft = '40px';
+                    wadahBerkas.className = 'butir_folder';
+                    wadahBerkas.innerHTML = `│   ├── 📄 index.html (biner: ${Math.floor(Math.random() * 1000000)})`;
+                    
+                    wadahBahasa.appendChild(wadahKategori);
+                    wadahBahasa.appendChild(wadahBerkas);
+                });
+                
+                isiFolder.appendChild(wadahBahasa);
+            });
+        }
+
+        // Pemilih bahasa
+        document.querySelectorAll('.tombol_bahasa').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tombol_bahasa').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                bahasaAktif = btn.dataset.lang;
+                tampilkanSemuaKata();
+            });
+        });
+
+        // Pencarian melalui tombol Enter
+        document.getElementById('masukanPencarian').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') cariKata();
+        });
+
+        // Inisialisasi saat halaman dimuat
+        window.onload = inisialisasi;
+    </script>
+<script defer src="https://planetbintang.github.io/.L/assets/planetbintang-system.js"></script>
+
+<!-- √ IDENTITAS PEMILIK TERPADU -->
+
+
+<!-- √ PUSAT IDENTITAS PT PLANETBINTANG · PT PUTIHBIRU -->
+<style id="pb-identitas-pusat-gaya">#pb-identitas-pusat{position:fixed;z-index:2147483000;top:14px;right:16px;display:flex;align-items:center;gap:10px;max-width:min(330px,calc(100vw - 24px));padding:8px 15px 8px 8px;border:1px solid #b8d4fa;border-radius:18px;background:rgba(255,255,255,.97);box-shadow:0 8px 28px rgba(20,75,150,.14);color:#123c78;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;pointer-events:none;user-select:none;backdrop-filter:blur(12px)}#pb-identitas-pusat img{display:block;width:42px;height:42px;flex:0 0 42px;border:2px solid #2674dc;border-radius:50%;object-fit:cover;background:#edf5ff}#pb-identitas-pusat .pb-identitas-teks{display:flex;min-width:0;flex-direction:column;gap:3px}#pb-identitas-pusat .pb-identitas-utama{font-size:12px;font-weight:800;letter-spacing:.045em;line-height:1.25;color:#12458a;white-space:nowrap}#pb-identitas-pusat .pb-identitas-kedua{font-size:10px;font-weight:700;letter-spacing:.035em;line-height:1.25;color:#5276a6;white-space:nowrap}@media(max-width:520px){#pb-identitas-pusat{top:8px;right:8px;gap:7px;padding:6px 9px 6px 6px;border-radius:14px}#pb-identitas-pusat img{width:34px;height:34px;flex-basis:34px}#pb-identitas-pusat .pb-identitas-utama{font-size:10px}#pb-identitas-pusat .pb-identitas-kedua{font-size:9px}}</style><div id="pb-identitas-pusat" role="img" aria-label="Identitas pusat PT PLANETBINTANG dan PT PUTIHBIRU"><img src="https://avatars.githubusercontent.com/u/290618517?v=4" alt="Lambang visual pemilik sistem" referrerpolicy="no-referrer"><span class="pb-identitas-teks"><span class="pb-identitas-utama">PT PLANETBINTANG</span><span class="pb-identitas-kedua">PT PUTIHBIRU · √ PUSAT IDENTITAS</span></span></div>
+</body>
+</html>
