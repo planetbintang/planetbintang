@@ -1,0 +1,98 @@
+:root{color-scheme:light;--biru:#1764c5;--biru_tua:#103d78;--latar:#f4f8ff;--garis:#dce7f5;--teks:#17365f;font-family:Inter,Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#fff;color:var(--teks)}
+body{font-size:14px;line-height:1.6}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button,a,input{outline-offset:3px}
+.kepala{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--garis);padding:12px 18px}
+.identitas{display:flex;align-items:center;gap:10px;color:var(--biru_tua);font-weight:900}
+.simbol{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--biru);color:#fff;font-size:24px}
+.judul{font-size:18px;letter-spacing:.02em}
+.navigasi{display:flex;gap:6px;overflow:auto;padding:10px 0 2px;white-space:nowrap}
+.navigasi a{padding:7px 10px;border-radius:8px;color:#31577f;font-size:11px;font-weight:800}
+.navigasi a:hover,.navigasi a.aktif{background:#eaf3ff;color:var(--biru)}
+.rangka{display:grid;grid-template-columns:260px minmax(0,1fr);gap:14px;padding:14px;max-width:1600px;margin:auto}
+.sisi{border:1px solid var(--garis);border-radius:14px;background:#fbfdff;padding:14px;min-width:0}
+.sisi h2{font-size:12px;color:var(--biru_tua);margin:0 0 10px}
+.pohon{display:grid;gap:5px;max-height:70vh;overflow:auto}
+.pohon a{display:block;padding:7px 8px;border-radius:7px;font-size:11px;color:#456487}
+.pohon a:hover{background:#eaf3ff;color:var(--biru)}
+.utama{min-width:0;border:1px solid var(--garis);border-radius:14px;overflow:hidden;background:#fff}
+.judul_halaman{padding:16px 18px;border-bottom:1px solid var(--garis);background:linear-gradient(110deg,#f5f9ff,#fff)}
+.judul_halaman h1{font-size:clamp(20px,3vw,30px);line-height:1.2;margin:0;color:var(--biru_tua)}
+.jejak{font-size:10px;color:#6d83a0;margin-top:6px}
+.alat_cari{display:flex;gap:8px;padding:12px;border-bottom:1px solid var(--garis);background:#fbfdff}
+.alat_cari input{flex:1;min-width:0;border:1px solid #cbdcf0;border-radius:9px;padding:10px 12px;color:var(--teks)}
+.alat_cari button{border:0;border-radius:9px;padding:9px 15px;background:var(--biru);color:#fff;font-weight:800;cursor:pointer}
+.alamat{display:flex;gap:8px;padding:9px 12px;background:#f4f8ff;border-bottom:1px solid var(--garis)}
+.alamat input{flex:1;min-width:0;border:1px solid #d6e3f3;border-radius:7px;padding:8px;font-size:11px}
+.webview{display:block;width:100%;height:min(72vh,850px);min-height:480px;border:0;background:#fff}
+.daftar{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:9px;padding:14px}
+.kartu{border:1px solid var(--garis);border-radius:10px;padding:11px;background:#fff}
+.kartu strong{display:block;color:var(--biru_tua);font-size:12px}
+.kartu small{display:block;color:#6d83a0;font-size:10px;margin-top:5px}
+.dokumen{padding:16px 18px;color:#4e6687;font-size:12px}
+.dokumen h2{font-size:15px;color:var(--biru_tua)}
+.kaki{padding:14px 18px;color:#8194ad;font-size:10px;border-top:1px solid var(--garis)}
+@media(max-width:850px){.rangka{grid-template-columns:1fr}.sisi{order:2}.pohon{max-height:260px;grid-template-columns:repeat(2,minmax(0,1fr))}.webview{height:65vh;min-height:420px}}
+@media(max-width:520px){.kepala{padding:9px 11px}.judul{font-size:15px}.rangka{padding:8px}.alat_cari{flex-wrap:wrap}.alat_cari button{flex:1}.webview{min-height:360px}.pohon{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.tautan_pusat{font-weight:950!important;color:#1255a6!important}
+.penanda{color:#1764c5;font-weight:950}
+.keterangan{padding:10px 14px;background:#f5f9ff;color:#587394;font-size:11px}
+.status{padding:7px 12px;color:#6b83a3;font-size:10px;border-bottom:1px solid var(--garis)}
+.pohon a.aktif{background:#eaf3ff;color:#1255a6;font-weight:900}
+.kartu:hover{border-color:#9fc3ee;box-shadow:0 7px 20px #174c8612}
+.judul_halaman p{margin:7px 0 0;color:#6b83a3;font-size:12px}
+.identitas small{display:block;font-size:9px;color:#7990ad;font-weight:600}
+.alat_cari button:hover{background:#104f9e}
+.alamat input:focus,.alat_cari input:focus{border-color:#5c9ce8;outline:2px solid #dcecff}
+.webview_bingkai{position:relative;background:#fff}
+.bantuan{font-size:10px;color:#7b8fa8;padding:8px 12px}
+.daftar_kosong{padding:20px;color:#7186a4;font-size:12px}
+.panel_pusat{padding:12px;border:1px solid #e2ebf7;border-radius:10px;background:#fff}
+.panel_pusat h2{margin:0 0 7px;font-size:13px;color:#174b8c}
+.panel_pusat p{margin:0;color:#7186a4;font-size:11px}
+.judul_halaman .kode{font-size:10px;color:#2871c5;font-weight:900;letter-spacing:.12em}
+.alat_cari label{align-self:center;color:#527196;font-size:11px;font-weight:800}
+.navigasi::-webkit-scrollbar{height:5px}
+.navigasi::-webkit-scrollbar-thumb{background:#c7d9ef;border-radius:8px}
+.pohon::-webkit-scrollbar{width:5px}
+.pohon::-webkit-scrollbar-thumb{background:#c7d9ef;border-radius:8px}
+.utama:focus-within{border-color:#b7d2f2}
+.sisi,.utama{box-shadow:0 8px 28px #174c8608}
+.jejak a{color:#2469b7}
+.kaki a{color:#2469b7}
+.kartu a{display:block;margin-top:8px;color:#1764c5;font-size:10px;font-weight:800}
+.kartu a:hover{text-decoration:underline}
+.dokumen li{margin:5px 0}
+.dokumen code{background:#eef5ff;padding:2px 5px;border-radius:4px}
+.daftar .kartu{min-height:75px}
+.utama .judul_halaman{position:relative}
+.utama .judul_halaman:after{content:'√';position:absolute;right:18px;top:15px;color:#d6e7fb;font-size:42px;font-weight:900}
+.alamat button{border:1px solid #cbdcf0;background:#fff;color:#31577f;border-radius:7px;padding:6px 10px;font-size:10px}
+.alamat button:hover{background:#eaf3ff}
+.webview::-webkit-scrollbar{width:8px}
+.webview::-webkit-scrollbar-thumb{background:#cbdcf0;border-radius:8px}
+.sisi .penjelasan{font-size:10px;color:#8194ad;margin:0 0 10px}
+.navigasi a:focus-visible,.pohon a:focus-visible{outline:2px solid #70a9e8}
+.alat_cari input::placeholder{color:#9aabc0}
+.alamat input::placeholder{color:#9aabc0}
+.judul_halaman h1 .penanda{font-size:.9em}
+.kaki{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pohon .kelompok{font-weight:900;color:#174b8c}
+.pohon .anak{padding-left:17px}
+.dokumen strong{color:#174b8c}
+.kartu .simbol{width:26px;height:26px;font-size:16px;border-radius:8px;margin-bottom:8px}
+.alat_cari input[type=search]{appearance:none}
+.alamat input[type=url]{font-family:ui-monospace,monospace}
+.status strong{color:#1764c5}
+.utama .daftar{padding-top:10px}
+.utama .dokumen{line-height:1.8}
+.kepala{box-shadow:0 4px 18px #174c8608}
+.navigasi a:first-child{margin-left:0}
+.rangka{align-items:start}
+.sisi{position:sticky;top:110px}
+@media(max-width:850px){.sisi{position:static;top:auto}}
+
