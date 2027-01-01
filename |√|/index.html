@@ -4,37 +4,96 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="PT PlanetBintang PT PutihBiru Indonesia">
-<title>|√| · PT PlanetBintang PT PutihBiru Indonesia</title>
+<meta name="description" content="Identitas tujuh dimensi PT PlanetBintang dan PT PutihBiru Indonesia">
+<title>|√| · PT PLANETBINTANG</title>
 <style>
-:root{color-scheme:light;--biru:#0755c9;--biru_tua:#073b91;--putih:#fff;--teks:#10213c}
+:root{color-scheme:light;--biru:#0755c9;--biru_tua:#073b91;--biru_muda:#65b7ff;--putih:#fff;--teks:#10213c;--sudut_x:0deg;--sudut_y:0deg}
 *{box-sizing:border-box}
 html,body{width:100%;min-height:100%;margin:0}
-body{min-height:100vh;background:#fff;color:var(--teks);font-family:Arial,Helvetica,sans-serif}
-.halaman{min-height:100vh;display:grid;place-items:center;padding:24px}
-.identitas{width:min(100%,720px);min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.logo{width:clamp(116px,24vw,190px);aspect-ratio:1;display:grid;place-items:center;border:5px solid var(--biru);border-radius:50%;color:var(--biru);font-size:clamp(42px,10vw,76px);font-weight:900;letter-spacing:-.08em;box-shadow:0 12px 38px #0755c91c;background:#fff}
-.nama{margin:26px 0 0;color:var(--biru_tua);font-size:clamp(20px,5vw,34px);font-weight:800;letter-spacing:.035em;line-height:1.35}
-.perusahaan{margin:9px 0 0;color:var(--biru);font-size:clamp(15px,3.5vw,22px);font-weight:700;letter-spacing:.11em}
-.negara{margin:10px 0 0;color:#526783;font-size:clamp(13px,3vw,17px);letter-spacing:.28em}
-.garis{width:76px;height:3px;margin:26px auto 0;border-radius:4px;background:var(--biru)}
-.keterangan{margin:22px 0 0;color:#71819a;font-size:12px;letter-spacing:.16em}
-.kaki{position:fixed;bottom:18px;left:0;right:0;text-align:center;color:#8b9ab0;font-size:11px;letter-spacing:.08em}
-@media(max-height:520px){.identitas{min-height:unset}.logo{width:90px}.nama{margin-top:12px}.garis{margin-top:12px}.keterangan{margin-top:10px}}
-@media(prefers-reduced-motion:no-preference){.logo{animation:muncul .8s ease-out both}@keyframes muncul{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}}
+body{min-height:100vh;overflow:hidden;background:radial-gradient(ellipse at 50% 44%,#eaf5ff 0%,#fff 48%,#f5faff 100%);color:var(--teks);font-family:Arial,Helvetica,sans-serif}
+.halaman{position:relative;min-height:100vh;display:grid;place-items:center;padding:24px;isolation:isolate;perspective:1400px}
+.ruang{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.cahaya{position:absolute;width:55vw;height:55vw;min-width:280px;min-height:280px;left:50%;top:48%;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#b9ddff55 0%,#d9edff22 42%,transparent 70%);filter:blur(10px)}
+.jalur{position:absolute;left:50%;top:48%;width:min(78vw,660px);aspect-ratio:1;border:1px solid #1684ed25;border-radius:50%;transform:translate(-50%,-50%) rotateX(72deg) rotateZ(var(--putaran));box-shadow:0 0 28px #1684ed12,inset 0 0 28px #1684ed0b}
+.jalur:nth-child(2){width:min(68vw,570px);transform:translate(-50%,-50%) rotateX(72deg) rotateZ(42deg)}
+.jalur:nth-child(3){width:min(58vw,480px);transform:translate(-50%,-50%) rotateX(72deg) rotateZ(84deg)}
+.jalur:nth-child(4){width:min(48vw,390px);transform:translate(-50%,-50%) rotateX(72deg) rotateZ(126deg)}
+.jalur:nth-child(5){width:min(38vw,310px);transform:translate(-50%,-50%) rotateX(72deg) rotateZ(168deg)}
+.jalur:nth-child(6){width:min(28vw,230px);transform:translate(-50%,-50%) rotateX(72deg) rotateZ(210deg)}
+.jalur:nth-child(7){width:min(18vw,150px);transform:translate(-50%,-50%) rotateX(72deg) rotateZ(252deg)}
+.identitas{width:min(100%,760px);min-height:76vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform-style:preserve-3d;transform:rotateX(var(--sudut_x)) rotateY(var(--sudut_y));transition:transform .18s ease-out}
+.emblem{position:relative;width:clamp(150px,30vw,230px);aspect-ratio:1;display:grid;place-items:center;transform-style:preserve-3d}
+.logo{position:relative;z-index:4;width:72%;aspect-ratio:1;display:grid;place-items:center;border:2px solid #fff;border-radius:50%;color:#fff;font-size:clamp(42px,10vw,76px);font-weight:900;letter-spacing:-.08em;background:linear-gradient(145deg,#8bd0ff 0%,#1476e8 42%,#073b91 100%);text-shadow:0 3px 0 #073b91,0 8px 18px #001e5966;box-shadow:0 12px 0 #073b91,0 22px 34px #0755c944,inset 0 3px 9px #ffffffaa,inset 0 -10px 18px #001e5944;transform:translateZ(44px)}
+.cincin{position:absolute;inset:0;border:2px solid #1684ed55;border-radius:50%;transform:rotateX(72deg) translateZ(var(--kedalaman));box-shadow:0 0 20px #1684ed22,inset 0 0 16px #1684ed15}
+.cincin:nth-child(2){inset:7%;transform:rotateY(72deg) rotateX(18deg) translateZ(22px);border-color:#65b7ff99}
+.cincin:nth-child(3){inset:14%;transform:rotateX(72deg) rotateY(42deg) translateZ(-18px);border-color:#0755c966}
+.cincin:nth-child(4){inset:-8%;transform:rotateY(68deg) rotateX(24deg) translateZ(-35px);border-style:dashed}
+.cincin:nth-child(5){inset:-16%;transform:rotateX(72deg) rotateZ(42deg) translateZ(-52px);border-color:#65b7ff66}
+.cincin:nth-child(6){inset:-24%;transform:rotateY(72deg) rotateZ(20deg) translateZ(-68px);border-color:#0755c944}
+.cincin:nth-child(7){inset:-32%;transform:rotateX(72deg) rotateZ(90deg) translateZ(-84px);border-color:#65b7ff55}
+.nama{margin:38px 0 0;color:var(--biru_tua);font-size:clamp(21px,5vw,36px);font-weight:900;letter-spacing:.055em;line-height:1.3;text-shadow:0 2px 0 #fff,0 8px 24px #0755c91b;transform:translateZ(24px)}
+.perusahaan{margin:10px 0 0;color:var(--biru);font-size:clamp(15px,3.5vw,22px);font-weight:800;letter-spacing:.15em;transform:translateZ(18px)}
+.negara{margin:10px 0 0;color:#526783;font-size:clamp(13px,3vw,17px);letter-spacing:.32em}
+.garis{width:90px;height:4px;margin:26px auto 0;border-radius:8px;background:linear-gradient(90deg,#65b7ff,var(--biru),#65b7ff);box-shadow:0 4px 15px #0755c944}
+.keterangan{margin:22px 0 0;color:#71819a;font-size:11px;letter-spacing:.2em}
+.tujuh{display:flex;gap:8px;margin-top:20px}
+.titik{width:7px;height:7px;border-radius:50%;background:#1684ed;box-shadow:0 0 12px #1684ed88;animation:denyut 1.8s ease-in-out infinite}
+.titik:nth-child(2){animation-delay:.15s}.titik:nth-child(3){animation-delay:.3s}.titik:nth-child(4){animation-delay:.45s}.titik:nth-child(5){animation-delay:.6s}.titik:nth-child(6){animation-delay:.75s}.titik:nth-child(7){animation-delay:.9s}
+.kaki{position:fixed;bottom:18px;left:0;right:0;text-align:center;color:#8b9ab0;font-size:10px;letter-spacing:.1em}
+@keyframes denyut{0%,100%{opacity:.35;transform:scale(.75)}50%{opacity:1;transform:scale(1.35)}}
+@keyframes putar{to{transform:translate(-50%,-50%) rotateX(72deg) rotateZ(360deg)}}
+@media(prefers-reduced-motion:no-preference){.jalur:nth-child(2){animation:putar 38s linear infinite}.jalur:nth-child(4){animation:putar 52s linear infinite reverse}.emblem{animation:mengambang 6s ease-in-out infinite alternate}@keyframes mengambang{to{transform:translateY(-9px) rotateZ(2deg)}}}
+@media(max-width:520px){.identitas{min-height:70vh}.jalur{width:92vw}.nama{margin-top:28px}.kaki{font-size:9px}}
+@media(max-height:520px){body{overflow:auto}.identitas{min-height:unset;padding:32px 0}.emblem{width:125px}.nama{margin-top:20px}.garis{margin-top:14px}.keterangan{margin-top:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<main class="halaman">
-<section class="identitas" aria-label="Identitas perusahaan">
+<main class="halaman" id="halaman">
+<div class="ruang" aria-hidden="true">
+<div class="cahaya"></div>
+<div class="jalur"></div><div class="jalur"></div><div class="jalur"></div><div class="jalur"></div><div class="jalur"></div><div class="jalur"></div><div class="jalur"></div>
+</div>
+<section class="identitas" id="identitas" aria-label="Identitas perusahaan tujuh dimensi">
+<div class="emblem" aria-label="Lambang pusat tujuh dimensi">
+<div class="cincin"></div><div class="cincin"></div><div class="cincin"></div><div class="cincin"></div><div class="cincin"></div><div class="cincin"></div><div class="cincin"></div>
 <div class="logo" role="img" aria-label="Logo pusat |√|">|√|</div>
+</div>
 <h1 class="nama">PT PLANETBINTANG</h1>
 <p class="perusahaan">PT PUTIHBIRU</p>
 <p class="negara">INDONESIA</p>
 <div class="garis" aria-hidden="true"></div>
-<p class="keterangan">PUSAT IDENTITAS PERUSAHAAN</p>
+<p class="keterangan">PUSAT IDENTITAS TUJUH DIMENSI</p>
+<div class="tujuh" aria-label="Tujuh lapisan visual" role="img">
+<span class="titik"></span><span class="titik"></span><span class="titik"></span><span class="titik"></span><span class="titik"></span><span class="titik"></span><span class="titik"></span>
+</div>
 </section>
 </main>
 <footer class="kaki">© PT PLANETBINTANG · PT PUTIHBIRU · INDONESIA</footer>
+<script>
+(()=>{
+const halaman=document.getElementById('halaman');
+const identitas=document.getElementById('identitas');
+const gerakDibatasi=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!halaman||!identitas||gerakDibatasi)return;
+const aturArah=(x,y)=>{
+const batas=halaman.getBoundingClientRect();
+const posisiX=(x-batas.left)/batas.width-.5;
+const posisiY=(y-batas.top)/batas.height-.5;
+identitas.style.setProperty('--sudut_y',(posisiX*9).toFixed(2)+'deg');
+identitas.style.setProperty('--sudut_x',(-posisiY*7).toFixed(2)+'deg');
+};
+halaman.addEventListener('pointermove',peristiwa=>aturArah(peristiwa.clientX,peristiwa.clientY),{passive:true});
+halaman.addEventListener('pointerleave',()=>{
+identitas.style.setProperty('--sudut_x','0deg');
+identitas.style.setProperty('--sudut_y','0deg');
+});
+window.addEventListener('deviceorientation',peristiwa=>{
+if(peristiwa.gamma===null||peristiwa.beta===null)return;
+identitas.style.setProperty('--sudut_y',(peristiwa.gamma*.12).toFixed(2)+'deg');
+identitas.style.setProperty('--sudut_x',(peristiwa.beta*.06).toFixed(2)+'deg');
+},{passive:true});
+})();
+</script>
 </body>
 </html>
