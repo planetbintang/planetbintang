@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html bahasa="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pusat Kamus Biner — Sistem Pengambilan dan Pembangkitan Berbasis Konteks</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Courier New', monospace;
+            background: #0a0a0a;
+            color: #00ff00;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .wadah {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            padding: 40px 0;
+            border-bottom: 2px solid #00ff00;
+            margin-bottom: 30px;
+        }
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px #00ff00;
+        }
+        .subjudul {
+            color: #00aa00;
+            font-size: 1.2em;
+        }
+        .bagian_pencarian {
+            background: #111;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border: 1px solid #00ff00;
+        }
+        .kotak_pencarian {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        input[type="text"] {
+            flex: 1;
+            padding: 15px;
+            font-size: 1.1em;
+            background: #0a0a0a;
+            border: 2px solid #00ff00;
+            color: #00ff00;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+        }
+        input[type="text"]:focus {
+            outline: none;
+            box-shadow: 0 0 15px #00ff00;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 1.1em;
+            background: #00ff00;
+            color: #0a0a0a;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        button:hover {
+            background: #00aa00;
+            box-shadow: 0 0 20px #00ff00;
+        }
+        .biner-display {
+            background: #000;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+            font-size: 0.9em;
+            kata-break: break-all;
+            line-height: 1.6;
+        }
+        .statistik {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .kartu_statistik {
+            background: #111;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #00aa00;
+        }
+        .angka_statistik {
+            font-size: 2em;
+            color: #00ff00;
+            margin-bottom: 10px;
+        }
+        .label_statistik {
+            color: #00aa00;
+        }
+        .pohon_folder {
+            background: #111;
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #00aa00;
+        }
+        .pohon_folder h2 {
+            margin-bottom: 20px;
+            color: #00ff00;
+        }
+        .butir_pohon {
+            padding: 8px 0;
+            border-left: 2px solid #00aa00;
+            margin-left: 20px;
+            padding-left: 15px;
+        }
+        .butir_pohon a {
+            color: #00ff00;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .butir_pohon a:hover {
+            color: #fff;
+            text-shadow: 0 0 10px #00ff00;
+        }
+        .biner-code {
+            color: #00aa00;
+            font-size: 0.8em;
+        }
+        .bagian_hasil {
+            background: #111;
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 30px;
+            border: 1px solid #00ff00;
+            display: none;
+        }
+        .bagian_hasil.active {
+            display: block;
+        }
+        .pemetaan_kata {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .kartu_pemetaan {
+            background: #0a0a0a;
+            padding: 20px;
+            border-radius: 5px;
+            border: 1px solid #00aa00;
+        }
+        .judul_pemetaan {
+            color: #00ff00;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 50px;
+            border-top: 2px solid #00aa00;
+            color: #00aa00;
+        }
+    </style>
+</head>
+<body>
+    <div class="wadah">
+        <header>
+            <h1>🔢 PUSAT KAMUS BINER</h1>
+            <p class="subjudul">Sistem Pengambilan dan Pembangkitan Biner — Kamus Bahasa Indonesia dan Inggris</p>
+        </header>
+
+        <div class="statistik">
+            <div class="kartu_statistik">
+                <div class="angka_statistik" id="totalKatas">0</div>
+                <div class="label_statistik">Jumlah Kata</div>
+            </div>
+            <div class="kartu_statistik">
+                <div class="angka_statistik" id="jumlahFolder">0</div>
+                <div class="label_statistik">Direktori Bahasa</div>
+            </div>
+            <div class="kartu_statistik">
+                <div class="angka_statistik" id="jumlahPemetaanBiner">0</div>
+                <div class="label_statistik">Pemetaan Biner</div>
+            </div>
+            <div class="kartu_statistik">
+                <div class="angka_statistik" id="jumlahBahasa">2</div>
+                <div class="label_statistik">Bahasa</div>
+            </div>
+        </div>
+
+        <div class="bagian_pencarian">
+            <h2 style="margin-bottom: 20px; color: #00ff00;">🔍 Pencarian Kata Biner</h2>
+            <div class="kotak_pencarian">
+                <input type="text" id="masukanPencarian" placeholder="Masukkan kata dalam Bahasa Indonesia atau Inggris...">
+                <button onclick="cariKata()">CARI</button>
+            </div>
+            <div class="biner-display" id="tampilanBiner">
+                <span style="color: #00aa00;">// Perwakilan biner akan muncul di sini...</span>
+            </div>
+        </div>
+
+        <div class="bagian_hasil" id="bagianHasil">
+            <h2 style="color: #00ff00; margin-bottom: 20px;">📊 Hasil Pemetaan Biner</h2>
+            <div class="pemetaan_kata" id="pemetaanKata"></div>
+        </div>
+
+        <div class="pohon_folder">
+            <h2>📁 Struktur Folder Kamus</h2>
+            <div id="pohonFolder"></div>
+        </div>
+
+        <footer>
+            <p>Sistem Biner — Pusat Kamus Digital</p>
+            <p>Menggunakan representasi biner untuk pemetaan kata otomatis</p>
+        </footer>
+    </div>
+
+    <script>
+        // Data kamus dengan perwakilan biner
+        const kamus = {
+            'indonesia': {
+                'apa': { biner: '01000001', makna: 'what', kategori: 'kata_ganti' },
+                'siapa': { biner: '01000010', makna: 'who', kategori: 'kata_ganti' },
+                'di mana': { biner: '01000011', makna: 'where', kategori: 'kata_keterangan' },
+                'kapan': { biner: '01000100', makna: 'when', kategori: 'kata_keterangan' },
+                'mengapa': { biner: '01000101', makna: 'why', kategori: 'kata_keterangan' },
+                'bagaimana': { biner: '01000110', makna: 'how', kategori: 'kata_keterangan' },
+                'ya': { biner: '01000111', makna: 'yes', kategori: 'penegasan' },
+                'tidak': { biner: '01001000', makna: 'no', kategori: 'penyangkalan' },
+                'terima kasih': { biner: '01001001', makna: 'thank you', kategori: 'frasa' },
+                'selamat pagi': { biner: '01001010', makna: 'good morning', kategori: 'salam' },
+                'selamat siang': { biner: '01001011', makna: 'good afternoon', kategori: 'salam' },
+                'selamat malam': { biner: '01001100', makna: 'good evening', kategori: 'salam' },
+                'sampai jumpa': { biner: '01001101', makna: 'goodbye', kategori: 'perpisahan' },
+                'saya': { biner: '01001110', makna: 'I/me', kategori: 'kata_ganti' },
+                'anda': { biner: '01001111', makna: 'you', kategori: 'kata_ganti' },
+                'dia': { biner: '01010000', makna: 'he/she', kategori: 'kata_ganti' },
+                'kami': { biner: '01010001', makna: 'we/us', kategori: 'kata_ganti' },
+                'mereka': { biner: '01010010', makna: 'they/them', kategori: 'kata_ganti' },
+                'ini': { biner: '01010011', makna: 'this', kategori: 'kata_tunjuk' },
+                'itu': { biner: '01010100', makna: 'that', kategori: 'kata_tunjuk' },
+                'makan': { biner: '01010101', makna: 'eat', kategori: 'kata_kerja' },
+                'minum': { biner: '01010110', makna: 'drink', kategori: 'kata_kerja' },
+                'jalan': { biner: '01010111', makna: 'walk', kategori: 'kata_kerja' },
+                'baca': { biner: '01011000', makna: 'read', kategori: 'kata_kerja' },
+                'tulis': { biner: '01011001', makna: 'write', kategori: 'kata_kerja' },
+                'rumah': { biner: '01011010', makna: 'house', kategori: 'kata_benda' },
+                'sekolah': { biner: '01011011', makna: 'school', kategori: 'kata_benda' },
+                'kerja': { biner: '01011100', makna: 'work', kategori: 'kata_benda/kata_kerja' },
+                'air': { biner: '01011101', makna: 'water', kategori: 'kata_benda' },
+                'makanan': { biner: '01011110', makna: 'food', kategori: 'kata_benda' }
+            },
+            'inggris': {
+                'what': { biner: '10000001', makna: 'apa', kategori: 'kata_ganti' },
+                'who': { biner: '10000010', makna: 'siapa', kategori: 'kata_ganti' },
+                'where': { biner: '10000011', makna: 'di mana', kategori: 'kata_keterangan' },
+                'when': { biner: '10000100', makna: 'kapan', kategori: 'kata_keterangan' },
+                'why': { biner: '10000101', makna: 'mengapa', kategori: 'kata_keterangan' },
+                'how': { biner: '10000110', makna: 'bagaimana', kategori: 'kata_keterangan' },
+                'yes': { biner: '10000111', makna: 'ya', kategori: 'penegasan' },
+                'no': { biner: '10001000', makna: 'tidak', kategori: 'penyangkalan' },
+                'thank you': { biner: '10001001', makna: 'terima kasih', kategori: 'frasa' },
+                'good morning': { biner: '10001010', makna: 'selamat pagi', kategori: 'salam' },
+                'good afternoon': { biner: '10001011', makna: 'selamat siang', kategori: 'salam' },
+                'good evening': { biner: '10001100', makna: 'selamat malam', kategori: 'salam' },
+                'goodbye': { biner: '10001101', makna: 'sampai jumpa', kategori: 'perpisahan' },
+                'I': { biner: '10001110', makna: 'saya', kategori: 'kata_ganti' },
+                'you': { biner: '10001111', makna: 'anda', kategori: 'kata_ganti' },
+                'he': { biner: '10010000', makna: 'dia (laki-laki)', kategori: 'kata_ganti' },
+                'she': { biner: '10010001', makna: 'dia (perempuan)', kategori: 'kata_ganti' },
+                'we': { biner: '10010010', makna: 'kami', kategori: 'kata_ganti' },
+                'they': { biner: '10010011', makna: 'mereka', kategori: 'kata_ganti' },
+                'this': { biner: '10010100', makna: 'ini', kategori: 'kata_tunjuk' },
+                'that': { biner: '10010101', makna: 'itu', kategori: 'kata_tunjuk' },
+                'eat': { biner: '10010110', makna: 'makan', kategori: 'kata_kerja' },
+                'drink': { biner: '10010111', makna: 'minum', kategori: 'kata_kerja' },
+                'walk': { biner: '10011000', makna: 'jalan', kategori: 'kata_kerja' },
+                'read': { biner: '10011001', makna: 'baca', kategori: 'kata_kerja' },
+                'write': { biner: '10011010', makna: 'tulis', kategori: 'kata_kerja' },
+                'house': { biner: '10011011', makna: 'rumah', kategori: 'kata_benda' },
+                'school': { biner: '10011100', makna: 'sekolah', kategori: 'kata_benda' },
+                'work': { biner: '10011101', makna: 'kerja', kategori: 'kata_benda/kata_kerja' },
+                'water': { biner: '10011110', makna: 'air', kategori: 'kata_benda' },
+                'food': { biner: '10011111', makna: 'makanan', kategori: 'kata_benda' }
+            }
+        };
+
+        // Penyiapan statistik
+        function inisialisasiStatistik() {
+            let totalKatas = 0;
+            for (let bahasa in kamus) {
+                totalKatas += Object.keys(kamus[bahasa]).length;
+            }
+            document.getElementById('totalKatas').textContent = totalKatas;
+            document.getElementById('jumlahFolder').textContent = Object.keys(kamus).length;
+            document.getElementById('jumlahPemetaanBiner').textContent = totalKatas * 2;
+        }
+
+        // Pengubahan teks menjadi biner
+        function teksKeBiner(text) {
+            return text.split('').map(char => {
+                return char.charCodeAt(0).toString(2).padStart(8, '0');
+            }).join(' ');
+        }
+
+        // Gambar struktur direktori
+        function gambarPohonFolder() {
+            const wadahPohon = document.getElementById('pohonFolder');
+            let html = '';
+            
+            for (let bahasa in kamus) {
+                html += `<div class="butir_pohon">`;
+                html += `<strong>📂 /${bahasa}/</strong>`;
+                html += `<div style="margin-left: 20px; margin-top: 10px;">`;
+                
+                const daftarKata = Object.keys(kamus[bahasa]);
+                daftarKata.slice(0, 10).forEach(kata => {
+                    const data = kamus[bahasa][kata];
+                    html += `<div class="butir_pohon">`;
+                    html += `<a href="#" onclick="cariKataKhusus('${kata}', '${bahasa}')">📄 ${kata}.html</a>`;
+                    html += `<span class="biner-code"> [${data.biner}]</span>`;
+                    html += `</div>`;
+                });
+                
+                if (daftarKata.length > 10) {
+                    html += `<div class="butir_pohon" style="color: #00aa00;">... dan ${daftarKata.length - 10} kata lainnya</div>`;
+                }
+                
+                html += `</div></div>`;
+            }
+            
+            wadahPohon.innerHTML = html;
+        }
+
+        // Fungsi pencarian kata
+        function cariKata() {
+            const input = document.getElementById('masukanPencarian').value.toLowerCase().trim();
+            const bagianHasil = document.getElementById('bagianHasil');
+            const pemetaanKata = document.getElementById('pemetaanKata');
+            const tampilanBiner = document.getElementById('tampilanBiner');
+            
+            if (!input) {
+                alert('Masukkan kata untuk dicari!');
+                return;
+            }
+            
+            let ditemukan = false;
+            let htmlHasil = '';
+            
+            // Cari di kedua bahasa
+            for (let bahasa in kamus) {
+                if (kamus[bahasa][input]) {
+                    ditemukan = true;
+                    const data = kamus[bahasa][input];
+                    const bahasaLain = bahasa === 'indonesia' ? 'inggris' : 'indonesia';
+                    
+                    htmlHasil += `
+                        <div class="kartu_pemetaan">
+                            <div class="judul_pemetaan">${bahasa.toUpperCase()}</div>
+                            <p><strong>Kata:</strong> ${input}</p>
+                            <p><strong>Biner:</strong> ${data.biner}</p>
+                            <p><strong>Kategori:</strong> ${data.kategori}</p>
+                            <p><strong>Terjemahan:</strong> ${data.makna}</p>
+                            <p><strong>Biner Teks:</strong></p>
+                            <p style="font-size: 0.8em; kata-break: break-all; color: #00aa00;">${teksKeBiner(input)}</p>
+                        </div>
+                    `;
+                    
+                    // Tampilkan di biner display
+                    tampilanBiner.innerHTML = `
+                        <span style="color: #00ff00;">Kata: "${input}"</span><br>
+                        <span style="color: #00aa00;">Biner (8-bit): ${data.biner}</span><br>
+                        <span style="color: #00aa00;">Biner ASCII: ${teksKeBiner(input)}</span><br>
+                        <span style="color: #00aa00;">Bahasa: ${bahasa}</span><br>
+                        <span style="color: #00aa00;">Kategori: ${data.kategori}</span>
+                    `;
+                }
+            }
+            
+            if (ditemukan) {
+                pemetaanKata.innerHTML = htmlHasil;
+                bagianHasil.classList.add('active');
+            } else {
+                tampilanBiner.innerHTML = `<span style="color: #ff0000;">Kata tidak ditemukan dalam kamus.</span>`;
+                bagianHasil.classList.remove('active');
+            }
+        }
+
+        // Pencarian khusus dari pohon direktori
+        function cariKataKhusus(kata, bahasa) {
+            document.getElementById('masukanPencarian').value = kata;
+            cariKata();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Penangan peristiwa tombol Enter
+        document.getElementById('masukanPencarian').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                cariKata();
+            }
+        });
+
+        // Penyiapan saat halaman dimuat
+        window.onload = function() {
+            inisialisasiStatistik();
+            gambarPohonFolder();
+        };
+    </script>
+<script defer src="https://planetbintang.github.io/.L/assets/planetbintang-system.js"></script>
+</body>
+</html>
