@@ -1,0 +1,28 @@
+{
+  "schema": "planetbintang.osmedia.reic-components.v1",
+  "source": "osmedia/recordin/components/",
+  "total": 15000,
+  "extensions": [
+    ".reic",
+    ".css",
+    ".js"
+  ],
+  "policy": "index-existing-source-directories-only",
+  "shards": [
+    "manifest-parts/part-01.json",
+    "manifest-parts/part-02.json",
+    "manifest-parts/part-03.json",
+    "manifest-parts/part-04.json",
+    "manifest-parts/part-05.json",
+    "manifest-parts/part-06.json",
+    "manifest-parts/part-07.json",
+    "manifest-parts/part-08.json",
+    "manifest-parts/part-09.json",
+    "manifest-parts/part-10.json",
+    "manifest-parts/part-11.json",
+    "manifest-parts/part-12.json",
+    "manifest-parts/part-13.json",
+    "manifest-parts/part-14.json",
+    "manifest-parts/part-15.json"
+  ]
+}
