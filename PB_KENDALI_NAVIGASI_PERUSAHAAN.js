@@ -64,7 +64,8 @@ PBSISTEMOPERASI:{
 "DOKUMENTASI SISTEM":["Panduan Pengguna","Panduan Administrator","Referensi Perintah","Catatan Versi","Pertanyaan Umum","Pusat Bantuan"]
 }
 };
-const buatTautan=(nama,kategori)=>{const a=document.createElement("a");if(kategori==="PBPROTOKOL"){a.href="https://planetbintang.github.io/pb_/PB_TERMINAL_UTAMA.html";}else{const utama=["PEBA","PBPRODUK","PBFITUR","PBHOSTING","PBDOMAIN","PBLISENSI","PBELANJAMEDIA","PBPERUSAHAAN","PBLAYANAN"].includes(kategori);a.href=utama?(kategori==="PBPERUSAHAAN"?"#perusahaan":kategori==="PBFITUR"?"#fitur":"#produk"):"#footer";a.textContent=nama;}a.setAttribute("aria-label",nama+" pada "+kategori);return a};
+const slugFolder=teks=>teks.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]+/g,"_").replace(/^_+|_+$/g,"")||"BAGIAN";
+const buatTautan=(nama,kategori)=>{const a=document.createElement("a");a.href="PB_SISTEM/"+kategori+"/"+slugFolder(nama)+"/PB_"+slugFolder(nama)+".html";a.textContent="|√ "+nama;a.setAttribute("aria-label",nama+" pada "+kategori);return a};
 function daftarSubSubMenu(nama,item){
  const khusus=SUBMENU_MENU[nama]&&SUBMENU_MENU[nama][item];
  if(khusus)return khusus;
