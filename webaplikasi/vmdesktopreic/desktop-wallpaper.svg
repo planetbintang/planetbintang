@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 1724">
+<defs>
+ <linearGradient id="space" x2="0" y2="1"><stop stop-color="#02071e"/><stop offset=".5" stop-color="#052c82"/><stop offset="1" stop-color="#010a2a"/></linearGradient>
+ <radialGradient id="nebula"><stop stop-color="#ffd4ed"/><stop offset=".18" stop-color="#a56bff"/><stop offset=".48" stop-color="#176dff" stop-opacity=".8"/><stop offset="1" stop-color="#06113b" stop-opacity="0"/></radialGradient>
+ <linearGradient id="earth" x2="0" y2="1"><stop stop-color="#b9f5ff"/><stop offset=".08" stop-color="#167fff"/><stop offset=".4" stop-color="#082d80"/><stop offset="1" stop-color="#01051c"/></linearGradient>
+ <linearGradient id="beam" x2="1"><stop stop-color="#064cff" stop-opacity="0"/><stop offset=".5" stop-color="#8af4ff"/><stop offset="1" stop-color="#064cff" stop-opacity="0"/></linearGradient>
+ <pattern id="hex" width="26" height="30" patternUnits="userSpaceOnUse"><path d="M7 1h12l6 10-6 10H7L1 11z" fill="none" stroke="#238bff" stroke-opacity=".3" stroke-width="1.4"/></pattern>
+ <filter id="glow"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<rect width="912" height="1724" fill="url(#space)"/>
+<rect width="912" height="1724" fill="url(#hex)"/>
+<path d="M0 0H912V580H0Z" fill="#020a27" opacity=".18"/>
+<ellipse cx="660" cy="300" rx="300" ry="230" fill="url(#nebula)"/>
+<g fill="#fff"><circle cx="80" cy="75" r="2"/><circle cx="188" cy="138" r="2"/><circle cx="340" cy="55" r="2"/><circle cx="520" cy="96" r="2"/><circle cx="820" cy="80" r="2"/><circle cx="755" cy="420" r="2"/><circle cx="120" cy="470" r="2"/><circle cx="420" cy="360" r="2"/><circle cx="610" cy="510" r="2"/></g>
+<g transform="translate(654 292) rotate(-22)"><ellipse rx="170" ry="78" fill="none" stroke="#398cff" stroke-width="22" opacity=".5"/><ellipse rx="170" ry="78" fill="none" stroke="#b9dfff" stroke-width="4"/><ellipse rx="125" ry="52" fill="none" stroke="#8e66ff" stroke-width="14" opacity=".6"/><circle r="38" fill="#fff2f7"/><circle r="24" fill="#ffd5ec"/></g>
+<circle cx="180" cy="430" r="86" fill="#1457bb" opacity=".65"/><circle cx="160" cy="410" r="76" fill="#09235d" stroke="#72c9ff" stroke-width="5"/><path d="M110 385l30-27 18 14 31-9 30 25-10 38-34 21-42-10-24-25z" fill="#7fc9ff" opacity=".55"/>
+<path d="M0 0L180 0 0 230Z" fill="#075bff" opacity=".32"/><path d="M0 0L250 0 0 310Z" fill="none" stroke="#147bff" stroke-width="16"/><path d="M0 540L110 470M912 420L780 560" stroke="#2b9cff" stroke-width="8"/>
+<path d="M0 584H912" stroke="#6eeaff" stroke-width="4"/><path d="M0 590H912" stroke="#1b68ff" stroke-width="10" opacity=".35" filter="url(#glow)"/>
+<rect y="592" width="912" height="656" fill="#031039" opacity=".25"/>
+<ellipse cx="456" cy="900" rx="390" ry="340" fill="url(#nebula)" opacity=".35"/>
+<g transform="translate(456 760)" fill="none" stroke="#fff"><path d="M-130 20C-95-90 65-115 150-42C65-73-20-48-55 22C-78 67-43 90 2 75" stroke-width="13"/><path d="M70-60l20-53 20 53 56 2-44 34 16 54-48-32-46 32 16-54-44-34z" fill="#fff" stroke="#d8f6ff" stroke-width="4"/></g>
+<text x="456" y="905" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif" font-size="70" font-style="italic" font-weight="700" letter-spacing="-3">PlanetBintang <tspan fill="#37caff">.L</tspan></text>
+<text x="456" y="978" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif" font-size="54" font-weight="700" letter-spacing="22">REIC</text>
+<path d="M120 1000H300M612 1000H792" stroke="#a8eaff" stroke-width="3"/>
+<text x="456" y="1040" fill="#d9f5ff" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" letter-spacing="7">INOVASI • TEKNOLOGI • MASA DEPAN</text>
+<path d="M0 1110Q220 1030 456 1110T912 1080V1248H0Z" fill="url(#earth)"/>
+<path d="M0 1110Q220 1030 456 1110T912 1080" fill="none" stroke="#a6f6ff" stroke-width="8" filter="url(#glow)"/>
+<path d="M0 1110Q220 1030 456 1110T912 1080" fill="none" stroke="#d8ffff" stroke-width="3"/>
+<path d="M0 1254H912" stroke="#66eaff" stroke-width="4"/><path d="M0 1260H912" stroke="#176cff" stroke-width="12" opacity=".35" filter="url(#glow)"/>
+<rect y="1264" width="912" height="460" fill="#020a28" opacity=".25"/>
+<path d="M0 1480Q210 1360 430 1450T912 1410V1724H0Z" fill="url(#earth)"/>
+<path d="M0 1480Q210 1360 430 1450T912 1410" fill="none" stroke="#7eeaff" stroke-width="6"/>
+<g fill="#ffe7a8" opacity=".85"><circle cx="120" cy="1540" r="3"/><circle cx="160" cy="1570" r="2"/><circle cx="240" cy="1510" r="3"/><circle cx="350" cy="1600" r="2"/><circle cx="540" cy="1530" r="3"/><circle cx="680" cy="1590" r="2"/></g>
+<path d="M0 0L110 0 0 150M912 1724H780L912 1580" fill="none" stroke="#087bff" stroke-width="14"/>
+<text x="42" y="1630" fill="#fff" font-family="Arial,sans-serif" font-size="25" font-weight="700">PLANETBINTANG REIC</text>
+<text x="42" y="1664" fill="#d5ecff" font-family="Arial,sans-serif" font-size="22">Explore • Create • Share</text>
+
+</svg>

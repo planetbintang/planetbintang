@@ -1,0 +1,68 @@
+{
+  "name": "RILEMANAJER Storage API",
+  "version": "1.0.0",
+  "status": "read-only-capacity-endpoints-implemented; write-and-authenticated-object-access-not-implemented",
+  "baseUrl": "Configure window.REIC_API_BASE or meta[name=reic-api-base] on the trusted deployment.",
+  "authentication": {
+    "required": true,
+    "browserCredentials": "same-origin",
+    "rules": [
+      "Authenticate users on the server; never trust ownerId supplied by a browser.",
+      "Use secure, HttpOnly, SameSite cookies or a server-managed session.",
+      "Apply CSRF protection to every state-changing endpoint.",
+      "Do not place GitHub tokens, API keys, or storage credentials in HTML, JavaScript, or localStorage."
+    ]
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/v1/storage/capacity",
+      "status": "implemented",
+      "response": {
+        "totalBytes": "number",
+        "freeBytes": "number",
+        "usedBytes": "number",
+        "source": "physical-volume-statfs"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/storage/namespaces",
+      "status": "implemented",
+      "response": {
+        "namespaces": [
+          {
+            "name": "galeri",
+            "quotaBytes": "number|null",
+            "usedBytes": "number",
+            "objectCount": "number"
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/storage/objects?namespace=galeri&limit=50",
+      "status": "implemented-read-only",
+      "notes": "Paginated metadata only; server validates namespace. Endpoint is currently read-only and has no user-level authentication."
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/storage/upload",
+      "status": "planned-not-implemented",
+      "notes": "Do not call until authentication, CSRF, MIME allowlist, upload limits, malware scanning, rate limits and audit logging are implemented."
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/storage/objects/{key}",
+      "status": "planned-not-implemented",
+      "notes": "Do not call until owner/admin authorization and CSRF validation are implemented."
+    }
+  ],
+  "capacitySemantics": {
+    "physical": "Measured from the mounted storage volume; never infer from logical quotas.",
+    "logical": "Namespace quotas are policy limits and do not reserve physical disk space.",
+    "failure": "If no backend is configured or reachable, the desktop must show unavailable state and must not pretend local persistence exists.",
+    "security": "Current capacity and namespace GET endpoints expose aggregate storage metrics without per-user authentication. Keep the host bound to loopback or behind a trusted access-controlled proxy; do not expose these endpoints publicly."
+  }
+}
