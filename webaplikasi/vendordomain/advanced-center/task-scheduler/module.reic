@@ -1,0 +1,7 @@
+MODULE 464 · Task Scheduler
+ROOT: system-administration/task-scheduler
+LAYOUT: Kalender dan daftar tugas
+APPEARANCE: Scheduler
+FUNCTION: Menjadwalkan tugas sistem.
+COMPONENTS: module-header, status-metrics, metadata-form, tenant-record-table, audit-context, export-action
+DATA SOURCE: authenticated VendorDomain Hosting API

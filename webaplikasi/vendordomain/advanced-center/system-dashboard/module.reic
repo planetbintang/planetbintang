@@ -1,0 +1,7 @@
+MODULE 452 · System Dashboard
+ROOT: system-administration/system-dashboard
+LAYOUT: Kartu kesehatan
+APPEARANCE: System overview
+FUNCTION: Ringkasan kesehatan sistem.
+COMPONENTS: module-header, status-metrics, metadata-form, tenant-record-table, audit-context, export-action
+DATA SOURCE: authenticated VendorDomain Hosting API

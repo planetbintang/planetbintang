@@ -1,0 +1,9 @@
+VENDORDOMAIN MODULE 483
+NAME: External DNS
+FUNCTION: Koneksi penyedia DNS eksternal.
+LAYOUT: Daftar provider
+APPEARANCE: Koneksi DNS
+API: authenticated tenant-scoped /api/hosting/systems/483
+PERSISTENCE: PostgreSQL + File Manager REIC + audit
+MODE: metadata draft only; provider operations disabled until verified server adapter
+SECURITY: bearer session, tenant isolation, role enforcement, secret rejection

@@ -1,0 +1,9 @@
+VENDORDOMAIN MODULE 493
+NAME: AI Integration
+FUNCTION: Koneksi model dan provider AI.
+LAYOUT: Model dan provider
+APPEARANCE: AI connector
+API: authenticated tenant-scoped /api/hosting/systems/493
+PERSISTENCE: PostgreSQL + File Manager REIC + audit
+MODE: metadata draft only; provider operations disabled until verified server adapter
+SECURITY: bearer session, tenant isolation, role enforcement, secret rejection

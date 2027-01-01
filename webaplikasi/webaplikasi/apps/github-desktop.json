@@ -1,0 +1,28 @@
+{
+  "id": "github-desktop",
+  "name": "GitHub Desktop",
+  "category": "Development",
+  "description": "Workspace GitHub berbasis kernel PlanetBintang: repositori, branch, commit, penjelajah file, dan pembaca berkas.",
+  "entry": "/webaplikasi/github-desktop/workspace.php",
+  "icon": "github",
+  "publisher": "PlanetBintang",
+  "application_type": "web-system-app",
+  "launcher_mode": "open-window",
+  "kernel": "/webaplikasi/github-desktop/kernel.php",
+  "kernel_protocol": "github-rest-api",
+  "window": {
+    "width": 1180,
+    "height": 760,
+    "resizable": true
+  },
+  "capabilities": [
+    "repositories",
+    "branches",
+    "commits",
+    "repository-tree",
+    "read-file",
+    "write-file-via-protected-kernel"
+  ],
+  "database_schema": "/webaplikasi/github-desktop/schema.sql",
+  "database_role": "Metadata dan pengaturan aplikasi; token tetap di environment server."
+}

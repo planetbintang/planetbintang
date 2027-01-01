@@ -1,0 +1,3 @@
+.reic-integration-engine-panel { background:var(--reic-integration-engine-surface); color:var(--reic-integration-engine-text); border:1px solid var(--reic-integration-engine-border); border-radius:var(--reic-integration-engine-radius); padding:var(--reic-integration-engine-space); }
+.reic-integration-engine-status:focus-visible { outline:2px solid var(--reic-integration-engine-accent); outline-offset:2px; }
+.reic-integration-engine-item { overflow-wrap:anywhere; }

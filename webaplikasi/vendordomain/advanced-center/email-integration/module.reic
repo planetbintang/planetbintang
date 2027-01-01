@@ -1,0 +1,9 @@
+VENDORDOMAIN MODULE 490
+NAME: Email Integration
+FUNCTION: Koneksi penyedia email.
+LAYOUT: Konfigurasi provider
+APPEARANCE: Email connector
+API: authenticated tenant-scoped /api/hosting/systems/490
+PERSISTENCE: PostgreSQL + File Manager REIC + audit
+MODE: metadata draft only; provider operations disabled until verified server adapter
+SECURITY: bearer session, tenant isolation, role enforcement, secret rejection

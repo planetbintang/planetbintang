@@ -1,0 +1,2 @@
+/** REIC Infrastructure Monitor: pure readiness adapter. Side effects belong in an authorized runtime service. */
+export function prepare30Work(input = {}) { const required=["requestId","operation","scope","authorization"]; const missing=required.filter((key)=>input[key]===undefined||input[key]===null||input[key]===""); return {systemId:30,system:"REIC Infrastructure Monitor",ready:missing.length===0,missing,requiresRuntime:true}; }

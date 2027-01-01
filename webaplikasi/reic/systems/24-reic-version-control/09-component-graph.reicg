@@ -1,0 +1,45 @@
+{
+  "id": "reic-24",
+  "name": "REIC Version Control",
+  "nodes": [
+    {
+      "id": "request-validation",
+      "kind": "guard"
+    },
+    {
+      "id": "authorization",
+      "kind": "policy"
+    },
+    {
+      "id": "service-adapter",
+      "kind": "service"
+    },
+    {
+      "id": "audit-event",
+      "kind": "event"
+    },
+    {
+      "id": "rilemanager",
+      "kind": "storage"
+    }
+  ],
+  "edges": [
+    [
+      "request-validation",
+      "authorization"
+    ],
+    [
+      "authorization",
+      "service-adapter"
+    ],
+    [
+      "service-adapter",
+      "audit-event"
+    ],
+    [
+      "audit-event",
+      "rilemanager"
+    ]
+  ],
+  "failClosed": true
+}

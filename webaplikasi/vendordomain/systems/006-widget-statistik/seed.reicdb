@@ -1,0 +1,26 @@
+{
+  "featureId": 6,
+  "featureCode": "006",
+  "slug": "widget-statistik",
+  "name": "Widget Statistik",
+  "module": "Dashboard dan navigasi",
+  "description": "Statistik tenant yang dibaca dari API terautentikasi; tidak ada angka sintetis.",
+  "initialStatus": "read-only",
+  "sampleRecords": [],
+  "tenantScoped": true,
+  "sourceEndpoints": [
+    "GET /api/account/overview",
+    "GET /health"
+  ],
+  "defaultPeriodDays": 30,
+  "allowedPeriodDays": [
+    7,
+    30,
+    90
+  ],
+  "localPreferences": [
+    "compact",
+    "autoRefresh"
+  ],
+  "secretsStored": false
+}

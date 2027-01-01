@@ -1,0 +1,7 @@
+MODULE 469 · Notification Manager
+ROOT: system-administration/notification-manager
+LAYOUT: Daftar dan editor template
+APPEARANCE: Notification center
+FUNCTION: Mengelola template dan kanal notifikasi.
+COMPONENTS: module-header, status-metrics, metadata-form, tenant-record-table, audit-context, export-action
+DATA SOURCE: authenticated VendorDomain Hosting API

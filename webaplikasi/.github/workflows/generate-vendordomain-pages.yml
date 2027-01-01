@@ -1,0 +1,25 @@
+name: Generate vendordomain feature pages
+on:
+  push:
+    branches: [io]
+    paths:
+      - "vendordomain/vendor.js"
+      - "scripts/generate-vendordomain-pages.mjs"
+      - ".github/workflows/generate-vendordomain-pages.yml"
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: io
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Generate and verify 500 numbered pages
+        run: |
+          node scripts/generate-vendordomain-pages.mjs
+          echo "Generated page sources verified; numbered SSL systems are preserved in the committed tree."

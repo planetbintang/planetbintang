@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1020">
+<meta name="description" content="VendorDomain REIC — Enterprise Domain Control Center PlanetBintang">
+<title>VendorDomain REIC · Enterprise Control Center</title>
+<style>
+:root{color-scheme:light;--bg:#f4f6fb;--surface:#fff;--ink:#182238;--muted:#78849a;--line:#e6eaf1;--nav:#111526;--nav2:#1b2035;--purple:#7447dc;--blue:#4385e8;--cyan:#2db8c5;--green:#21a675;--amber:#d9952f;--shadow:0 8px 28px #26324a0d}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}button,input,select{font:inherit}button,a{cursor:pointer}a{color:inherit;text-decoration:none}button{border:0}.app{min-height:100vh;display:grid;grid-template-columns:248px minmax(0,1fr)}.sidebar{background:var(--nav);color:#dce2f1;min-height:100vh;position:sticky;top:0;height:100vh;overflow:auto;padding:20px 14px}.brand{display:flex;align-items:center;gap:11px;padding:2px 9px 22px;border-bottom:1px solid #ffffff18}.brandmark{width:36px;height:36px;display:grid;place-items:center;background:linear-gradient(145deg,#9166f2,#39c5ce);color:white;font-weight:900;font-size:18px}.brand b{font-size:15px;letter-spacing:.04em}.brand small{display:block;font-size:9px;color:#8994ad;letter-spacing:.15em}.nav-caption{font-size:9px;letter-spacing:.17em;color:#78839b;font-weight:800;padding:19px 10px 7px}.navbtn,.module-head{width:100%;display:flex;align-items:center;gap:10px;text-align:left;color:#aeb8cc;background:transparent;padding:10px 11px;min-height:40px;border-radius:7px;font-size:12px}.navbtn:hover,.navbtn.active,.module-head:hover,.module.open>.module-head{background:#292c47;color:#fff}.navbtn .ico{width:17px;text-align:center;color:#9d87ef}.navbtn .count{margin-left:auto;color:#8791a8;font-size:10px}.module-list{display:grid;gap:3px}.module{border-radius:7px}.module-head{font-size:11px;padding:8px 10px}.module-head .modno{font-size:9px;color:#8e9ab1;min-width:20px}.module-head .arrow{margin-left:auto;color:#7e89a1;transition:.2s}.module.open .arrow{transform:rotate(90deg)}.subnav{display:none;padding:2px 0 7px 27px}.module.open .subnav{display:grid}.subnav button{background:transparent;color:#9ba8be;text-align:left;padding:6px 8px;border-left:1px solid #41435d;font-size:10px;line-height:1.35}.subnav button:hover,.subnav button.selected{color:#fff;border-color:#a58af5;background:#ffffff0a}.sidebar-foot{font-size:9px;color:#7f8aa2;padding:18px 10px;border-top:1px solid #ffffff18;margin-top:15px}.main{min-width:0}.topbar{height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 clamp(16px,3vw,34px);background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:8}.crumb{font-size:12px;color:var(--muted)}.crumb b{color:var(--ink)}.top-actions{display:flex;align-items:center;gap:9px}.global-search{width:min(320px,34vw);position:relative}.global-search input{width:100%;padding:10px 13px 10px 36px;border:1px solid var(--line);border-radius:7px;background:#f8f9fc;outline:0;font-size:12px}.global-search:before{content:"⌕";position:absolute;left:13px;top:4px;font-size:20px;color:#8993a6}.iconbtn,.userbtn{height:36px;min-width:36px;border:1px solid var(--line);background:#fff;border-radius:7px;color:#68748a}.userbtn{padding:0 12px;font-size:11px}.content{max-width:1800px;margin:auto;padding:26px clamp(16px,3vw,34px) 48px}.pagehead{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:21px}.eyebrow{font-size:9px;letter-spacing:.18em;color:var(--purple);font-weight:850}.pagehead h1{font-size:26px;letter-spacing:-.04em;margin:5px 0 3px}.pagehead p{margin:0;color:var(--muted);font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{padding:9px 13px;border:1px solid var(--line);border-radius:7px;background:#fff;color:#344058;font-size:11px;font-weight:700}.btn.primary{background:var(--purple);border-color:var(--purple);color:#fff}.btn:hover{filter:brightness(.97);border-color:#b4a2e9}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:15px}.metric{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:16px;box-shadow:var(--shadow);min-width:0}.metric-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:10px}.metric-icon{width:29px;height:29px;border-radius:8px;display:grid;place-items:center;background:#f0ebff;color:var(--purple);font-size:15px}.metric strong{display:block;font-size:25px;letter-spacing:-.04em;margin:8px 0 1px}.metric small{color:var(--muted);font-size:10px}.dashboard-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,.85fr);gap:14px}.panel{background:#fff;border:1px solid var(--line);border-radius:9px;padding:17px;box-shadow:var(--shadow);min-width:0}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.panel-head h2,.panel-head h3{font-size:13px;margin:0}.panel-head small{font-size:10px;color:var(--muted)}.chart{width:100%;height:190px;display:block}.chart-placeholder{height:190px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:11px;border:1px dashed #dfe4ed;border-radius:7px;background:repeating-linear-gradient(135deg,#fafbfe,#fafbfe 8px,#f6f8fc 8px,#f6f8fc 16px)}.chart-placeholder b{display:block;color:#53617a;margin-bottom:4px}.donut-wrap{display:flex;align-items:center;justify-content:center;gap:18px;min-height:190px}.donut{width:130px;height:130px;border-radius:50%;background:conic-gradient(var(--purple) 0 72%,#e9e5f8 72% 100%);display:grid;place-items:center;position:relative}.donut:after{content:"";position:absolute;inset:13px;border-radius:50%;background:#fff}.donut span{z-index:1;font-size:23px;font-weight:850}.legend{display:grid;gap:9px;font-size:10px;color:var(--muted)}.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:7px}.module-chart{display:grid;gap:9px}.bar-row{display:grid;grid-template-columns:minmax(115px,1fr) minmax(80px,1.6fr) 28px;align-items:center;gap:8px;font-size:10px;color:#59667c}.bar-track{height:7px;background:#f0f1f7;border-radius:10px;overflow:hidden}.bar-fill{height:100%;background:linear-gradient(90deg,#7951df,#50b9d0);border-radius:10px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:500px}th,td{text-align:left;padding:10px 9px;border-bottom:1px solid #edf0f5;font-size:10px}th{font-size:9px;color:#8792a6;letter-spacing:.08em;font-weight:800}td{color:#4f5b71}.status{display:inline-flex;align-items:center;gap:5px;border-radius:20px;padding:4px 8px;background:#fff6e8;color:#aa7527;font-size:9px}.status:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}.status.ok{background:#eaf8f2;color:#16845d}.status.info{background:#eef3ff;color:#5879bf}.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.quick{border:1px solid var(--line);border-radius:8px;padding:13px;background:#fff;text-align:left;min-height:85px}.quick:hover{border-color:#b8a6ef;background:#fbfaff}.quick b{display:block;font-size:11px;margin-bottom:4px}.quick span{font-size:9px;color:var(--muted)}.view{display:none}.view.active{display:block}.feature-hero{padding:20px;background:linear-gradient(110deg,#211943,#34235f 55%,#3d397b);color:#fff;border-radius:9px;margin-bottom:15px}.feature-hero .eyebrow{color:#c6b5ff}.feature-hero h2{font-size:20px;margin:5px 0}.feature-hero p{font-size:11px;color:#d1c9e7;margin:0;max-width:900px}.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.feature-card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:13px;text-align:left;min-height:124px;display:flex;flex-direction:column;gap:7px}.feature-card:hover{border-color:#a48be9;box-shadow:0 8px 20px #33245e12}.feature-card .code{font-size:9px;color:var(--purple);font-weight:850}.feature-card b{font-size:11px}.feature-card p{font-size:10px;color:var(--muted);margin:0;flex:1}.feature-card small{font-size:9px;color:#5576b5}.search-results{display:grid;gap:7px;margin-top:10px}.search-result{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);padding:10px 12px;border-radius:7px;text-align:left}.search-result b{font-size:11px}.search-result small{font-size:9px;color:var(--muted)}.empty{padding:28px;text-align:center;color:var(--muted);font-size:11px}.notice{padding:11px 13px;background:#fff8e9;border:1px solid #f3dfb5;color:#896322;border-radius:7px;font-size:10px;margin-top:12px}.footnote{font-size:9px;color:var(--muted);margin-top:16px}
+@media(max-width:1100px){.app{grid-template-columns:220px minmax(0,1fr)}.dashboard-grid{grid-template-columns:1fr}.quick-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.app{display:block}.sidebar{position:relative;height:auto;min-height:0;padding:12px}.brand{padding-bottom:12px}.sidebar .nav-caption,.sidebar>.navbtn,.sidebar-foot{display:none}.module-list{display:flex;overflow:auto;gap:5px;padding:8px 0}.module{flex:0 0 auto}.module-head{width:auto;white-space:nowrap;border:1px solid #ffffff18}.subnav{position:absolute;z-index:7;background:#171a2c;max-height:55vh;overflow:auto;min-width:240px;padding:8px;box-shadow:0 12px 28px #0005}.topbar{height:58px}.global-search{width:min(48vw,230px)}.content{padding:17px 13px 35px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{padding:12px}.metric strong{font-size:21px}.pagehead{flex-direction:column}.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:430px){.feature-grid{grid-template-columns:1fr}.quick-grid{grid-template-columns:1fr 1fr}.top-actions .userbtn{display:none}.bar-row{grid-template-columns:95px 1fr 24px}.panel{padding:13px}}
+
+/* Hosting dashboard visual refresh */
+:root{--bg:#edf4fc;--surface:#fff;--ink:#102747;--muted:#627894;--line:#dce8f5;--nav:#09264b;--nav2:#103968;--purple:#0877e8;--blue:#0877e8;--cyan:#25b8d1;--green:#12a978;--amber:#e59a22;--shadow:0 8px 26px rgba(23,65,112,.08)}
+html,body{background:#edf4fc;color:#102747}
+.app{grid-template-columns:252px minmax(0,1fr)}
+.sidebar{background:linear-gradient(180deg,#08264c 0%,#0b3567 55%,#08264c 100%);color:#e8f3ff}
+.brand{border-color:#ffffff20}.brandmark{border-radius:50%;background:linear-gradient(145deg,#24c7e5,#1764d8);box-shadow:0 5px 20px #20a9ec55}
+.nav-caption{color:#8eafd2}.navbtn,.module-head{color:#c7d9ef;border-radius:5px}
+.navbtn:hover,.navbtn.active,.module-head:hover,.module.open>.module-head{background:linear-gradient(90deg,#087be9,#1264c8);color:#fff}
+.navbtn .ico{color:#8bdcff}.module-head .modno{color:#8fb3d9}.subnav button{color:#b4c9e3;border-color:#45678d}.subnav button:hover,.subnav button.selected{color:#fff;background:#ffffff12;border-color:#4bc9ef}
+.sidebar-foot{color:#9bb5d2;border-color:#ffffff20}
+.topbar{background:#fff;border-color:#dce8f5;box-shadow:0 3px 15px #12365b08}
+.content{max-width:none;padding-top:22px}
+.pagehead h1{color:#102747;font-size:27px}.eyebrow{color:#0877e8}
+.btn{border-radius:5px;border-color:#d8e5f3}.btn.primary{background:linear-gradient(110deg,#0877e8,#19a8d4);border-color:#0877e8}
+.hosting-hero{min-height:190px;position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(180px,.8fr) minmax(170px,.45fr);align-items:center;gap:12px;padding:25px 30px;margin:0 0 17px;border-radius:10px;color:#fff;background:radial-gradient(ellipse at 72% 100%,#1768ad 0,transparent 43%),radial-gradient(ellipse at 90% 0,#273d94 0,transparent 40%),linear-gradient(105deg,#061b3c,#082d63 55%,#061a3c);box-shadow:0 12px 30px #0a3c7720}
+.hosting-hero:before{content:"";position:absolute;inset:0;opacity:.2;background-image:radial-gradient(#b9e9ff 1px,transparent 1px);background-size:27px 27px;mask-image:linear-gradient(90deg,transparent,#000)}
+.hosting-copy,.hosting-tagline,.hosting-orbit{position:relative;z-index:1}.hosting-kicker{font-size:9px;letter-spacing:.2em;color:#80dcff;font-weight:850}.hosting-copy h2{font-size:clamp(23px,3vw,36px);line-height:1.1;letter-spacing:-.04em;margin:9px 0}.hosting-copy h2 span{color:#6dd8ff}.hosting-copy p{max-width:520px;color:#d1e5ff;font-size:12px;margin:0}.hosting-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px}.hosting-primary{background:linear-gradient(110deg,#087ff0,#20b8d4);color:#fff;padding:10px 15px;border-radius:5px;font-size:10px;font-weight:850}.hosting-primary span{margin-left:12px}.hosting-live{font-size:9px;color:#b7d7f5}.hosting-live i{display:inline-block;width:7px;height:7px;background:#35dfa8;border-radius:50%;margin-right:6px;box-shadow:0 0 10px #35dfa8}
+.hosting-orbit{height:145px;display:grid;place-items:center}.orbit-glow{position:absolute;width:170px;height:80px;border-radius:50%;background:#1b91e8;filter:blur(36px);opacity:.35}.orbit-planet{width:118px;height:118px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#b8f2ff 0,#318ed1 22%,#0a4b9a 57%,#041c4b 100%);box-shadow:inset -13px -10px 25px #001437,0 0 35px #47c7ff66;position:relative}.orbit-planet:after{content:"";position:absolute;inset:15px 5px;border-radius:50%;border:1px solid #b9ecff55;transform:rotate(-25deg)}.orbit-ring{position:absolute;width:190px;height:52px;border:2px solid #8ce7ff99;border-radius:50%;transform:rotate(-17deg);box-shadow:0 0 12px #41bfff55}.orbit-star{position:absolute;width:4px;height:4px;background:#fff;border-radius:50%;box-shadow:0 0 9px #fff}.star-a{top:18px;right:24px}.star-b{bottom:19px;left:25px}
+.hosting-tagline{border-left:1px solid #8abbe877;padding:12px 0 12px 20px}.hosting-tagline b{display:block;font-size:12px;letter-spacing:.04em}.hosting-tagline span{display:block;color:#b8d4ef;font-size:10px;margin-top:6px}
+.metric,.panel{border-radius:8px;border-color:#dce8f5;box-shadow:0 6px 20px rgba(28,76,128,.06)}
+.metric{padding:15px 17px}.metric-icon{background:#eaf4ff;color:#0877e8;border-radius:7px}.metric strong{color:#102e55}.metric small{color:#7187a1}
+.panel-head h2,.panel-head h3{color:#102747}.panel-head small{color:#7187a1}
+.chart-placeholder{background:linear-gradient(135deg,#f7fbff,#edf5ff);border-color:#d8e7f7;border-radius:7px}
+.quick{border-radius:7px;background:linear-gradient(145deg,#fff,#f4f8ff);border-color:#dce8f5;min-height:82px}.quick:hover{background:#eef7ff;border-color:#73b9ee}
+.feature-card{border-radius:7px;border-color:#dce8f5}.feature-card:hover{border-color:#70b7ed}
+.global-search input{border-radius:5px;background:#f5f9fe;border-color:#dce8f5}
+.iconbtn,.userbtn{border-radius:5px}
+.status.ok{background:#e7f8f1;color:#0b9466}
+@media(max-width:900px){.hosting-hero{grid-template-columns:1fr minmax(140px,.55fr)}.hosting-tagline{display:none}}
+@media(max-width:760px){.app{display:block}.sidebar{background:linear-gradient(90deg,#08264c,#0b3567)}.hosting-hero{padding:20px;min-height:175px;grid-template-columns:1fr minmax(100px,.5fr)}.orbit-planet{width:82px;height:82px}.orbit-ring{width:130px;height:38px}.hosting-orbit{height:105px}.content{padding:14px 12px 30px}}
+@media(max-width:430px){.hosting-hero{grid-template-columns:1fr}.hosting-orbit{display:none}.hosting-copy h2{font-size:25px}}
+ 
+/* Detailed control-center panels */
+.billing-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.billing-kpis article{padding:12px;border:1px solid #e3edf7;background:#f8fbff;border-radius:6px;min-width:0}.billing-kpis small{display:block;font-size:8px;letter-spacing:.09em;color:#7187a1;font-weight:800}.billing-kpis strong{display:block;font-size:19px;color:#12365b;margin:5px 0 1px;overflow-wrap:anywhere}.billing-kpis span,.billing-foot span{font-size:9px;color:#7187a1}.billing-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}.data-state{font-size:9px;color:#7187a1;margin:8px 0 0}
+
+.activity-feed{display:grid;gap:0}.activity-item{display:flex;align-items:flex-start;gap:10px;padding:12px 2px;border-bottom:1px solid #edf2f8}.activity-item:last-child{border:0}.activity-item>i{width:9px;height:9px;border-radius:50%;background:#1aa6d7;box-shadow:0 0 0 4px #e5f6fc;margin:5px 3px 0}.activity-item div{flex:1}.activity-item b{display:block;font-size:11px;color:#173556}.activity-item span{display:block;font-size:10px;color:#7187a1;margin-top:2px}.activity-item time{font-size:8px;color:#8ba0b8;white-space:nowrap}.billing-empty{min-height:155px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}.billing-empty>span{font-size:25px;font-weight:800;color:#183b62}.billing-empty b{font-size:11px;margin-top:5px}.billing-empty p{font-size:10px;color:#7187a1;max-width:440px;margin:5px 0 12px}.infra-checks{display:grid;gap:0}.infra-checks>div{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid #edf2f8;font-size:10px}.infra-checks>div:last-child{border:0}.infra-checks .status{white-space:nowrap}.panel .empty{padding:15px;text-align:left}.table-wrap td.empty{text-align:center;padding:24px;color:#8295ad}
+@media(max-width:760px){.activity-item{flex-wrap:wrap}.activity-item time{margin-left:22px}.infra-checks>div{align-items:flex-start;flex-direction:column}}
+@media(max-width:430px){.billing-kpis{grid-template-columns:1fr 1fr}.billing-kpis strong{font-size:16px}}
+
+/* Unified integrated workspaces */
+#suiteCards{grid-template-columns:repeat(5,minmax(0,1fr))}
+#suiteCards .quick{min-height:105px}
+#suiteFrame{display:block}
+@media(max-width:1100px){#suiteCards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){#suiteCards{grid-template-columns:repeat(2,minmax(0,1fr))}#suiteFrame{min-height:70vh}}
+@media(max-width:430px){#suiteCards{grid-template-columns:1fr}}
+
+/* VendorDomain Workspace — fill the application viewport beside the sidebar,
+   directly below the site's top navigation. */
+@media (min-width:761px){
+  .app{min-height:100dvh;height:100dvh;grid-template-columns:252px minmax(0,1fr);overflow:hidden}
+  .sidebar{height:100dvh;min-height:0;top:0}
+  .main{height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+  .topbar{flex:0 0 68px;height:68px;min-height:68px;z-index:20}
+  .main:has(#suiteworkspace.active) .content{
+    flex:1 1 auto;min-height:0;height:calc(100dvh - 68px);
+    max-width:none;width:100%;display:flex;flex-direction:column;
+    overflow:hidden;padding:12px 16px 14px;
+  }
+  .main:has(#suiteworkspace.active) #suiteworkspace.view.active{
+    display:flex;flex:1 1 auto;min-height:0;flex-direction:column;gap:10px;
+  }
+  #suiteworkspace .pagehead{flex:0 0 auto;margin:0;align-items:center}
+  #suiteworkspace .pagehead h1{font-size:20px;margin:2px 0}
+  #suiteworkspace .pagehead p{font-size:10px}
+  #suiteCards{flex:0 0 auto;gap:8px}
+  #suiteCards .quick{min-height:66px;padding:9px 11px}
+  #suiteCards .quick span{font-size:9px}
+  #suiteworkspace>section.panel{
+    display:flex;flex:1 1 auto;flex-direction:column;
+    min-height:0;margin:0!important;padding:0!important;overflow:hidden;
+  }
+  #suiteworkspace>section.panel>.panel-head{flex:0 0 auto;padding:10px 14px!important}
+  #suiteFrame{
+    display:block;width:100%;height:100%!important;min-height:0!important;
+    flex:1 1 auto;border:0;background:#fff;
+  }
+  #suiteEmpty{flex:1 1 auto;display:grid;place-items:center;min-height:0}
+}
+@media (max-width:760px){
+  #suiteworkspace>section.panel{min-height:72vh}
+  #suiteFrame{width:100%;height:72vh!important;min-height:520px!important}
+}
+
+/* 2026-12-08: transparent floating navigation; full-width dashboard canvas */
+.app{display:block!important;min-height:100vh}
+.sidebar{
+ position:fixed!important;z-index:20!important;top:76px!important;left:14px!important;right:14px!important;
+ width:auto!important;height:auto!important;min-height:0!important;max-height:none!important;
+ overflow:visible!important;padding:0!important;background:transparent!important;
+ color:var(--ink)!important;pointer-events:none!important;box-shadow:none!important
+}
+.sidebar .brand,.sidebar .nav-caption,.sidebar>.navbtn,.sidebar .sidebar-foot{display:none!important}
+#moduleList{
+ display:flex!important;align-items:center!important;gap:5px!important;flex-wrap:nowrap!important;
+ width:100%!important;overflow-x:auto!important;overflow-y:visible!important;
+ padding:3px 2px 8px!important;background:transparent!important;
+ scrollbar-width:thin;scrollbar-color:#9bb9d6 transparent;pointer-events:auto!important
+}
+#moduleList .module{position:relative!important;flex:0 0 auto!important;background:transparent!important;border:0!important}
+#moduleList .module-head{
+ display:flex!important;align-items:center!important;gap:0!important;width:auto!important;min-height:34px!important;
+ padding:7px 10px!important;border:0!important;border-radius:4px!important;
+ background:transparent!important;color:#16436e!important;
+ font-size:11px!important;font-weight:750!important;white-space:nowrap!important;
+ box-shadow:none!important
+}
+#moduleList .module-head:hover,#moduleList .module.open>.module-head{
+ color:#0877e8!important;background:#ffffffd9!important;box-shadow:0 2px 12px #174b7a12!important
+}
+#moduleList .module-head .modno,#moduleList .module-head .count,
+#moduleList .module-head .arrow,#moduleList>.navbtn .ico,
+#moduleList>.navbtn .count{display:none!important}
+#moduleList>.navbtn{
+ flex:0 0 auto!important;width:auto!important;min-height:34px!important;
+ padding:7px 10px!important;margin:0!important;border:0!important;border-radius:4px!important;
+ background:transparent!important;color:#16436e!important;font-size:11px!important;
+ font-weight:750!important;white-space:nowrap!important;box-shadow:none!important
+}
+#moduleList>.navbtn:hover,#moduleList>.navbtn.active{
+ color:#0877e8!important;background:#ffffffd9!important;box-shadow:0 2px 12px #174b7a12!important
+}
+#moduleList .subnav{
+ display:none;position:absolute!important;top:100%!important;left:0!important;z-index:30!important;
+ min-width:230px!important;max-width:min(340px,85vw)!important;max-height:65vh!important;
+ overflow:auto!important;padding:7px!important;background:#fff!important;
+ border:1px solid #dce8f5!important;border-radius:5px!important;
+ box-shadow:0 12px 32px #12365b20!important
+}
+#moduleList .module.open .subnav{display:grid!important}
+#moduleList .subnav button{
+ color:#294866!important;border-left:2px solid transparent!important;
+ padding:8px 9px!important;background:transparent!important;font-size:10px!important
+}
+#moduleList .subnav button:hover,#moduleList .subnav button.selected{
+ color:#0877e8!important;background:#edf6ff!important;border-color:#0877e8!important
+}
+.main{width:100%!important;min-width:0!important;margin:0!important}
+.topbar{width:100%!important}
+.content{width:100%!important;max-width:none!important;margin:0!important;padding:18px clamp(14px,2vw,28px) 42px!important}
+@media(max-width:760px){
+ .sidebar{top:62px!important;left:8px!important;right:8px!important}
+ #moduleList{gap:2px!important;padding:2px 0 6px!important}
+ #moduleList .module-head,#moduleList>.navbtn{min-height:32px!important;padding:6px 8px!important;font-size:10px!important}
+ .content{padding:14px 11px 30px!important}
+}
+
+</style><link rel="stylesheet" href="../../vmdesktopreic/planetbintang-system-core.reicss?v=1.0.0">  <link rel="stylesheet" href="../../planetbintang-rounded-1px.css?v=20261120-radius-1px">
+  <link rel="stylesheet" href="../../site-retro-blue-theme.css?v=20261211-retro-menu-universal-v6" />
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <a class="brand" href="../index.html"><span class="brandmark">✦</span><span><b>VENDORDOMAIN</b><small>PLANETBINTANG · REIC</small></span></a>
+ <div class="nav-caption">WORKSPACE</div>
+ <button class="navbtn active" data-view="overview"><span class="ico">▦</span> Dashboard Overview</button>
+ <button class="navbtn" data-view="allfeatures"><span class="ico">▤</span> Seluruh Fitur <span class="count">500</span></button>
+ <button class="navbtn" data-view="systemdirectory"><span class="ico">▦</span> Seluruh Menu Sistem <span class="count">400</span></button>
+ <button class="navbtn" data-view="integrations"><span class="ico">⌁</span> Integrasi & Status</button>
+ <a class="navbtn" href="../infrastructure/index.html"><span class="ico">▦</span> Server & Infrastructure <span class="count">25</span></a>
+ <button class="navbtn" data-suite="ai"><span class="ico">✦</span> AI & Automation <span class="count">25</span></button>
+ <button class="navbtn" data-suite="seo"><span class="ico">⌕</span> SEO & Search Engine <span class="count">25</span></button>
+ <div class="nav-caption">20 MENU INTI · 500 FITUR · 25 INFRASTRUCTURE · 25 SUPPORT</div>
+ <div id="moduleList" class="module-list"><div class="empty">Memuat registry fitur…</div></div>
+ <div class="sidebar-foot">VENDORDOMAIN REIC · 20 CORE SYSTEMS<br>500 FEATURE REGISTRY · 400 MENU AKTIF · 6.000 FILE · PLANETBINTANG</div>
+</aside>
+<div class="main">
+ <header class="topbar"><div class="crumb">PLANETBINTANG / <b id="crumb">DASHBOARD</b></div><div class="top-actions"><label class="global-search"><input id="globalSearch" type="search" placeholder="Cari 500 fitur…"></label><button class="iconbtn" id="refresh" title="Muat ulang registry">↻</button><button class="userbtn" data-suite="email">EMAIL CENTER</button><button class="userbtn" id="apiSettings">KONEKSI API</button></div></header>
+ <main class="content">
+  <section id="overview" class="view active">
+   <div class="pagehead"><div><div class="eyebrow">ENTERPRISE DOMAIN CONTROL CENTER</div><h1>Dashboard Sistem VendorDomain</h1><p>Pusat kendali domain, DNS, hosting, keamanan, transaksi, dan seluruh sistem REIC.</p></div><div class="actions"><button class="btn" id="openFeatures">JELAJAHI 500 FITUR</button><button class="btn primary" id="checkApi">UJI KONEKSI</button></div></div>
+   <section class="hosting-hero">
+    <div class="hosting-copy"><div class="hosting-kicker">PLANETBINTANG · DIGITAL INFRASTRUCTURE</div><h2>VendorDomain <span>Hosting</span></h2><p>Kelola domain, DNS, SSL, hosting, dan layanan digital dari satu pusat kendali yang terintegrasi.</p><div class="hosting-actions"><button class="hosting-primary" id="heroExplore">JELAJAHI LAYANAN <span>→</span></button><span class="hosting-live"><i></i> REGISTRY SISTEM TERSEDIA</span></div></div>
+    <div class="hosting-orbit" aria-hidden="true"><div class="orbit-glow"></div><div class="orbit-planet"></div><div class="orbit-ring"></div><div class="orbit-star star-a"></div><div class="orbit-star star-b"></div></div>
+    <div class="hosting-tagline"><b>INOVASI TANPA BATAS</b><span>Infrastruktur digital dalam satu workspace</span></div>
+   </section>
+   <div class="metrics">
+    <article class="metric"><div class="metric-top">MENU INTI <span class="metric-icon">▦</span></div><strong id="moduleCount">—</strong><small>Kelompok sistem VendorDomain</small></article>
+    <article class="metric"><div class="metric-top">TOTAL FITUR <span class="metric-icon">✦</span></div><strong id="featureCount">—</strong><small>Submenu yang terdaftar</small></article>
+    <article class="metric"><div class="metric-top">FILE REIC <span class="metric-icon">▧</span></div><strong id="fileCount">—</strong><small>Jumlah dari registry file</small></article>
+    <article class="metric"><div class="metric-top">STATUS API <span class="metric-icon">⌁</span></div><strong id="apiStatus" style="font-size:17px">BELUM DIUJI</strong><small id="apiNote">Belum ada koneksi API aktif</small></article>
+   </div>
+   <div class="dashboard-grid">
+    <section class="panel"><div class="panel-head"><h2>Distribusi 500 fitur per menu inti</h2><small>SUMBER: FEATURE REGISTRY</small></div><div id="moduleBars" class="module-chart"><div class="empty">Memuat data registry…</div></div></section>
+    <section class="panel"><div class="panel-head"><h2>Komposisi sistem</h2><small>REGISTRY</small></div><div class="donut-wrap"><div class="donut" id="donut"><span id="donutCount">500</span></div><div class="legend"><div><i style="background:#7447dc"></i>20 menu inti</div><div><i style="background:#e9e5f8"></i>25 fitur per menu</div><div id="registryState">Registry sedang dimuat</div></div></div></section>
+   </div>
+   <div class="dashboard-grid" style="margin-top:14px">
+    <section class="panel"><div class="panel-head"><h2>Aktivitas & perubahan sistem</h2><small>REGISTRY EVENT</small></div><div id="activityFeed" class="activity-feed"><div class="activity-item"><i></i><div><b>Dashboard dimuat</b><span>Menunggu validasi registry.</span></div><time>SESI INI</time></div></div></section>
+    <section class="panel"><div class="panel-head"><h2>Status layanan & provider</h2><small>STATUS TERUJI</small></div><div id="integrationRows"></div></section>
+   </div>
+   <div class="dashboard-grid" style="margin-top:14px">
+    <section class="panel"><div class="panel-head"><div><h2>Manajemen Domain</h2><small>DAFTAR DOMAIN TERDAFTAR</small></div><button class="btn" data-search="domain">BUKA DOMAIN →</button></div><div class="table-wrap"><table><thead><tr><th>NAMA DOMAIN</th><th>REGISTRAR</th><th>DNS</th><th>SSL</th><th>STATUS</th></tr></thead><tbody id="domainTable"><tr><td colspan="5" class="empty">Belum ada data domain dari backend tenant.</td></tr></tbody></table></div></section>
+    <section class="panel"><div class="panel-head"><div><h2>Hosting & Server</h2><small>RESOURCE DAN LAYANAN</small></div><button class="btn" data-search="hosting">BUKA HOSTING →</button></div><div class="table-wrap"><table><thead><tr><th>LAYANAN</th><th>REGION</th><th>STORAGE</th><th>STATUS</th></tr></thead><tbody id="hostingTable"><tr><td colspan="4" class="empty">Belum ada instance hosting dari backend tenant.</td></tr></tbody></table></div></section>
+   </div>
+   <div class="dashboard-grid" style="margin-top:14px">
+    <section class="panel"><div class="panel-head"><h2>Ringkasan billing & transaksi</h2><small>LIVE DATA DIPERLUKAN</small></div><div class="billing-kpis"><article><small>INVOICE TERBIT</small><strong id="billInvoices">—</strong><span id="billInvoiceNote">Menunggu data backend</span></article><article><small>PEMBAYARAN</small><strong id="billPayments">—</strong><span id="billPaymentNote">Menunggu data backend</span></article><article><small>SALDO AKUN</small><strong id="billBalance">Rp —</strong><span id="billBalanceNote">Belum tersinkron</span></article><article><small>REKONSILIASI</small><strong id="billRecon">—</strong><span id="billReconNote">Belum diperiksa</span></article></div><div class="billing-foot"><span id="billUpdated">DATA BILLING BELUM TERSEDIA</span><button class="btn" data-search="billing">BUKA BILLING →</button></div></section>
+    <section class="panel"><div class="panel-head"><h2>Monitoring infrastruktur</h2><small>HEALTH CHECK</small></div><div id="infraChecks" class="infra-checks"><div><span>API Backend</span><b class="status">BELUM DIUJI</b></div><div><span>DNS Provider</span><b class="status">BELUM DIKONFIGURASI</b></div><div><span>SSL / ACME</span><b class="status">BELUM DIKONFIGURASI</b></div><div><span>Hosting Compute</span><b class="status">BELUM DIKONFIGURASI</b></div></div></section>
+   </div>
+   <section class="panel" style="margin-top:14px"><div class="panel-head"><h2>Akses cepat 20 menu inti</h2><small>20 SYSTEM MODULES · 500 FEATURES</small></div><div id="quickModules" class="quick-grid"></div></section>
+   <section class="panel" style="margin-top:14px"><div class="panel-head"><div><h2>Direktori seluruh menu VendorDomain</h2><small>400 MENU SISTEM · 500 FITUR TERINTEGRASI</small></div><button class="btn primary" id="openDirectory">BUKA SELURUH MENU →</button></div><p class="footnote">Akses terpusat ke registry menu sistem dan workspace setiap modul, termasuk Domain, DNS, SSL, Hosting, Infrastruktur, Billing, Payment, Analytics, AI, SEO, Email, User Access, dan Support.</p></section>
+   <p class="footnote">Angka jumlah menu dan fitur berasal dari registry lokal. Status transaksi, pendapatan, trafik, DNS, SSL, dan resource produksi tidak ditampilkan sebagai angka contoh.</p>
+  </section>
+  <section id="allfeatures" class="view">
+   <div class="pagehead"><div><div class="eyebrow">FEATURE DIRECTORY</div><h1>500 Fitur VendorDomain</h1><p>20 menu inti dengan 25 fitur sebagai submenu di setiap menu.</p></div></div>
+   <div class="panel"><div class="panel-head"><h2 id="featureHeading">Seluruh fitur</h2><small id="featureMeta">500 FITUR</small></div><div class="actions"><input id="featureSearch" type="search" placeholder="Cari nama fitur, modul, fungsi…" style="flex:1;min-width:180px;padding:10px;border:1px solid var(--line);border-radius:7px"><select id="moduleFilter" style="padding:10px;border:1px solid var(--line);border-radius:7px;background:#fff"><option value="">Semua menu inti</option></select></div><div id="featureGrid" class="feature-grid" style="margin-top:13px"></div></div>
+  </section>
+  <section id="systemdirectory" class="view">
+   <div class="pagehead"><div><div class="eyebrow">CENTRAL SYSTEM DIRECTORY</div><h1>Seluruh Menu VendorDomain</h1><p>Direktori terpadu 400 menu sistem. Pilih menu untuk membuka workspace dari dashboard utama.</p></div><button class="btn" id="directoryBack">← DASHBOARD</button></div>
+   <div class="panel"><div class="panel-head"><h2>Direktori menu sistem</h2><small id="directoryMeta">400 MENU TERDAFTAR</small></div><input id="directorySearch" type="search" aria-label="Cari menu sistem" placeholder="Cari nama menu, kategori, modul, atau fungsi…" style="width:100%;padding:11px;border:1px solid var(--line);background:#fff;color:var(--ink)"><div id="directoryGrid" class="feature-grid" style="margin-top:13px"></div></div>
+  </section>
+  <section id="moduleview" class="view">
+   <div class="feature-hero"><div class="eyebrow" id="moduleCode">CORE MODULE</div><h2 id="moduleTitle">Menu Inti</h2><p id="moduleDescription">Daftar submenu dan fungsi.</p></div>
+   <div class="panel"><div class="panel-head"><h2>Submenu & fitur</h2><small id="moduleMeta">25 FITUR</small></div><div id="moduleFeatures" class="feature-grid"></div></div>
+  </section>
+  <section id="featureview" class="view">
+   <div class="pagehead"><div><div class="eyebrow" id="detailModule">FEATURE DETAIL</div><h1 id="detailTitle">Detail fitur</h1><p id="detailDescription"></p></div><button class="btn" id="backModule">← KEMBALI KE MENU</button></div>
+   <div class="dashboard-grid"><section class="panel"><div class="panel-head"><h2>Fungsi sistem & status</h2><span class="status info">REIC REGISTRY</span></div><p id="detailFunction"></p><div class="notice" id="detailNotice">Operasi eksternal memerlukan API provider yang sah, backend aman, dan pengujian produksi.</div><p id="detailCategory"></p><p id="detailStatus"></p><p id="detailFiles" class="footnote"></p><div class="actions"><a id="detailLink" class="btn primary" href="#" target="_blank" rel="noopener">BUKA WORKSPACE OPERASIONAL ↗</a><a id="detailSource" class="btn" href="#" target="_blank" rel="noopener">LIHAT FILE REIC ↗</a></div></section></div><section class="panel" id="workspacePanel" style="margin-top:14px"><div class="panel-head"><h2>Workspace fitur</h2><small id="workspaceState">MEMUAT STATUS</small></div><iframe id="workspaceFrame" title="Workspace fitur VendorDomain" style="display:none;width:100%;height:680px;border:1px solid var(--line);border-radius:7px;background:#081321"></iframe><div id="workspaceFallback" class="empty">Fitur ini memerlukan koneksi backend atau workspace khusus sebelum operasi produksi tersedia.</div></section>
+  </section>
+  <section id="integrations" class="view">
+   <div class="pagehead"><div><div class="eyebrow">CONNECTIVITY & PROVIDER STATUS</div><h1>Integrasi dan status sistem</h1><p>Status yang ditampilkan berasal dari koneksi yang benar-benar diuji.</p></div></div>
+   <div class="panel"><div class="panel-head"><h2>Backend VendorDomain</h2><span class="status" id="backendBadge">BELUM DIUJI</span></div><p id="backendMessage">Konfigurasikan URL backend HTTPS. Jangan simpan secret provider atau token admin di browser.</p><div class="actions"><button class="btn primary" id="configureApi">KONFIGURASI API</button><button class="btn" id="testApi">UJI KONEKSI</button></div></div>
+   <div class="panel" style="margin-top:14px"><div class="panel-head"><h2>Provider eksternal</h2><small>MENUNGGU KONFIGURASI</small></div><div id="providerList"></div></div>
+  </section>
+
+  <section id="suiteworkspace" class="view">
+   <div class="pagehead"><div><div class="eyebrow">UNIFIED VENDORDOMAIN WORKSPACE</div><h1 id="suiteTitle">Workspace Terintegrasi</h1><p id="suiteDescription">Akses modul VendorDomain dalam satu dashboard dan navigasi yang konsisten.</p></div><button class="btn" id="suiteBack">← DASHBOARD</button></div>
+   <div class="quick-grid" id="suiteCards">
+    <button class="quick" data-suite="ai"><b>AI & Automation</b><span>Agent, workflow, otomasi dan integrasi AI</span></button>
+    <button class="quick" data-suite="seo"><b>SEO & Search Engine</b><span>SEO, indeksasi, analitik pencarian</span></button>
+    <button class="quick" data-suite="email"><b>Email Communication</b><span>Mailbox, domain email, SMTP dan deliverability</span></button>
+    <button class="quick" data-suite="users"><b>User & Access</b><span>Akun, anggota, peran dan hak akses</span></button>
+    <button class="quick" data-suite="billing"><b>Billing & Payment</b><span>Invoice, pembayaran dan rekonsiliasi</span></button>
+   </div>
+   <section class="panel" style="margin-top:14px;padding:0;overflow:hidden"><div class="panel-head" style="padding:14px 16px;margin:0;border-bottom:1px solid var(--line)"><h2 id="suiteFrameHeading">Pilih modul terintegrasi</h2><small>VENDORDOMAIN WORKSPACE</small></div><iframe id="suiteFrame" title="Workspace sistem VendorDomain" loading="lazy" style="display:none;width:100%;height: min(78vh,900px);min-height:620px;border:0;background:#fff"></iframe><div id="suiteEmpty" class="empty">Pilih salah satu modul di atas atau dari navigasi samping.</div></section>
+  </section>
+ </main>
+</div>
+</div>
+<dialog id="apiDialog" style="border:1px solid #dfe4ed;border-radius:10px;padding:22px;width:min(440px,calc(100% - 24px));box-shadow:0 20px 70px #1114"><form id="apiForm"><h2 style="font-size:18px;margin:0 0 8px">Konfigurasi backend</h2><p style="font-size:11px;color:#78849a">Gunakan URL HTTPS API VendorDomain. Token rahasia dan kredensial provider hanya disimpan di server.</p><label style="display:block;font-size:11px;margin:13px 0 5px">URL dasar API</label><input id="apiUrl" type="url" placeholder="https://api.example.id/api/hosting" required style="width:100%;padding:11px;border:1px solid #dfe4ed;border-radius:7px"><output id="apiResult" style="display:block;font-size:10px;margin:8px 0;color:#7447dc"></output><div class="actions" style="justify-content:flex-end;margin-top:14px"><button type="button" class="btn" id="cancelApi">BATAL</button><button class="btn primary">SIMPAN & UJI</button></div></form></dialog>
+<script>
+(()=>{'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],API_KEY='vd-portal-api',TOKEN_KEY='vd-account-session';
+let registry=null,activeModule=null,activeFeature=null,apiState='BELUM DIUJI',directoryModules=[];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const apiBase=()=>{try{return(localStorage.getItem(API_KEY)||'').replace(/\/+$/,'')}catch{return''}};
+const setView=id=>{$$('.view').forEach(v=>v.classList.toggle('active',v.id===id));$$$('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.view===id));$('#crumb').textContent=id.toUpperCase();window.scrollTo({top:0,behavior:'smooth'})};
+const modules=()=>registry?.features.reduce((a,f)=>{(a[f.module]??=[]).push(f);return a},{})||{};
+const groups=()=>Object.entries(modules());
+function featureCard(f){return '<button class="feature-card" data-feature="'+f.id+'"><span class="code">VD-'+f.code+' · '+esc(f.category||'SYSTEM')+'</span><b>'+esc(f.name)+'</b><p>'+esc(f.function||f.description||'Fungsi tersedia pada registry.')+'</p><small>BUKA DETAIL ↗</small></button>'}
+function showModule(name){const fs=modules()[name]||[];activeModule=name;$('#moduleCode').textContent='MENU INTI · '+String(registry.features.find(f=>f.module===name)?.moduleNumber||0).padStart(2,'0');$('#moduleTitle').textContent=name;$('#moduleDescription').textContent=fs.length+' fitur terdaftar dalam menu ini. Pilih submenu untuk melihat fungsi, sumber, dan status integrasinya.';$('#moduleMeta').textContent=fs.length+' FITUR';$('#moduleFeatures').innerHTML=fs.map(featureCard).join('');setView('moduleview');}
+function showFeature(id){const f=registry.features.find(x=>x.id===Number(id));if(!f)return;activeFeature=f;$('#detailModule').textContent=f.module+' · VD-'+f.code;$('#detailTitle').textContent=f.name;$('#detailDescription').textContent=f.description||'';$('#detailFunction').textContent=f.function||'Fungsi tercatat pada registry VendorDomain.';$('#detailCategory').textContent='Kategori: '+(f.category||'—')+' · Menu inti: '+f.module;$('#detailStatus').textContent='Status registry: '+(f.mode||'terdaftar')+' · '+(f.productionReady?'Siap sesuai konfigurasi':'Memerlukan integrasi/validasi produksi');$('#detailNotice').textContent=f.productionRequirements||'Operasi eksternal memerlukan provider, backend aman, dan pengujian produksi.';const workspace=f.workspacePath?'../features/'+f.workspacePath:null;const source=f.activeFilesPath?'../features/'+f.activeFilesPath:(f.detailPath?'../features/'+f.detailPath:null);const link=$('#detailLink'),src=$('#detailSource'),frame=$('#workspaceFrame'),fallback=$('#workspaceFallback');link.href=workspace||source||'../index.html#features';link.textContent=workspace?'BUKA WORKSPACE OPERASIONAL ↗':'BUKA KATALOG / MODUL ↗';src.href=source||'../index.html#features';src.style.display=source?'inline-flex':'none';$('#detailFiles').textContent=f.activeFilesPath?'Folder sistem: '+f.activeFilesPath+' · Runtime: '+(f.runtime||'REIC'):'Sumber fitur: '+(f.detailPath||'katalog VendorDomain')+' · Mode: '+(f.mode||'backend-required');if(workspace){frame.src=workspace;frame.style.display='block';fallback.style.display='none';$('#workspaceState').textContent='WORKSPACE TERDAFTAR · '+f.mode.toUpperCase()}else{frame.removeAttribute('src');frame.style.display='none';fallback.style.display='block';fallback.textContent='Workspace interaktif khusus belum tercatat untuk fitur ini. Registry menyediakan fungsi dan kontrak; backend/provider harus dikonfigurasi sebelum operasi live. Gunakan tautan sumber REIC untuk meninjau definisi fitur.';$('#workspaceState').textContent='MENUNGGU WORKSPACE / BACKEND'}setView('featureview')}
+function buildSidebar(){const list=$('#moduleList');list.innerHTML=groups().map(([name,fs],i)=>'<div class="module" data-module="'+esc(name)+'"><button class="module-head" aria-expanded="false"><span class="modno">'+String(i+1).padStart(2,'0')+'</span><span>'+esc(name)+'</span><span class="count">'+fs.length+'</span><span class="arrow">›</span></button><div class="subnav">'+fs.map(f=>'<button data-feature="'+f.id+'">'+f.code+' · '+esc(f.name)+'</button>').join('')+'</div></div>').join('');
+ list.insertAdjacentHTML('beforeend','<div class="nav-caption">SISTEM TERINTEGRASI</div><button class="navbtn" data-suite="email"><span class="ico">✉</span> Email Communication <span class="count">25</span></button><button class="navbtn" data-suite="ai"><span class="ico">✦</span> AI & Automation <span class="count">25</span></button><button class="navbtn" data-suite="seo"><span class="ico">⌕</span> SEO & Search Engine <span class="count">25</span></button><button class="navbtn" data-suite="users"><span class="ico">♙</span> User & Access <span class="count">25</span></button><button class="navbtn" data-suite="billing"><span class="ico">▣</span> Billing & Payment <span class="count">25</span></button><button class="navbtn" data-suite="support"><span class="ico">◈</span> Support & Customer Service <span class="count">25</span></button>');
+ $$('#moduleList .module-head').forEach(b=>b.addEventListener('click',()=>{const p=b.closest('.module'),open=!p.classList.contains('open');$$('#moduleList .module').forEach(x=>{x.classList.remove('open');x.querySelector('.module-head').setAttribute('aria-expanded','false')});if(open){p.classList.add('open');b.setAttribute('aria-expanded','true')}showModule(p.dataset.module)}));
+}
+function renderOverview(){const g=groups();$('#moduleCount').textContent=g.length+1;$('#featureCount').textContent=registry.features.length.toLocaleString('id-ID');$('#fileCount').textContent=registry.physicalFiles?Number(registry.physicalFiles).toLocaleString('id-ID'):'—';$('#donutCount').textContent=registry.features.length;const pct=g.map(([,fs])=>fs.length);pct.push(25);const total=pct.reduce((a,b)=>a+b,0)||1;let stop=0;const colors=['#0877e8','#20b7d2','#13a77c','#e5a12a','#7859d8'];const slices=pct.map((n,i)=>{const a=stop;stop+=n/total*100;return colors[i%colors.length]+' '+a.toFixed(2)+'% '+stop.toFixed(2)+'%'}).join(',');$('#donut').style.background='conic-gradient('+slices+')';$('#registryState').textContent=(g.length+1)+' menu/workspace · '+registry.features.length+' fitur + 25 User & Access';$('#moduleBars').innerHTML=g.map(([name,fs])=>'<div class="bar-row"><span title="'+esc(name)+'">'+esc(name.length>25?name.slice(0,24)+'…':name)+'</span><div class="bar-track"><div class="bar-fill" style="width:'+Math.min(100,fs.length/25*100)+'%"></div></div><b>'+fs.length+'</b></div>').join('');$('#quickModules').innerHTML=g.map(([name,fs],i)=>'<button class="quick" data-module-open="'+esc(name)+'"><b>'+String(i+1).padStart(2,'0')+' · '+esc(name)+'</b><span>'+fs.length+' fitur · BUKA MENU →</span></button>').join('');$('#activityFeed').innerHTML='<div class="activity-item"><i></i><div><b>Registry fitur berhasil dimuat</b><span>'+g.length+' menu inti dan '+registry.features.length+' submenu lolos validasi struktur.</span></div><time>SESI INI</time></div><div class="activity-item"><i></i><div><b>File sistem terdaftar</b><span>'+Number(registry.physicalFiles||0).toLocaleString('id-ID')+' file tercatat dalam registry.</span></div><time>SESI INI</time></div><div class="activity-item"><i></i><div><b>Provider eksternal</b><span>Menunggu konfigurasi kredensial aman pada backend.</span></div><time>MENUNGGU</time></div>';}
+function formatMoney(v,currency='IDR'){if(v===null||v===undefined||v==='')return '—';try{return new Intl.NumberFormat('id-ID',{style:'currency',currency,maximumFractionDigits:0}).format(Number(v))}catch{return String(v)}}
+function renderRows(id,rows,kind){const body=$(id);if(!Array.isArray(rows)||!rows.length){body.innerHTML='<tr><td colspan="'+(kind==='domain'?5:4)+'" class="empty">Belum ada data '+(kind==='domain'?'domain tenant.':'instance hosting/server.')+'</td></tr>';return}body.innerHTML=rows.map(x=>kind==='domain'?'<tr><td><b>'+esc(x.domain||x.name||'—')+'</b></td><td>'+esc(x.registrar||'—')+'</td><td>'+esc(x.dns||x.dnsProvider||'—')+'</td><td>'+esc(x.ssl||x.sslStatus||'—')+'</td><td><span class="status '+(x.status==='active'?'ok':'')+'">'+esc(x.status||'UNKNOWN')+'</span></td></tr>':'<tr><td><b>'+esc(x.service||x.name||'—')+'</b></td><td>'+esc(x.region||'—')+'</td><td>'+esc(x.storage||'—')+'</td><td><span class="status '+(x.status==='running'?'ok':'')+'">'+esc(x.status||'UNKNOWN')+'</span></td></tr>').join('')}
+function renderBilling(b){if(!b||typeof b!=='object')return;$('#billInvoices').textContent=b.invoiceCount??'—';$('#billInvoiceNote').textContent=b.invoiceOutstanding!=null?b.invoiceOutstanding+' belum dibayar':'Jumlah invoice terdaftar';$('#billPayments').textContent=b.paymentCount??'—';$('#billPaymentNote').textContent=b.paymentPending!=null?b.paymentPending+' menunggu':'Transaksi tercatat';$('#billBalance').textContent=formatMoney(b.balance,b.currency||'IDR');$('#billBalanceNote').textContent=b.balanceLabel||'Saldo akun';$('#billRecon').textContent=b.reconciliationStatus||'—';$('#billReconNote').textContent=b.reconciledAt?'Terakhir: '+b.reconciledAt:'Status rekonsiliasi';$('#billUpdated').textContent=b.updatedAt?'DIPERBARUI '+b.updatedAt:'DATA DARI BILLING API'}
+async function loadOperationalDashboard(){const base=apiBase();if(!base||apiState!=='TERJANGKAU')return;try{const r=await fetch(base+'/dashboard/overview',{headers:{Accept:'application/json'},cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json();renderRows('#domainTable',d.domains,'domain');renderRows('#hostingTable',d.hosting,'hosting');renderBilling(d.billing);if(Array.isArray(d.infrastructure)){ $('#infraChecks').innerHTML=d.infrastructure.map(x=>'<div><span>'+esc(x.name||x.service||'Layanan')+'</span><b class="status '+(x.status==='healthy'?'ok':'')+'">'+esc(x.status||'UNKNOWN')+'</b></div>').join('') }$('#activityFeed').insertAdjacentHTML('afterbegin','<div class="activity-item"><i></i><div><b>Data operasional diperbarui</b><span>Domain, hosting, billing, dan monitoring dimuat dari API tenant.</span></div><time>LIVE API</time></div>')}catch(e){$('#billUpdated').textContent='GAGAL MEMUAT DATA: '+e.message}}
+function renderIntegrations(){const names=[['Registrar / EPP','Pendaftaran, transfer, dan renewal domain'],['DNS Provider','Zona, record, DNSSEC, dan propagation'],['SSL / ACME','Penerbitan dan pemantauan sertifikat'],['Hosting / Compute','Server, storage, dan deployment'],['Billing / Payment','Invoice, transaksi, refund, dan rekonsiliasi'],['Analytics / Monitoring','Trafik, uptime, dan metrik layanan'],['Email Provider','Mailbox, SMTP, IMAP, dan deliverability'],['AI Services','Model, agent, dan otomasi']];const html=names.map(([n,d])=>'<div style="display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #edf0f5"><div><b style="font-size:11px">'+n+'</b><div style="font-size:10px;color:#78849a">'+d+'</div></div><span class="status">BELUM DIKONFIGURASI</span></div>').join('');$('#integrationRows').innerHTML=html;$('#providerList').innerHTML=html;}
+function renderDirectory(query=''){const q=String(query||'').trim().toLowerCase();const rows=directoryModules.filter(m=>!q||[m.name,m.module,m.category,m.function,m.description,m.code,m.slug].join(' ').toLowerCase().includes(q));$('#directoryMeta').textContent=rows.length+' / '+directoryModules.length+' MENU SISTEM';$('#directoryGrid').innerHTML=rows.length?rows.map(m=>'<button class="feature-card" data-directory-module="'+m.id+'"><span class="code">VD-MENU-'+String(m.code||m.id).padStart(3,'0')+' · '+esc(m.category||m.module||'SYSTEM')+'</span><b>'+esc(m.name)+'</b><p>'+esc(m.function||m.description||'Workspace sistem VendorDomain.')+'</p><small>BUKA WORKSPACE ↗</small></button>').join(''):'<div class="empty">Tidak ada menu sistem yang cocok.</div>';}
+function openDirectoryModule(id){const m=directoryModules.find(x=>Number(x.id)===Number(id));if(!m)return;$('#suiteTitle').textContent=m.name;$('#suiteDescription').textContent=m.description||m.function||'Workspace menu VendorDomain.';$('#suiteFrameHeading').textContent=m.name;const frame=$('#suiteFrame');frame.src=m.workspacePath||m.path||'../index.html';frame.style.display='block';$('#suiteEmpty').style.display='none';setView('suiteworkspace');}
+function renderFeatures(){const q=$('#featureSearch').value.trim().toLowerCase(),mod=$('#moduleFilter').value;const fs=registry.features.filter(f=>(!mod||f.module===mod)&&(!q||(f.name+' '+f.module+' '+f.function+' '+f.description).toLowerCase().includes(q)));$('#featureMeta').textContent=fs.length+' / '+registry.features.length+' FITUR';$('#featureGrid').innerHTML=fs.length?fs.map(featureCard).join(''):'<div class="empty">Tidak ada fitur yang cocok dengan pencarian.</div>';}
+function openFeatureSearch(q){$('#featureSearch').value=q;renderFeatures();setView('allfeatures')}
+
+const suites={ai:{title:'AI & Automation',url:'../ai-automation/index.html',description:'Agent, workflow, otomasi dan integrasi AI.'},seo:{title:'SEO & Search Engine',url:'../seo-search/index.html',description:'Optimasi mesin pencari, indeksasi dan analitik.'},email:{title:'Email Communication',url:'../email-communication/index.html',description:'Layanan email, mailbox dan komunikasi domain.'},users:{title:'User & Access Management',url:'../user-access/index.html',description:'Akun, anggota workspace, peran dan hak akses.'},billing:{title:'Billing & Payment',url:'../billing-payment/index.html',description:'Invoice, pembayaran, saldo dan rekonsiliasi.'},support:{title:'Support & Customer Service',url:'../support-customer-service/index.html',description:'Tiket, keluhan, insiden, pusat bantuan, dan operasi layanan pelanggan.'}};
+function openSuite(key){const item=suites[key];if(!item)return;$('#suiteTitle').textContent=item.title;$('#suiteDescription').textContent=item.description;$('#suiteFrameHeading').textContent=item.title;const frame=$('#suiteFrame');frame.src=item.url;frame.style.display='block';$('#suiteEmpty').style.display='none';setView('suiteworkspace');$$('[data-suite]').forEach(b=>b.classList.toggle('active',b.dataset.suite===key));}
+
+async function testApi(){const base=apiBase();if(!base){apiState='BELUM DIKONFIGURASI';$('#apiStatus').textContent='BELUM DIATUR';$('#apiNote').textContent='Tambahkan URL backend HTTPS';$('#backendBadge').textContent=apiState;$('#backendMessage').textContent='Belum ada URL backend yang disimpan.';return}apiState='MENGUJI…';$('#apiStatus').textContent=apiState;try{const r=await fetch(base+'/health',{cache:'no-store'}),d=await r.json();if(!r.ok||!d.ok)throw Error(d.error||'HTTP '+r.status);apiState='TERJANGKAU';$('#apiStatus').textContent=apiState;$('#apiNote').textContent=d.service||'Health API merespons';$('#backendBadge').textContent=apiState;$('#backendBadge').className='status ok';$('#backendMessage').textContent=(d.service||'Backend')+' merespons. Health check berhasil; data operasional dimuat terpisah dari endpoint dashboard.';await loadOperationalDashboard()}catch(e){apiState='TIDAK TERJANGKAU';$('#apiStatus').textContent=apiState;$('#apiNote').textContent=e.message;$('#backendBadge').textContent=apiState;$('#backendBadge').className='status';$('#backendMessage').textContent=e.message}}
+function openApi(){ $('#apiUrl').value=apiBase();$('#apiResult').textContent='';$('#apiDialog').showModal()}
+document.addEventListener('click',e=>{const suite=e.target.closest('[data-suite]');if(suite){e.preventDefault();openSuite(suite.dataset.suite);return}const dm=e.target.closest('[data-directory-module]');if(dm){openDirectoryModule(dm.dataset.directoryModule);return}const f=e.target.closest('[data-feature]');if(f){showFeature(f.dataset.feature);return}const m=e.target.closest('[data-module-open]');if(m){showModule(m.dataset.moduleOpen);return}});
+$$('.navbtn').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));$$('[data-search]').forEach(b=>b.addEventListener('click',()=>openFeatureSearch(b.dataset.search)));
+$('#openDirectory').onclick=()=>{renderDirectory();setView('systemdirectory')};$('#openFeatures').onclick=()=>{openFeatureSearch('');};$('#heroExplore').onclick=()=>{openFeatureSearch('hosting');};$('#featureSearch').addEventListener('input',renderFeatures);$('#moduleFilter').addEventListener('change',renderFeatures);
+$('#globalSearch').addEventListener('input',e=>{const q=e.target.value.trim();if(q.length>1){$('#directorySearch').value=q;renderDirectory(q);if(directoryModules.some(m=>[m.name,m.module,m.category,m.function,m.description,m.code,m.slug].join(' ').toLowerCase().includes(q.toLowerCase())))setView('systemdirectory');else openFeatureSearch(q)}});$('#directorySearch').addEventListener('input',e=>renderDirectory(e.target.value));$('#directoryBack').onclick=()=>setView('overview');
+$('#refresh').onclick=()=>location.reload();$('#checkApi').onclick=testApi;$('#testApi').onclick=testApi;$('#configureApi').onclick=openApi;$('#apiSettings').onclick=openApi;
+$('#cancelApi').onclick=()=>$('#apiDialog').close();$('#apiForm').addEventListener('submit',async e=>{e.preventDefault();try{const u=new URL($('#apiUrl').value.trim());if(u.protocol!=='https:'||u.username||u.password||u.search||u.hash)throw Error('Gunakan URL HTTPS tanpa kredensial/query.');localStorage.setItem(API_KEY,u.href.replace(/\/+$/,''));await testApi();$('#apiResult').textContent='URL disimpan pada perangkat ini.';if(apiState==='TERJANGKAU')setTimeout(()=>$('#apiDialog').close(),500)}catch(err){$('#apiResult').textContent=err.message}});
+$('#backModule').onclick=()=>activeModule?showModule(activeModule):setView('allfeatures');
+$('#suiteBack').onclick=()=>setView('overview');
+Promise.all([fetch('../features/index.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Registry fitur gagal dimuat: HTTP '+r.status);return r.json()}),fetch('registry.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Registry file dashboard gagal dimuat: HTTP '+r.status);return r.json()})]).then(([d,dr])=>{if(!Array.isArray(d.features)||d.features.length<500)throw Error('Registry tidak memuat 500 fitur lengkap.');if(!Array.isArray(dr.modules)||dr.physicalFiles<3000||d.physicalSystemFiles!==2000)throw Error('Jumlah file sistem belum lolos validasi registry.');registry=d;directoryModules=dr.modules;registry.physicalFiles=dr.physicalFiles+d.physicalSystemFiles;buildSidebar();renderDirectory();renderOverview();renderIntegrations();$('#moduleFilter').innerHTML='<option value="">Semua menu inti</option>'+groups().map(([n])=>'<option>'+esc(n)+'</option>').join('');renderFeatures();$('#registryState').textContent=''+d.features.length+' fitur aktif · Reseller & Partner 376–400 · '+dr.modules.length+' menu registry · '+Number(registry.physicalFiles).toLocaleString('id-ID')+' file fisik REIC';}).catch(e=>{$('#moduleList').innerHTML='<div class="empty">'+esc(e.message)+'</div>';$('#registryState').textContent='Registry gagal dimuat';$('#moduleBars').innerHTML='<div class="empty">'+esc(e.message)+'</div>'});
+testApi();
+})();
+</script>
+<script src="../../vmdesktopreic/planetbintang-system-core.reicjs?v=1.0.0" defer></script><script src="../../planetbintang/bahasa/bahasa-indonesia-runtime.js?v=20261204-id-global-v1" defer></script>
+</body></html>

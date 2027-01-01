@@ -1,0 +1,7 @@
+MODULE 473 · Version Manager
+ROOT: system-administration/version-manager
+LAYOUT: Tabel versi dan riwayat
+APPEARANCE: Version control
+FUNCTION: Mengelola versi aplikasi dan riwayat rilis.
+COMPONENTS: module-header, status-metrics, metadata-form, tenant-record-table, audit-context, export-action
+DATA SOURCE: authenticated VendorDomain Hosting API

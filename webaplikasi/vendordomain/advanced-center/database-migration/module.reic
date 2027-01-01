@@ -1,0 +1,7 @@
+MODULE 460 · Database Migration
+ROOT: system-administration/database-migration
+LAYOUT: Daftar migrasi
+APPEARANCE: Status migrasi
+FUNCTION: Mengelola catatan migrasi skema database.
+COMPONENTS: module-header, status-metrics, metadata-form, tenant-record-table, audit-context, export-action
+DATA SOURCE: authenticated VendorDomain Hosting API

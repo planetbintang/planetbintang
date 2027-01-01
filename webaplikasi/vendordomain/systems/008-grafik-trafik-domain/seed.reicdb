@@ -1,0 +1,24 @@
+{
+  "featureId": 8,
+  "featureCode": "008",
+  "slug": "grafik-trafik-domain",
+  "name": "Grafik Trafik Domain",
+  "sampleRecords": [],
+  "initialStatus": "awaiting-analytics-adapter",
+  "tenantScoped": true,
+  "endpoint": "GET /api/analytics/traffic",
+  "supportedPeriods": [
+    7,
+    30,
+    90
+  ],
+  "metrics": [
+    "visits",
+    "requests",
+    "bytesIn",
+    "bytesOut",
+    "errors4xx",
+    "errors5xx"
+  ],
+  "syntheticData": false
+}

@@ -1,0 +1,49 @@
+name: Apply RILE Global Theme
+on:
+  push:
+    branches: [io]
+    paths:
+      - '.github/workflows/apply-rile-global-theme.yml'
+      - 'scripts/apply-rile-theme.mjs'
+      - 'rile-global-theme.css'
+      - '**/*.html'
+      - '**/*.htm'
+      - '**/*.css'
+      - '*.html'
+      - '*.htm'
+      - '*.css'
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type APPLY-RILE to run a full theme pass across tracked HTML/CSS files"
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  apply-rile-theme:
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.confirm == 'APPLY-RILE' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: io
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Inject shared RILE theme across tracked interfaces
+        run: node scripts/apply-rile-theme.mjs
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- '*.html' '*.htm' '*.css'
+          if git diff --cached --quiet; then
+            echo "No files required an update."
+            exit 0
+          fi
+          git commit -m "Apply RILE global theme across tracked interfaces"
+          git push origin HEAD:io

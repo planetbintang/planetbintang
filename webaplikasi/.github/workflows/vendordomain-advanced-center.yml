@@ -1,0 +1,17 @@
+name: VendorDomain Advanced Center manual verification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-analytics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: io
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify Analytics 401-425 physical artifacts
+        run: node scripts/verify-vendordomain-analytics-401-425.mjs

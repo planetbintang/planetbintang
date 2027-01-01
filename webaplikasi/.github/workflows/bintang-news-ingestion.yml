@@ -1,0 +1,72 @@
+name: BINTANG Global News Ingestion
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [io]
+    paths:
+      - "bintang/news/sources.json"
+      - "bintang/news/reic-domain-import.jsonl"
+      - "scripts/import-reic-news-domains.py"
+      - "scripts/ingest-bintang-news.py"
+      - ".github/workflows/bintang-news-ingestion.yml"
+permissions:
+  contents: write
+concurrency:
+  group: bintang-news-ingestion
+  cancel-in-progress: false
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: io
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Import REIC .NZ domain registry
+        run: python3 scripts/import-reic-news-domains.py
+      - name: Build curated and REIC news index
+        run: python3 scripts/ingest-bintang-news.py
+      - name: Validate published JSON
+        run: |
+          python3 -m json.tool bintang/news/news-index.json >/dev/null
+          python3 -m json.tool bintang/news/reic-domain-registry.json >/dev/null
+      - name: Publish index and registry
+        env:
+          GITHUB_OWNER: planetbintang
+        run: |
+          set -euo pipefail
+          git config user.name "planetbintang-news-bot"
+          git config user.email "actions@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git add bintang/news/news-index.json bintang/news/reic-domain-registry.json
+            if git diff --cached --quiet; then
+              echo "News index and registry unchanged."
+              exit 0
+            fi
+            git commit -m "chore(bintang): refresh REIC global news index"
+            git fetch origin io
+            if git rebase origin/io; then
+              if git push origin HEAD:io; then
+                exit 0
+              fi
+            else
+              echo "News publish conflict detected; rebuilding from the newest io branch."
+              git rebase --abort || true
+              git reset --hard origin/io
+              python3 scripts/import-reic-news-domains.py
+              python3 scripts/ingest-bintang-news.py
+              python3 -m json.tool bintang/news/news-index.json >/dev/null
+              python3 -m json.tool bintang/news/reic-domain-registry.json >/dev/null
+            fi
+            echo "News publish attempt $attempt raced with another PlanetBintang commit; retrying."
+            sleep $((attempt * 3))
+          done
+          echo "Could not publish news index and registry after three attempts."
+          exit 1

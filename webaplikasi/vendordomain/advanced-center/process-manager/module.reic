@@ -1,0 +1,7 @@
+MODULE 465 · Process Manager
+ROOT: system-administration/process-manager
+LAYOUT: Tabel proses
+APPEARANCE: Process monitor
+FUNCTION: Memantau metadata proses sistem.
+COMPONENTS: module-header, status-metrics, metadata-form, tenant-record-table, audit-context, export-action
+DATA SOURCE: authenticated VendorDomain Hosting API

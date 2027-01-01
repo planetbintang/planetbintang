@@ -1,5 +1,5 @@
-# Jenis Sistem — putihbiru.planetbintang
+# Jenis Sistem — webaplikasi
 
-Klasifikasi awal: **Sistem merek PutihBiru**. Sistem perlu diperiksa untuk menentukan apakah mendukung identitas visual putih biru, dokumentasi, dan penghubung layanan PlanetBintang.
+Klasifikasi: **Sistem aplikasi web**. Sistem mendukung penyediaan aplikasi berbasis web dan interaksi pengguna.
 
-Petakan lapisan antarmuka, logika, layanan, data, keamanan, dan pemantauan. Jangan menyatakan fungsi aktif sebelum implementasi ditemukan dan diuji. Integrasi PB menggunakan alamat kanonis, cabang rilis, kontrak data, dan izin yang sah.
+Petakan lapisan antarmuka, logika aplikasi, layanan, data, keamanan, dan pemantauan. Komponen hanya dianggap aktif jika ditemukan pada kode dan lulus pengujian. Integrasi PB menggunakan URL kanonis, cabang rilis, kontrak data, dan izin sah.

@@ -1,16 +1,16 @@
-# Integrasi dan Kode Sistem — putihbiru.planetbintang
+# Integrasi dan Kode Sistem — webaplikasi
 
-Kode JavaScript berikut aktif di peramban untuk mendaftarkan repositori ke wadah PB sebagai entri yang perlu diverifikasi.
+Kode JavaScript aktif untuk mendaftarkan sistem pada wadah PlanetBintang:
 
 ```javascript
 (function () {
   "use strict";
   const pb = window.PB = window.PB || {};
   pb.sistem = pb.sistem || {};
-  pb.sistem["putihbiru.planetbintang"] = {nama:"putihbiru.planetbintang",jenis:"Sistem merek PutihBiru",repositori:"https://github.com/planetbintang/putihbiru.planetbintang",status:"perlu_verifikasi",waktu:new Date().toISOString()};
-  window.dispatchEvent(new CustomEvent("pb:sistem:terdaftar", {detail:pb.sistem["putihbiru.planetbintang"]}));
+  pb.sistem["webaplikasi"] = {nama:"webaplikasi",jenis:"Sistem aplikasi web",repositori:"https://github.com/planetbintang/webaplikasi",status:"terdaftar",waktu:new Date().toISOString()};
+  window.dispatchEvent(new CustomEvent("pb:sistem:terdaftar", {detail:pb.sistem["webaplikasi"]}));
 })();
-window.addEventListener("pb:sistem:terdaftar", e => {if(e.detail?.nama) console.info("PB:",e.detail.nama,e.detail.status);});
+window.addEventListener("pb:sistem:terdaftar", e => {if(e.detail?.nama) console.info("PB:",e.detail.nama);});
 ```
 
-Kode ini merupakan jembatan peristiwa sisi peramban, bukan backend. Jangan menyimpan rahasia pada kode publik. Verifikasi sumber, izin, dan kontrak data sebelum mengaktifkan integrasi produksi.
+Jembatan ini aktif di peramban, bukan API backend. Jangan memasukkan rahasia ke kode publik. Verifikasi asal, izin, cabang, dan validasi sebelum produksi.

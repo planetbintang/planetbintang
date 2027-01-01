@@ -1,0 +1,7 @@
+MODULE 451 · System Center
+ROOT: system-administration/system-center
+LAYOUT: Dashboard admin
+APPEARANCE: System console
+FUNCTION: Pusat administrasi sistem.
+COMPONENTS: module-header, status-metrics, metadata-form, tenant-record-table, audit-context, export-action
+DATA SOURCE: authenticated VendorDomain Hosting API

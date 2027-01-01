@@ -1,0 +1,31 @@
+{
+  "module_id": 410,
+  "roles": {
+    "owner": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export"
+    ],
+    "admin": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export"
+    ],
+    "operator": [
+      "read",
+      "create",
+      "update",
+      "delete",
+      "export"
+    ],
+    "viewer": [
+      "read",
+      "export"
+    ]
+  },
+  "enforcement": "existing Hosting API server-side role guard"
+}

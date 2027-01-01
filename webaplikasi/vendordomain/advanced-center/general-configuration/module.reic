@@ -1,0 +1,7 @@
+MODULE 454 · General Configuration
+ROOT: system-administration/general-configuration
+LAYOUT: Formulir konfigurasi
+APPEARANCE: Pengaturan global
+FUNCTION: Mengatur konfigurasi global.
+COMPONENTS: module-header, status-metrics, metadata-form, tenant-record-table, audit-context, export-action
+DATA SOURCE: authenticated VendorDomain Hosting API

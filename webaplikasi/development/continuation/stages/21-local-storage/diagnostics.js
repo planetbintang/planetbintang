@@ -1,0 +1,1 @@
+(()=>{'use strict';const a=window.PlanetBintangContinuation??={modules:[],checks:[],reports:[]};a.modules.push({stage:21,part:'diagnostics'});a.diagnostics??={};a.diagnostics[21]=()=>({stage:21,matches:document.querySelectorAll("[data-local-storage],.local-storage").length,backendVerified:false})})();

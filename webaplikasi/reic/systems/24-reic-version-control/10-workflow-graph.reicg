@@ -1,0 +1,13 @@
+{
+  "id": "workflow-24",
+  "trigger": "operation.requested",
+  "steps": [
+    "validate-request",
+    "authorize-scope",
+    "check-integrity-and-dependencies",
+    "execute-authorized-adapter",
+    "verify-result",
+    "persist-audit-and-artifacts"
+  ],
+  "onFailure": "stop-and-report"
+}

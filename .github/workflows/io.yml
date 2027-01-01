@@ -1,0 +1,108 @@
+name: IO Auto Success Process
+
+on:
+  push:
+    branches: [io]
+    paths:
+      - ".github/workflows/**"
+      - "scripts/workflow-repair/**"
+  workflow_dispatch:
+  schedule:
+    - cron: "*/30 * * * *"
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: io-auto-success-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Validate every workflow file
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout branch io
+        uses: actions/checkout@v4
+        with:
+          ref: io
+          fetch-depth: 1
+
+      - name: Install actionlint
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="1.7.7"
+          curl -fsSL "https://github.com/rhysd/actionlint/releases/download/v${version}/actionlint_${version}_linux_amd64.tar.gz" -o /tmp/actionlint.tar.gz
+          tar -xzf /tmp/actionlint.tar.gz -C /tmp actionlint
+          sudo install /tmp/actionlint /usr/local/bin/actionlint
+
+      - name: Validate YAML and GitHub Actions syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(.github/workflows/*.yml .github/workflows/*.yaml)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "::error::No workflow YAML files found."
+            exit 1
+          fi
+          for file in "${files[@]}"; do
+            echo "Checking YAML: $file"
+            ruby -e 'require "yaml"; YAML.load_file(ARGV.fetch(0), aliases: true)' "$file"
+          done
+          actionlint -color "${files[@]}"
+
+      - name: Write validation result
+        if: always()
+        env:
+          RESULT: ${{ job.status }}
+        run: |
+          {
+            echo "## IO Auto Success Process"
+            echo "- Branch: io"
+            echo "- Workflow validation: $RESULT"
+            echo "- Scope: every .yml and .yaml file in .github/workflows/"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  recover-failed-runs:
+    name: Retry failed branch-io workflow runs once
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Re-run eligible failed runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          CURRENT_RUN: ${{ github.run_id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh run list --repo "$GH_REPO" --branch io --status failure --limit 100 \
+            --json databaseId,attempt,name --jq '.[] | select(.attempt == 1) | select(.databaseId != ('"$CURRENT_RUN"')) | .databaseId' |
+          while IFS= read -r run_id; do
+            [ -n "$run_id" ] || continue
+            echo "Retrying failed run $run_id once"
+            gh run rerun "$run_id" --failed --repo "$GH_REPO" || echo "::warning::Could not retry run $run_id"
+          done
+
+  summary:
+    name: Final process summary
+    needs: [validate, recover-failed-runs]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Summarize
+        env:
+          VALIDATION: ${{ needs.validate.result }}
+          RECOVERY: ${{ needs.recover-failed-runs.result }}
+        run: |
+          {
+            echo "## Final status"
+            echo "- Validation: $VALIDATION"
+            echo "- Recovery scan: $RECOVERY"
+            echo "- New or repaired workflow files automatically trigger this process through the push path filter."
+            echo "- Failed runs are retried once; retrying does not modify faulty source code."
+          } >> "$GITHUB_STEP_SUMMARY"

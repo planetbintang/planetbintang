@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "systemId": "planetbintang.root",
+  "canonicalName": "PLANETBINTANG",
+  "role": "central-system-identity",
+  "status": "declared-in-repository",
+  "mediaRoot": "/media/",
+  "brand": {
+    "wordmark": "PLANETBINTANG",
+    "logoPath": "./brand/planetbintang-logo.svg",
+    "sourceLogoPath": "./brand/planetbintang-logo.svg",
+    "logoPolicy": "Gunakan logo resmi yang diunggah pemilik pada ./brand/planetbintang-logo.svg untuk seluruh antarmuka Planetbintang."
+  },
+  "repositories": {
+    "owner": "planetbintang",
+    "catalogPath": "../data/repositories.json",
+    "scopePath": "../data/repository-scope.json",
+    "centralManifestPath": "./repositories/index.json",
+    "manifestRepositoryCount": 47,
+    "manifestVisibilityCounts": {
+      "private": 41,
+      "public": 6
+    },
+    "manifestGeneratedAt": "2026-10-29T11:26:01Z",
+    "manifestPurpose": "Indeks metadata dan tautan ke repositori sumber; bukan salinan isi atau riwayat Git.",
+    "copyPolicy": "Repositori sumber tetap menjadi sumber kebenaran. Jangan salin blob privat ke publik tanpa pemeriksaan izin, lisensi, secret scanning, dan kebijakan publikasi."
+  },
+  "integrity": {
+    "policy": "owner-controlled",
+    "requiredChecks": [
+      "review-perubahan-identitas",
+      "validasi-manifest",
+      "secret-scanning",
+      "audit-riwayat-git"
+    ],
+    "technicalEnforcement": "GitHub repository ruleset/branch protection; konfigurasi ini tidak dapat dipaksakan hanya oleh file statis."
+  },
+  "runtime": {
+    "hosting": "GitHub Pages",
+    "mode": "static",
+    "deviceFilesystemAccess": false,
+    "backendRequiredForPersistentCrossUserState": true
+  },
+  "paths": {
+    "documentation": "./README.md",
+    "structure": "./STRUKTUR.md",
+    "landingPage": "./index.html",
+    "brandPolicy": "./brand/IDENTITY.md",
+    "repositoryNotes": "./repositories/README.md",
+    "repositoryManifest": "./repositories/index.json"
+  }
+}

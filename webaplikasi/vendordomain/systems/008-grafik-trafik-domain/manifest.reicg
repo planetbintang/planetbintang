@@ -1,0 +1,25 @@
+{
+  "schema": "PB.VENDORDOMAIN.SYSTEM/1",
+  "id": 8,
+  "code": "008",
+  "slug": "grafik-trafik-domain",
+  "name": "Grafik Trafik Domain",
+  "description": "Analitik trafik domain, kunjungan, HTTP request, bandwidth, response code, dan error rate dari backend.",
+  "route": "/vendordomain/pages/008-grafik-trafik-domain.html",
+  "files": [
+    "index.reic",
+    "layout.reic",
+    "screen.reicss",
+    "tokens.reicss",
+    "controller.reicjs",
+    "service.reicjs",
+    "schema.reicdb",
+    "seed.reicdb",
+    "manifest.reicg",
+    "tests.reicg"
+  ],
+  "active": true,
+  "tenantScoped": true,
+  "providerMode": "read-only-analytics-api",
+  "dataPolicy": "no-synthetic-metrics"
+}
