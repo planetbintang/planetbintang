@@ -96,3 +96,23 @@ button,a,input{outline-offset:3px}
 .sisi{position:sticky;top:110px}
 @media(max-width:850px){.sisi{position:static;top:auto}}
 
+
+/* √ DOKUMENTASI SISTEM DAN PANEL INPUT OUTPUT TERPADU */
+.pb_indeks{margin:14px;padding:16px;border:1px solid #dce7f5;border-radius:14px;background:#f8fbff;color:#17365f}
+.pb_indeks h2,.pb_indeks h3{margin:0 0 8px;color:#103d78}
+.pb_indeks p{font-size:11px;color:#5d7594}
+.pb_io{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.pb_io label{display:grid;gap:4px;font-size:10px;font-weight:800;color:#456487}
+.pb_io input,.pb_io select{width:100%;min-width:0;border:1px solid #cbdcf0;border-radius:7px;padding:8px;background:#fff;color:#17365f}
+.pb_io button,.pb_indeks button{border:0;border-radius:8px;padding:9px 12px;background:#1764c5;color:#fff;font-weight:800;cursor:pointer}
+.pb_metrik{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:12px 0}
+.pb_metrik article{padding:10px;border:1px solid #dce7f5;border-radius:9px;background:#fff}
+.pb_metrik b{display:block;color:#1764c5;font-size:19px}
+.pb_metrik small{color:#6d83a0;font-size:10px}
+.pb_grafik{width:100%;height:220px;display:block;background:#fff;border:1px solid #dce7f5;border-radius:10px}
+.pb_alat_grafik{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:10px 0}
+.pb_catatan{padding:9px;border-left:3px solid #1764c5;background:#eef5ff}
+.pb_log{max-height:190px;overflow:auto;font-size:10px}
+.pb_log li{padding:4px 0;border-bottom:1px solid #e7eef8}
+.pb_status{font-size:10px;color:#527196}
+@media(max-width:700px){.pb_io{grid-template-columns:repeat(2,minmax(0,1fr))}.pb_indeks{margin:8px;padding:11px}}
