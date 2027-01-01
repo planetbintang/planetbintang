@@ -124,7 +124,15 @@ ambil('berkasHtml').addEventListener('change',async e=>{
  try{ambil('kodeHtml').value=await f.text();ambil('namaBlok').value=f.name.replace(/\.html?$/i,'');ambil('jenisBlok').value='html';terpilih=null}
  catch(err){alert('Berkas tidak dapat dibaca.')}
 });
-ambil('buatBlok').click();
+[
+ ['Mobil','Koleksi dan informasi kendaraan mobil.'],
+ ['Sepeda Motor','Koleksi dan informasi sepeda motor.'],
+ ['Kendaraan Niaga','Truk, bus, dan kendaraan angkutan.'],
+ ['Kendaraan Listrik','Informasi kendaraan listrik dan teknologi.'],
+ ['Galeri Gambar','Tempat menampilkan gambar kendaraan.'],
+ ['Video dan Film','Tempat menampilkan video dan film kendaraan.']
+].forEach((item,i)=>blok.push({id:++nomor,nama:item[0],jenis:'html',url:'',html:'<article style="font-family:Arial;padding:22px;text-align:center;color:#0759bd"><div style="font-size:34px">＋</div><h2>'+item[0]+'</h2><p style="color:#52708f">'+item[1]+'</p><p style="font-size:12px">Pilih Sunting untuk menambahkan konten.</p></article>',css:'',js:''}));
+perbarui();
 </script>
 </body>
 </html>
