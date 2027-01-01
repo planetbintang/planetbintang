@@ -64,8 +64,7 @@ PBSISTEMOPERASI:{
 "DOKUMENTASI SISTEM":["Panduan Pengguna","Panduan Administrator","Referensi Perintah","Catatan Versi","Pertanyaan Umum","Pusat Bantuan"]
 }
 };
-const slugFolder=teks=>teks.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]+/g,"_").replace(/^_+|_+$/g,"")||"BAGIAN";
-const slugFolder=teks=>teks.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]+/g,"_").replace(/^_+|_+$/g,"")||"BAGIAN";
+const slugFolder=teks=>teks.toUpperCase().replace(/[^A-Z0-9]+/g,"_").replace(/^_+|_+$/g,"")||"BAGIAN";
 const buatTautan=(nama,kategori,induk)=>{const a=document.createElement("a");const dasar="PB_SISTEM/"+kategori+"/";a.href=induk?dasar+slugFolder(induk)+"/"+slugFolder(nama)+"/PB_"+slugFolder(nama)+".html":dasar+slugFolder(nama)+"/PB_"+slugFolder(nama)+".html";a.textContent="|√ "+nama;a.setAttribute("aria-label",nama+" pada "+kategori);return a};
 function daftarSubSubMenu(nama,item){
  const khusus=SUBMENU_MENU[nama]&&SUBMENU_MENU[nama][item];
