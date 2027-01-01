@@ -1,46 +1,16 @@
-# Integrasi dan Kode Sistem — pencarianutama
+# Integrasi dan Kode Sistem — 100.100.100.10
 
-Repositori: `planetbintang/pencarianutama`  
-Sasaran: **PlanetBintang PutihBiru**
-
-## Kontrak integrasi
-
-Gunakan pengenal repositori `pencarianutama` dan alamat kanonis `https://github.com/planetbintang/pencarianutama`. Potongan berikut merupakan JavaScript yang dapat dijalankan pada halaman web untuk mendaftarkan identitas sistem dan mengirim peristiwa kesiapan ke wadah PlanetBintang. Potongan ini tidak menggantikan API backend atau autentikasi.
-
-## Kode pendaftaran sistem
+Kode berikut aktif di peramban untuk mendaftarkan sistem dan mengirim peristiwa ke wadah PB.
 
 ```javascript
 (function () {
   "use strict";
-  const planetBintang = window.PB = window.PB || {};
-  planetBintang.sistem = planetBintang.sistem || {};
-  planetBintang.sistem["pencarianutama"] = {
-    nama: "pencarianutama",
-    repositori: "https://github.com/planetbintang/pencarianutama",
-    status: "terdaftar",
-    waktuPendaftaran: new Date().toISOString()
-  };
-  window.dispatchEvent(new CustomEvent("pb:sistem:terdaftar", {
-    detail: planetBintang.sistem["pencarianutama"]
-  }));
+  const pb = window.PB = window.PB || {};
+  pb.sistem = pb.sistem || {};
+  pb.sistem["100.100.100.10"] = {nama:"100.100.100.10",jenis:"Sistem alamat jaringan",repositori:"https://github.com/planetbintang/100.100.100.10",status:"terdaftar",waktu:new Date().toISOString()};
+  window.dispatchEvent(new CustomEvent("pb:sistem:terdaftar", {detail:pb.sistem["100.100.100.10"]}));
 })();
+window.addEventListener("pb:sistem:terdaftar", e => {if(e.detail && e.detail.nama) console.info("PB:",e.detail.nama);});
 ```
 
-## Kode penerima peristiwa
-
-```javascript
-window.addEventListener("pb:sistem:terdaftar", function (peristiwa) {
-  const sistem = peristiwa.detail;
-  if (!sistem || !sistem.nama || !sistem.repositori) return;
-  console.info("Sistem PlanetBintang terdaftar:", sistem.nama);
-});
-```
-
-## Pemeriksaan sebelum produksi
-
-- Pastikan skrip dimuat hanya sekali.
-- Verifikasi asal repositori dan cabang rilis.
-- Hubungkan API melalui backend yang memiliki autentikasi; jangan menaruh token di JavaScript publik.
-- Validasi setiap masukan dan keluaran.
-- Uji kegagalan jaringan, izin ditolak, dan respons tidak valid.
-- Kode di atas aktif sebagai jembatan peristiwa pada peramban; koneksi data, penyimpanan, dan operasi tulis memerlukan layanan tersendiri.
+Jembatan ini tidak menyediakan koneksi jaringan atau API backend. Verifikasi endpoint, autentikasi, otorisasi, dan validasi data sebelum produksi.

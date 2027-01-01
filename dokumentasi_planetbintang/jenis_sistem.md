@@ -1,27 +1,5 @@
-# Jenis Sistem — pencarianutama
+# Jenis Sistem — 100.100.100.10
 
-Repositori: `planetbintang/pencarianutama`  
-Klasifikasi: **Mesin pencarian utama**
+Klasifikasi: **Sistem alamat jaringan**. Sistem mendukung pengelolaan identitas alamat dan konfigurasi jaringan yang terkait.
 
-## Bentuk sistem
-
-Repositori ini dipetakan sebagai sistem pencarian, pengindeksan, pemrosesan kueri, dan penyajian hasil. Klasifikasi berikut menjadi acuan arsitektur; komponen hanya dinyatakan aktif apabila implementasinya ditemukan dan dapat dijalankan.
-
-- Lapisan antarmuka: menerima tindakan pengguna dan menampilkan keluaran.
-- Lapisan aplikasi: mengatur alur kerja dan aturan fungsi utama.
-- Lapisan layanan: menghubungkan aplikasi dengan layanan internal atau eksternal.
-- Lapisan data: memvalidasi, membaca, dan menyimpan data melalui mekanisme yang tersedia.
-- Lapisan keamanan: membatasi akses, memvalidasi masukan, dan melindungi rahasia.
-- Lapisan observabilitas: mencatat kejadian teknis tanpa membocorkan data sensitif.
-
-## Hubungan dengan PlanetBintang PutihBiru
-
-Integrasi dilakukan melalui kontrak antarmuka yang terdokumentasi, alamat repositori yang benar, serta izin akses yang sah. Sistem induk tidak boleh menganggap repositori ini sebagai layanan aktif sebelum pemeriksaan koneksi berhasil.
-
-## Siklus hidup
-
-1. Pemeriksaan sumber dan konfigurasi.
-2. Validasi dependensi dan izin.
-3. Pengujian fungsi utama.
-4. Penerapan pada lingkungan yang sesuai.
-5. Pemantauan, pencatatan perubahan, dan pemulihan.
+Petakan lapisan antarmuka, logika, layanan, data, keamanan, dan pemantauan. Jangan menganggap jaringan, layanan, atau integrasi aktif hanya dari nama repositori; verifikasi konfigurasi dan uji koneksi.

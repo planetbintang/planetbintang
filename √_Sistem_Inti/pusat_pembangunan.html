@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3f7ff">
+<meta name="description" content="Pusat modal kustom untuk merancang dan menyiapkan pembangunan sistem PLANETBINTANG lintas perangkat.">
+<title>√ Pusat Pembangunan Sistem PLANETBINTANG</title>
+<style>
+:root{color-scheme:light;--biru:#1555a2;--birutua:#103d75;--pucat:#edf4ff;--teks:#172b45;--redup:#647791;--garis:#d8e3f1;--putih:#fff;--hijau:#188253}*{box-sizing:border-box}body{margin:0;background:#f4f7fc;color:var(--teks);font-family:Arial,Helvetica,sans-serif}.bingkai{max-width:1240px;margin:auto;padding:24px}.atas{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--garis);padding:0 0 20px}.merek{display:flex;align-items:center;gap:13px}.lambang{width:54px;height:54px;border-radius:12px;background:var(--biru);color:white;display:grid;place-items:center;font-size:39px;font-weight:900}.merek h1{font-size:20px;margin:0;letter-spacing:.05em}.merek p{font-size:11px;color:var(--redup);letter-spacing:.12em;margin:5px 0 0}.tautan{color:var(--biru);text-decoration:none;font-size:13px;font-weight:700}.status{font-size:11px;color:var(--hijau);font-weight:800;letter-spacing:.08em}.utama{padding:34px 0 20px}.alis{font-size:11px;color:var(--biru);font-weight:900;letter-spacing:.15em}.utama h2{font-size:clamp(30px,5vw,48px);line-height:1.08;max-width:850px;margin:10px 0}.utama p{max-width:800px;color:var(--redup);line-height:1.7}.susun{display:grid;grid-template-columns:1.3fr .7fr;gap:16px;margin-top:24px}.panel{background:white;border:1px solid var(--garis);border-radius:14px;padding:22px;box-shadow:0 8px 28px #173c6810}.panel h3{font-size:15px;margin:0 0 8px}.panel p{font-size:13px;line-height:1.6;color:var(--redup)}.tombol{border:0;border-radius:9px;padding:13px 18px;background:var(--biru);color:white;font-weight:800;cursor:pointer}.tombol:hover{background:var(--birutua)}.tombol:focus-visible,.tautan:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8db9f2;outline-offset:2px}.tombol.sekunder{background:var(--pucat);color:var(--biru);border:1px solid #c9daf0}.angka{font-size:34px;font-weight:900;color:var(--biru)}.kartuinfo{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.kartuinfo article{border:1px solid var(--garis);border-radius:11px;padding:16px;background:#fff}.kartuinfo strong{display:block;color:var(--biru);font-size:13px;margin-bottom:7px}.kartuinfo span{font-size:12px;color:var(--redup);line-height:1.5}.hasil{margin-top:18px;display:none}.hasil.ada{display:block}.hasil pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f8fd;border:1px solid var(--garis);border-radius:9px;padding:15px;font-size:12px;line-height:1.55;max-height:360px;overflow:auto}.kaki{padding:24px 0;color:var(--redup);font-size:11px;letter-spacing:.06em}.lapis{position:fixed;inset:0;background:#10274499;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.lapis.buka{display:flex}.dialog{width:min(760px,100%);max-height:min(90vh,900px);overflow:auto;background:#fff;border-radius:16px;box-shadow:0 24px 80px #081a3370}.dialogkepala{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--garis);padding:19px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:2}.dialogkepala h2{font-size:18px;margin:0}.tutup{border:1px solid var(--garis);background:#fff;border-radius:8px;width:38px;height:38px;font-size:22px;cursor:pointer;color:var(--teks)}.isi{padding:22px}.langkah{display:flex;gap:7px;margin-bottom:20px}.titik{height:5px;border-radius:10px;background:#e5edf7;flex:1}.titik.aktif{background:var(--biru)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.kolom{display:flex;flex-direction:column;gap:7px}.lebar{grid-column:1/-1}label,.judulkelompok{font-size:12px;font-weight:800;color:#304b6c}.kolom input,.kolom select,.kolom textarea{width:100%;padding:12px;border:1px solid #cbd8e8;border-radius:8px;font:14px Arial;color:var(--teks);background:white}.kolom textarea{min-height:86px;resize:vertical}.pilihan{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.opsi{border:1px solid var(--garis);border-radius:9px;padding:12px;display:flex;gap:9px;align-items:flex-start;font-size:12px;color:#405873;background:#fff}.opsi:has(input:checked){border-color:var(--biru);background:var(--pucat)}.opsi input{accent-color:var(--biru);margin:1px 0 0}.bawahdialog{display:flex;justify-content:space-between;gap:10px;margin-top:22px;padding-top:16px;border-top:1px solid var(--garis)}.peringatan{font-size:12px;line-height:1.6;color:#5b708a;background:#f1f6fd;border-radius:9px;padding:12px;margin-top:15px}.statushasil{font-size:13px;color:var(--hijau);font-weight:700;margin-top:12px}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:760px){.bingkai{padding:17px}.susun{grid-template-columns:1fr}.kartuinfo{grid-template-columns:1fr}.atas{align-items:flex-start}.status{display:none}.pilihan{grid-template-columns:1fr 1fr}.formgrid{grid-template-columns:1fr}.lebar{grid-column:auto}.utama{padding-top:27px}}
+@media(max-width:420px){.pilihan{grid-template-columns:1fr}.merek h1{font-size:16px}.dialogkepala{padding:15px}.isi{padding:16px}.bawahdialog .tombol{padding:12px}}
+</style>
+</head>
+<body>
+<div class="bingkai">
+<header class="atas"><div class="merek"><div class="lambang" aria-hidden="true">√</div><div><h1>PLANETBINTANG</h1><p>PUSAT MODAL PEMBANGUNAN SISTEM</p></div></div><div class="status">● PUSAT KENDALI SIAP</div><nav style="display:flex;gap:14px;flex-wrap:wrap"><a class="tautan" href="standar_identitas_alias.md">Standar nama _</a><a class="tautan" href="../index.html">Kembali ke pusat √</a></nav></header>
+<main>
+<section class="utama"><div class="alis">√ SISTEM INTI · PEMBANGUNAN LINTAS PERANGKAT</div><h2>Rancang sistem melalui satu pusat kendali.</h2><p>Atur identitas, sasaran perangkat, susunan komponen, dan kebutuhan integrasi melalui modal kustom. Hasil pengaturan dapat disimpan sebagai berkas rancangan agar dapat diteruskan ke proses pembangunan dan penerapan.</p></section>
+<section class="susun">
+<article class="panel"><h3>Mulai pembangunan sistem</h3><p>Buka ruang pengaturan untuk menyusun kebutuhan sistem baru dengan pilihan perangkat dan komponen yang dapat disesuaikan.</p><button class="tombol" id="mulai">＋ Buka modal pembangunan</button></article>
+<article class="panel"><div class="angka">√</div><h3>Satu pusat, banyak perangkat</h3><p>Rancangan dapat ditujukan ke perangkat web, komputer, telepon, peladen, perangkat tertanam, atau gabungan lintas perangkat.</p></article>
+</section>
+<section class="kartuinfo" aria-label="Lapisan pembangunan"><article><strong>IDENTITAS DAN ANTARMUKA</strong><span>Nama sistem, bahasa, pengalaman pengguna, dan tampilan adaptif.</span></article><article><strong>MESIN DAN DATA</strong><span>Logika aplikasi, layanan belakang, penyimpanan, dan pengelolaan data.</span></article><article><strong>INTEGRASI DAN PENERAPAN</strong><span>Antarmuka pemrograman, keamanan, pengujian, dan sasaran penerapan.</span></article></section>
+<section class="panel hasil" id="hasil"><h3>Rancangan pembangunan terakhir</h3><div id="ringkasan"></div><pre id="keluaran"></pre><button class="tombol sekunder" id="unduh">Unduh berkas rancangan JSON</button> <button class="tombol sekunder" id="salin">Salin rancangan</button><div class="statushasil" id="pesan" role="status"></div></section>
+</main>
+<footer class="kaki">PLANETBINTANG · √ IDENTITAS SISTEM · _ PENGHUBUNG TEKS PADA GARIS YANG SAMA</footer>
+</div>
+<div class="lapis" id="lapis" aria-hidden="true">
+<section class="dialog" role="dialog" aria-modal="true" aria-labelledby="judulModal" aria-describedby="deskripsiModal">
+<header class="dialogkepala"><div><h2 id="judulModal">Modal pembangunan sistem</h2><span id="deskripsiModal" class="sr">Atur kebutuhan pembangunan sistem.</span></div><button class="tutup" id="tutup" aria-label="Tutup modal">×</button></header>
+<div class="isi">
+<div class="langkah" aria-hidden="true"><span class="titik aktif"></span><span class="titik"></span><span class="titik"></span></div>
+<form id="formPembangunan">
+<div class="tahap" data-tahap="0">
+<div class="formgrid">
+<div class="kolom"><label for="namaSistem">Nama sistem</label><input id="namaSistem" name="namaSistem" required maxlength="70" placeholder="Contoh: √_Manajemen_Data"></div>
+<div class="kolom"><label for="jenis">Jenis sistem</label><select id="jenis" name="jenis"><option>Aplikasi terpadu</option><option>Situs web</option><option>Aplikasi seluler</option><option>Sistem desktop</option><option>Layanan peladen</option><option>Sistem perangkat tertanam</option><option>Infrastruktur digital</option></select></div>
+<div class="kolom lebar"><label for="tujuan">Tujuan dan fungsi utama</label><textarea id="tujuan" name="tujuan" required placeholder="Jelaskan fungsi yang harus dibangun, pengguna, dan hasil yang diharapkan."></textarea></div>
+</div></div>
+<div class="tahap" data-tahap="1" hidden>
+<p class="judulkelompok">Pilih sasaran perangkat. Dapat memilih lebih dari satu.</p>
+<div class="pilihan">
+<label class="opsi"><input type="checkbox" name="perangkat" value="Peramban web"> Peramban web</label>
+<label class="opsi"><input type="checkbox" name="perangkat" value="Komputer desktop"> Komputer desktop</label>
+<label class="opsi"><input type="checkbox" name="perangkat" value="Telepon seluler"> Telepon seluler</label>
+<label class="opsi"><input type="checkbox" name="perangkat" value="Tablet"> Tablet</label>
+<label class="opsi"><input type="checkbox" name="perangkat" value="Peladen dan awan"> Peladen dan awan</label>
+<label class="opsi"><input type="checkbox" name="perangkat" value="Perangkat tertanam dan IoT"> Perangkat tertanam dan IoT</label>
+<label class="opsi"><input type="checkbox" name="perangkat" value="Lintas perangkat"> Lintas perangkat</label>
+</div>
+<div class="kolom" style="margin-top:16px"><label for="bahasa">Bahasa antarmuka utama</label><select id="bahasa" name="bahasa"><option>Bahasa Indonesia</option><option>Bahasa Indonesia dan Inggris</option><option>Multibahasa</option></select></div>
+</div>
+<div class="tahap" data-tahap="2" hidden>
+<p class="judulkelompok">Pilih komponen yang diperlukan. Komponen dapat disesuaikan kembali pada tahap rekayasa.</p>
+<div class="pilihan">
+<label class="opsi"><input type="checkbox" name="komponen" value="Antarmuka pengguna" checked> Antarmuka pengguna</label>
+<label class="opsi"><input type="checkbox" name="komponen" value="Mesin aplikasi" checked> Mesin aplikasi</label>
+<label class="opsi"><input type="checkbox" name="komponen" value="Penyimpanan data"> Penyimpanan data</label>
+<label class="opsi"><input type="checkbox" name="komponen" value="Antarmuka pemrograman"> Antarmuka pemrograman</label>
+<label class="opsi"><input type="checkbox" name="komponen" value="Autentikasi dan izin"> Autentikasi dan izin</label>
+<label class="opsi"><input type="checkbox" name="komponen" value="Keamanan dan audit"> Keamanan dan audit</label>
+<label class="opsi"><input type="checkbox" name="komponen" value="Jaringan dan protokol"> Jaringan dan protokol</label>
+<label class="opsi"><input type="checkbox" name="komponen" value="Pengujian otomatis"> Pengujian otomatis</label>
+<label class="opsi"><input type="checkbox" name="komponen" value="Pemantauan dan pencatatan"> Pemantauan dan pencatatan</label>
+<label class="opsi"><input type="checkbox" name="komponen" value="Penerapan dan distribusi"> Penerapan dan distribusi</label>
+</div>
+<div class="kolom" style="margin-top:16px"><label for="catatan">Ketentuan tambahan</label><textarea id="catatan" name="catatan" placeholder="Integrasi yang dibutuhkan, standar, batasan, atau kebutuhan khusus."></textarea></div>
+<div class="peringatan">Hasil dari pusat ini adalah berkas spesifikasi pembangunan. Pembuatan kode, koneksi layanan, penyediaan peladen, dan penerapan ke perangkat memerlukan akses serta konfigurasi lingkungan tujuan.</div>
+</div>
+<div class="bawahdialog"><button class="tombol sekunder" type="button" id="sebelumnya" disabled>Kembali</button><button class="tombol" type="button" id="berikutnya">Lanjutkan</button></div>
+</form>
+</div></section>
+</div>
+<script>
+(()=>{'use strict';
+const lapis=document.getElementById('lapis'),form=document.getElementById('formPembangunan'),tahap=[...document.querySelectorAll('.tahap')],titik=[...document.querySelectorAll('.titik')],hasil=document.getElementById('hasil'),keluaran=document.getElementById('keluaran'),ringkasan=document.getElementById('ringkasan'),pesan=document.getElementById('pesan');
+let langkah=0,rancangan=null,pemicu=null;
+function buka(){pemicu=document.activeElement;lapis.classList.add('buka');lapis.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';langkah=0;tampilkan();document.getElementById('namaSistem').focus()}
+function tutup(){lapis.classList.remove('buka');lapis.setAttribute('aria-hidden','true');document.body.style.overflow='';if(pemicu)pemicu.focus()}
+function tampilkan(){tahap.forEach((el,i)=>el.hidden=i!==langkah);titik.forEach((el,i)=>el.classList.toggle('aktif',i<=langkah));document.getElementById('sebelumnya').disabled=langkah===0;document.getElementById('berikutnya').textContent=langkah===2?'Buat rancangan':'Lanjutkan'}
+function nilai(n){return [...form.querySelectorAll('[name="'+n+'"]:checked')].map(el=>el.value)}
+function buat(){const perangkat=nilai('perangkat'),komponen=nilai('komponen');if(!perangkat.length){alert('Pilih sekurangnya satu sasaran perangkat.');return}if(!komponen.length){alert('Pilih sekurangnya satu komponen sistem.');return}
+const nama=document.getElementById('namaSistem').value.trim().replace(/\s+/g,'_').replace(/-+/g,'_');
+rancangan={identitas:'√',pusat:'_',makna_pusat:'Penghubung teks-teks pada satu garis yang sama',nama_sistem:nama,jenis_sistem:document.getElementById('jenis').value,tujuan:document.getElementById('tujuan').value.trim(),sasaran_perangkat:perangkat,bahasa_antarmuka:document.getElementById('bahasa').value,komponen:komponen,ketentuan_tambahan:document.getElementById('catatan').value.trim(),standar_penamaan:{awalan:'√',pemisah:'_',hindari_tanda_hubung:true},tahapan_lanjutan:['Pemeriksaan kebutuhan dan arsitektur','Perancangan antarmuka dan pengalaman pengguna','Pembangunan komponen dan integrasi','Pengujian lintas perangkat','Penerapan pada lingkungan sasaran'],status:'Spesifikasi dibuat; belum diterapkan ke perangkat',dibuat_pada:new Date().toISOString()};
+keluaran.textContent=JSON.stringify(rancangan,null,2);ringkasan.textContent=nama+' · '+perangkat.length+' sasaran perangkat · '+komponen.length+' komponen';hasil.classList.add('ada');pesan.textContent='Rancangan berhasil dibuat di peramban ini. Unduh untuk menyimpan berkasnya.';tutup();hasil.scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.getElementById('mulai').addEventListener('click',buka);document.getElementById('tutup').addEventListener('click',tutup);document.getElementById('sebelumnya').addEventListener('click',()=>{langkah=Math.max(0,langkah-1);tampilkan()});
+document.getElementById('berikutnya').addEventListener('click',()=>{if(langkah===0){if(!document.getElementById('namaSistem').reportValidity()||!document.getElementById('tujuan').reportValidity())return;langkah=1}else if(langkah===1){if(!nilai('perangkat').length){alert('Pilih sekurangnya satu sasaran perangkat.');return}langkah=2}else{buat();return}tampilkan()});
+lapis.addEventListener('click',e=>{if(e.target===lapis)tutup()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lapis.classList.contains('buka'))tutup();if(e.key==='Tab'&&lapis.classList.contains('buka')){const f=[...lapis.querySelectorAll('button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled)')].filter(x=>x.offsetParent!==null);if(!f.length)return;if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&document.activeElement===f[f.length-1]){e.preventDefault();f[0].focus()}}});
+document.getElementById('unduh').addEventListener('click',()=>{if(!rancangan)return;const blob=new Blob([JSON.stringify(rancangan,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(rancangan.nama_sistem||'rancangan_sistem')+'.json';a.click();URL.revokeObjectURL(url);pesan.textContent='Berkas rancangan telah disiapkan untuk diunduh.'});
+document.getElementById('salin').addEventListener('click',async()=>{if(!rancangan)return;try{await navigator.clipboard.writeText(JSON.stringify(rancangan,null,2));pesan.textContent='Rancangan berhasil disalin.'}catch(e){pesan.textContent='Penyalinan tidak tersedia. Gunakan tombol unduh.'}});
+})();
+</script>
+</body>
+</html>

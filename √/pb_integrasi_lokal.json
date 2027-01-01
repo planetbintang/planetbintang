@@ -1,0 +1,62 @@
+{
+  "judul": "√ Integrasi Lokal Repositori",
+  "versi": "1.0.0",
+  "repositori": "planetbintang/_",
+  "pemilik": "planetbintang",
+  "pusat_kendali": "planetbintang/PB_INTI_CIPTAAN",
+  "kategori_bidang": "pengembangan",
+  "cabang_utama": "io",
+  "pengelola": {
+    "pemilik": "planetbintang",
+    "administrator": "belum_ditetapkan",
+    "pengelola_tim": "belum_ditetapkan",
+    "pemelihara_repositori": "belum_ditetapkan"
+  },
+  "pemetaan": {
+    "metode": "Git Trees API rekursif",
+    "sha_pohon": "94d0e72060dd0f4326094edcb80edb01cc8fe022",
+    "direktori": [
+      "√",
+      "√/pb",
+      "√/planetbintang",
+      "√/putihbiru",
+      "√_Sistem_Inti"
+    ],
+    "berkas_terhitung": 103,
+    "truncated": false,
+    "status": "pemetaan_lengkap"
+  },
+  "integrasi": {
+    "simbol": "√",
+    "jenis": "metadata_lokal",
+    "status": "manifest_lokal_dipasang",
+    "rujukan_pusat": "√/pb_pusat_kendali/pb_katalog_repositori.json"
+  },
+  "pemeriksaan": [
+    "Identitas repositori diverifikasi",
+    "Cabang utama dipetakan",
+    "Direktori aktual dicatat",
+    "Berkas lama dipertahankan",
+    "Tidak mengubah aplikasi",
+    "Tidak menghapus berkas",
+    "Tidak menimpa konfigurasi",
+    "Tidak mengubah workflow",
+    "Tidak menggunakan Actions",
+    "Tidak menggunakan Copilot",
+    "Tidak mengaktifkan sinkronisasi latar",
+    "Tidak menyimpan rahasia",
+    "Pemilik utama planetbintang",
+    "Tinjauan perubahan wajib",
+    "Direktori: √",
+    "Direktori: √/pb",
+    "Direktori: √/planetbintang",
+    "Direktori: √/putihbiru",
+    "Direktori: √_Sistem_Inti"
+  ],
+  "kebijakan": [
+    "Integrasi metadata lokal saja",
+    "Kode aplikasi tidak diubah",
+    "Pemetaan terpotong perlu pemeriksaan lanjutan",
+    "Validasi lanjutan oleh pemilik"
+  ]
+}
