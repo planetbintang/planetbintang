@@ -1,5 +1,6 @@
 "use strict";
 const DATA_MENU={
+PBPROTOKOL:["Pusat Protokol PB","Skema alamat pb://","Terminal Utama PB","Dokumentasi Protokol","Layanan dan Integrasi"],
 PEBA:["Tentang PEBA","Pusat Informasi","Profil dan Sejarah","Visi dan Misi","Struktur Organisasi","Program Utama","Publikasi","Dokumentasi","Kemitraan","Pusat Bantuan","Kontak PEBA","Pembaruan"],
 PBPRODUK:["Katalog Produk","Produk Digital","Produk Perangkat","Produk Perangkat Lunak","Produk Perangkat Keras","Produk Unggulan","Produk Terbaru","Paket Produk","Perbandingan Produk","Panduan Produk","Dukungan Produk","Pembaruan Produk"],
 PBFITUR:["Semua Fitur","Fitur Utama","Fitur Keamanan","Fitur Pengguna","Fitur Pengelolaan","Fitur Otomatisasi","Fitur Integrasi","Fitur Pencarian","Fitur Analitik","Fitur Aksesibilitas","Panduan Fitur","Permintaan Fitur"],
@@ -59,7 +60,7 @@ PBSISTEMOPERASI:{
 "DOKUMENTASI SISTEM":["Panduan Pengguna","Panduan Administrator","Referensi Perintah","Catatan Versi","Pertanyaan Umum","Pusat Bantuan"]
 }
 };
-const buatTautan=(nama,kategori)=>{const a=document.createElement("a");const utama=["PEBA","PBPRODUK","PBFITUR","PBHOSTING","PBDOMAIN","PBLISENSI","PBELANJAMEDIA","PBPERUSAHAAN","PBLAYANAN"].includes(kategori);a.href=utama?(kategori==="PBPERUSAHAAN"?"#perusahaan":kategori==="PBFITUR"?"#fitur":"#produk"):"#footer";a.textContent=nama;a.setAttribute("aria-label",nama+" pada "+kategori);return a};
+const buatTautan=(nama,kategori)=>{const a=document.createElement("a");if(kategori==="PBPROTOKOL"){a.href="https://planetbintang.github.io/pb_/PB_TERMINAL_UTAMA.html";}else{const utama=["PEBA","PBPRODUK","PBFITUR","PBHOSTING","PBDOMAIN","PBLISENSI","PBELANJAMEDIA","PBPERUSAHAAN","PBLAYANAN"].includes(kategori);a.href=utama?(kategori==="PBPERUSAHAAN"?"#perusahaan":kategori==="PBFITUR"?"#fitur":"#produk"):"#footer";a.textContent=nama;}a.setAttribute("aria-label",nama+" pada "+kategori);return a};
 function bangunMenuAtas(){
  document.querySelectorAll(".kelompok-menu[data-menu]").forEach(wadah=>{
   const nama=wadah.dataset.menu;const daftar=DATA_MENU[nama]||[];const tombol=document.createElement("button");
