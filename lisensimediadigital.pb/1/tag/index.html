@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Indeks Tag - Ratusan Ribu Kata Bahasa & Fungsi</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #7c3aed;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --accent: #06b6d4;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0e7ff 100%);
+            color: var(--dark);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem 0;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #64748b;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: #64748b;
+            font-size: 1rem;
+        }
+        
+        .search-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 3rem;
+        }
+        
+        .search-box {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        #searchInput {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        #searchInput:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .search-btn {
+            padding: 1rem 2rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: opacity 0.3s;
+        }
+        
+        .search-btn:hover {
+            opacity: 0.9;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+        
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            background: #f1f5f9;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .index-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .index-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .index-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        .card-type {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 0.75rem;
+        }
+        
+        .type-kata { background: #dbeafe; color: #1e40af; }
+        .type-bahasa { background: #dcfce7; color: #166534; }
+        .type-angka { background: #fef3c7; color: #92400e; }
+        .type-simbol { background: #f3e8ff; color: #6b21a8; }
+        .type-fungsi { background: #ffe4e6; color: #9f1239; }
+        
+        .card-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            color: var(--dark);
+        }
+        
+        .card-description {
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: #94a3b8;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 0.75rem;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .nav-link {
+            padding: 0.75rem 1.5rem;
+            background: white;
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 4rem;
+            padding: 2rem;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #64748b;
+        }
+        
+        @media (max-width: 768px) {
+            .search-box {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sistem Indeks Tag Global</h1>
+            <p class="subtitle">Pusat indeks ratusan ribu kata bahasa, angka, simbol, dan fungsi dengan penjelasan lengkap untuk seluruh jenis kode dan sistem konfigurasi</p>
+        </header>
+        
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-number" id="totalKata">324,582</div>
+                <div class="stat-label">Kata Bahasa</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalAngka">156,743</div>
+                <div class="stat-label">Indeks Angka</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalSimbol">89,215</div>
+                <div class="stat-label">Simbol Kode</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalFungsi">412,890</div>
+                <div class="stat-label">Fungsi Sistem</div>
+            </div>
+        </div>
+        
+        <div class="search-section">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Cari kata, bahasa, angka, simbol, atau fungsi...">
+                <button class="search-btn" onclick="searchIndex()">Cari Indeks</button>
+            </div>
+            
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Semua</button>
+                <button class="filter-btn" data-filter="kata">Kata Bahasa</button>
+                <button class="filter-btn" data-filter="angka">Angka</button>
+                <button class="filter-btn" data-filter="simbol">Simbol</button>
+                <button class="filter-btn" data-filter="fungsi">Fungsi</button>
+                <button class="filter-btn" data-filter="kode">Tag Kode</button>
+            </div>
+            
+            <div id="resultsCount" style="margin-bottom: 1rem; color: #64748b;">
+                Menampilkan 50 dari 983,430 entri indeks
+            </div>
+            
+            <div class="index-grid" id="indexGrid">
+                <!-- Kartu indeks akan dimuat di sini -->
+            </div>
+            
+            <div class="loading" id="loadingMessage">
+                Memuat indeks...
+            </div>
+        </div>
+        
+        <div class="navigation">
+            <a href="../" class="nav-link">Beranda Utama</a>
+            <a href="../0/" class="nav-link">Indeks 0</a>
+            <a href="../1/" class="nav-link">Indeks 1</a>
+            <a href="../2/" class="nav-link">Indeks 2</a>
+            <a href="../3/" class="nav-link">Indeks 3</a>
+            <a href="../4/" class="nav-link">Indeks 4</a>
+            <a href="../5/" class="nav-link">Indeks 5</a>
+            <a href="../6/" class="nav-link">Indeks 6</a>
+            <a href="../7/" class="nav-link">Indeks 7</a>
+            <a href="../8/" class="nav-link">Indeks 8</a>
+            <a href="../9/" class="nav-link">Indeks 9</a>
+            <a href="../lisensimediadigital/" class="nav-link">Lisensi Media Digital</a>
+        </div>
+        
+        <footer>
+            <p>Sistem Indeks Tag Global &copy; 2023 | Southeast App | Terintegrasi dengan Lisensi Media Digital</p>
+            <p>Menyediakan ratusan ribu indeks kata bahasa, angka, simbol, dan fungsi untuk seluruh sistem konfigurasi</p>
+        </footer>
+    </div>
+
+    <script>
+        // Data contoh untuk demonstrasi (dalam sistem nyata, ini akan dimuat dari database/API)
+        const indexData = [
+            {
+                id: 1,
+                title: "Konfigurasi",
+                type: "kata",
+                description: "Proses pengaturan parameter sistem untuk mengoptimalkan kinerja aplikasi sesuai kebutuhan spesifik.",
+                language: "Indonesia",
+                category: "Sistem",
+                usage: "Umum",
+                relatedTags: ["setup", "parameter", "sistem"]
+            },
+            {
+                id: 2,
+                title: "License",
+                type: "kata",
+                description: "Dokumen legal yang memberikan izin penggunaan perangkat lunak atau media digital dengan ketentuan tertentu.",
+                language: "English",
+                category: "Legal",
+                usage: "Komersial",
+                relatedTags: ["hak cipta", "izin", "digital"]
+            },
+            {
+                id: 3,
+                title: "0x7F",
+                type: "angka",
+                description: "Nilai heksadesimal yang merepresentasikan karakter DEL dalam tabel ASCII, sering digunakan dalam protokol komunikasi.",
+                language: "Universal",
+                category: "Encoding",
+                usage: "Teknis",
+                relatedTags: ["hex", "ascii", "kontrol"]
+            },
+            {
+                id: 4,
+                title: "@",
+                type: "simbol",
+                description: "Simbol at-sign yang digunakan dalam alamat email, mention media sosial, dan decorator dalam pemrograman Python.",
+                language: "Universal",
+                category: "Simbol Khusus",
+                usage: "Multi-fungsi",
+                relatedTags: ["email", "python", "social"]
+            },
+            {
+                id: 5,
+                title: "fetch()",
+                type: "fungsi",
+                description: "Fungsi JavaScript modern untuk melakukan permintaan HTTP asynchronous ke server web.",
+                language: "JavaScript",
+                category: "API Web",
+                usage: "Pengembangan Web",
+                relatedTags: ["http", "async", "api"]
+            },
+            {
+                id: 6,
+                title: "Array",
+                type: "kata",
+                description: "Struktur data yang menyimpan kumpulan elemen dengan tipe yang sama dalam urutan berindeks.",
+                language: "Universal",
+                category: "Struktur Data",
+                usage: "Pemrograman",
+                relatedTags: ["data", "list", "collection"]
+            },
+            {
+                id: 7,
+                title: "π",
+                type: "simbol",
+                description: "Konstanta matematika yang mewakili rasio keliling lingkaran terhadap diameternya, sekitar 3.14159.",
+                language: "Universal",
+                category: "Matematika",
+                usage: "Ilmiah",
+                relatedTags: ["matematika", "geometri", "konstanta"]
+            },
+            {
+                id: 8,
+                title: "JSON.parse()",
+                type: "fungsi",
+                description: "Metode JavaScript untuk menguraikan string JSON menjadi objek JavaScript.",
+                language: "JavaScript",
+                category: "Parsing Data",
+                usage: "Pengolahan Data",
+                relatedTags: ["json", "parsing", "data"]
+            },
+            {
+                id: 9,
+                title: "404",
+                type: "angka",
+                description: "Kode status HTTP yang menunjukkan bahwa sumber daya yang diminta tidak ditemukan di server.",
+                language: "Universal",
+                category: "HTTP Status",
+                usage: "Web Development",
+                relatedTags: ["error", "http", "not found"]
+            },
+            {
+                id: 10,
+                title: "Encapsulation",
+                type: "kata",
+                description: "Prinsip OOP yang membungkus data dan metode dalam satu unit untuk menyembunyikan detail implementasi.",
+                language: "English",
+                category: "OOP",
+                usage: "Desain Perangkat Lunak",
+                relatedTags: ["oop", "abstraction", "security"]
+            }
+        ];
+
+        // Generate lebih banyak data contoh untuk simulasi ratusan ribu entri
+        function generateMoreData() {
+            const categories = ['kata', 'angka', 'simbol', 'fungsi'];
+            const languages = ['Indonesia', 'English', 'Jawa', 'Sunda', 'Mandarin', 'Arabic', 'Spanish', 'French'];
+            const techTerms = ['Variable', 'Function', 'Class', 'Object', 'Array', 'String', 'Number', 'Boolean'];
+            const symbols = ['#', '$', '%', '&', '*', '+', '=', '<', '>', '/', '\\', '|', '~', '^'];
+            
+            for (let i = 11; i <= 50; i++) {
+                const randomType = categories[Math.floor(Math.random() * categories.length)];
+                const randomLang = languages[Math.floor(Math.random() * languages.length)];
+                
+                let title, description;
+                
+                if (randomType === 'kata') {
+                    title = techTerms[Math.floor(Math.random() * techTerms.length)] + '_' + i;
+                    description = `Istilah teknis dalam pemrograman yang merujuk pada konsep ${title.toLowerCase()} dalam konteks pengembangan sistem.`;
+                } else if (randomType === 'angka') {
+                    title = Math.floor(Math.random() * 10000).toString(16).toUpperCase();
+                    description = `Nilai heksadesimal yang digunakan dalam sistem pengalamatan memori atau representasi data biner.`;
+                } else if (randomType === 'simbol') {
+                    title = symbols[Math.floor(Math.random() * symbols.length)];
+                    description = `Simbol khusus yang digunakan dalam ekspresi reguler, operasi matematika, atau sintaks pemrograman.`;
+                } else {
+                    title = `${techTerms[Math.floor(Math.random() * techTerms.length)].toLowerCase()}Method${i}()`;
+                    description = `Fungsi bawaan atau kustom yang digunakan untuk memanipulasi ${title.replace('()', '').toLowerCase()} dalam aplikasi.`;
+                }
+                
+                indexData.push({
+                    id: i,
+                    title: title,
+                    type: randomType,
+                    description: description,
+                    language: randomLang,
+                    category: 'Teknologi',
+                    usage: 'Umum',
+                    relatedTags: [randomType, 'teknologi', 'sistem']
+                });
+            }
+        }
+
+        // Render kartu indeks
+        function renderCards(data) {
+            const grid = document.getElementById('indexGrid');
+            grid.innerHTML = '';
+            
+            data.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'index-card';
+                card.innerHTML = `
+                    <span class="card-type type-${item.type}">${item.type.toUpperCase()}</span>
+                    <h3 class="card-title">${item.title}</h3>
+                    <p class="card-description">${item.description}</p>
+                    <div class="card-meta">
+                        <span>Bahasa: ${item.language}</span>
+                        <span>Kategori: ${item.category}</span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            
+            document.getElementById('loadingMessage').style.display = 'none';
+            document.getElementById('resultsCount').textContent = 
+                `Menampilkan ${data.length} dari 983,430 entri indeks`;
+        }
+
+        // Fungsi pencarian
+        function searchIndex() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = indexData.filter(item => 
+                item.title.toLowerCase().includes(query) || 
+                item.description.toLowerCase().includes(query) ||
+                item.language.toLowerCase().includes(query) ||
+                item.category.toLowerCase().includes(query)
+            );
+            renderCards(filtered);
+        }
+
+        // Filter berdasarkan tipe
+        function filterByType(type) {
+            if (type === 'all') {
+                renderCards(indexData);
+            } else if (type === 'kode') {
+                const codeData = indexData.filter(item => 
+                    item.relatedTags && item.relatedTags.some(tag => 
+                        ['code', 'programming', 'syntax'].includes(tag.toLowerCase())
+                    )
+                );
+                renderCards(codeData);
+            } else {
+                const filtered = indexData.filter(item => item.type === type);
+                renderCards(filtered);
+            }
+            
+            // Update tombol aktif
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.filter === type) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', () => {
+            generateMoreData();
+            renderCards(indexData);
+            
+            // Setup filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterByType(btn.dataset.filter);
+                });
+            });
+            
+            // Search on Enter key
+            document.getElementById('searchInput').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    searchIndex();
+                }
+            });
+            
+            // Simulasi pemuatan data besar
+            setTimeout(() => {
+                document.getElementById('totalKata').textContent = '324,582';
+                document.getElementById('totalAngka').textContent = '156,743';
+                document.getElementById('totalSimbol').textContent = '89,215';
+                document.getElementById('totalFungsi').textContent = '412,890';
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
