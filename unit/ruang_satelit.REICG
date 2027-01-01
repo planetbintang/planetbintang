@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "unit_ruang_satelit",
+  "jenis": "REICG",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "cfc4bc4723b7b9e8d4e7e4a2e96af0540e380043cbebc028f22e7e3e6632517f"
+  },
+  "bahasa": "INDONESIA"
+}

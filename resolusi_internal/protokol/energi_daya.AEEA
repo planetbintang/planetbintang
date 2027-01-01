@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "protokol_energi_daya",
+  "jenis": "AEEA",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "eaa9c42fea40022d3a1ddc454ed924705e488627cbb330ae1b2905bcf45fa2f2"
+  },
+  "bahasa": "INDONESIA"
+}

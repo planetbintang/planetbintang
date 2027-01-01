@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "sumber_energi_virtual",
+  "jenis": "IEJE",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "bb69d092854b045b72400e0532d576b7c67ea16ebabb74d36007f95e1505cc2e"
+  },
+  "bahasa": "INDONESIA"
+}

@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "satelit_angkasa_orbit",
+  "jenis": "REIC",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "ad8ec23782d68223229671576887b7357a744d100c6cd31bb48165ab491d33e9"
+  },
+  "bahasa": "INDONESIA"
+}

@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "layanan_planet_satelit",
+  "jenis": "EA",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "12a50fbc7b2d00befe2dd01934c14bf64d7dd444d0c6ad95525823cb4a3aa5f7"
+  },
+  "bahasa": "INDONESIA"
+}

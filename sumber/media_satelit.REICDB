@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "sumber_media_satelit",
+  "jenis": "REICDB",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "a5bd92e81b5343bf7264ff24a624d70571df82188c2eb940683ff9f381065f08"
+  },
+  "bahasa": "INDONESIA"
+}

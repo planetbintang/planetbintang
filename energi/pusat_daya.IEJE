@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "energi_pusat_daya",
+  "jenis": "IEJE",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "ff5ed00fdf4d0cd2e9dc3d73b9a9d82bc68ec2fd9e8c10c5afbc6cb9f994f500"
+  },
+  "bahasa": "INDONESIA"
+}

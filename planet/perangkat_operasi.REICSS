@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "planet_perangkat_operasi",
+  "jenis": "REICSS",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "15ee9a37e94e915e28fdfc70d343e7ad567bfff913f60b821a0eccefbc2fe810"
+  },
+  "bahasa": "INDONESIA"
+}

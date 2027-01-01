@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "konfigurasi_transmisi_unit",
+  "jenis": "AE",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "cacb09614b7f2d7f5ed599b596cdcf05d0e1401e81fc6b37b90d41d9061d5247"
+  },
+  "bahasa": "INDONESIA"
+}

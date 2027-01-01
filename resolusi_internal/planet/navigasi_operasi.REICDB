@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "planet_navigasi_operasi",
+  "jenis": "REICDB",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "50cd8d66f3051b9efab28f87c5eaca42322b90e0288c7b2fb56f5cded8487cad"
+  },
+  "bahasa": "INDONESIA"
+}

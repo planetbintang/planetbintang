@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "protokol_satelit_metadata",
+  "jenis": "IEJE",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "d7a0cbe8cf6df05f3a6b3c466fd53a0ff7619fff4763210e0c92a315f054d3d1"
+  },
+  "bahasa": "INDONESIA"
+}

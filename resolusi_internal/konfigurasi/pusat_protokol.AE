@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "konfigurasi_pusat_protokol",
+  "jenis": "AE",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "101dacc090fc2fea7bcd3557c17189ed226ef167daa25f70d72599104a4da3f3"
+  },
+  "bahasa": "INDONESIA"
+}

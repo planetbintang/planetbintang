@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "sistem_domain_konfigurasi",
+  "jenis": "REICDB",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "6a179486e49c744346cffa42f90a5fc5d1164dd33e35a7e3c4a3b32356bd2547"
+  },
+  "bahasa": "INDONESIA"
+}

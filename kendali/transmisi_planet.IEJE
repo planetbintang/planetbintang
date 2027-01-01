@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "kendali_transmisi_planet",
+  "jenis": "IEJE",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "f8499e9979151d0e0e623fde72dd7cb6329838dc35f4ea082127604cf878f298"
+  },
+  "bahasa": "INDONESIA"
+}

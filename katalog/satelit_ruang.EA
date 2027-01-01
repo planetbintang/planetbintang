@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "katalog_satelit_ruang",
+  "jenis": "EA",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "ec67b396e930b9477cbad87476b1ad9ea5a3d6c7be2ba81aa490a834ca71ef10"
+  },
+  "bahasa": "INDONESIA"
+}

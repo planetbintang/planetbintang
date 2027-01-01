@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "protokol_angkasa_navigasi",
+  "jenis": "REIC",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "f89a2a1c4d2eae320e7a1f2498e9e84558e5a0a1a3bc6087150f95eb0e2d75ab"
+  },
+  "bahasa": "INDONESIA"
+}

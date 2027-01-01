@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "virtual_satelit_konfigurasi",
+  "jenis": "REICG",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "a670d9d9adf10e70e5b26e1fa877621d6f02c9e8f3f5eb445b58823e67e243a9"
+  },
+  "bahasa": "INDONESIA"
+}

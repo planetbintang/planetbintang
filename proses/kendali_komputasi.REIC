@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "proses_kendali_komputasi",
+  "jenis": "REIC",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "ec27ed49f08b7a78aaec78fb725986787dbb707624378ef97fc4afed0c5b1fff"
+  },
+  "bahasa": "INDONESIA"
+}

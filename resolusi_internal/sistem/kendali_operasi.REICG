@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "sistem_kendali_operasi",
+  "jenis": "REICG",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "a1b6057baeb5b3c635f4d1e450869186a440f4cd2c0f8d9815f6b3e634ab1a06"
+  },
+  "bahasa": "INDONESIA"
+}

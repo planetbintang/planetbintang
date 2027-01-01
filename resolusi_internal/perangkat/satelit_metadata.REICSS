@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "perangkat_satelit_metadata",
+  "jenis": "REICSS",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "67999d9a828480b62ddd5546166372a847d804cb092e6bd612e82d051bfd4679"
+  },
+  "bahasa": "INDONESIA"
+}

@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "pusat_konfigurasi_keamanan",
+  "jenis": "IEJE",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "2ba0f6eff2062ab2eac3639f37fae4e4f70609f28cf31db19db9a173257113bf"
+  },
+  "bahasa": "INDONESIA"
+}

@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "sistem_navigasi_jaringan",
+  "jenis": "REICDB",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "52d2ee78c2af6192c2b00b3926ec1bb8bfec7d1ed2da1e3dc749b39f415bec7c"
+  },
+  "bahasa": "INDONESIA"
+}

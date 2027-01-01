@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "unit_domain_planet",
+  "jenis": "REIC",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "3d948590ba2cb7060029e5fbb3b9081b41867409d30795d33df5f586acaaf406"
+  },
+  "bahasa": "INDONESIA"
+}

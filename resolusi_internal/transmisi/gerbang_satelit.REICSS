@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "transmisi_gerbang_satelit",
+  "jenis": "REICSS",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "f4ef1a5c02980e5630024c598a518ff19d6948f56a1c1213de4753351c0c7fc0"
+  },
+  "bahasa": "INDONESIA"
+}

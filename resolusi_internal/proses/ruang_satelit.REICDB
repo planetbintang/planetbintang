@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "proses_ruang_satelit",
+  "jenis": "REICDB",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "63f0c48e1dc5e27b6cc27bcffd06da744ffc252e5e590c2ccb0963f1bc8d5fd4"
+  },
+  "bahasa": "INDONESIA"
+}

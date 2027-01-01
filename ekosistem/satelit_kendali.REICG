@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "ekosistem_satelit_kendali",
+  "jenis": "REICG",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "f0c47df04a3803ab50d42aec02d9a6927fa13ce75fec95f8ded7d809bf5fc60d"
+  },
+  "bahasa": "INDONESIA"
+}

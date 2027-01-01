@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "satelit_bumi_cahaya",
+  "jenis": "AE",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "70ff86958eace725d71e571a19c0ec368974c8379bf629f704a246761eeeb5d9"
+  },
+  "bahasa": "INDONESIA"
+}

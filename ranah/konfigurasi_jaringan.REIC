@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "domain_konfigurasi_jaringan",
+  "jenis": "REIC",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "0227c2afed007c277a7909ed0a578a63622b4ecd664aaefbbd09969feba91561"
+  },
+  "bahasa": "INDONESIA"
+}

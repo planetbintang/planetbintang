@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "konfigurasi_cahaya_protokol",
+  "jenis": "IEJE",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "af5bbde4bd06a93a078b347844f22cdfa95f71bbfd2cf75a36e05decfb5277ce"
+  },
+  "bahasa": "INDONESIA"
+}

@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "metadata_satelit_protokol",
+  "jenis": "REICG",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "5c32f654b77ec2ae6b4aa23d41e5aa3f787be45de66bdf2c7081b5add4c68c33"
+  },
+  "bahasa": "INDONESIA"
+}

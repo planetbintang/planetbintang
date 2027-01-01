@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "satelit_layanan_antariksa",
+  "jenis": "AE",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "f8fe46e428a8ad661353aef4e129ba8ffc5ce0bd5ebbd96e61171d9545c324ba"
+  },
+  "bahasa": "INDONESIA"
+}

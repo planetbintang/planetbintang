@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "transmisi_satelit_energi",
+  "jenis": "EA",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "2f69b92d8a0e9948c1f9df6480b2350575308d161ae890ccdb9ed110738a49b7"
+  },
+  "bahasa": "INDONESIA"
+}

@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "konfigurasi_pusat_kendali",
+  "jenis": "NZ",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "1042d57f9d8b3ea7eb2599121cce31f30eed5f36a0d9e84d614e2da78abc33f2"
+  },
+  "bahasa": "INDONESIA"
+}

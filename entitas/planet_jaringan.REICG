@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "entitas_planet_jaringan",
+  "jenis": "REICG",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "b12015e9e6ee993bac6b4e12ec5b089d167b7ab4b41b51eb4a88d0f947a9b3e5"
+  },
+  "bahasa": "INDONESIA"
+}

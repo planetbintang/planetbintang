@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "domain_konfigurasi_katalog",
+  "jenis": "REICSS",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "d830b7ed605407cde5681fa07f691f306afde8034bb7eb1f047c4e0af8243629"
+  },
+  "bahasa": "INDONESIA"
+}

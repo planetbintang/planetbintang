@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "operasi_konfigurasi_komputasi",
+  "jenis": "AE",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "d87e9e340f58a0902d5687d4987da028f22ec60f7e508c62d46dfcba5f63ecc0"
+  },
+  "bahasa": "INDONESIA"
+}

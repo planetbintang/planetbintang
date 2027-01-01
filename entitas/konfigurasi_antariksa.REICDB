@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "entitas_konfigurasi_antariksa",
+  "jenis": "REICDB",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "043a8f01dd7ee65dc3fe7c4f1e27a42d01081a4139420819a7df80005745c7d3"
+  },
+  "bahasa": "INDONESIA"
+}

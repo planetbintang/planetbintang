@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "orbit_operasi_wilayah",
+  "jenis": "AE",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "fbe85d7b6b2f8ab773dce34015ed29665d7aea2f279b8d5761feb9914bbc3f5c"
+  },
+  "bahasa": "INDONESIA"
+}

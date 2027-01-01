@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "konfigurasi_cahaya_bumi",
+  "jenis": "AEEA",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "aeb7a8e48e642e85f06c7102b8ece81c934a481acb814c77af5dad422cd0a7df"
+  },
+  "bahasa": "INDONESIA"
+}

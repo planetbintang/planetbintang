@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "mesin_energi_sistem",
+  "jenis": "AEEA",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "bcfd3e5c67e8245f377cf7a5695af6ae38574edecdc36ad3f30ac43645664cd6"
+  },
+  "bahasa": "INDONESIA"
+}

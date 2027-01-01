@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "transmisi_unit_satelit",
+  "jenis": "AEEA",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "29faa46a38494f38a1991a483f302a2cf2adc52cb8cc7a760b0b4b3e8dea4315"
+  },
+  "bahasa": "INDONESIA"
+}

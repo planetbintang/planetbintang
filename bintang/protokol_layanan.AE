@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "bintang_protokol_layanan",
+  "jenis": "AE",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "4bf122dd94e46f7d5f18ae6e25b777e00e52fbd6f773561b7c7e7f64e06dd57c"
+  },
+  "bahasa": "INDONESIA"
+}

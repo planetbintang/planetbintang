@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "sistem_layanan_gerbang",
+  "jenis": "AEEA",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "a535ee4c0866ae0f964a715dab9190574de61b74b62410cec582858d19f087fb"
+  },
+  "bahasa": "INDONESIA"
+}

@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "sistem_perangkat_konfigurasi",
+  "jenis": "AEEA",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "0e26adced9a4b559c53c9ccf5498478174c85dfd176f6fa5e3320f0d12f352d0"
+  },
+  "bahasa": "INDONESIA"
+}

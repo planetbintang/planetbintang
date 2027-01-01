@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "kendali_konfigurasi_bintang",
+  "jenis": "IEJE",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "44bcbb49455c56f9b07b2dc6fe581fd50c08e58c23023625b35fcd0e87d8daa1"
+  },
+  "bahasa": "INDONESIA"
+}

@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "operasi_layanan_sistem",
+  "jenis": "REIC",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "204bbf7e361c28b2120dfdffc6af47742fd4e7f676dec38bfe73e1fa3d71a67d"
+  },
+  "bahasa": "INDONESIA"
+}

@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "konfigurasi_bintang_layanan",
+  "jenis": "REICJS",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "b3f647607c568852ed8c3247bf79bf8d67a7732475db70214cb9b4cf13a4f2ea"
+  },
+  "bahasa": "INDONESIA"
+}

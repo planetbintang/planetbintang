@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "keamanan_jaringan_konfigurasi",
+  "jenis": "REICG",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "a258672e8291e0fb87a929ad20d0a7a33723685bbbc2073acac752262ebbb99c"
+  },
+  "bahasa": "INDONESIA"
+}

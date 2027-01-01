@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "node_komputasi_satelit",
+  "jenis": "EA",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "c35bf10211162fbe8ff1e4c2aa28a2ca55533e404d54fa9527e71d65fd123e45"
+  },
+  "bahasa": "INDONESIA"
+}

@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "operasi_node_layanan",
+  "jenis": "EA",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "f8ec32fef15d178480892de11780894137f8ae55a2c415c67b34eb6b5135eed0"
+  },
+  "bahasa": "INDONESIA"
+}

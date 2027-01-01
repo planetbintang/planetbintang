@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "daya_protokol_layanan",
+  "jenis": "REIC",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "cdb6fe5bba0e8ee6d3453e035bb9478e021c5ea43548b2c8e6dd2d2f7f3b1d5d"
+  },
+  "bahasa": "INDONESIA"
+}

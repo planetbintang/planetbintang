@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "satelit_data_orbit",
+  "jenis": "REICJS",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "f845977443af80f6805f31f8ac0fbe415ca775bbfc6a86d2a11b3599833661e9"
+  },
+  "bahasa": "INDONESIA"
+}

@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "konfigurasi_wahana_kendali",
+  "jenis": "REICJS",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "d34b7e501731ada0f864a235c28f0cf20988fc28c6a2a26137dc9c23a558c87a"
+  },
+  "bahasa": "INDONESIA"
+}

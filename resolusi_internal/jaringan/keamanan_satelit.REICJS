@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "jaringan_keamanan_satelit",
+  "jenis": "REICJS",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "9f79f0d42d858ff19d1dcc3db4651757bb22c167dbd03cbc163abd569e9457f6"
+  },
+  "bahasa": "INDONESIA"
+}

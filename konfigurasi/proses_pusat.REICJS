@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "konfigurasi_proses_pusat",
+  "jenis": "REICJS",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "a48b961b510074d8aca58e19c226bf0aa7ab2b41873f83e42533d8945919cf2d"
+  },
+  "bahasa": "INDONESIA"
+}

@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "perangkat_konfigurasi_planet",
+  "jenis": "AE",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "2fa1fc8ea4d78cc9288fd2a6395d9775a4e77a44e3a25d62404f7811509fd71e"
+  },
+  "bahasa": "INDONESIA"
+}

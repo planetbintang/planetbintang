@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "entitas_angkasa_jaringan",
+  "jenis": "REIC",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "beb3e94043b23c6aa5ea44c3fadfd06f9c2ea2c46061d6b3f674035b32b06291"
+  },
+  "bahasa": "INDONESIA"
+}

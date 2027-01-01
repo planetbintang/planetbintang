@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "satelit_operasi_ruang",
+  "jenis": "NZ",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "61689723b101216ef48df43a049795a076d2f884c5de642dc045ca3049f2991c"
+  },
+  "bahasa": "INDONESIA"
+}

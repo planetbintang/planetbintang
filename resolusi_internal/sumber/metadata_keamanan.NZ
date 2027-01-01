@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "sumber_metadata_keamanan",
+  "jenis": "NZ",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "bdd6d839884da658550318086fe6fa54e3ca2ce0128ae296a36675a32fb5d300"
+  },
+  "bahasa": "INDONESIA"
+}

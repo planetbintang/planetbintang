@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "energi_node_satelit",
+  "jenis": "NZ",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "35d4d64456112e450f192d45a55d204c73b6c0d2e695e9e008dbd05ea0c3cc4b"
+  },
+  "bahasa": "INDONESIA"
+}

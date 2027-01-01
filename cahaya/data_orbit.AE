@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "cahaya_data_orbit",
+  "jenis": "AE",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "db30c8e200ce43d1cf4b5fae57e3b9b72b633ff4427738dce1ba3b28f7fb51d3"
+  },
+  "bahasa": "INDONESIA"
+}

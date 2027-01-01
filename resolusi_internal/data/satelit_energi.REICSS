@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "data_satelit_energi",
+  "jenis": "REICSS",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "50bfc41c24a1d0bb02ee00b8c993a93f4c7b5d3116e8c4362b65e8cd9ed6a45c"
+  },
+  "bahasa": "INDONESIA"
+}

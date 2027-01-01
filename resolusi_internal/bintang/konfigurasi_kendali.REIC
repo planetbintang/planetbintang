@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "bintang_konfigurasi_kendali",
+  "jenis": "REIC",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "f8ba1bf637dab25393a2e4afd623b5be9a764afd603b9d3cbf4fbfa4c2a2d62e"
+  },
+  "bahasa": "INDONESIA"
+}

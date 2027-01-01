@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "keamanan_konfigurasi_protokol",
+  "jenis": "NZ",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "cae4a8478e2c00118eb544c0701a2c5f1ab466c9de59852ad021e54a97ca36fd"
+  },
+  "bahasa": "INDONESIA"
+}

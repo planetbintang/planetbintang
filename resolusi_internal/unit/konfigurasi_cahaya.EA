@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "unit_konfigurasi_cahaya",
+  "jenis": "EA",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "531cc9a1b3a09d8c9a223e90a1e0c6c9acab1611f195d2af29a48e34b78e3d0a"
+  },
+  "bahasa": "INDONESIA"
+}

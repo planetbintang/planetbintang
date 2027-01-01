@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "entitas_konfigurasi_planet",
+  "jenis": "REICG",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "b12ecf83fb64837e5ed6d10876a4c98ae0c82a5189be2edb60e7477e2010a7f4"
+  },
+  "bahasa": "INDONESIA"
+}

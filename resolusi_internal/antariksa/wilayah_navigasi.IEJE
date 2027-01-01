@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "antariksa_wilayah_navigasi",
+  "jenis": "IEJE",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "42b6917a84aacaa79c7cbe359fbb97ffa377e6500be98cecb4d9be4565fd14fd"
+  },
+  "bahasa": "INDONESIA"
+}

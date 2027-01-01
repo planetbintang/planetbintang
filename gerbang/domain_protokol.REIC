@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "gerbang_domain_protokol",
+  "jenis": "REIC",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "afc4148f03fc1a1bdc1de48560472a2b7c5d359ddfe0f734e521fa9d663e32fe"
+  },
+  "bahasa": "INDONESIA"
+}

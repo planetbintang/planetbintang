@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "ekosistem_konfigurasi_orbit",
+  "jenis": "REICG",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "63ed4119fec481d57e30c0e8bb264b3cb56c79485e9d98aa3834ab4169cc5f9b"
+  },
+  "bahasa": "INDONESIA"
+}

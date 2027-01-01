@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "gerbang_konfigurasi_logika",
+  "jenis": "REICDB",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "b5df88f7f9da2837eafdf720bf943ed2c19cf1c9f34cceb51eed2c0363cd1665"
+  },
+  "bahasa": "INDONESIA"
+}

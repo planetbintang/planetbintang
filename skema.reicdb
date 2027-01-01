@@ -1,19 +1,12 @@
 {
   "format": "REICDB/1",
-  "simpul": "j",
+  "simpul": "m",
   "registri_pusat": "https://planetbintang.github.io/.L/reic-binary-core/registry.reicdb",
   "rekaman": [
     {
-      "identitas": "simpul_j",
+      "pengenal": "simpul_m",
       "jenis": "simpul_repositori",
-      "status": "tercatat",
-      "kemampuan": [
-        "dokumentasi",
-        "manifest_biner",
-        "tata_letak_lapisan",
-        "metadata_rute"
-      ]
+      "status": "tercatat"
     }
-  ],
-  "penyimpanan": "berkas_repositori"
-}
+  ]
+}\n

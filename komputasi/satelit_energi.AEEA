@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "komputasi_satelit_energi",
+  "jenis": "AEEA",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "9bfc26d858ec6771212b5c1764cb5b3ce5e7484b3a6b2ce1bb3aee88428aa9f2"
+  },
+  "bahasa": "INDONESIA"
+}

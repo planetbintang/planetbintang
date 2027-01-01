@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "cakrawala_satelit_operasi",
+  "jenis": "REIC",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "fcdb0b3d1ba453f0f4c64bd1e4c8c7f662ef5377aafff2283f3fcfd9b6ffedc9"
+  },
+  "bahasa": "INDONESIA"
+}

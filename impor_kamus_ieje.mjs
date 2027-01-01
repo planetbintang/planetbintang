@@ -1,16 +1,14 @@
 #!/usr/bin/env node
-/**
- * Pengimpor berkas CSV kamus ke berkas .ieje.
- * Gunakan hanya pada data yang boleh digunakan dan disebarluaskan.
- * Cara pakai: node impor_kamus_ieje.mjs /jalur/kamus.csv
- * Kolom kata wajib; kolom arti dan kelas_kata bersifat pilihan.
+/** Pengimpor CSV kamus ke berkas .ieje. Gunakan hanya data yang sah.
+ * Pemakaian: node impor_kamus_ieje.mjs /jalur/kamus.csv
+ * Tajuk: kata atau word; arti; kelas_kata atau type.
  */
 import fs from "node:fs";
 import path from "node:path";
-function bacaCSV(teks){const baris=[];let kolom=[],nilai="",dalamKutipan=false;for(let i=0;i<teks.length;i++){const c=teks[i],berikut=teks[i+1];if(dalamKutipan){if(c==='"'&&berikut==='"'){nilai+='"';i++;}else if(c==='"')dalamKutipan=false;else nilai+=c;}else if(c==='"')dalamKutipan=true;else if(c===","){kolom.push(nilai);nilai="";}else if(c==="\n"){kolom.push(nilai);baris.push(kolom);kolom=[];nilai="";}else if(c!=="\r")nilai+=c;}if(nilai.length||kolom.length){kolom.push(nilai);baris.push(kolom);}return baris;}
-const masukan=process.argv[2];if(!masukan||!fs.existsSync(masukan)){console.error("Cara pakai: node impor_kamus_ieje.mjs /jalur/kamus.csv");process.exit(2);}
-const baris=bacaCSV(fs.readFileSync(masukan,"utf8"));if(!baris.length)throw Error("Berkas CSV kosong.");
-const kepala=baris.shift().map(x=>x.trim().toLowerCase()),indeksKata=kepala.indexOf("kata")>=0?kepala.indexOf("kata"):kepala.indexOf("word"),indeksArti=kepala.indexOf("arti"),indeksKelas=kepala.indexOf("kelas_kata")>=0?kepala.indexOf("kelas_kata"):kepala.indexOf("type");if(indeksKata<0)throw Error("Kolom wajib 'kata' atau 'word' tidak ditemukan.");
-const huruf=path.basename(process.cwd()).toLowerCase(),sasaran=/^[a-z]$/.test(huruf)?huruf:null,hitungan=new Map();let ditambahkan=0,dilewati=0;
-for(const barisData of baris){const kata=(barisData[indeksKata]||"").trim().replace(/\s+/g," ");if(!kata||(sasaran&&kata[0].toLowerCase()!==sasaran)){dilewati++;continue;}const nama=kata.toLowerCase().normalize("NFKC").replace(/[^\p{L}\p{N}]+/gu,"_").replace(/^_|_$/g,"")||"kata";const urutan=(hitungan.get(nama)||0)+1;hitungan.set(nama,urutan);const namaBerkas=(urutan===1?nama:nama+"_"+urutan)+".ieje";const isi={format:"planetbintang_kata_ieje/1",kata,arti:indeksArti>=0?(barisData[indeksArti]||"").trim():"",kelas_kata:indeksKelas>=0?(barisData[indeksKelas]||"").trim():"",bahasa:"Indonesia",sumber_data:path.basename(masukan),status_verifikasi:"perlu_verifikasi_sumber_dan_hak_penggunaan"};if(fs.existsSync(namaBerkas)){dilewati++;continue;}fs.writeFileSync(namaBerkas,JSON.stringify(isi,null,2)+"\n",{flag:"wx"});ditambahkan++;}
-console.log(JSON.stringify({repositori:sasaran||"tanpa_penyaringan",berkas_ditambahkan:ditambahkan,baris_dilewati:dilewati},null,2));
+function uraikanCSV(teks){const hasil=[];let baris=[],bidang="",kutip=false;for(let i=0;i<teks.length;i++){const c=teks[i],n=teks[i+1];if(kutip){if(c==='"'&&n==='"'){bidang+='"';i++;}else if(c==='"')kutip=false;else bidang+=c;}else if(c==='"')kutip=true;else if(c===","){baris.push(bidang);bidang="";}else if(c==="\n"){baris.push(bidang);hasil.push(baris);baris=[];bidang="";}else if(c!=="\r")bidang+=c;}if(bidang.length||baris.length){baris.push(bidang);hasil.push(baris);}return hasil;}
+const jalurMasukan=process.argv[2];if(!jalurMasukan||!fs.existsSync(jalurMasukan)){console.error("Gunakan: node impor_kamus_ieje.mjs /jalur/kamus.csv");process.exit(2);}
+const data=uraikanCSV(fs.readFileSync(jalurMasukan,"utf8"));if(!data.length)throw Error("Berkas CSV kosong.");
+const tajuk=data.shift().map(x=>x.trim().toLowerCase()),iKata=tajuk.indexOf("kata")>=0?tajuk.indexOf("kata"):tajuk.indexOf("word"),iArti=tajuk.indexOf("arti"),iKelas=tajuk.indexOf("kelas_kata")>=0?tajuk.indexOf("kelas_kata"):tajuk.indexOf("type");if(iKata<0)throw Error("Kolom wajib 'kata' atau 'word' tidak ditemukan.");
+const namaDirektori=path.basename(process.cwd()).toLowerCase(),hurufDirektori=/^[a-z]$/.test(namaDirektori)?namaDirektori:null;let ditambahkan=0,dilewati=0;
+for(const baris of data){const kata=(baris[iKata]||"").trim().replace(/\s+/g," ");if(!kata||(hurufDirektori&&kata[0].toLowerCase()!==hurufDirektori)){dilewati++;continue;}const dasar=kata.toLowerCase().normalize("NFKC").replace(/[^\p{L}\p{N}]+/gu,"_").replace(/^_+|_+$/g,"")||"kata",nama=dasar+".ieje";if(fs.existsSync(nama)){dilewati++;continue;}const rekaman={format:"planetbintang-kata-ieje/1",kata,arti:iArti>=0?(baris[iArti]||"").trim():"",kelas_kata:iKelas>=0?(baris[iKelas]||"").trim():"",bahasa:"Indonesia",sumber_data:path.basename(jalurMasukan),status_verifikasi:"perlu_verifikasi_sumber_dan_hak_penggunaan"};fs.writeFileSync(nama,JSON.stringify(rekaman,null,2)+"\n",{flag:"wx"});ditambahkan++;}
+console.log(JSON.stringify({direktori:hurufDirektori||"tanpa_penyaringan",berkas_ditambahkan:ditambahkan,baris_dilewati:dilewati},null,2));

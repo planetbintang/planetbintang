@@ -1,0 +1,18 @@
+{
+  "standar": "PLANETBINTANG_RESOLUSI_INTERNAL",
+  "nama": "kecerdasan_satelit_wilayah",
+  "jenis": "REICG",
+  "status": "TERDAFTAR",
+  "integrasi": [
+    "INTI",
+    "BACKEND",
+    "FRONTEND",
+    "DATABASE",
+    "RUNTIME"
+  ],
+  "resolusi": {
+    "mode": "ADAPTIF",
+    "rujukan": "b278d0f60ca11e0dd5d12dc5e24f653736cde0b4e83188e32378fe05d01b1e22"
+  },
+  "bahasa": "INDONESIA"
+}

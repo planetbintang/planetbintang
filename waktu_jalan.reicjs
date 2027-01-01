@@ -1,8 +1,19 @@
-export const SIMPUL_REIC="j";
-export const REGISTRI_PUSAT="https://planetbintang.github.io/.L/reic-binary-core/registry.reicdb";
-export const PROTOKOL="registri_statis_v1";
-export const EKSTENSI=["simpul.reic","tema.reicss","waktu_jalan.reicjs","skema.reicdb","panduan.reicg","lapisan.aeea","kiri_atas.ae","kanan_bawah.ea","urutan_lapisan.ieje","rute.nz"];
-export const REIC_NODE=SIMPUL_REIC;
-export const CENTRAL_REGISTRY=REGISTRI_PUSAT;
-export const PROTOCOL=PROTOKOL;
-export const EXTENSIONS=EKSTENSI;
+export const SIMPUL_REIC = "m";
+export const REGISTRI_PUSAT = "https://planetbintang.github.io/.L/reic-binary-core/registry.reicdb";
+export const EKSTENSI = [
+  "simpul.reic",
+  "tema.reicss",
+  "waktu_jalan.reicjs",
+  "skema.reicdb",
+  "panduan.reicg",
+  "lapisan.aeea",
+  "kiri_atas.ae",
+  "kanan_bawah.ea",
+  "urutan_lapisan.ieje",
+  "rute.nz"
+];
+
+// Nama ekspor lama dipertahankan demi kesesuaian pemanggil terdahulu.
+export const REIC_NODE = SIMPUL_REIC;
+export const CENTRAL_REGISTRY = REGISTRI_PUSAT;
+export const EXTENSIONS = EKSTENSI;

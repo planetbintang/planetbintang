@@ -1,3 +1,3 @@
 # Direktori √
 
-Direktori utama sistem PlanetBintang. Nama direktori dan berkas menggunakan Bahasa Indonesia dengan garis bawah sebagai pemisah kata.
+Direktori utama sistem PlanetBintang. Penamaan direktori dan berkas menggunakan Bahasa Indonesia serta garis bawah sebagai pemisah kata.

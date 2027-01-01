@@ -10,14 +10,14 @@
   ],
   "cakupan": "repositori_ini",
   "mode": "terkendali",
-  "mesin_kecerdasan_buatan": {
+  "mesin_ai": {
     "izin": [
       "baca",
       "validasi",
       "tulis_dengan_kendali"
     ],
     "larangan": [
-      "menghapus_berkas_lama",
+      "menghapus_file_lama",
       "menimpa_tanpa_pemeriksaan",
       "membuat_alur_kerja_github_actions"
     ],
@@ -25,15 +25,15 @@
   },
   "pebe": {
     "nama": "pebe",
-    "peran": "peladen_berkas_inti",
+    "peran": "server_file_inti",
     "protokol": "pb://",
     "host": null,
     "dns": [],
     "ip": null,
     "port": null,
-    "akar_direktori": "√/",
+    "akar_folder": "√/",
     "berkas_sistem": [
-      "√/mesin_kecerdasan_buatan.json",
+      "√/mesin_ai.json",
       "√/pebe.json"
     ],
     "tls": "wajib",
