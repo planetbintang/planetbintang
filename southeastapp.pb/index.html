@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoutheastApp Container System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+
+        .url-bar {
+            background: #f0f0f0;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            color: #333;
+            text-align: center;
+            margin-bottom: 15px;
+            border: 2px solid #667eea;
+        }
+
+        /* Main Navigation - 5 Menu Utama */
+        .main-nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            box-shadow: 0 6px 20px rgba(118, 75, 162, 0.6);
+        }
+
+        /* Dropdown Menu - 25 Sub Menu per Menu Utama */
+        .dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            min-width: 600px;
+            margin-top: 10px;
+        }
+
+        .nav-item:hover .dropdown {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        .dropdown-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+        }
+
+        .dropdown-item {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .dropdown-item:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .dropdown-item.active {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(118, 75, 162, 0.4);
+        }
+
+        /* Tab Content Area */
+        .tab-content {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            min-height: 600px;
+        }
+
+        .tab-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .tab-title {
+            color: #667eea;
+            font-size: 1.5em;
+            font-weight: 700;
+        }
+
+        .tab-status {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Iframe Container */
+        .iframe-container {
+            width: 100%;
+            height: 700px;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            overflow: hidden;
+            background: white;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Feature Panels - Different Views for Each Feature */
+        .feature-panel {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .feature-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Different Feature Styles */
+        .feature-dashboard {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .feature-analytics {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .feature-settings {
+            background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%);
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .feature-integration {
+            background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .feature-content {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 30px;
+            border-radius: 15px;
+            color: white;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Quick Access Buttons (0-9) */
+        .quick-access {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 10px;
+        }
+
+        .quick-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(102, 126, 234, 0.3);
+        }
+
+        .quick-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(102, 126, 234, 0.5);
+        }
+
+        /* Info Section */
+        .info-section {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .info-section h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .info-section p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .dropdown {
+                min-width: 300px;
+            }
+            
+            .dropdown-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .main-nav {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+<style id="pb-tampilan-bersama">#pb-tampilan-bersama{font-family:Arial,sans-serif;background:linear-gradient(135deg,#edf5ff,#fff);color:#102b59;padding:24px;border-bottom:3px solid #0646b8}#pb-tampilan-bersama *{box-sizing:border-box}#pb-tampilan-bersama .pb-kepala{display:flex;align-items:center;gap:16px;margin:0 auto 22px;max-width:1500px}#pb-tampilan-bersama .pb-merek{display:flex;align-items:center;gap:12px}#pb-tampilan-bersama .pb-logo{display:grid;place-items:center;width:54px;height:54px;background:#0646b8;color:white;font-size:42px;font-weight:900;border-radius:8px}#pb-tampilan-bersama h1{font-size:clamp(20px,3vw,34px);margin:0;color:#07377f}#pb-tampilan-bersama .pb-slogan{font-size:11px;font-weight:800;letter-spacing:1.2px;margin-top:5px;color:#1760bd}#pb-tampilan-bersama .pb-judul{font-weight:900;color:#07377f;border-left:5px solid #0646b8;padding:8px 14px;margin:0 auto 16px;max-width:1500px}#pb-tampilan-bersama .pb-kisi{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;max-width:1500px;margin:auto}#pb-tampilan-bersama .pb-kartu{min-height:88px;border:1px solid #9dc3f5;border-radius:9px;background:#fff;box-shadow:0 3px 12px #063b8612;padding:16px 12px;display:flex;align-items:center;gap:10px;color:#07377f;font-weight:850}#pb-tampilan-bersama .pb-simbol{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;background:#e4efff;border:1px solid #9dc3f5;border-radius:7px;color:#0646b8;font-size:19px;font-weight:900}#pb-tampilan-bersama .pb-bawah{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin:18px auto 0;max-width:1500px;color:#07377f;font-weight:900}#pb-tampilan-bersama .pb-bendera{width:48px;height:30px;border:1px solid #ccd7e8;background:linear-gradient(to bottom,#ed1c24 50%,#fff 50%)}@media(max-width:900px){#pb-tampilan-bersama .pb-kisi{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){#pb-tampilan-bersama{padding:12px}#pb-tampilan-bersama .pb-kisi{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#pb-tampilan-bersama .pb-kartu{padding:10px 7px;font-size:12px;min-height:70px}#pb-tampilan-bersama .pb-simbol{flex-basis:30px;width:30px;height:30px}#pb-tampilan-bersama .pb-logo{width:44px;height:44px;font-size:34px}}</style></head>
+<body><section id="pb-tampilan-bersama" aria-label="Tampilan utama PlanetBintang"><header class="pb-kepala"><div class="pb-merek"><div class="pb-logo">√</div><div><h1>PLANETBINTANG</h1><div class="pb-slogan">PUTIH BIRU · INOVASI · TEKNOLOGI</div></div></div></header><h2 class="pb-judul">SISTEM DAN LAYANAN PLANETBINTANG</h2><div class="pb-kisi"><div class="pb-kartu"><span class="pb-simbol">√</span><span>√OS</span></div><div class="pb-kartu"><span class="pb-simbol">EL</span><span>EL</span></div><div class="pb-kartu"><span class="pb-simbol">03</span><span>RILE Manager</span></div><div class="pb-kartu"><span class="pb-simbol">√</span><span>√PB</span></div><div class="pb-kartu"><span class="pb-simbol">05</span><span>PB Dokumentasi</span></div><div class="pb-kartu"><span class="pb-simbol">06</span><span>PB Pencarian</span></div><div class="pb-kartu"><span class="pb-simbol">07</span><span>Baca Berita</span></div><div class="pb-kartu"><span class="pb-simbol">08</span><span>ChatGPT App</span></div><div class="pb-kartu"><span class="pb-simbol">09</span><span>Aplikasi Web</span></div><div class="pb-kartu"><span class="pb-simbol">10</span><span>VendorDomain</span></div><div class="pb-kartu"><span class="pb-simbol">11</span><span>PB Server</span></div><div class="pb-kartu"><span class="pb-simbol">12</span><span>PB Security</span></div><div class="pb-kartu"><span class="pb-simbol">13</span><span>PB Database</span></div><div class="pb-kartu"><span class="pb-simbol">14</span><span>PB Network</span></div><div class="pb-kartu"><span class="pb-simbol">15</span><span>PB Cloud</span></div><div class="pb-kartu"><span class="pb-simbol">16</span><span>PB Multimedia</span></div><div class="pb-kartu"><span class="pb-simbol">17</span><span>PB Office</span></div><div class="pb-kartu"><span class="pb-simbol">18</span><span>PB Pendidikan</span></div><div class="pb-kartu"><span class="pb-simbol">19</span><span>PB Bisnis</span></div><div class="pb-kartu"><span class="pb-simbol">20</span><span>PB Pemerintahan</span></div><div class="pb-kartu"><span class="pb-simbol">21</span><span>PB Keuangan</span></div><div class="pb-kartu"><span class="pb-simbol">22</span><span>PB Perusahaan</span></div><div class="pb-kartu"><span class="pb-simbol">23</span><span>PB Kesehatan</span></div><div class="pb-kartu"><span class="pb-simbol">24</span><span>PB Lingkungan</span></div><div class="pb-kartu"><span class="pb-simbol">25</span><span>PB Masa Depan</span></div></div><footer class="pb-bawah"><span>Dirilis 2027</span><span class="pb-bendera" role="img" aria-label="Bendera Indonesia"></span></footer></section>
+<style id="pb-direktori-repositori">
+#pb-direktori-repositori{max-width:1400px;margin:18px auto;padding:18px;background:#f5f9ff;border:1px solid #b8d2f4;border-radius:14px;color:#123765;font-family:Arial,sans-serif}
+#pb-direktori-repositori h2{margin:0 0 8px;color:#0753ad;font-size:20px}
+#pb-direktori-repositori p{margin:0 0 14px;color:#496582;font-size:13px;line-height:1.6}
+#pb-direktori-repositori .pb-direktorikisi{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+#pb-direktori-repositori a{display:block;padding:14px;border:1px solid #b7d2f4;border-radius:9px;background:#fff;color:#0753ad;text-decoration:none;font-weight:800}
+#pb-direktori-repositori a:hover{border-color:#0753ad;background:#eaf3ff}
+#pb-direktori-repositori small{display:block;margin-top:6px;color:#557292;font-size:11px;font-weight:400;line-height:1.5}
+</style>
+<section id="pb-direktori-repositori" aria-label="Direktori folder repositori">
+<h2>√ DIREKTORI SISTEM REPOSITORI</h2>
+<p>Pilih folder untuk membuka halaman konten sesuai struktur repositori SoutheastApp. Daftar ini mengarah ke halaman direktori yang tersimpan pada cabang io.</p>
+<div class="pb-direktorikisi">
+<a href="dokumentasi_planetbintang/index.html">Dokumentasi PlanetBintang<small>Jenis sistem, jenis isi, kegunaan, dan integrasi kode.</small></a>
+<a href="√/index.html">√ Pusat Sistem<small>Direktori pusat komponen PlanetBintang dan PutihBiru.</small></a>
+<a href="√/pb/index.html">√ PB<small>Modul inti dan pola kode PB.</small></a>
+<a href="√/planetbintang/index.html">√ PlanetBintang<small>Identitas dan komponen pusat sistem.</small></a>
+<a href="√/putihbiru/index.html">√ PutihBiru<small>Pengelolaan domain dan layanan PutihBiru.</small></a>
+<a href="MENU_PUSAT.html">Menu Pusat<small>Navigasi lintas repositori PlanetBintang.</small></a>
+<a href="PB_TERMINAL_UTAMA.html">Terminal Utama<small>Akses halaman terminal utama.</small></a>
+<a href="DAFTAR_SELURUH_FOLDER.html">Seluruh Folder Repositori<small>Katalog lengkap 5 folder, 113 berkas, dan halaman indeks masing-masing folder.</small></a>
+<a href="https://github.com/planetbintang/southeastapp.pb/tree/io" target="_blank" rel="noopener">Isi Repositori di GitHub<small>Lihat seluruh berkas dan riwayat cabang io.</small></a>
+</div>
+</section>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🌐 SoutheastApp Container System</h1>
+            <div class="url-bar" id="currentUrl">https://southeastapp.github.io/southeastapp/</div>
+            
+            <!-- Quick Access Buttons (0-9) -->
+            <div class="quick-access">
+                <button class="quick-btn" onclick="loadFolder(0)">0</button>
+                <button class="quick-btn" onclick="loadFolder(1)">1</button>
+                <button class="quick-btn" onclick="loadFolder(2)">2</button>
+                <button class="quick-btn" onclick="loadFolder(3)">3</button>
+                <button class="quick-btn" onclick="loadFolder(4)">4</button>
+                <button class="quick-btn" onclick="loadFolder(5)">5</button>
+                <button class="quick-btn" onclick="loadFolder(6)">6</button>
+                <button class="quick-btn" onclick="loadFolder(7)">7</button>
+                <button class="quick-btn" onclick="loadFolder(8)">8</button>
+                <button class="quick-btn" onclick="loadFolder(9)">9</button>
+            </div>
+        </div>
+
+        <!-- Main Navigation - 5 Menu Utama -->
+        <div class="main-nav">
+            <div class="nav-item">
+                <button class="nav-btn active" data-menu="tampilan">🖼️ Tampilan</button>
+                <div class="dropdown" id="dropdown-tampilan">
+                    <div class="dropdown-grid" id="grid-tampilan"></div>
+                </div>
+            </div>
+            
+            <div class="nav-item">
+                <button class="nav-btn" data-menu="fungsi">⚙️ Fungsi</button>
+                <div class="dropdown" id="dropdown-fungsi">
+                    <div class="dropdown-grid" id="grid-fungsi"></div>
+                </div>
+            </div>
+            
+            <div class="nav-item">
+                <button class="nav-btn" data-menu="integrasi">🔗 Integrasi</button>
+                <div class="dropdown" id="dropdown-integrasi">
+                    <div class="dropdown-grid" id="grid-integrasi"></div>
+                </div>
+            </div>
+            
+            <div class="nav-item">
+                <button class="nav-btn" data-menu="sistem">🛠️ Sistem</button>
+                <div class="dropdown" id="dropdown-sistem">
+                    <div class="dropdown-grid" id="grid-sistem"></div>
+                </div>
+            </div>
+            
+            <div class="nav-item">
+                <button class="nav-btn" data-menu="kontainer">📦 Kontainer</button>
+                <div class="dropdown" id="dropdown-kontainer">
+                    <div class="dropdown-grid" id="grid-kontainer"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Content Area -->
+        <div class="tab-content">
+            <div class="tab-header">
+                <div class="tab-title" id="tabTitle">Tampilan Utama</div>
+                <div class="tab-status" id="tabStatus">Aktif</div>
+            </div>
+            
+            <!-- Iframe Container -->
+            <div class="iframe-container">
+                <iframe id="mainFrame" src="https://southeastapp.github.io/southeastapp/" title="SoutheastApp Viewer"></iframe>
+            </div>
+            
+            <!-- Feature Panels (Alternative Views) -->
+            <div id="featurePanels">
+                <div class="feature-panel feature-dashboard active" id="panel-default">
+                    <h2>🎯 Dashboard Utama</h2>
+                    <p>Selamat datang di SoutheastApp Container System. Sistem ini mengintegrasikan seluruh fitur dan modul dalam satu kesatuan.</p>
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <h3>📊 Statistik</h3>
+                            <p>Monitoring real-time untuk semua modul yang terhubung.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>🚀 Performa</h3>
+                            <p>Optimasi kecepatan dan efisiensi sistem kontainer.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>🔒 Keamanan</h3>
+                            <p>Proteksi data dan akses terenkripsi untuk semua fitur.</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>🔄 Sinkronisasi</h3>
+                            <p>Integrasi seamless antar semua modul dan sub-modul.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Additional feature panels will be generated dynamically -->
+            </div>
+            
+            <!-- Info Section -->
+            <div class="info-section">
+                <h4>ℹ️ Informasi Sistem</h4>
+                <p>Sistem kontainer ini menjalankan seluruh fitur SoutheastApp dalam satu kesatuan terintegrasi. Setiap menu memiliki 25 sub-menu dengan tampilan dan fungsi yang berbeda-beda. Gunakan navigasi di atas untuk mengakses berbagai modul sistem.</p>
+                <p><strong>Catatan:</strong> Beberapa konten dari GitHub Pages mungkin memiliki pembatasan X-Frame-Options. Jika iframe tidak menampilkan konten, gunakan panel fitur alternatif yang tersedia.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Configuration
+        const baseUrl = 'https://southeastapp.github.io';
+        const mainFolder = 'southeastapp';
+        const currentUrlElement = document.getElementById('currentUrl');
+        const mainFrame = document.getElementById('mainFrame');
+        const tabTitle = document.getElementById('tabTitle');
+        const tabStatus = document.getElementById('tabStatus');
+        
+        // Menu categories with 25 sub-menus each
+        const menuCategories = {
+            'tampilan': [
+                'Dashboard', 'Analytics', 'Reports', 'Charts', 'Graphs',
+                'Tables', 'Cards', 'Widgets', 'Forms', 'Buttons',
+                'Icons', 'Colors', 'Typography', 'Layouts', 'Grids',
+                'Modals', 'Tooltips', 'Notifications', 'Alerts', 'Banners',
+                'Sliders', 'Carousels', 'Galleries', 'Maps', 'Timelines'
+            ],
+            'fungsi': [
+                'Search', 'Filter', 'Sort', 'Paginate', 'Validate',
+                'Upload', 'Download', 'Export', 'Import', 'Print',
+                'Copy', 'Paste', 'Undo', 'Redo', 'Save',
+                'Load', 'Refresh', 'Reset', 'Clear', 'Delete',
+                'Edit', 'Create', 'Update', 'Archive', 'Restore'
+            ],
+            'integrasi': [
+                'API', 'Webhook', 'REST', 'GraphQL', 'SOAP',
+                'OAuth', 'JWT', 'SAML', 'LDAP', 'SSO',
+                'Database', 'Cache', 'Queue', 'Stream', 'Batch',
+                'Sync', 'Async', 'Realtime', 'WebSocket', 'SSE',
+                'FTP', 'SFTP', 'HTTP', 'HTTPS', 'TCP'
+            ],
+            'sistem': [
+                'Config', 'Settings', 'Preferences', 'Profile', 'Account',
+                'Security', 'Privacy', 'Permissions', 'Roles', 'Access',
+                'Logs', 'Audit', 'Monitor', 'Alerts', 'Backup',
+                'Recovery', 'Update', 'Patch', 'Deploy', 'Release',
+                'Version', 'Build', 'Test', 'Debug', 'Trace'
+            ],
+            'kontainer': [
+                'Module-01', 'Module-02', 'Module-03', 'Module-04', 'Module-05',
+                'Module-06', 'Module-07', 'Module-08', 'Module-09', 'Module-10',
+                'Module-11', 'Module-12', 'Module-13', 'Module-14', 'Module-15',
+                'Module-16', 'Module-17', 'Module-18', 'Module-19', 'Module-20',
+                'Module-21', 'Module-22', 'Module-23', 'Module-24', 'Module-25'
+            ]
+        };
+        
+        // Feature panel types for different views
+        const featureTypes = ['dashboard', 'analytics', 'settings', 'integration', 'content'];
+        
+        // Initialize dropdown menus
+        function initializeMenus() {
+            for (const [category, items] of Object.entries(menuCategories)) {
+                const grid = document.getElementById(`grid-${category}`);
+                if (!grid) continue;
+                
+                items.forEach((item, index) => {
+                    const div = document.createElement('div');
+                    div.className = 'dropdown-item';
+                    div.textContent = item;
+                    div.dataset.category = category;
+                    div.dataset.index = index;
+                    div.onclick = () => activateFeature(category, item, index);
+                    grid.appendChild(div);
+                });
+            }
+        }
+        
+        // Load folder (0-9)
+        function loadFolder(folderNum) {
+            const url = `${baseUrl}/${folderNum}`;
+            updateView(url, `Folder ${folderNum}`);
+        }
+        
+        // Update view with new URL and title
+        function updateView(url, title) {
+            currentUrlElement.textContent = url;
+            tabTitle.textContent = title;
+            tabStatus.textContent = 'Aktif';
+            
+            // Try to load in iframe
+            mainFrame.src = url;
+            
+            // Hide feature panels when loading external URL
+            document.querySelectorAll('.feature-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            document.querySelector('.iframe-container').style.display = 'block';
+        }
+        
+        // Activate feature with custom view
+        function activateFeature(category, itemName, index) {
+            // Update UI
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.menu === category) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            document.querySelectorAll('.dropdown-item').forEach(item => {
+                item.classList.remove('active');
+                if (item.dataset.category === category && parseInt(item.dataset.index) === index) {
+                    item.classList.add('active');
+                }
+            });
+            
+            // Update title and status
+            const title = `${category.charAt(0).toUpperCase() + category.slice(1)}: ${itemName}`;
+            tabTitle.textContent = title;
+            tabStatus.textContent = 'Fitur Aktif';
+            
+            // Create or show feature panel
+            let panel = document.getElementById(`panel-${category}-${index}`);
+            if (!panel) {
+                panel = createFeaturePanel(category, itemName, index);
+                document.getElementById('featurePanels').appendChild(panel);
+            }
+            
+            // Hide iframe and show feature panel
+            document.querySelector('.iframe-container').style.display = 'none';
+            document.querySelectorAll('.feature-panel').forEach(p => p.classList.remove('active'));
+            panel.classList.add('active');
+            
+            // Set a custom URL for this feature (simulated)
+            const featureUrl = `${baseUrl}/${mainFolder}/${category}/${itemName.toLowerCase().replace(/\s+/g, '-')}`;
+            currentUrlElement.textContent = featureUrl;
+        }
+        
+        // Create feature panel with unique design
+        function createFeaturePanel(category, itemName, index) {
+            const panel = document.createElement('div');
+            const featureType = featureTypes[index % featureTypes.length];
+            panel.className = `feature-panel feature-${featureType}`;
+            panel.id = `panel-${category}-${index}`;
+            
+            const colorSchemes = {
+                'dashboard': ['#667eea', '#764ba2'],
+                'analytics': ['#a8edea', '#fed6e3'],
+                'settings': ['#d299c2', '#fef9d7'],
+                'integration': ['#89f7fe', '#66a6ff'],
+                'content': ['#f093fb', '#f5576c']
+            };
+            
+            const colors = colorSchemes[featureType];
+            
+            panel.innerHTML = `
+                <h2 style="color: ${colors[0]}">🚀 ${itemName}</h2>
+                <p style="color: ${featureType === 'content' ? 'white' : '#333'}">
+                    Modul ${category} - Fitur ${itemName} telah diaktifkan. 
+                    Ini adalah tampilan khusus untuk fitur ini dengan desain unik.
+                </p>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>📊 Status</h3>
+                        <p>Aktif dan berjalan dengan optimal</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>⚡ Performa</h3>
+                        <p>Kecepatan tinggi dengan latensi rendah</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>🔗 Integrasi</h3>
+                        <p>Terhubung dengan ${Math.floor(Math.random() * 10) + 1} modul lain</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>📈 Data</h3>
+                        <p>${Math.floor(Math.random() * 1000) + 100} record diproses</p>
+                    </div>
+                </div>
+                <div style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.3); border-radius: 10px;">
+                    <h4 style="color: ${colors[0]}">Konfigurasi Fitur</h4>
+                    <p style="color: ${featureType === 'content' ? 'white' : '#333'}">
+                        ID: ${category.toUpperCase()}-${index + 1}<br>
+                        Tipe: ${featureType.toUpperCase()}<br>
+                        Prioritas: ${['High', 'Medium', 'Low'][index % 3]}<br>
+                        Status: Online
+                    </p>
+                </div>
+            `;
+            
+            return panel;
+        }
+        
+        // Navigation button click handlers
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remove active class from all buttons
+                document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                // Show default panel when clicking main menu
+                document.querySelectorAll('.feature-panel').forEach(p => p.classList.remove('active'));
+                document.getElementById('panel-default').classList.add('active');
+                document.querySelector('.iframe-container').style.display = 'block';
+                
+                // Reset to main URL
+                const menuName = this.textContent.split(' ')[1] || this.dataset.menu;
+                updateView(`${baseUrl}/${mainFolder}/`, `${menuName} Menu`);
+            });
+        });
+        
+        // Initialize the system
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeMenus();
+            console.log('SoutheastApp Container System initialized successfully!');
+            console.log('5 main menus with 25 sub-menus each are ready.');
+            console.log('Quick access folders 0-9 are available.');
+        });
+        
+        // Handle iframe load errors gracefully
+        mainFrame.addEventListener('error', function() {
+            tabStatus.textContent = 'Mode Alternatif';
+            console.log('Iframe loading issue detected. Using alternative feature panels.');
+        });
+    </script>
+<script defer src="https://raw.githubusercontent.com/planetbintang/pb_/io/PB_PENGHUBUNG_MODUL.js" data-repositori="southeastapp.pb"></script>
+
+<!-- √ IDENTITAS PEMILIK TERPADU -->
+
+
+<!-- √ PUSAT IDENTITAS PT PLANETBINTANG · PT PUTIHBIRU -->
+<style id="pb-identitas-pusat-gaya">#pb-identitas-pusat{position:fixed;z-index:2147483000;top:14px;right:16px;display:flex;align-items:center;gap:10px;max-width:min(330px,calc(100vw - 24px));padding:8px 15px 8px 8px;border:1px solid #b8d4fa;border-radius:18px;background:rgba(255,255,255,.97);box-shadow:0 8px 28px rgba(20,75,150,.14);color:#123c78;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;pointer-events:none;user-select:none;backdrop-filter:blur(12px)}#pb-identitas-pusat img{display:block;width:42px;height:42px;flex:0 0 42px;border:2px solid #2674dc;border-radius:50%;object-fit:cover;background:#edf5ff}#pb-identitas-pusat .pb-identitas-teks{display:flex;min-width:0;flex-direction:column;gap:3px}#pb-identitas-pusat .pb-identitas-utama{font-size:12px;font-weight:800;letter-spacing:.045em;line-height:1.25;color:#12458a;white-space:nowrap}#pb-identitas-pusat .pb-identitas-kedua{font-size:10px;font-weight:700;letter-spacing:.035em;line-height:1.25;color:#5276a6;white-space:nowrap}@media(max-width:520px){#pb-identitas-pusat{top:8px;right:8px;gap:7px;padding:6px 9px 6px 6px;border-radius:14px}#pb-identitas-pusat img{width:34px;height:34px;flex-basis:34px}#pb-identitas-pusat .pb-identitas-utama{font-size:10px}#pb-identitas-pusat .pb-identitas-kedua{font-size:9px}}</style><div id="pb-identitas-pusat" role="img" aria-label="Identitas pusat PT PLANETBINTANG dan PT PUTIHBIRU"><img src="https://avatars.githubusercontent.com/u/290618517?v=4" alt="Lambang visual pemilik sistem" referrerpolicy="no-referrer"><span class="pb-identitas-teks"><span class="pb-identitas-utama">PT PLANETBINTANG</span><span class="pb-identitas-kedua">PT PUTIHBIRU · √ PUSAT IDENTITAS</span></span></div>
+</body>
+</html>
