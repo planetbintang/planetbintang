@@ -1,0 +1,117 @@
+{
+  "batch": 5,
+  "moduleCount": 10,
+  "physicalFileCount": 30,
+  "modules": [
+    {
+      "id": 124,
+      "slug": "calendar-center",
+      "title": "Pusat Kalender",
+      "description": "Menampilkan kalender dan tanggal pilihan.",
+      "files": [
+        "index.reic",
+        "index.reicss",
+        "index.reicjs"
+      ]
+    },
+    {
+      "id": 125,
+      "slug": "clock-center",
+      "title": "Pusat Jam",
+      "description": "Menampilkan jam lokal perangkat.",
+      "files": [
+        "index.reic",
+        "index.reicss",
+        "index.reicjs"
+      ]
+    },
+    {
+      "id": 126,
+      "slug": "timer-center",
+      "title": "Pusat Timer",
+      "description": "Menyediakan penghitung waktu sesi.",
+      "files": [
+        "index.reic",
+        "index.reicss",
+        "index.reicjs"
+      ]
+    },
+    {
+      "id": 127,
+      "slug": "stopwatch-center",
+      "title": "Pusat Stopwatch",
+      "description": "Mencatat durasi pengukuran.",
+      "files": [
+        "index.reic",
+        "index.reicss",
+        "index.reicjs"
+      ]
+    },
+    {
+      "id": 128,
+      "slug": "notes-center",
+      "title": "Pusat Catatan",
+      "description": "Membuat dan menyimpan catatan sesi.",
+      "files": [
+        "index.reic",
+        "index.reicss",
+        "index.reicjs"
+      ]
+    },
+    {
+      "id": 129,
+      "slug": "text-editor",
+      "title": "Editor Teks",
+      "description": "Menyunting teks dalam area kerja.",
+      "files": [
+        "index.reic",
+        "index.reicss",
+        "index.reicjs"
+      ]
+    },
+    {
+      "id": 130,
+      "slug": "markdown-editor",
+      "title": "Editor Markdown",
+      "description": "Menyunting dokumen Markdown.",
+      "files": [
+        "index.reic",
+        "index.reicss",
+        "index.reicjs"
+      ]
+    },
+    {
+      "id": 131,
+      "slug": "rich-text-editor",
+      "title": "Editor Teks Kaya",
+      "description": "Menyediakan area teks berformat.",
+      "files": [
+        "index.reic",
+        "index.reicss",
+        "index.reicjs"
+      ]
+    },
+    {
+      "id": 132,
+      "slug": "code-editor",
+      "title": "Editor Kode",
+      "description": "Menyediakan area penyuntingan kode.",
+      "files": [
+        "index.reic",
+        "index.reicss",
+        "index.reicjs"
+      ]
+    },
+    {
+      "id": 133,
+      "slug": "syntax-library",
+      "title": "Pustaka Sintaks",
+      "description": "Mengelola daftar bahasa sintaks.",
+      "files": [
+        "index.reic",
+        "index.reicss",
+        "index.reicjs"
+      ]
+    }
+  ]
+}
