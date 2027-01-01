@@ -181,3 +181,15 @@ Satu sistem terpadu bernomor 001–125. Setiap nomor memiliki 10 file fisik di `
 - Migration `backend/migrations/009_support_customer_service_426_450.sql` disediakan untuk skema PostgreSQL. Runtime backend saat ini memakai file store persisten; migration tidak otomatis mengubah storage runtime.
 - Live chat real-time, notifikasi email/SMS, SLA automation, dan status provider memerlukan integrasi tambahan. IANA root/TLD/RDAP, APNIC IP/ASN, dan PANDI/registrar berwenang untuk `.id` tetap merupakan jalur terpisah.
 \n\n## Reseller & Partner 376–400\n- 25 sistem terdaftar pada Dashboard REIC dengan 250 file fisik.\n- Setiap sistem memiliki dua REIC, dua REICSS, dua REICJS, dua REICDB, dan dua REICG.\n- Backend, registrar, pembayaran, verifikasi, dan payout memerlukan integrasi resmi serta pengujian produksi.\n\n\n## Reseller & Partner 376–400\n- 25 sistem terdaftar pada Dashboard REIC dengan 250 file fisik.\n- Setiap sistem memiliki dua REIC, dua REICSS, dua REICJS, dua REICDB, dan dua REICG.\n- Backend, registrar, pembayaran, verifikasi, dan payout memerlukan integrasi resmi serta pengujian produksi.\n
+
+## Server & Infrastructure 301–325
+- Workspace: ./server-infrastructure/index.html
+- 250 file fisik di reic-engine/modules/301-* sampai 325-*, masing-masing 10 file REIC/REICSS/REICJS/REICDB/REICG.
+- Draft disimpan lokal; telemetry, provisioning, deployment, firewall, backup dan recovery memerlukan backend tenant, adapter provider, approval, dan audit.
+
+## User & Access Management 326–350
+- Workspace: ./user-access/index.html
+- 250 file fisik di reic-engine/modules/326-* sampai 350-*, masing-masing 10 file REIC/REICSS/REICJS/REICDB/REICG.
+- Workspace memakai API profil, anggota, role, dan password yang tersedia. MFA, verifikasi, sesi, login history, access logs, dan tipe akun khusus memerlukan endpoint backend tambahan.
+
+Dashboard registry mencakup 350 menu / 3.500 file fisik. API & Developer 201–225 tetap workspace terpisah; Billing & Payment 351–375 dipertahankan. IANA untuk DNS root/TLD dan RDAP bootstrap, APNIC untuk IP/ASN, PANDI untuk namespace .id; registrasi domain memerlukan registrar/partner berwenang.
