@@ -49,3 +49,6 @@ function mulai(){bangunNavigasi();bangunPohon();bangunIsi();isiJudul();aktifkanP
 // √ dokumentasi aktif pusat sistem
 // √ dokumentasi aktif pusat sistem
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mulai);else mulai();
+
+function muatIndeksPB(){if(window.PB_INDEKS)return;const s=document.createElement('script');s.src=(document.body.dataset.pusat||'')+'PB_REPOSITORI_INDEKS.js';s.defer=true;document.head.appendChild(s)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',muatIndeksPB);else muatIndeksPB();
