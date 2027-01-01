@@ -19,63 +19,48 @@ PBPEMASARAN:["Strategi Pemasaran","Katalog Produk","Materi Promosi","Kampanye Pr
 PBDISTRIBUSI:["Perencanaan Distribusi","Persediaan Produk","Pengiriman Produk","Penyaluran Produk","Pelacakan Distribusi","Laporan Distribusi"],
 PBLAYANAN:["Layanan Produk","Dukungan Teknis","Layanan Pelanggan","Pemeliharaan Produk","Penanganan Permintaan","Evaluasi Layanan"],
 PBRISET:["Riset Dasar","Riset Terapan","Studi Teknologi","Eksperimen Produk","Analisis Riset","Publikasi Riset"],
-PBMANAJEMEN:["Manajemen Produksi","Manajemen Proyek","Manajemen Sumber Daya","Manajemen Biaya","Manajemen Risiko","Laporan Manajemen"],
+PBMANAJEMEN:["Manajemen Produksi","Manajemen Proyek","Manajemen Sumber Daya","Manajemen Biaya","Manajemen Risiko","Laporan Manajemen"]
 };
 const SUBMENU_MENU={
-PBSISTEMOPERASI:{
-"PUSAT SISTEM OPERASI":["Beranda Sistem Operasi","Pengenalan Sistem","Riwayat Versi","Peta Ekosistem"],
-"ARSITEKTUR SISTEM":["Arsitektur Inti","Kernel Utama","Layanan Sistem","Proses Sistem","Manajemen Memori","Antarmuka Sistem"],
-"PENGELOLAAN SISTEM":["Pengaturan Sistem","Konfigurasi Sistem","Manajemen Pengguna","Manajemen Proses","Manajemen Berkas","Pemulihan Sistem"],
-"KEAMANAN SISTEM":["Keamanan Sistem","Autentikasi","Otorisasi","Hak Akses","Firewall","Audit Keamanan"],
-"PERANGKAT DAN DRIVER":["Pusat Perangkat","Katalog Driver","Driver Tampilan","Driver Audio","Driver Jaringan","Pembaruan Driver"],
-"PENYIMPANAN SISTEM":["FileManajer PB","Penyimpanan Lokal","Penyimpanan Awan","Basis Data","Cadangan Data","Sinkronisasi Data"],
-"JARINGAN SISTEM":["Pengaturan Jaringan","Protokol PB","Koneksi Internet","DNS dan Domain","Layanan Jaringan","Pemantauan Jaringan"],
-"PENGEMBANGAN SISTEM":["Modul Sistem","Komponen Sistem","API Sistem","Integrasi Eksternal","Lingkungan Pengembangan","Dokumentasi Pengembang"],
-"PEMANTAUAN SISTEM":["Papan Kendali","Status Sistem","Log Aktivitas","Analitik Sistem","Diagnostik","Laporan Kinerja"],
-"DOKUMENTASI SISTEM":["Panduan Pengguna","Panduan Administrator","Referensi Perintah","Catatan Versi","Pertanyaan Umum","Pusat Bantuan"]
+PBSISTEM:{
+"Sistem Inti":["Pusat Sistem Operasi","Sistem Operasi","Arsitektur Inti","Kernel Utama","Layanan Sistem","Proses Sistem"],
+"Arsitektur Sistem":["Arsitektur Inti","Kernel Utama","Layanan Sistem","Proses Sistem","Manajemen Memori","Antarmuka Sistem"],
+"Modul Sistem":["Modul Inti","Modul Pengguna","Modul Keamanan","Modul Jaringan","Modul Penyimpanan","Dokumentasi Modul"],
+"Integrasi Sistem":["Integrasi Modul","Integrasi Perangkat","Integrasi Data","Protokol PB","API Sistem","Validasi Integrasi"],
+"Konfigurasi Sistem":["Pengaturan Sistem","Konfigurasi Pengguna","Manajemen Proses","Manajemen Berkas","Pemulihan Sistem","Cadangan Konfigurasi"],
+"Dokumentasi Sistem":["Panduan Pengguna","Panduan Administrator","Referensi Perintah","Catatan Versi","Pertanyaan Umum","Pusat Bantuan"]
 }
 };
 const slugFolder=teks=>teks.toUpperCase().replace(/[^A-Z0-9]+/g,"_").replace(/^_+|_+$/g,"")||"BAGIAN";
-const buatTautan=(nama,kategori,induk)=>{const a=document.createElement("a");const dasar="PB_PRODUKSI/"+kategori+"/PB_"+kategori+".html";a.href=dasar+"#"+(induk?slugFolder(kategori)+"_"+slugFolder(nama):slugFolder(nama));a.textContent="|√ "+nama;a.setAttribute("aria-label",nama+" pada "+kategori);return a};
-function daftarSubSubMenu(nama,item){
- const khusus=SUBMENU_MENU[nama]&&SUBMENU_MENU[nama][item];
- if(khusus)return khusus;
- return ["Pusat "+item,"Informasi "+item,"Panduan "+item,"Pengaturan "+item,"Dokumentasi "+item,"Bantuan "+item];
+function alamatKategori(kategori,nama){return "PB_PRODUKSI/"+kategori+"/PB_"+kategori+".html#"+slugFolder(kategori)+"_"+slugFolder(nama)}
+function tombolBuka(teks,kelas){const tombol=document.createElement("button");tombol.type="button";tombol.className=kelas;tombol.textContent=teks+"  +";tombol.setAttribute("aria-expanded","false");return tombol}
+function buatTautan(teks,kategori,item){const tautan=document.createElement("a");tautan.href=alamatKategori(kategori,item);tautan.textContent="|√ "+teks;tautan.setAttribute("aria-label",teks+" pada "+kategori);return tautan}
+function daftarSubSubMenu(kategori,item){return (SUBMENU_MENU[kategori]&&SUBMENU_MENU[kategori][item])||["Pusat "+item,"Informasi "+item,"Panduan "+item,"Pengaturan "+item,"Dokumentasi "+item,"Bantuan "+item]}
+function bangunSubmenu(kategori,item,kelas){
+ const bagian=document.createElement("section");bagian.className=kelas;
+ const tombol=tombolBuka(item,"pemicu-submenu");const panel=document.createElement("div");panel.className="panel-subsubmenu";panel.hidden=true;
+ const tautan=document.createElement("a");tautan.href=alamatKategori(kategori,item);tautan.className="tautan-induk-submenu";tautan.textContent="Buka halaman "+item;panel.append(tautan);
+ const daftar=document.createElement("div");daftar.className="daftar-subsubmenu";
+ daftarSubSubMenu(kategori,item).forEach(sub=>{const a=document.createElement("a");a.href=alamatKategori(kategori,item);a.textContent="|√ "+sub;daftar.append(a)});
+ panel.append(daftar);
+ tombol.addEventListener("click",()=>{panel.hidden=!panel.hidden;const buka=!panel.hidden;tombol.setAttribute("aria-expanded",String(buka));tombol.textContent=item+(buka?"  −":"  +")});
+ bagian.append(tombol,panel);return bagian;
 }
-function bangunBagianHierarki(item,nama,kelas){
- const bagian=document.createElement("section");bagian.className=kelas;bagian.id=slugFolder(nama)+"_"+slugFolder(item);
- const judul=document.createElement("h3");judul.textContent=item;bagian.append(judul);
- const daftarAnak=document.createElement("div");daftarAnak.className="daftar-submenu";
- daftarSubSubMenu(nama,item).forEach(sub=>daftarAnak.append(buatTautan(sub,nama,item)));
- bagian.append(daftarAnak);return bagian;
+function bangunKelompokMenu(wadah,jenis){
+ const kategori=wadah.dataset.menu;const daftar=DATA_MENU[kategori]||[];
+ const tombol=tombolBuka("|√ "+kategori,jenis==="atas"?"pemicu-menu":"pemicu-kaki");
+ const panel=document.createElement("div");panel.className=jenis==="atas"?"panel-menu":"tautan-kaki";panel.hidden=true;
+ panel.setAttribute("aria-label","Daftar submenu "+kategori);
+ daftar.forEach(item=>panel.append(bangunSubmenu(kategori,item,jenis==="atas"?"kelompok-submenu":"kelompok-kaki-item")));
+ tombol.addEventListener("click",()=>{panel.hidden=!panel.hidden;const buka=!panel.hidden;tombol.setAttribute("aria-expanded",String(buka));tombol.textContent="|√ "+kategori+(buka?"  −":"  +")});
+ wadah.append(tombol,panel);
 }
-function bangunMenuAtas(){
- document.querySelectorAll(".kelompok-menu[data-menu]").forEach(wadah=>{
-  const nama=wadah.dataset.menu;const daftar=DATA_MENU[nama]||[];const tombol=document.createElement("button");
-  tombol.className="pemicu-menu";tombol.type="button";tombol.setAttribute("aria-expanded","false");
-  tombol.textContent=(nama==="PEBA"?"|√| ":"|√ ")+nama+"  ⌄";
-  const panel=document.createElement("div");panel.className="panel-menu";panel.setAttribute("aria-label","Submenu "+nama);
-  daftar.forEach(item=>panel.append(bangunBagianHierarki(item,nama,"kelompok-submenu")));
-  tombol.addEventListener("click",()=>{const buka=wadah.classList.toggle("terbuka");tombol.setAttribute("aria-expanded",String(buka));document.querySelectorAll(".kelompok-menu").forEach(lain=>{if(lain!==wadah){lain.classList.remove("terbuka");const b=lain.querySelector("button");if(b)b.setAttribute("aria-expanded","false")}})});
-  wadah.append(tombol,panel);
- });
-}
-function bangunMenuKaki(){
- document.querySelectorAll(".kelompok-kaki[data-menu]").forEach(wadah=>{
-  const nama=wadah.dataset.menu;const daftar=DATA_MENU[nama]||[];const tombol=document.createElement("button");
-  tombol.className="pemicu-kaki";tombol.type="button";tombol.textContent="|√ "+nama;
-  tombol.setAttribute("aria-expanded","true");
-  const panel=document.createElement("div");panel.className="tautan-kaki";
-  daftar.forEach(item=>panel.append(bangunBagianHierarki(item,nama,"kelompok-kaki-item")));
-  tombol.addEventListener("click",()=>{const tutup=panel.hidden=!panel.hidden;tombol.setAttribute("aria-expanded",String(!tutup))});
-  wadah.append(tombol,panel);
- });
-}
+function bangunMenuAtas(){document.querySelectorAll(".kelompok-menu[data-menu]").forEach(w=>bangunKelompokMenu(w,"atas"))}
+function bangunMenuKaki(){document.querySelectorAll(".kelompok-kaki[data-menu]").forEach(w=>bangunKelompokMenu(w,"kaki"))}
 function kendaliSeluler(){
- const tombol=document.getElementById("bukaNavigasi");const navigasi=document.getElementById("navigasiAtas");
- tombol.addEventListener("click",()=>{const buka=navigasi.classList.toggle("tampil");tombol.setAttribute("aria-expanded",String(buka))});
- document.addEventListener("click",event=>{if(!event.target.closest(".kelompok-menu"))document.querySelectorAll(".kelompok-menu.terbuka").forEach(el=>{el.classList.remove("terbuka");const b=el.querySelector("button");if(b)b.setAttribute("aria-expanded","false")})});
- document.addEventListener("keydown",event=>{if(event.key==="Escape"){document.querySelectorAll(".kelompok-menu.terbuka").forEach(el=>el.classList.remove("terbuka"));navigasi.classList.remove("tampil");tombol.setAttribute("aria-expanded","false")}});
+ const tombol=document.getElementById("bukaNavigasi"),navigasi=document.getElementById("navigasiAtas");
+ if(tombol&&navigasi)tombol.addEventListener("click",()=>{const buka=navigasi.classList.toggle("tampil");tombol.setAttribute("aria-expanded",String(buka))});
+ document.addEventListener("keydown",event=>{if(event.key==="Escape"){document.querySelectorAll(".panel-menu,.tautan-kaki,.panel-subsubmenu").forEach(p=>p.hidden=true);document.querySelectorAll(".pemicu-menu,.pemicu-kaki,.pemicu-submenu").forEach(b=>{b.setAttribute("aria-expanded","false");if(b.classList.contains("pemicu-menu")||b.classList.contains("pemicu-kaki"))b.textContent=b.textContent.replace(/  [−+]/,"  +")})}});
 }
 function isiTahun(){const el=document.getElementById("tahun");if(el)el.textContent=String(new Date().getFullYear())}
 function mulaiNavigasi(){bangunMenuAtas();bangunMenuKaki();kendaliSeluler();isiTahun()}
