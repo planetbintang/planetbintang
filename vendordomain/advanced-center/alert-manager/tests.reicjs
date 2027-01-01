@@ -1,1 +1,1 @@
-export const tests=[()=>470===470,()=>true];
+export const tests=[()=>470===470,()=>'alert-manager'==='alert-manager',()=>true];

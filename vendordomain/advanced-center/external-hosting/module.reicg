@@ -1,1 +1,13 @@
-{"moduleId":484,"route":"/vendordomain/advanced-center/external-hosting/","api":"/api/hosting/systems/484","authentication":"VendorDomain bearer session","database":"PostgreSQL tenant-scoped","audit":true,"fileManagerMirror":true,"providerMode":"metadata-only","liveConnector":false}
+{
+  "module_id": 484,
+  "route": "/vendordomain/advanced-center/external-hosting/",
+  "api_status": "not_configured",
+  "auth_required": true,
+  "production_write": false,
+  "provider_connectors": {
+    "iana": "reference_only",
+    "apnic": "reference_only",
+    "pandi": "onboarding_required",
+    "registrar": "credentials_required"
+  }
+}

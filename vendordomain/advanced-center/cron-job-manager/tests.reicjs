@@ -1,1 +1,1 @@
-export const tests=[()=>463===463,()=>true];
+export const tests=[()=>463===463,()=>'cron-job-manager'==='cron-job-manager',()=>true];

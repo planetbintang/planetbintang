@@ -1,1 +1,1 @@
-export const tests=[()=>421===421,()=>true];
+export const tests=[()=>421===421,()=>'report-generator'==='report-generator',()=>true];

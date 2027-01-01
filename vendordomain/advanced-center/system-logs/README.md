@@ -1,14 +1,5 @@
-# 466 · System Logs
+# 466. System Logs
 
-Fungsi: Menelusuri catatan log sistem.
-Layout: Tabel log dan filter
-Tampilan: Log explorer
+SYSTEM & ADMINISTRATION. UI, penyimpanan lokal, ekspor CSV, kontrak data, konfigurasi, event, permission, dan test scaffold tersedia.
 
-Workspace ini menggunakan API VendorDomain terautentikasi untuk record metadata tenant.
-
-- API: GET/POST /api/hosting/systems/466; PUT/DELETE /api/hosting/systems/466/{uuid}
-- Storage: vendordomain_system_records, feature_code=466
-- Roles: viewer read; owner/admin/operator write sesuai backend route
-- Secret: tidak boleh disimpan dalam metadata atau browser
-- Status: draft, pending, review, archived
-- Provider/server mutation: disabled; memerlukan adapter server-side, approval, dan audit terpisah.
+Produksi multi-user membutuhkan backend terautentikasi, RBAC sisi server, database, audit, backup, monitoring, dan API provider resmi.

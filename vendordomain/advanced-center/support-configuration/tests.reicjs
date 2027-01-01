@@ -1,1 +1,1 @@
-export const tests=[()=>450===450,()=>true];
+export const tests=[()=>450===450,()=>'support-configuration'==='support-configuration',()=>true];

@@ -1,1 +1,1 @@
-export const tests=[()=>456===456,()=>true];
+export const tests=[()=>456===456,()=>'configuration-manager'==='configuration-manager',()=>true];

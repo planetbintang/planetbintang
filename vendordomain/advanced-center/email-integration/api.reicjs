@@ -1,1 +1,1 @@
-export const moduleId=490; export const apiPath='/api/hosting/systems/490'; export const authStorage='vd-account-session'; export const providerMode='metadata-only'; export const liveProviderOperations=false;
+export const moduleId=490; export const apiPath='/api/v1/modules/490'; export function requireBackend(){throw new Error('Backend belum dikonfigurasi untuk modul 490.')}

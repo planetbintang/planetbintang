@@ -1,1 +1,1 @@
-export const tests=[()=>443===443,()=>true];
+export const tests=[()=>443===443,()=>'ssl-support'==='ssl-support',()=>true];

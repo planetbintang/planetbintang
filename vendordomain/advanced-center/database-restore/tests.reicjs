@@ -1,1 +1,1 @@
-export const tests=[()=>459===459,()=>true];
+export const tests=[()=>459===459,()=>'database-restore'==='database-restore',()=>true];

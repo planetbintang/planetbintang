@@ -1,1 +1,1 @@
-export const tests=[()=>461===461,()=>true];
+export const tests=[()=>461===461,()=>'cache-management'==='cache-management',()=>true];

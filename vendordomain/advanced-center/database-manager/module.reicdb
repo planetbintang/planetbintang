@@ -1,55 +1,17 @@
 {
-  "schema": "PB.VENDORDOMAIN.SYSTEM_ADMIN/1",
-  "featureCode": 457,
+  "module_id": 457,
   "name": "Database Manager",
-  "tenantScoped": true,
-  "storage": "vendordomain_system_records",
-  "fields": [
-    {
-      "key": "resourceName",
-      "type": "string",
-      "required": true,
-      "maxLength": 253
-    },
-    {
-      "key": "detail",
-      "type": "string",
-      "maxLength": 1000
-    },
-    {
-      "key": "status",
-      "type": "enum",
-      "values": [
-        "draft",
-        "pending",
-        "review",
-        "archived"
-      ]
-    },
-    {
-      "key": "databaseName",
-      "label": "Nama database",
-      "type": "text",
-      "options": []
-    },
-    {
-      "key": "engine",
-      "label": "Engine",
-      "type": "select",
-      "options": [
-        "PostgreSQL",
-        "MySQL",
-        "SQLite",
-        "Other"
-      ]
-    },
-    {
-      "key": "tableCount",
-      "label": "Jumlah tabel (metadata)",
-      "type": "number",
-      "options": []
-    }
-  ],
-  "secretValuesAllowed": false,
-  "providerMutations": false
+  "storage": "browser-local-demo",
+  "fields": {
+    "at": "datetime",
+    "title": "string(120)",
+    "status": [
+      "Baru",
+      "Diproses",
+      "Selesai",
+      "Perlu pemeriksaan"
+    ],
+    "detail": "text(1000)"
+  },
+  "server_database_required": true
 }

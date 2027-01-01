@@ -1,1 +1,1 @@
-export const moduleId=450; export const apiPath='/api/v1/modules/450'; export const backendRequired=true;
+export const moduleId=450; export const apiPath='/api/v1/modules/450'; export function requireBackend(){throw new Error('Backend belum dikonfigurasi untuk modul 450.')}

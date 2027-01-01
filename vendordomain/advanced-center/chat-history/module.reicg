@@ -1,1 +1,13 @@
-{"module_id":437,"route":"/vendordomain/advanced-center/chat-history/","api_status":"not_configured","auth_required":true,"production_write":false}
+{
+  "module_id": 437,
+  "route": "/vendordomain/advanced-center/chat-history/",
+  "api_status": "not_configured",
+  "auth_required": true,
+  "production_write": false,
+  "provider_connectors": {
+    "iana": "reference_only",
+    "apnic": "reference_only",
+    "pandi": "onboarding_required",
+    "registrar": "credentials_required"
+  }
+}

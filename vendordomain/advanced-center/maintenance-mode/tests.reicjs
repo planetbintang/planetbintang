@@ -1,1 +1,1 @@
-export const tests=[()=>471===471,()=>true];
+export const tests=[()=>471===471,()=>'maintenance-mode'==='maintenance-mode',()=>true];

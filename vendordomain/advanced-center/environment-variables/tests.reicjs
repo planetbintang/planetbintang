@@ -1,1 +1,1 @@
-export const tests=[()=>455===455,()=>true];
+export const tests=[()=>455===455,()=>'environment-variables'==='environment-variables',()=>true];

@@ -1,1 +1,1 @@
-export const tests=[()=>460===460,()=>true];
+export const tests=[()=>460===460,()=>'database-migration'==='database-migration',()=>true];

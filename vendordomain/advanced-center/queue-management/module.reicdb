@@ -1,60 +1,17 @@
 {
-  "schema": "PB.VENDORDOMAIN.SYSTEM_ADMIN/1",
-  "featureCode": 462,
+  "module_id": 462,
   "name": "Queue Management",
-  "tenantScoped": true,
-  "storage": "vendordomain_system_records",
-  "fields": [
-    {
-      "key": "resourceName",
-      "type": "string",
-      "required": true,
-      "maxLength": 253
-    },
-    {
-      "key": "detail",
-      "type": "string",
-      "maxLength": 1000
-    },
-    {
-      "key": "status",
-      "type": "enum",
-      "values": [
-        "draft",
-        "pending",
-        "review",
-        "archived"
-      ]
-    },
-    {
-      "key": "queueName",
-      "label": "Nama antrean",
-      "type": "text",
-      "options": []
-    },
-    {
-      "key": "pendingJobs",
-      "label": "Job tertunda",
-      "type": "number",
-      "options": []
-    },
-    {
-      "key": "failedJobs",
-      "label": "Job gagal",
-      "type": "number",
-      "options": []
-    },
-    {
-      "key": "workerStatus",
-      "label": "Status worker",
-      "type": "select",
-      "options": [
-        "unknown",
-        "running",
-        "paused"
-      ]
-    }
-  ],
-  "secretValuesAllowed": false,
-  "providerMutations": false
+  "storage": "browser-local-demo",
+  "fields": {
+    "at": "datetime",
+    "title": "string(120)",
+    "status": [
+      "Baru",
+      "Diproses",
+      "Selesai",
+      "Perlu pemeriksaan"
+    ],
+    "detail": "text(1000)"
+  },
+  "server_database_required": true
 }

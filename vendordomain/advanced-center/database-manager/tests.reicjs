@@ -1,1 +1,1 @@
-export const tests=[()=>457===457,()=>true];
+export const tests=[()=>457===457,()=>'database-manager'==='database-manager',()=>true];

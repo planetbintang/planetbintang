@@ -1,1 +1,1 @@
-export const events=['module.474.created','module.474.updated','module.474.deleted'];
+export const events=['module.474.created','module.474.updated','module.474.deleted']; export function emit(name,detail={}){if(!events.includes(name))throw new Error('Unknown event');window.dispatchEvent(new CustomEvent(name,{detail}))}

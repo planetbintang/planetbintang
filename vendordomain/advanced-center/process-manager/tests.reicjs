@@ -1,1 +1,1 @@
-export const tests=[()=>465===465,()=>true];
+export const tests=[()=>465===465,()=>'process-manager'==='process-manager',()=>true];

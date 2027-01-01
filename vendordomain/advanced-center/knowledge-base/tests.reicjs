@@ -1,1 +1,1 @@
-export const tests=[()=>429===429,()=>true];
+export const tests=[()=>429===429,()=>'knowledge-base'==='knowledge-base',()=>true];

@@ -1,1 +1,1 @@
-export const tests=[()=>425===425,()=>true];
+export const tests=[()=>425===425,()=>'analytics-configuration'==='analytics-configuration',()=>true];

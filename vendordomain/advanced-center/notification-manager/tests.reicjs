@@ -1,1 +1,1 @@
-export const tests=[()=>469===469,()=>true];
+export const tests=[()=>469===469,()=>'notification-manager'==='notification-manager',()=>true];

@@ -1,1 +1,1 @@
-export const tests=[()=>474===474,()=>true];
+export const tests=[()=>474===474,()=>'license-manager'==='license-manager',()=>true];

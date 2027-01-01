@@ -1,1 +1,17 @@
-{"module_id":426,"name":"Support Center","storage":"browser-local-demo","fields":["title","status","detail"],"server_database_required":true}
+{
+  "module_id": 426,
+  "name": "Support Center",
+  "storage": "browser-local-demo",
+  "fields": {
+    "at": "datetime",
+    "title": "string(120)",
+    "status": [
+      "Baru",
+      "Diproses",
+      "Selesai",
+      "Perlu pemeriksaan"
+    ],
+    "detail": "text(1000)"
+  },
+  "server_database_required": true
+}

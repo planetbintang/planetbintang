@@ -1,5 +1,5 @@
-# 414 · Sales Analytics
+# 414. Sales Analytics
 
-Analisis produk dan transaksi penjualan.
+ANALYTICS & REPORTING. UI, penyimpanan lokal, ekspor CSV, kontrak data, konfigurasi, event, permission, dan test scaffold tersedia.
 
-Uses the existing authenticated tenant-scoped `/api/hosting/systems/414` endpoint and `vendordomain_system_records` PostgreSQL table. Login session is read from `sessionStorage.vd-account-session`; API base from `localStorage.vd-portal-api`. Live provider telemetry is not fabricated.
+Produksi multi-user membutuhkan backend terautentikasi, RBAC sisi server, database, audit, backup, monitoring, dan API provider resmi.

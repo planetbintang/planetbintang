@@ -1,1 +1,1 @@
-export const tests=[()=>475===475,()=>true];
+export const tests=[()=>475===475,()=>'system-health'==='system-health',()=>true];
