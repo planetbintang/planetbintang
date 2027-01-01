@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Biner Kamus · RAG Biner Kata</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            color: #00ff88;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            padding: 40px 0;
+            border-bottom: 2px solid #00ff88;
+            margin-bottom: 40px;
+        }
+        h1 {
+            font-size: 2.5em;
+            text-shadow: 0 0 20px #00ff88;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #00ccff;
+            font-size: 1.2em;
+        }
+        .inti_biner {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(0, 255, 136, 0.1);
+            border-radius: 10px;
+        }
+        .angka_biner {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            font-weight: bold;
+            background: #000;
+            border: 2px solid #00ff88;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        .angka_biner.active {
+            background: #00ff88;
+            color: #000;
+            box-shadow: 0 0 20px #00ff88;
+        }
+        .bagian_pencarian {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border: 1px solid #00ff88;
+        }
+        .kotak_pencarian {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        input[type="text"] {
+            flex: 1;
+            padding: 15px 20px;
+            font-size: 1.2em;
+            background: #0a0a0a;
+            border: 2px solid #00ff88;
+            border-radius: 5px;
+            color: #00ff88;
+            font-family: inherit;
+        }
+        input[type="text"]:focus {
+            outline: none;
+            box-shadow: 0 0 15px #00ff88;
+        }
+        button {
+            padding: 15px 40px;
+            font-size: 1.2em;
+            background: #00ff88;
+            color: #000;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        button:hover {
+            background: #00cc6a;
+            transform: scale(1.05);
+        }
+        .pemilih_bahasa {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .tombol_bahasa {
+            padding: 10px 30px;
+            background: transparent;
+            border: 2px solid #00ff88;
+            color: #00ff88;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .tombol_bahasa.active {
+            background: #00ff88;
+            color: #000;
+        }
+        .kisi_hasil {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .kartu_kata {
+            background: rgba(0, 255, 136, 0.05);
+            border: 1px solid #00ff88;
+            border-radius: 8px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+        .kartu_kata:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.3);
+        }
+        .bentuk_biner {
+            font-size: 0.9em;
+            color: #00ccff;
+            margin-bottom: 10px;
+            kata-break: break-all;
+        }
+        .makna_kata {
+            font-size: 1.1em;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(0, 255, 136, 0.3);
+        }
+        .struktur_direktori {
+            margin-top: 40px;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            border: 1px solid #00ccff;
+        }
+        .struktur_direktori h2 {
+            color: #00ccff;
+            margin-bottom: 20px;
+        }
+        .pohon_direktori {
+            font-size: 0.9em;
+            line-height: 1.8;
+            color: #888;
+        }
+        .pohon_direktori span {
+            color: #00ff88;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .kartu_statistik {
+            background: rgba(0, 204, 255, 0.1);
+            border: 1px solid #00ccff;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .angka_statistik {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #00ccff;
+        }
+        .label_statistik {
+            margin-top: 10px;
+            color: #888;
+        }
+        .memuat {
+            text-align: center;
+            padding: 40px;
+            font-size: 1.5em;
+            color: #00ccff;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .memuat {
+            animation: pulse 1.5s infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔢 SISTEM BINER KAMUS</h1>
+            <p class="subtitle">RAG Biner Kata · Sistem Otomatis Kamus Indonesia dan Inggris</p>
+        </header>
+
+        <div class="inti_biner">
+            <div class="angka_biner" id="bin-0">0</div>
+            <div class="angka_biner" id="bin-1">1</div>
+            <div class="angka_biner" id="bin-2">2</div>
+            <div class="angka_biner" id="bin-3">3</div>
+            <div class="angka_biner active" id="bin-4">4</div>
+            <div class="angka_biner" id="bin-5">5</div>
+            <div class="angka_biner" id="bin-6">6</div>
+            <div class="angka_biner" id="bin-7">7</div>
+            <div class="angka_biner" id="bin-8">8</div>
+            <div class="angka_biner" id="bin-9">9</div>
+        </div>
+
+        <div class="bagian_pencarian">
+            <div class="pemilih_bahasa">
+                <button class="tombol_bahasa active" onclick="aturBahasa('indonesia')">🇮🇩 Indonesia</button>
+                <button class="tombol_bahasa" onclick="aturBahasa('inggris')">🇬🇧 Inggris</button>
+                <button class="tombol_bahasa" onclick="aturBahasa('semua')">🌐 Semua</button>
+            </div>
+            <div class="kotak_pencarian">
+                <input type="text" id="masukan_pencarian" placeholder="Cari kata dalam kamus..." onkeypress="tanganiTombol(event)">
+                <button onclick="cariKata()">🔍 CARI</button>
+            </div>
+            <div id="hasil_pencarian"></div>
+        </div>
+
+        <div class="stats">
+            <div class="kartu_statistik">
+                <div class="angka_statistik" id="jumlah_direktori">0</div>
+                <div class="label_statistik">Total Direktori</div>
+            </div>
+            <div class="kartu_statistik">
+                <div class="angka_statistik" id="jumlah_kata">0</div>
+                <div class="label_statistik">Jumlah kata</div>
+            </div>
+            <div class="kartu_statistik">
+                <div class="angka_statistik" id="inti_biner">5</div>
+                <div class="label_statistik">Inti biner</div>
+            </div>
+            <div class="kartu_statistik">
+                <div class="angka_statistik" id="jumlah_bahasa">2</div>
+                <div class="label_statistik">Bahasa</div>
+            </div>
+        </div>
+
+        <div class="struktur_direktori">
+            <h2>📁 Struktur Direktori Sistem</h2>
+            <div class="pohon_direktori" id="pohon_direktori"></div>
+        </div>
+    </div>
+
+    <script>
+        // Sistem Biner Inti - Angka 0-9 sebagai dasar
+        const INTI_BINER = {
+            '0': '0000', '1': '0001', '2': '0010', '3': '0011',
+            '4': '0100', '5': '0101', '6': '0110', '7': '0111',
+            '8': '1000', '9': '1001'
+        };
+
+        // Pemetaan huruf ke angka untuk sistem biner
+        const HURUF_KE_ANGKA = {
+            'a': '0', 'b': '1', 'c': '2', 'd': '3', 'e': '4',
+            'f': '5', 'g': '6', 'h': '7', 'i': '8', 'j': '9',
+            'k': '0', 'l': '1', 'm': '2', 'n': '3', 'o': '4',
+            'p': '5', 'q': '6', 'r': '7', 's': '8', 't': '9',
+            'u': '0', 'v': '1', 'w': '2', 'x': '3', 'y': '4',
+            'z': '5', ' ': '6', '-': '7', '_': '8', '.': '9'
+        };
+
+        let bahasaAktif = 'indonesia';
+        let strukturDirektori = {};
+
+        // Fungsi mengkonversi kata ke kode biner
+        function kataKeBiner(kata) {
+            let bentukBiner = '';
+            for (let karakter of kata.toLowerCase()) {
+                if (HURUF_KE_ANGKA[karakter]) {
+                    bentukBiner += INTI_BINER[HURUF_KE_ANGKA[karakter]] + ' ';
+                }
+            }
+            return bentukBiner.trim();
+        }
+
+        // Fungsi mendapatkan kode numerik dari kata
+        function hitungKodeKata(kata) {
+            let kode = 0;
+            for (let i = 0; i < kata.length; i++) {
+                kode = (kode + kata.charCodeAt(i)) % 10;
+            }
+            return kode.toString();
+        }
+
+        // Atur bahasa aktif
+        function aturBahasa(bahasa) {
+            bahasaAktif = bahasa;
+            document.querySelectorAll('.tombol_bahasa').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.toLowerCase().includes(bahasa === 'semua' ? 'semua' : bahasa)) {
+                    btn.classList.add('active');
+                }
+            });
+            perbaruiPohonDirektori();
+        }
+
+        // Tangani tombol Enter
+        function tanganiTombol(event) {
+            if (event.key === 'Enter') {
+                cariKata();
+            }
+        }
+
+        // Cari kata dalam sistem
+        async function cariKata() {
+            const kataDicari = document.getElementById('masukan_pencarian').value.trim().toLowerCase();
+            const bagianHasil = document.getElementById('hasil_pencarian');
+            
+            if (!kataDicari) {
+                bagianHasil.innerHTML = '<p style="color: #ff6b6b;">⚠️ Masukkan kata untuk mencari</p>';
+                return;
+            }
+
+            bagianHasil.innerHTML = '<div class="memuat">🔄 Memuat sistem biner...</div>';
+
+            // Animasikan inti biner
+            animasikanIntiBiner(kataDicari);
+
+            try {
+                const hasilPencarian = [];
+                const jalurPencarian = [];
+
+                if (bahasaAktif === 'semua' || bahasaAktif === 'indonesia') {
+                    jalurPencarian.push('kamus/indonesia');
+                }
+                if (bahasaAktif === 'semua' || bahasaAktif === 'inggris') {
+                    jalurPencarian.push('kamus/bahasa_inggris');
+                }
+
+                // Cari di struktur direktori
+                for (const jalurDasar of jalurPencarian) {
+                    const hurufAwal = kataDicari.charAt(0);
+                    const jalurDirektori = `${jalurDasar}/${hurufAwal}`;
+                    
+                    // Pencarian lokal (pada penerapan nyata data akan diambil dari peladen)
+                    hasilPencarian.push({
+                        kata: kataDicari,
+                        bahasa: jalurDasar.split('/')[1],
+                        bentukBiner: kataKeBiner(kataDicari),
+                        kode: hitungKodeKata(kataDicari),
+                        jalur: `${jalurDirektori}/${kataDicari}/index.html`,
+                        makna: `[${jalurDasar.split('/')[1].toUpperCase()}] ${kataDicari} - Makna kata dalam kamus`
+                    });
+                }
+
+                tampilkanHasil(hasilPencarian);
+            } catch (error) {
+                bagianHasil.innerHTML = `<p style="color: #ff6b6b;">❌ Kesalahan: ${error.message}</p>`;
+            }
+        }
+
+        // Animasikan inti biner
+        function animasikanIntiBiner(kata) {
+            const angkaBiner = document.querySelectorAll('.angka_biner');
+            angkaBiner.forEach(d => d.classList.remove('active'));
+            
+            let indeks = 0;
+            const interval = setInterval(() => {
+                if (indeks < kata.length) {
+                    const karakter = kata[indeks];
+                    const angka = HURUF_KE_ANGKA[karakter] || '5';
+                    document.getElementById(`bin-${angka}`).classList.add('active');
+                    setTimeout(() => {
+                        document.getElementById(`bin-${angka}`).classList.remove('active');
+                    }, 200);
+                    indeks++;
+                } else {
+                    clearInterval(interval);
+                    document.getElementById('bin-5').classList.add('active');
+                }
+            }, 100);
+        }
+
+        // Tampilkan hasil pencarian
+        function tampilkanHasil(hasilPencarian) {
+            const bagianHasil = document.getElementById('hasil_pencarian');
+            
+            if (hasilPencarian.length === 0) {
+                bagianHasil.innerHTML = '<p style="color: #ff6b6b;">❌ Kata tidak ditemukan dalam kamus</p>';
+                return;
+            }
+
+            let kodeTampilan = '<div class="kisi_hasil">';
+            hasilPencarian.forEach(hasil => {
+                kodeTampilan += `
+                    <div class="kartu_kata">
+                        <div class="bentuk_biner">
+                            🔢 ${hasil.bentukBiner}<br>
+                            📍 Kode: ${hasil.kode} | 📁 ${hasil.jalur}
+                        </div>
+                        <h3 style="color: #00ff88; font-size: 1.5em;">${hasil.kata}</h3>
+                        <div class="makna_kata">${hasil.makna}</div>
+                    </div>
+                `;
+            });
+            kodeTampilan += '</div>';
+            
+            bagianHasil.innerHTML = kodeTampilan;
+        }
+
+        // Perbarui pohon struktur direktori
+        function perbaruiPohonDirektori() {
+            const bagianPohon = document.getElementById('pohon_direktori');
+            let kodeTampilan = '<pre>';
+            
+            if (bahasaAktif === 'semua' || bahasaAktif === 'indonesia') {
+                kodeTampilan += `
+<span>kamus/</span>
+├── <span>indonesia/</span>
+│   ├── a/ (kata-kata berawalan a)
+│   ├── b/ (kata-kata berawalan b)
+│   ├── c/ (kata-kata berawalan c)
+│   ├── ... (huruf a-z dan angka 0-9)
+│   └── z/ (kata-kata berawalan z)
+`;
+            }
+            
+            if (bahasaAktif === 'semua' || bahasaAktif === 'inggris') {
+                kodeTampilan += `
+├── <span>bahasa_inggris/</span>
+│   ├── a/ (kata berawalan a)
+│   ├── b/ (kata berawalan b)
+│   ├── c/ (kata berawalan c)
+│   ├── ... (huruf a–z dan angka 0–9)
+│   └── z/ (kata berawalan z)
+`;
+            }
+            
+            kodeTampilan += `
+<span>Setiap direktori berisi subdirektori untuk setiap kata dengan index.html</span>
+<span>Sistem biner menggunakan inti angka 5 (0-9) untuk pengodean kata</span>
+</pre>`;
+            
+            bagianPohon.innerHTML = kodeTampilan;
+        }
+
+        // Hitung statistik direktori
+        async function hitungStatistik() {
+            // Simulasi statistik (pada penerapan nyata data akan diambil dari peladen)
+            const jumlahDirektori = 2 * 36; // 2 bahasa x 36 direktori (a-z + 0-9)
+            document.getElementById('jumlah_direktori').textContent = jumlahDirektori.toLocaleString();
+            document.getElementById('jumlah_kata').textContent = '∞'; // Tak terbatas
+        }
+
+        // Inisialisasi
+        document.addEventListener('DOMContentLoaded', () => {
+            perbaruiPohonDirektori();
+            hitungStatistik();
+            document.getElementById('bin-5').classList.add('active');
+        });
+
+        // Pencarian otomatis
+        console.log('Sistem Biner Kamus Siap');
+        console.log('Inti biner: 5 (dari angka 0-9)');
+        console.log('Format: Setiap kata dikonversi ke kode biner menggunakan pemetaan 0-9');
+    </script>
+<script defer src="https://planetbintang.github.io/.L/assets/planetbintang-system.js"></script>
+</body>
+</html>
