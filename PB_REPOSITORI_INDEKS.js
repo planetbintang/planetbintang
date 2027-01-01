@@ -27,8 +27,62 @@ return {nama:nama,ringkas:isi[menu]||"Pusat pengelolaan, dokumentasi, pemantauan
 function hitungHalaman(){const html=document.documentElement.outerHTML;const teks=document.body?document.body.innerText:"";const angkaTeks=(teks.match(/[0-9]/g)||[]).length;const huruf=(teks.match(/\p{L}/gu)||[]).length;const simbol=(teks.match(/[^\p{L}\p{N}\s]/gu)||[]).length;const titik=(html.match(/\./g)||[]).length;return {baris:html.split("\n").length,titik:titik,teks:huruf,angka:angkaTeks,simbol:simbol}}
 function periode(n){const now=new Date();const hasil=[];for(let i=n-1;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);hasil.push({awal:d.getTime(),label:d.toLocaleDateString("id-ID",{month:"short",year:"2-digit"})})}return hasil}
 function kelompok(daftar,bucket){return bucket.map((b,i)=>{const akhir=i+1<bucket.length?bucket[i+1].awal:Date.now()+86400000;const item=daftar.filter(e=>e.waktu>=b.awal&&e.waktu<akhir);return {masuk:item.filter(e=>e.arah==="masuk").reduce((s,e)=>s+e.jumlah,0),keluar:item.filter(e=>e.arah==="keluar").reduce((s,e)=>s+e.jumlah,0)}})}
-function gambar(canvas,bucket,values){if(!canvas)return;const w=Math.max(320,canvas.clientWidth||600),h=240,ratio=window.devicePixelRatio||1;canvas.width=w*ratio;canvas.height=h*ratio;const c=canvas.getContext("2d");if(!c)return;c.scale(ratio,ratio);c.clearRect(0,0,w,h);const kiri=38,kanan=12,atas=18,bawah=34,lebar=w-kiri-kanan,tinggi=h-atas-bawah;const maks=Math.max(1,...values.flatMap(v=>[v.masuk,v.keluar]));c.strokeStyle="#e2ebf7";c.fillStyle="#67809f";c.font="10px Arial";for(let i=0;i<=4;i++){const y=atas+tinggi*i/4;c.beginPath();c.moveTo(kiri,y);c.lineTo(w-kanan,y);c.stroke();c.fillText(angka(Math.round(maks*(4-i)/4)),3,y+3)}[["masuk","#1764c5"],["keluar","#75a9e8"]].forEach(([k,warna])=>{c.strokeStyle=warna;c.fillStyle=warna;c.lineWidth=2;c.beginPath();values.forEach((v,i)=>{const x=kiri+(values.length<2?0:i*lebar/(values.length-1));const y=atas+tinggi-(v[k]/maks)*tinggi;if(i===0)c.moveTo(x,y);else c.lineTo(x,y)});c.stroke();values.forEach((v,i)=>{const x=kiri+(values.length<2?0:i*lebar/(values.length-1));const y=atas+tinggi-(v[k]/maks)*tinggi;c.beginPath();c.arc(x,y,2.8,0,Math.PI*2);c.fill()})});c.fillStyle="#67809f";values.forEach((v,i)=>{if(i%Math.max(1,Math.ceil(bucket.length/6))===0){const x=kiri+(values.length<2?0:i*lebar/(values.length-1));c.fillText(bucket[i].label,x-13,h-12)}})}
-function panelMarkup(root,ctx){const home=root.id==="pbRepoIndeks";root.classList.add("pb_indeks");root.innerHTML="<h2>|√|<span class='pb_nama'></span>|√=INPUTOUTPUT</h2><p class='pb_deskripsi'></p><div class='pb_fitur'></div><div class='pb_metrik'></div><div class='pb_alat_grafik'><label>Periode grafik <select class='pb_periode'><option value='3'>Kuartal · 3 bulan</option><option value='6' selected>Semester · 6 bulan</option><option value='12'>12 bulan</option></select></label><span class='pb_status'>Garis biru: masukan · biru muda: keluaran · pembaruan 30 detik</span></div><canvas class='pb_grafik' role='img' aria-label='Grafik garis aktivitas masukan dan keluaran sistem PB'></canvas><form class='pb_io'><label>Arah<select name='arah'><option value='masuk'>Masukan</option><option value='keluar'>Keluaran</option></select></label><label>Jenis aktivitas<select name='jenis'></select></label><label>Jumlah<input name='jumlah' type='number' min='1' step='1' value='1' required></label><label>Keterangan<input name='keterangan' maxlength='180' placeholder='Catatan aktivitas'></label><button type='submit'>Catat aktivitas</button></form><p class='pb_catatan'>Data aktivitas disimpan pada penyimpanan lokal peramban. Snapshot struktur awal: "+angka(DASAR.folder)+" folder sistem, "+angka(DASAR.html)+" berkas HTML, dan "+angka(DASAR.css)+" berkas CSS. Nilai ini adalah inventaris saat pembentukan, bukan hitungan langsung seluruh perubahan GitHub. Baris, titik, huruf, angka, dan simbol di bawah adalah penghitungan tampilan halaman aktif, bukan pemindaian seluruh sumber kode repositori.</p><p class='pb_catatan pb_diagnostik'>Pemeriksaan sistem dan pemulihan tampilan aktif.</p><h3>Riwayat aktivitas</h3><ol class='pb_log'></ol>";
+function gambar(canvas,bucket,values){
+ if(!canvas)return;
+ const w=Math.max(320,canvas.clientWidth||600);
+ const h=Math.max(200,canvas.clientHeight||260);
+ const ratio=Math.min(2,window.devicePixelRatio||1);
+ canvas.width=Math.round(w*ratio);
+ canvas.height=Math.round(h*ratio);
+ const c=canvas.getContext("2d");
+ if(!c)return;
+ c.setTransform(ratio,0,0,ratio,0,0);
+ c.clearRect(0,0,w,h);
+ const kiri=46,kanan=16,atas=42,bawah=36;
+ const lebar=Math.max(1,w-kiri-kanan),tinggi=Math.max(1,h-atas-bawah);
+ const maks=Math.max(1,...values.flatMap(v=>[v.masuk,v.keluar]));
+ c.font="11px Arial";
+ c.textBaseline="middle";
+ c.strokeStyle="#e5edf8";
+ c.fillStyle="#647e9e";
+ c.lineWidth=1;
+ for(let i=0;i<=4;i++){
+  const y=atas+tinggi*i/4;
+  c.beginPath();c.moveTo(kiri,y);c.lineTo(w-kanan,y);c.stroke();
+  c.textAlign="right";
+  c.fillText(angka(Math.round(maks*(4-i)/4)),kiri-9,y);
+ }
+ const seri=[["masuk","Masukan","#1764c5"],["keluar","Keluaran","#75a9e8"]];
+ seri.forEach(([k,nama,warna],index)=>{
+  const xLegenda=kiri+index*112;
+  c.fillStyle=warna;
+  c.beginPath();c.arc(xLegenda+5,18,4,0,Math.PI*2);c.fill();
+  c.textAlign="left";c.fillStyle="#456487";c.font="11px Arial";
+  c.fillText(nama,xLegenda+15,18);
+  c.strokeStyle=warna;c.fillStyle=warna;c.lineWidth=2.5;
+  c.lineJoin="round";c.lineCap="round";c.beginPath();
+  values.forEach((v,i)=>{
+   const x=kiri+(values.length<2?0:i*lebar/(values.length-1));
+   const y=atas+tinggi-(v[k]/maks)*tinggi;
+   if(i===0)c.moveTo(x,y);else c.lineTo(x,y);
+  });
+  c.stroke();
+  values.forEach((v,i)=>{
+   const x=kiri+(values.length<2?0:i*lebar/(values.length-1));
+   const y=atas+tinggi-(v[k]/maks)*tinggi;
+   c.beginPath();c.arc(x,y,3.2,0,Math.PI*2);
+   c.fillStyle="#fff";c.fill();c.strokeStyle=warna;c.lineWidth=2;c.stroke();
+  });
+ });
+ c.font="10px Arial";c.fillStyle="#7187a3";c.textAlign="center";
+ const langkah=Math.max(1,Math.ceil(bucket.length/6));
+ values.forEach((v,i)=>{
+  if(i%langkah===0||i===values.length-1){
+   const x=kiri+(values.length<2?0:i*lebar/(values.length-1));
+   c.fillText(bucket[i].label,x,h-15);
+  }
+ });
+}function panelMarkup(root,ctx){const home=root.id==="pbRepoIndeks";root.classList.add("pb_indeks");root.innerHTML="<h2>|√|<span class='pb_nama'></span>|√=INPUTOUTPUT</h2><p class='pb_deskripsi'></p><div class='pb_fitur'></div><div class='pb_metrik'></div><div class='pb_alat_grafik'><label>Periode grafik <select class='pb_periode'><option value='3'>Kuartal · 3 bulan</option><option value='6' selected>Semester · 6 bulan</option><option value='12'>12 bulan</option></select></label><span class='pb_status'>Garis biru: masukan · biru muda: keluaran · pembaruan 30 detik</span></div><canvas class='pb_grafik' role='img' aria-label='Grafik garis aktivitas masukan dan keluaran sistem PB'></canvas><form class='pb_io'><label>Arah<select name='arah'><option value='masuk'>Masukan</option><option value='keluar'>Keluaran</option></select></label><label>Jenis aktivitas<select name='jenis'></select></label><label>Jumlah<input name='jumlah' type='number' min='1' step='1' value='1' required></label><label>Keterangan<input name='keterangan' maxlength='180' placeholder='Catatan aktivitas'></label><button type='submit'>Catat aktivitas</button></form><p class='pb_catatan'>Data aktivitas disimpan pada penyimpanan lokal peramban. Snapshot struktur awal: "+angka(DASAR.folder)+" folder sistem, "+angka(DASAR.html)+" berkas HTML, dan "+angka(DASAR.css)+" berkas CSS. Nilai ini adalah inventaris saat pembentukan, bukan hitungan langsung seluruh perubahan GitHub. Baris, titik, huruf, angka, dan simbol di bawah adalah penghitungan tampilan halaman aktif, bukan pemindaian seluruh sumber kode repositori.</p><p class='pb_catatan pb_diagnostik'>Pemeriksaan sistem dan pemulihan tampilan aktif.</p><h3>Riwayat aktivitas</h3><ol class='pb_log'></ol>";
 root.querySelector(".pb_nama").textContent=ctx.nama;root.querySelector(".pb_deskripsi").textContent=ctx.ringkas;const fitur=root.querySelector(".pb_fitur");ctx.fitur.forEach(t=>{const p=document.createElement("p");p.textContent="√ "+t;fitur.appendChild(p)});const sel=root.querySelector("[name=jenis]");KATEGORI.forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=k.replace("_"," ");sel.appendChild(o)});root.querySelector(".pb_periode").addEventListener("change",perbaruiSemua);root.querySelector(".pb_io").addEventListener("submit",e=>{e.preventDefault();const fd=new FormData(e.currentTarget);catat(fd.get("jenis"),fd.get("jumlah"),fd.get("arah"),fd.get("keterangan"),ctx.nama);e.currentTarget.reset();root.querySelector("[name=jumlah]").value="1"});root._pbContext=ctx}
 function hitungMinimum(a){return a.length?Math.min(...a):0}
 function hitungMaksimum(a){return a.length?Math.max(...a):0}
