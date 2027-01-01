@@ -1,0 +1,33 @@
+:root{color-scheme:dark;--blue:#0981D1;--panel:#10253a;--line:#294963;--text:#eaf4ff}*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#061321,#102b43);color:var(--text);font:14px/1.6 system-ui}header,main{padding:22px;max-width:1100px;margin:auto}.panel,button{background:var(--panel);border:1px solid var(--line);padding:14px;color:inherit}button{cursor:pointer;margin:4px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#061321;padding:14px}
+
+/* === PlanetBintang Bright White & Sky Blue visual layer === */
+:root{color-scheme:light;--pb-white:#fff;--pb-sky-50:#f4faff;--pb-sky-100:#eaf6ff;--pb-sky-200:#cfeaff;--pb-sky-300:#a9dcff;--pb-sky-400:#68c2ff;--pb-blue:#1599f5;--pb-blue-strong:#0876d1;--pb-blue-deep:#07558e;--pb-ink:#16324b;--pb-muted:#5d7890;--pb-line:#d8eafb;--pb-panel:rgba(255,255,255,.94)}
+*{box-sizing:border-box}html{min-height:100%;background:var(--pb-sky-50)}
+body{margin:0;min-height:100vh;color:var(--pb-ink);background:radial-gradient(ellipse at 8% 0%,rgba(104,194,255,.19),transparent 34rem),radial-gradient(ellipse at 96% 18%,rgba(169,220,255,.22),transparent 30rem),linear-gradient(180deg,#fff 0%,#f5faff 58%,#edf7ff 100%);font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header,main{width:min(1120px,100%);margin-inline:auto;padding:clamp(18px,3vw,32px)}
+header{position:relative;margin-top:clamp(12px,2vw,24px);overflow:hidden;border:1px solid var(--pb-line);border-radius:26px;background:linear-gradient(125deg,rgba(255,255,255,.98),rgba(234,246,255,.92));box-shadow:0 16px 44px rgba(8,118,209,.09)}
+header:after{content:"";position:absolute;right:-70px;top:-110px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(104,194,255,.25),transparent 70%);pointer-events:none}
+header small,#menuBahasaIndonesia small{color:var(--pb-blue-strong);font-weight:750;letter-spacing:.13em}
+h1,h2,h3{color:#123b5c;line-height:1.2;letter-spacing:-.025em}h1{font-size:clamp(1.8rem,4vw,3rem);margin:.55rem 0}h2{font-size:clamp(1.2rem,2.5vw,1.65rem);margin:1.4rem 0 .8rem}p{color:var(--pb-muted)}
+.panel,#status,main section,#files,pre,#menuBahasaIndonesia{border:1px solid var(--pb-line);border-radius:18px;background:var(--pb-panel);box-shadow:0 10px 30px rgba(24,112,180,.065)}
+.panel,#status{padding:16px 18px;color:#174568}#files{display:flex;flex-wrap:wrap;gap:10px;padding:14px}
+button,.button{appearance:none;cursor:pointer;border:1px solid #9bd4ff;border-radius:12px;padding:10px 16px;background:linear-gradient(180deg,#fff,#eaf6ff);color:var(--pb-blue-deep);font-family:inherit;font-size:14px;font-weight:650;line-height:1.35;box-shadow:0 3px 10px rgba(21,153,245,.08);transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
+button:hover,.button:hover{transform:translateY(-1px);background:linear-gradient(180deg,#fff,#dff1ff);box-shadow:0 8px 18px rgba(21,153,245,.15)}
+button:focus-visible,a:focus-visible{outline:3px solid rgba(21,153,245,.35);outline-offset:3px}
+a{color:var(--pb-blue-strong);text-decoration:none;font-weight:650}a:hover{color:var(--pb-blue-deep);text-decoration:underline}
+pre{padding:18px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:#244761;background:linear-gradient(145deg,#fff,#f0f8ff);font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}
+#menuBahasaIndonesia{margin:22px auto!important;padding:20px!important;max-width:1100px;border-color:var(--pb-line)!important;background:linear-gradient(135deg,#fff,#eaf6ff)!important;color:var(--pb-ink)!important}
+#menuBahasaIndonesia a{display:inline-block;padding:11px 16px!important;border-radius:12px;background:linear-gradient(135deg,#36b2ff,#0876d1)!important;color:#fff!important;box-shadow:0 8px 20px rgba(8,118,209,.18)}
+@media(max-width:640px){header,main{padding:18px}header{border-radius:20px}#files{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}button{width:100%;margin:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+
+/* === Syntax-safe component and grid corrections === */
+button,.button{font-family:inherit;font-size:14px;font-weight:650;line-height:1.35}
+#files{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;align-items:stretch}
+#files > button,#files > a,#files > .file{display:block;width:100%;min-width:0;min-height:64px;margin:0;text-align:left;overflow-wrap:anywhere}
+.file,a.file{color:var(--pb-blue-deep);background:linear-gradient(145deg,#fff,#f0f8ff);border:1px solid var(--pb-line);border-radius:14px;padding:16px;box-shadow:0 6px 18px rgba(24,112,180,.07)}
+.file:hover,a.file:hover{color:var(--pb-blue-deep);border-color:var(--pb-blue);background:linear-gradient(145deg,#fff,#e6f4ff);text-decoration:none}
+.grid > .panel,.grid > .file{min-width:0;border-radius:18px;background:rgba(255,255,255,.94);border:1px solid var(--pb-line);box-shadow:0 10px 30px rgba(24,112,180,.065)}
+#preview{min-width:0;max-width:100%;overflow-x:auto}
+@media(max-width:640px){#files{grid-template-columns:1fr}#files > button,#files > a,#files > .file{min-height:54px}}

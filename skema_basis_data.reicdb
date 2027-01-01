@@ -1,0 +1,19 @@
+{
+  "format": "REICDB/1",
+  "node": "H",
+  "registri_pusat": "https://planetbintang.github.io/.L/reic-binary-core/registry.reicdb",
+  "records": [
+    {
+      "id": "node-H",
+      "type": "simpul_repositori",
+      "status": "tercatat_dalam_berkas",
+      "capabilities": [
+        "dokumentasi",
+        "manifestasi_biner",
+        "tata_letak_lapisan",
+        "metadata_perutean"
+      ]
+    }
+  ],
+  "storage": "berkas_repositori"
+}

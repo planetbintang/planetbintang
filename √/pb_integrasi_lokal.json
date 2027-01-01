@@ -1,7 +1,7 @@
 {
   "judul": "√ Integrasi Lokal Repositori",
   "versi": "1.0.0",
-  "repositori": "planetbintang/_",
+  "repositori": "planetbintang/j_pb",
   "pemilik": "planetbintang",
   "pusat_kendali": "planetbintang/PB_INTI_CIPTAAN",
   "kategori_bidang": "pengembangan",
@@ -14,15 +14,15 @@
   },
   "pemetaan": {
     "metode": "Git Trees API rekursif",
-    "sha_pohon": "94d0e72060dd0f4326094edcb80edb01cc8fe022",
+    "sha_pohon": "d624307379483fdd36ded0b2da4bc5fe6a0cda65",
     "direktori": [
+      "bahasa_indonesia",
       "√",
       "√/pb",
       "√/planetbintang",
-      "√/putihbiru",
-      "√_Sistem_Inti"
+      "√/putihbiru"
     ],
-    "berkas_terhitung": 103,
+    "berkas_terhitung": 284,
     "truncated": false,
     "status": "pemetaan_lengkap"
   },
@@ -47,11 +47,11 @@
     "Tidak menyimpan rahasia",
     "Pemilik utama planetbintang",
     "Tinjauan perubahan wajib",
+    "Direktori: bahasa_indonesia",
     "Direktori: √",
     "Direktori: √/pb",
     "Direktori: √/planetbintang",
-    "Direktori: √/putihbiru",
-    "Direktori: √_Sistem_Inti"
+    "Direktori: √/putihbiru"
   ],
   "kebijakan": [
     "Integrasi metadata lokal saja",

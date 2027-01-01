@@ -1,0 +1,22 @@
+{
+  "nama_peladen": "pebe",
+  "peran": "peladen_berkas_inti",
+  "protokol": "pb://",
+  "repositori": "otomatis_dari_lokasi_penerapan",
+  "hos": null,
+  "dns": [],
+  "alamat_ip": null,
+  "porta": null,
+  "direktori_utama": "√/",
+  "lokasi_berkas_sistem": [
+    "√/mesin_kecerdasan_buatan.json",
+    "√/server_berkas_inti.json"
+  ],
+  "pengaturan": {
+    "tls_wajib": true,
+    "akses_tulis_terbatas": true,
+    "validasi_lokasi": true,
+    "rahasia_dikelola_di_luar_repositori": true
+  },
+  "status": "belum_dikonfigurasi"
+}

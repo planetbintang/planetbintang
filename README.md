@@ -1,28 +1,6 @@
-# √ Pusat Repositori PLANETBINTANG
+# j_pb
 
-Repositori ini menjadi pusat identitas sistem inti dengan simbol √ dan simbol _ sebagai penanda rangkaian teks pada satu garis yang sama, alias pusat, serta pemisah kata.
-
-## Standar aktif
-- √ adalah identitas sistem inti.
-- _ menandai teks-teks yang dirangkai pada satu garis yang sama; simbol ini juga menjadi alias akar repositori dan pemisah kata.
-- _/ adalah notasi alias internal untuk akar repositori; alamat web tetap memakai /.
-- Penamaan baru menggunakan awalan √ dan pemisah _.
-- Nama lama yang memakai tanda hubung dipertahankan sampai dependensi dan tautannya diperiksa.
-
-## Tampilan utama
-Buka index.html untuk menggunakan pemeriksaan pola penamaan dan pemetaan alias.
-
-## Batas perubahan
-Pusat ini tidak mengganti nama berkas lama secara massal. Perubahan massal dapat memutus tautan, impor, dan rujukan. Migrasi dilakukan setelah pemeriksaan dependensi.
-
-## Direktori nama yang terhubung
-Semua nama aktif yang menggunakan garis bawah (`_`) didaftarkan sebagai satu rangkaian navigasi:
-- Folder `√_Sistem_Inti/`: [buka folder](https://github.com/planetbintang/_/tree/io/√_Sistem_Inti).
-- Berkas `standar_identitas_alias.md`: [buka standar](√_Sistem_Inti/standar_identitas_alias.md).
-- Berkas `pusat_pembangunan.html`: [buka pusat pembangunan](√_Sistem_Inti/pusat_pembangunan.html).
-- Berkas `dokumentasi_pusat_pembangunan.md`: [buka dokumentasi](√_Sistem_Inti/dokumentasi_pusat_pembangunan.md).
-
-Direktori ini menjadi peta rujukan nama. Tautan menunjuk lokasi sebenarnya; nama dan jalur fisik tidak diubah.
+Dokumentasi repositori planetbintang/j_pb.
 
 
 ---

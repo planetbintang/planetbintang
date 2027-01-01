@@ -1,0 +1,27 @@
+:root{color-scheme:light;--putih:#fff;--biru_muda:#eaf6ff;--biru:#1599f5;--biru_kuat:#0876d1;--biru_dalam:#07558e;--tinta:#16324b;--redup:#5d7890;--garis:#d8eafb;--panel:rgba(255,255,255,.96)}
+*{box-sizing:border-box}html{min-height:100%;background:#f4faff}
+body{margin:0;min-height:100vh;color:var(--tinta);background:radial-gradient(ellipse at 8% 0%,rgba(104,194,255,.19),transparent 34rem),radial-gradient(ellipse at 96% 18%,rgba(169,220,255,.22),transparent 30rem),linear-gradient(180deg,#fff 0%,#f5faff 58%,#edf7ff 100%);font:15px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+header,main{width:min(1120px,100%);margin-inline:auto;padding:clamp(18px,3vw,32px)}
+header{position:relative;margin-top:clamp(12px,2vw,24px);border:1px solid var(--garis);background:linear-gradient(125deg,#fff,#eaf6ff)}
+header small,#menuBahasaIndonesia small{color:var(--biru_kuat);font-weight:750;letter-spacing:.13em}
+h1,h2,h3{color:#123b5c;line-height:1.2}h1{font-size:clamp(1.8rem,4vw,3rem)}h2{font-size:clamp(1.2rem,2.5vw,1.65rem)}p{color:var(--redup)}
+.panel,#status,main section,#files,pre,#menuBahasaIndonesia{border:1px solid var(--garis);background:var(--panel)}
+.panel,#status{padding:16px 18px;color:#174568}#files{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;padding:14px}
+button,.tombol{appearance:none;cursor:pointer;border:1px solid #9bd4ff;padding:10px 16px;background:linear-gradient(180deg,#fff,#eaf6ff);color:var(--biru_dalam);font:650 14px/1.35 inherit}
+button:hover,.tombol:hover{background:linear-gradient(180deg,#fff,#dff1ff)}button:focus-visible,a:focus-visible{outline:3px solid rgba(21,153,245,.35);outline-offset:3px}
+a{color:var(--biru_kuat);text-decoration:none;font-weight:650}a:hover{color:var(--biru_dalam);text-decoration:underline}
+pre{padding:18px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:#244761;background:linear-gradient(145deg,#fff,#f0f8ff);font:13px/1.65 ui-monospace,monospace}
+#menuBahasaIndonesia{margin:22px auto;padding:20px;max-width:1100px;background:linear-gradient(135deg,#fff,#eaf6ff)}
+#menuBahasaIndonesia a{display:inline-block;padding:11px 16px;background:linear-gradient(135deg,#36b2ff,#0876d1);color:#fff}
+#pb-tampilan-bersama{font-family:Arial,sans-serif;background:linear-gradient(135deg,#edf5ff,#fff);color:#102b59;padding:24px;border-bottom:3px solid #0646b8}
+#pb-tampilan-bersama *{box-sizing:border-box}#pb-tampilan-bersama .pb-kepala{display:flex;align-items:center;gap:16px;margin:0 auto 22px;max-width:1500px}
+#pb-tampilan-bersama .pb-merek{display:flex;align-items:center;gap:12px}#pb-tampilan-bersama .pb-logo{display:grid;place-items:center;width:54px;height:54px;background:#0646b8;color:white;font-size:42px;font-weight:900}
+#pb-tampilan-bersama h1{font-size:clamp(20px,3vw,34px);margin:0;color:#07377f}#pb-tampilan-bersama .pb-slogan{font-size:11px;font-weight:800;letter-spacing:1.2px;margin-top:5px;color:#1760bd}
+#pb-tampilan-bersama .pb-judul{font-weight:900;color:#07377f;border-left:5px solid #0646b8;padding:8px 14px;margin:0 auto 16px;max-width:1500px}
+#pb-tampilan-bersama .pb-kisi{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;max-width:1500px;margin:auto}
+#pb-tampilan-bersama .pb-kartu{min-height:88px;border:1px solid #9dc3f5;background:#fff;padding:16px 12px;display:flex;align-items:center;gap:10px;color:#07377f;font-weight:850}
+#pb-tampilan-bersama .pb-simbol{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;background:#e4efff;border:1px solid #9dc3f5;color:#0646b8;font-size:19px;font-weight:900}
+#pb-tampilan-bersama .pb-bawah{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin:18px auto 0;max-width:1500px;color:#07377f;font-weight:900}
+#pb-tampilan-bersama .pb-bendera{width:48px;height:30px;border:1px solid #ccd7e8;background:linear-gradient(to bottom,#ed1c24 50%,#fff 50%)}
+@media(max-width:900px){#pb-tampilan-bersama .pb-kisi{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){#pb-tampilan-bersama{padding:12px}#pb-tampilan-bersama .pb-kisi{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#pb-tampilan-bersama .pb-kartu{padding:10px 7px;font-size:12px;min-height:70px}#pb-tampilan-bersama .pb-simbol{flex-basis:30px;width:30px;height:30px}#pb-tampilan-bersama .pb-logo{width:44px;height:44px;font-size:34px}#files{grid-template-columns:1fr}}

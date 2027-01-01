@@ -1,0 +1,20 @@
+{
+  "format": "NZ/1",
+  "simpul": "j",
+  "beranda": "index.html",
+  "registri_pusat": "https://planetbintang.github.io/.L/reic-binary-core/registry.reicdb",
+  "rute": [
+    {
+      "jalur": "/",
+      "sasaran": "index.html"
+    },
+    {
+      "jalur": "/manifest",
+      "sasaran": "simpul.reic"
+    },
+    {
+      "jalur": "/pangkalan_data",
+      "sasaran": "skema.reicdb"
+    }
+  ]
+}
