@@ -65,7 +65,7 @@ function bangunMenuAtas(){
  document.querySelectorAll(".kelompok-menu[data-menu]").forEach(wadah=>{
   const nama=wadah.dataset.menu;const daftar=DATA_MENU[nama]||[];const tombol=document.createElement("button");
   tombol.className="pemicu-menu";tombol.type="button";tombol.setAttribute("aria-expanded","false");
-  tombol.textContent="|√| "+nama+"  ⌄";
+  tombol.textContent=(nama==="PEBA"?"|√| ":"|√ ")+nama+"  ⌄";
   const panel=document.createElement("div");panel.className="panel-menu";panel.setAttribute("aria-label","Submenu "+nama);
   daftar.forEach(item=>{
    const anak=SUBMENU_MENU[nama]&&SUBMENU_MENU[nama][item];
