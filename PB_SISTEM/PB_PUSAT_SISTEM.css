@@ -117,3 +117,99 @@ button,a,input{outline-offset:3px}
 .pb_log li{padding:4px 0;border-bottom:1px solid #e7eef8}
 .pb_status{font-size:10px;color:#527196}
 @media(max-width:700px){.pb_io{grid-template-columns:repeat(2,minmax(0,1fr))}.pb_indeks{margin:8px;padding:11px}}
+
+
+/* √ STANDAR VISUAL PUSAT SISTEM DAN SELURUH HALAMAN TURUNAN */
+:root{
+ --pb_teks_utama:14px;
+ --pb_teks_label:11px;
+ --pb_teks_kecil:12px;
+ --pb_teks_judul:clamp(22px,2.4vw,30px);
+ --pb_kartu_radius:13px;
+ --pb_kartu_batas:#dce7f5;
+ --pb_kartu_bayang:0 5px 18px rgba(23,74,130,.055);
+}
+html{font-size:14px;scroll-behavior:smooth}
+body{font-size:var(--pb_teks_utama);line-height:1.65;-webkit-font-smoothing:antialiased}
+.rangka{gap:12px;padding:clamp(8px,1.2vw,16px)}
+.sisi,.utama{border-radius:var(--pb_kartu_radius)}
+.sisi{padding:clamp(12px,1.4vw,18px)}
+.sisi h2{font-size:12px;letter-spacing:.045em;line-height:1.5}
+.sisi .penjelasan{font-size:11px;line-height:1.6}
+.navigasi{gap:5px}
+.navigasi a{font-size:11px;line-height:1.5;padding:8px 11px}
+.pohon{gap:4px}
+.pohon a{font-size:12px;line-height:1.45;padding:8px 9px;border-radius:8px}
+.judul_halaman{padding:clamp(15px,2vw,22px)}
+.judul_halaman h1{font-size:var(--pb_teks_judul);line-height:1.2;letter-spacing:-.025em}
+.judul_halaman .kode{font-size:10px;letter-spacing:.1em}
+.jejak{font-size:11px;line-height:1.55}
+.alat_cari,.alamat{gap:8px;padding:12px}
+.alat_cari label{font-size:11px}
+.alat_cari input,.alamat input{min-height:40px;font-size:13px;padding:9px 12px}
+.alat_cari button,.alamat button{min-height:40px;font-size:12px;padding:9px 15px}
+.status,.keterangan{font-size:11px;line-height:1.6;padding:9px 13px}
+.webview{height:min(68vh,780px);min-height:420px}
+.daftar{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:11px;padding:clamp(12px,1.5vw,18px)}
+.daftar .kartu,.kartu{
+ display:flex;flex-direction:column;align-items:flex-start;gap:6px;
+ min-width:0;min-height:112px;padding:15px;
+ border:1px solid var(--pb_kartu_batas);border-radius:var(--pb_kartu_radius);
+ background:#fff;box-shadow:var(--pb_kartu_bayang);
+}
+.kartu strong{font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+.kartu small{font-size:11px;line-height:1.5}
+.kartu a{font-size:11px;line-height:1.5;margin-top:4px}
+.dokumen{padding:clamp(15px,2vw,24px);font-size:13px;line-height:1.75}
+.dokumen h2{font-size:18px;line-height:1.3}
+.dokumen h3{font-size:15px}
+.dokumen li{margin:6px 0}
+.pb_indeks,.pb_repo_indeks{margin:12px;padding:clamp(13px,1.7vw,20px);border-radius:14px}
+.pb_indeks h2,.pb_repo_indeks h2{font-size:18px}
+.pb_indeks h3,.pb_repo_indeks h3{font-size:15px}
+.pb_indeks p,.pb_repo_indeks p{font-size:12px;line-height:1.65}
+.pb_io{gap:10px}
+.pb_io label{font-size:11px}
+.pb_io input,.pb_io select{min-height:39px;font-size:12px}
+.pb_io button,.pb_indeks button{min-height:38px;font-size:12px}
+.pb_metrik{grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.pb_metrik article{padding:13px;border-radius:11px;box-shadow:0 3px 12px rgba(23,74,130,.04)}
+.pb_metrik b{font-size:clamp(20px,2vw,25px);line-height:1.25}
+.pb_metrik small{font-size:11px;line-height:1.5}
+.pb_grafik{height:clamp(210px,28vw,300px);min-height:210px;border-radius:12px;padding:4px}
+.pb_alat_grafik{gap:9px;margin:12px 0}
+.pb_alat_grafik label,.pb_alat_grafik select,.pb_alat_grafik button{font-size:12px}
+.pb_log{font-size:11px;line-height:1.6}
+.pb_status{font-size:11px;line-height:1.6}
+.pb_catatan{padding:12px;border-radius:0 9px 9px 0;font-size:12px;line-height:1.65}
+.kaki{font-size:11px;line-height:1.6;padding:14px 18px}
+@media(max-width:850px){
+ .rangka{grid-template-columns:1fr}
+ .sisi{order:0;position:static}
+ .pohon{max-height:300px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .webview{height:62vh;min-height:380px}
+}
+@media(max-width:600px){
+ body{font-size:13px}
+ .rangka{padding:7px;gap:9px}
+ .sisi{padding:11px}
+ .pohon{grid-template-columns:1fr;max-height:260px}
+ .judul_halaman{padding:14px}
+ .judul_halaman h1{font-size:22px}
+ .alat_cari{display:grid;grid-template-columns:1fr auto}
+ .alat_cari label{grid-column:1/-1}
+ .alamat{display:grid;grid-template-columns:minmax(0,1fr) auto}
+ .webview{height:58vh;min-height:330px}
+ .daftar{grid-template-columns:1fr;padding:10px;gap:8px}
+ .daftar .kartu,.kartu{min-height:0;padding:13px}
+ .pb_indeks,.pb_repo_indeks{margin:8px;padding:11px}
+ .pb_io{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pb_metrik{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pb_metrik b{font-size:19px}
+ .pb_grafik{height:220px;min-height:190px}
+}
+@media(max-width:360px){
+ .pb_io,.pb_metrik{grid-template-columns:1fr}
+ .alat_cari{grid-template-columns:1fr}
+ .alat_cari button{width:100%}
+}
