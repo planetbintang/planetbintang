@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="judul uraian">
+<title id="judul">Logo Resmi PT PlanetBintang dan PT PutihBiru</title>
+<desc id="uraian">Lambang |√| berwarna putih dan biru dengan tujuh lingkaran dimensi.</desc>
+<defs>
+<linearGradient id="biru" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bd0ff"/><stop offset=".48" stop-color="#1476e8"/><stop offset="1" stop-color="#073b91"/></linearGradient>
+<linearGradient id="garis" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#65b7ff"/><stop offset="1" stop-color="#0755c9"/></linearGradient>
+<filter id="bayang" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<circle cx="256" cy="256" r="244" fill="#fff"/>
+<g fill="none" stroke="url(#garis)" stroke-width="5">
+<circle cx="256" cy="256" r="226" opacity=".42"/>
+<circle cx="256" cy="256" r="199" opacity=".56"/>
+<circle cx="256" cy="256" r="172" opacity=".7"/>
+<circle cx="256" cy="256" r="145" opacity=".82"/>
+<circle cx="256" cy="256" r="118" opacity=".9"/>
+<circle cx="256" cy="256" r="91"/>
+<circle cx="256" cy="256" r="64" stroke-width="7"/>
+</g>
+<circle cx="256" cy="256" r="82" fill="#0755c9" opacity=".16" filter="url(#bayang)"/>
+<circle cx="256" cy="256" r="78" fill="url(#biru)" stroke="#fff" stroke-width="7"/>
+<text x="256" y="278" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="76" font-weight="900" letter-spacing="-8" fill="#fff">|√|</text>
+</svg>
