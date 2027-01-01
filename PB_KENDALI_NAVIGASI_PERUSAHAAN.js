@@ -65,22 +65,25 @@ PBSISTEMOPERASI:{
 }
 };
 const buatTautan=(nama,kategori)=>{const a=document.createElement("a");if(kategori==="PBPROTOKOL"){a.href="https://planetbintang.github.io/pb_/PB_TERMINAL_UTAMA.html";}else{const utama=["PEBA","PBPRODUK","PBFITUR","PBHOSTING","PBDOMAIN","PBLISENSI","PBELANJAMEDIA","PBPERUSAHAAN","PBLAYANAN"].includes(kategori);a.href=utama?(kategori==="PBPERUSAHAAN"?"#perusahaan":kategori==="PBFITUR"?"#fitur":"#produk"):"#footer";a.textContent=nama;}a.setAttribute("aria-label",nama+" pada "+kategori);return a};
+function daftarSubSubMenu(nama,item){
+ const khusus=SUBMENU_MENU[nama]&&SUBMENU_MENU[nama][item];
+ if(khusus)return khusus;
+ return ["Pusat "+item,"Informasi "+item,"Panduan "+item,"Pengaturan "+item,"Dokumentasi "+item,"Bantuan "+item];
+}
+function bangunBagianHierarki(item,nama,kelas){
+ const bagian=document.createElement("section");bagian.className=kelas;
+ const judul=document.createElement("h3");judul.textContent=item;bagian.append(judul);
+ const daftarAnak=document.createElement("div");daftarAnak.className="daftar-submenu";
+ daftarSubSubMenu(nama,item).forEach(sub=>daftarAnak.append(buatTautan(sub,nama)));
+ bagian.append(daftarAnak);return bagian;
+}
 function bangunMenuAtas(){
  document.querySelectorAll(".kelompok-menu[data-menu]").forEach(wadah=>{
   const nama=wadah.dataset.menu;const daftar=DATA_MENU[nama]||[];const tombol=document.createElement("button");
   tombol.className="pemicu-menu";tombol.type="button";tombol.setAttribute("aria-expanded","false");
   tombol.textContent=(nama==="PEBA"?"|√| ":"|√ ")+nama+"  ⌄";
   const panel=document.createElement("div");panel.className="panel-menu";panel.setAttribute("aria-label","Submenu "+nama);
-  daftar.forEach(item=>{
-   const anak=SUBMENU_MENU[nama]&&SUBMENU_MENU[nama][item];
-   if(anak){
-    const bagian=document.createElement("section");bagian.className="kelompok-submenu";
-    const judul=document.createElement("h3");judul.textContent=item;bagian.append(judul);
-    const daftarAnak=document.createElement("div");daftarAnak.className="daftar-submenu";
-    anak.forEach(sub=>daftarAnak.append(buatTautan(sub,nama)));
-    bagian.append(daftarAnak);panel.append(bagian);
-   }else panel.append(buatTautan(item,nama));
-  });
+  daftar.forEach(item=>panel.append(bangunBagianHierarki(item,nama,"kelompok-submenu")));
   tombol.addEventListener("click",()=>{const buka=wadah.classList.toggle("terbuka");tombol.setAttribute("aria-expanded",String(buka));document.querySelectorAll(".kelompok-menu").forEach(lain=>{if(lain!==wadah){lain.classList.remove("terbuka");const b=lain.querySelector("button");if(b)b.setAttribute("aria-expanded","false")}})});
   wadah.append(tombol,panel);
  });
@@ -91,7 +94,7 @@ function bangunMenuKaki(){
   tombol.className="pemicu-kaki";tombol.type="button";tombol.textContent="√ "+nama;
   tombol.setAttribute("aria-expanded","true");
   const panel=document.createElement("div");panel.className="tautan-kaki";
-  daftar.forEach(item=>panel.append(buatTautan(item,nama)));
+  daftar.forEach(item=>panel.append(bangunBagianHierarki(item,nama,"kelompok-kaki-item")));
   tombol.addEventListener("click",()=>{const tutup=panel.hidden=!panel.hidden;tombol.setAttribute("aria-expanded",String(!tutup))});
   wadah.append(tombol,panel);
  });
