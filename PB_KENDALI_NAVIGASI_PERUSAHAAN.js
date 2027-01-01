@@ -25,7 +25,7 @@ PBKERNEL:["Kernel Utama","Kernel Sistem","Kernel Perangkat","Kernel Modul","Arsi
 PBDRIVER:["Katalog Driver","Driver Perangkat","Driver Sistem","Driver Tampilan","Driver Audio","Driver Jaringan","Pemasangan Driver","Pembaruan Driver"],
 PBKOMPONEN:["Katalog Komponen","Komponen Antarmuka","Komponen Sistem","Komponen Perangkat","Komponen Web","Modul Inti","Pustaka Komponen","Dokumentasi"],
 PBACCT:["Akun Utama","Identitas Akun","Autentikasi","Otorisasi","Pengaturan Akun","Keamanan Akun","Sesi Pengguna","Pemulihan Akun"],
-PBASYS:["Arsitektur Sistem","Sistem Operasi","Pengaturan Sistem","Pemantauan Sistem","Keamanan Sistem","Layanan Sistem","Dokumentasi Sistem","Pembaruan Sistem"],
+PBASYS:["PUSAT SISTEM OPERASI","ARSITEKTUR SISTEM","PENGELOLAAN SISTEM","KEAMANAN SISTEM","PERANGKAT DAN DRIVER","PENYIMPANAN SISTEM","JARINGAN SISTEM","PENGEMBANGAN SISTEM","PEMANTAUAN SISTEM","DOKUMENTASI SISTEM"],
 PBASTORAGE:["Penyimpanan Utama","Penyimpanan Lokal","Penyimpanan Awan","Berkas dan Folder","Cadangan Data","Sinkronisasi","Pengelolaan Data","Pemulihan Data"],
 PBAETC:["Konfigurasi ETC","Pengaturan Tambahan","Variabel Sistem","Berkas Konfigurasi","Kebijakan Sistem","Dokumentasi","Pemeliharaan","Pusat Bantuan"],
 PBAMNT:["Manajemen AMNT","Pemantauan Layanan","Pengelolaan Proses","Administrasi Sistem","Pemeliharaan","Status Operasional","Dokumentasi","Pusat Bantuan"],
@@ -44,6 +44,20 @@ PBKRYBOARD:["Papan Ketik","Tata Letak","Tombol dan Pintasan","Bahasa Masukan","P
 PBLAYAR:["Layar Utama","Tampilan Sistem","Resolusi","Tema Visual","Tampilan Perangkat","Aksesibilitas Layar","Pengaturan","Panduan"],
 PBMEDIA:["Portal Media","Berita","Artikel","Galeri Foto","Video","Audio","Publikasi","Arsip Media"]
 };
+const SUBMENU_MENU={
+PBASYS:{
+"PUSAT SISTEM OPERASI":["Beranda Sistem Operasi","Pengenalan Sistem","Riwayat Versi","Peta Ekosistem"],
+"ARSITEKTUR SISTEM":["Arsitektur Inti","Kernel Utama","Layanan Sistem","Proses Sistem","Manajemen Memori","Antarmuka Sistem"],
+"PENGELOLAAN SISTEM":["Pengaturan Sistem","Konfigurasi Sistem","Manajemen Pengguna","Manajemen Proses","Manajemen Berkas","Pemulihan Sistem"],
+"KEAMANAN SISTEM":["Keamanan Sistem","Autentikasi","Otorisasi","Hak Akses","Firewall","Audit Keamanan"],
+"PERANGKAT DAN DRIVER":["Pusat Perangkat","Katalog Driver","Driver Tampilan","Driver Audio","Driver Jaringan","Pembaruan Driver"],
+"PENYIMPANAN SISTEM":["FileManajer PB","Penyimpanan Lokal","Penyimpanan Awan","Basis Data","Cadangan Data","Sinkronisasi Data"],
+"JARINGAN SISTEM":["Pengaturan Jaringan","Protokol PB","Koneksi Internet","DNS dan Domain","Layanan Jaringan","Pemantauan Jaringan"],
+"PENGEMBANGAN SISTEM":["Modul Sistem","Komponen Sistem","API Sistem","Integrasi Eksternal","Lingkungan Pengembangan","Dokumentasi Pengembang"],
+"PEMANTAUAN SISTEM":["Papan Kendali","Status Sistem","Log Aktivitas","Analitik Sistem","Diagnostik","Laporan Kinerja"],
+"DOKUMENTASI SISTEM":["Panduan Pengguna","Panduan Administrator","Referensi Perintah","Catatan Versi","Pertanyaan Umum","Pusat Bantuan"]
+}
+};
 const buatTautan=(nama,kategori)=>{const a=document.createElement("a");const utama=["PEBA","PBPRODUK","PBFITUR","PBHOSTING","PBDOMAIN","PBLISENSI","PBELANJAMEDIA","PBPERUSAHAAN","PBLAYANAN"].includes(kategori);a.href=utama?(kategori==="PBPERUSAHAAN"?"#perusahaan":kategori==="PBFITUR"?"#fitur":"#produk"):"#footer";a.textContent=nama;a.setAttribute("aria-label",nama+" pada "+kategori);return a};
 function bangunMenuAtas(){
  document.querySelectorAll(".kelompok-menu[data-menu]").forEach(wadah=>{
@@ -51,7 +65,16 @@ function bangunMenuAtas(){
   tombol.className="pemicu-menu";tombol.type="button";tombol.setAttribute("aria-expanded","false");
   tombol.innerHTML="<span>√</span>"+nama+" <span>⌄</span>";
   const panel=document.createElement("div");panel.className="panel-menu";panel.setAttribute("aria-label","Submenu "+nama);
-  daftar.forEach(item=>panel.append(buatTautan(item,nama)));
+  daftar.forEach(item=>{
+   const anak=SUBMENU_MENU[nama]&&SUBMENU_MENU[nama][item];
+   if(anak){
+    const bagian=document.createElement("section");bagian.className="kelompok-submenu";
+    const judul=document.createElement("h3");judul.textContent=item;bagian.append(judul);
+    const daftarAnak=document.createElement("div");daftarAnak.className="daftar-submenu";
+    anak.forEach(sub=>daftarAnak.append(buatTautan(sub,nama)));
+    bagian.append(daftarAnak);panel.append(bagian);
+   }else panel.append(buatTautan(item,nama));
+  });
   tombol.addEventListener("click",()=>{const buka=wadah.classList.toggle("terbuka");tombol.setAttribute("aria-expanded",String(buka));document.querySelectorAll(".kelompok-menu").forEach(lain=>{if(lain!==wadah){lain.classList.remove("terbuka");const b=lain.querySelector("button");if(b)b.setAttribute("aria-expanded","false")}})});
   wadah.append(tombol,panel);
  });
