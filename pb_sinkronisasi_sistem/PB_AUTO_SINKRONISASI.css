@@ -1,0 +1,50 @@
+:root{font-family:Arial,sans-serif;color:#12365b;background:#f4f8fd;font-synthesis:none}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh}
+a{color:#185c9c;text-decoration:none}
+.kepala{height:64px;padding:0 5vw;background:#fff;border-bottom:1px solid #d7e5f3;display:flex;align-items:center;justify-content:space-between}
+.merek{display:flex;align-items:center;gap:10px;letter-spacing:.08em}
+.merek span{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#e8f3ff;color:#1265ad;font-size:24px}
+.kepala nav{display:flex;gap:20px;font-size:13px}
+.wadah{width:min(1120px,92vw);margin:30px auto}
+.hero{padding:30px;border:1px solid #cfe0f2;border-radius:20px;background:linear-gradient(135deg,#fff,#eaf4ff)}
+.alis{font-size:11px;letter-spacing:.13em;font-weight:800;color:#2673b8}
+h1{font-size:clamp(27px,5vw,46px);margin:8px 0;color:#103c68}
+h2{font-size:20px;margin:5px 0 15px}
+.hero p:not(.alis){max-width:700px;line-height:1.6;color:#526f8c}
+button{border:1px solid #b9d2ea;border-radius:9px;background:#fff;color:#164d80;padding:10px 14px;font-weight:700;cursor:pointer}
+button:hover{background:#eaf4ff}
+button.utama{background:#176bb2;color:#fff;border-color:#176bb2}
+.hero_aksi,.alat{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.status{font-size:13px;color:#1c5c94}
+.kartu{margin-top:18px;padding:22px;border:1px solid #d4e2f0;border-radius:16px;background:#fff;box-shadow:0 5px 20px #173e5c0a}
+.token label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
+input,select{min-width:0;border:1px solid #c4d7e9;border-radius:8px;padding:11px;background:#fff;color:#183d60}
+#pbToken{width:100%}
+.token p,.peringatan{font-size:12px;line-height:1.6;color:#59738d}
+.centang{display:flex!important;align-items:center;gap:8px;margin-top:12px}
+.centang input{min-width:auto}
+.angka{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.angka article{padding:17px;border:1px solid #d4e2f0;border-radius:13px;background:#fff}
+.angka small{display:block;color:#63809b;font-size:10px;letter-spacing:.08em}
+.angka strong{display:block;margin-top:8px;font-size:26px;color:#145b99}
+.baris{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.baris>span{font-size:11px;color:#63809b}
+.alat input{flex:1}
+.daftar{margin-top:14px;display:grid;gap:8px}
+.repo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px;border:1px solid #e0eaf3;border-radius:10px}
+.repo b{display:block;overflow-wrap:anywhere}
+.repo small{display:block;margin-top:5px;color:#66809a;font-size:11px}
+.repo .tanda{font-size:11px;color:#236ca7;text-align:right}
+.kosong{padding:18px;text-align:center;color:#69839b}
+.mode{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mode article{padding:15px;border:1px solid #dce8f3;border-radius:12px;background:#f9fcff}
+.mode p{font-size:12px;line-height:1.6;color:#5a7590}
+.peringatan{margin-top:18px;padding:12px;border-left:3px solid #287fc2;background:#f0f7ff}
+footer{text-align:center;padding:26px 8px;color:#6a839a;font-size:11px}
+@media(max-width:650px){.angka{grid-template-columns:repeat(2,1fr)}.mode{grid-template-columns:1fr}.hero{padding:22px}.repo{grid-template-columns:1fr}.repo .tanda{text-align:left}.baris{align-items:flex-start;flex-direction:column}}
+
+.catatan{font-size:11px;line-height:1.6;color:#5b7690;margin:12px 2px}
+.repo:focus-within{outline:2px solid #78b5e8;outline-offset:2px}
+button:disabled{opacity:.55;cursor:wait}
+input:focus,select:focus,button:focus-visible{outline:2px solid #328bd0;outline-offset:2px}

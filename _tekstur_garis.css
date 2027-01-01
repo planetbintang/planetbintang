@@ -1,0 +1,76 @@
+/* √ Cakupan tekstur dibatasi pada ruang File Manager. */
+@scope (#berkasTab) {
+/* _ TEKSTUR GARIS FILE MANAGER √ */
+:scope{
+ --pb_garis_warna:#176fc1;
+ --pb_garis_lunak:#9fc5e8;
+ --pb_garis_latar:#ffffff;
+ --pb_garis_jarak:8px;
+}
+:where(header,footer,nav,aside,main,section,article){
+ border-color:var(--pb_garis_lunak);
+}
+:where(.panel,.kartu,.card,.kotak,.folder,.berkas,.item,.info){
+ border:1px solid var(--pb_garis_lunak);
+ box-shadow:inset 0 -1px 0 #eaf4ff;
+}
+:where(button,.tombol,[role="button"],.chip,.tab){
+ border:1px solid var(--pb_garis_warna);
+ text-decoration:underline;
+ text-decoration-style:dashed;
+ text-decoration-color:var(--pb_garis_lunak);
+ text-underline-offset:4px;
+}
+:where(hr,.pemisah,.garis,.pembatas){
+ border:0;
+ border-top:1px dashed var(--pb_garis_warna);
+}
+:where(th){border-bottom:2px solid var(--pb_garis_warna)}
+:where(td){border-bottom:1px dashed var(--pb_garis_lunak)}
+:where(input,select,textarea){
+ border:1px solid var(--pb_garis_warna);
+ box-shadow:inset 0 -2px 0 #eaf4ff;
+}
+:where(h1,h2,h3,h4,h5,h6){
+ text-decoration:underline;
+ text-decoration-style:dotted;
+ text-decoration-color:var(--pb_garis_lunak);
+ text-underline-offset:5px;
+}
+:where(.angka,.nomor,.nilai,[data-angka]){
+ font-variant-numeric:tabular-nums lining-nums;
+ text-decoration:underline;
+ text-decoration-style:dotted;
+ text-decoration-color:#c4dcf3;
+ text-underline-offset:3px;
+}
+:where(.ikon,.icon,.lambang,.simbol,.simbolBesar){
+ color:var(--pb_garis_warna);
+}
+:where(svg line,svg polyline){stroke-dasharray:6 3}
+:where(svg path){stroke-linecap:round;stroke-linejoin:round}
+:where(svg rect){stroke:var(--pb_garis_warna)}
+:where(svg circle,svg ellipse){stroke-dasharray:3 2}
+:where(.kartu,.card,.panel,.kotak)::after{
+ content:"_";
+ display:block;
+ color:var(--pb_garis_warna);
+ text-align:right;
+ pointer-events:none;
+}
+:where(button,.tombol,[role="button"]):hover{
+ border:2px double var(--pb_garis_warna);
+}
+:where(:focus-visible){
+ outline:2px dashed var(--pb_garis_warna);
+ outline-offset:3px;
+}
+:where(progress,meter){accent-color:var(--pb_garis_warna)}
+@media(max-width:720px){
+ :where(.panel,.kartu,.card,.kotak){border-radius:5px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
+}
+
+}

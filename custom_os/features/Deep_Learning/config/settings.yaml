@@ -1,0 +1,21 @@
+# Configuration for Deep Learning
+name: Deep Learning
+category: AI
+version: 1.0.0
+
+settings:
+  debug: false
+  log_level: INFO
+  max_retries: 3
+  timeout: 30
+  
+dependencies:
+  - python3
+  - php
+  - flask
+  
+endpoints:
+  - path: /api/Deep_Learning
+    method: GET
+  - path: /php/Deep_Learning.php
+    method: GET

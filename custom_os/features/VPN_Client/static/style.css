@@ -1,0 +1,15 @@
+/* Styles for VPN Client */
+.vpn-client {
+    padding: 20px;
+    border-radius: 8px;
+    background: #f8f9fa;
+}
+
+.vpn-client-header {
+    color: #2c3e50;
+    font-size: 1.5em;
+}
+
+.vpn-client-content {
+    margin-top: 10px;
+}

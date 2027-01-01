@@ -1,0 +1,1471 @@
+{
+  "sistem": "PB BAHASA AKSARA TITIK GARIS √",
+  "versi": 4,
+  "metode": "Setiap karakter huruf dan angka dibentuk dari goresan garis utuh yang dapat dihitung. Setiap elemen path adalah satu garis, bukan potongan simpul. I satu garis tegak; N tiga garis (dua tegak dan satu miring); i satu garis tegak dan satu titik; L dua garis (tegak dan mendatar). Huruf lain dan angka 0 sampai 9 mengikuti prinsip jumlah goresan paling sederhana. Titik hanya ditambahkan sebagai penanda khusus, seperti titik pada i dan j.",
+  "jumlah_berkas_svg": 209,
+  "karakter": [
+    {
+      "karakter": "A",
+      "jenis": "huruf_besar",
+      "berkas": "aksara_titik_garis/huruf_a.svg",
+      "garis": 2,
+      "titik": 0
+    },
+    {
+      "karakter": "B",
+      "jenis": "huruf_besar",
+      "berkas": "aksara_titik_garis/huruf_b.svg",
+      "garis": 3,
+      "titik": 0
+    },
+    {
+      "karakter": "C",
+      "jenis": "huruf_besar",
+      "berkas": "aksara_titik_garis/huruf_c.svg",
+      "garis": 1,
+      "titik": 0
+    },
+    {
+      "karakter": "D",
+      "jenis": "huruf_besar",
+      "berkas": "aksara_titik_garis/huruf_d.svg",
+      "garis": 2,
+      "titik": 0
+    },
+    {
+      "karakter": "E",
+      "jenis": "huruf_besar",
+      "berkas": "aksara_titik_garis/huruf_e.svg",
+      "garis": 4,
+      "titik": 0
+    },
+    {
+      "karakter": "F",
+      "jenis": "huruf_besar",
+      "berkas": "aksara_titik_garis/huruf_f.svg",
+      "garis": 3,
+      "titik": 0
+    },
+    {
+      "karakter": "G",
+      "jenis": "huruf_besar",
+      "berkas": "aksara_titik_garis/huruf_g.svg",
+      "garis": 1,
+      "titik": 0
+    },
+    {
+      "karakter": "H",
+      "jenis": "huruf_besar",
+      "berkas": "aksara_titik_garis/huruf_h.svg",
+      "garis": 3,
+      "titik": 0
+    },
+    {
+      "karakter": "I",
+      "jenis": "huruf_besar",
+      "berkas": "aksara_titik_garis/huruf_i.svg",
+      "garis": 1,
+      "titik": 0
+    },
+    {
+      "karakter": "J",
+      "jenis": "huruf_besar",
+      "berkas": "aksara_titik_garis/huruf_j.svg",
+      "garis": 2,
+      "titik": 0
+    },
+    {
+      "karakter": "K",
+      "jenis": "huruf_besar",
+      "berkas": "aksara_titik_garis/huruf_k.svg",
+      "garis": 3,
+      "titik": 0
+    },
+    {
+      "karakter": "L",
+      "jenis": "huruf_besar",
+      "berkas": "aksara_titik_garis/huruf_l.svg",
+      "garis": 2,
+      "titik": 0
+    },
+    {
+      "karakter": "M",
+      "jenis": "huruf_besar",
+      "berkas": "aksara_titik_garis/huruf_m.svg",
+      "garis": 1,
+      "titik": 0
+    },
+    {
+      "karakter": "N",
+      "jenis": "huruf_besar",
+      "berkas": "aksara_titik_garis/huruf_n.svg",
+      "garis": 3,
+      "titik": 0
+    },
+    {
+      "karakter": "O",
+      "jenis": "huruf_besar",
+      "berkas": "aksara_titik_garis/huruf_o.svg",
+      "garis": 1,
+      "titik": 0
+    },
+    {
+      "karakter": "P",
+      "jenis": "huruf_besar",
+      "berkas": "aksara_titik_garis/huruf_p.svg",
+      "garis": 2,
+      "titik": 0
+    },
+    {
+      "karakter": "Q",
+      "jenis": "huruf_besar",
+      "berkas": "aksara_titik_garis/huruf_q.svg",
+      "garis": 2,
+      "titik": 0
+    },
+    {
+      "karakter": "R",
+      "jenis": "huruf_besar",
+      "berkas": "aksara_titik_garis/huruf_r.svg",
+      "garis": 3,
+      "titik": 0
+    },
+    {
+      "karakter": "S",
+      "jenis": "huruf_besar",
+      "berkas": "aksara_titik_garis/huruf_s.svg",
+      "garis": 1,
+      "titik": 0
+    },
+    {
+      "karakter": "T",
+      "jenis": "huruf_besar",
+      "berkas": "aksara_titik_garis/huruf_t.svg",
+      "garis": 2,
+      "titik": 0
+    },
+    {
+      "karakter": "U",
+      "jenis": "huruf_besar",
+      "berkas": "aksara_titik_garis/huruf_u.svg",
+      "garis": 1,
+      "titik": 0
+    },
+    {
+      "karakter": "V",
+      "jenis": "huruf_besar",
+      "berkas": "aksara_titik_garis/huruf_v.svg",
+      "garis": 2,
+      "titik": 0
+    },
+    {
+      "karakter": "W",
+      "jenis": "huruf_besar",
+      "berkas": "aksara_titik_garis/huruf_w.svg",
+      "garis": 4,
+      "titik": 0
+    },
+    {
+      "karakter": "X",
+      "jenis": "huruf_besar",
+      "berkas": "aksara_titik_garis/huruf_x.svg",
+      "garis": 2,
+      "titik": 0
+    },
+    {
+      "karakter": "Y",
+      "jenis": "huruf_besar",
+      "berkas": "aksara_titik_garis/huruf_y.svg",
+      "garis": 3,
+      "titik": 0
+    },
+    {
+      "karakter": "Z",
+      "jenis": "huruf_besar",
+      "berkas": "aksara_titik_garis/huruf_z.svg",
+      "garis": 1,
+      "titik": 0
+    },
+    {
+      "karakter": "0",
+      "jenis": "angka",
+      "berkas": "aksara_titik_garis/angka_0.svg",
+      "garis": 1,
+      "titik": 0
+    },
+    {
+      "karakter": "1",
+      "jenis": "angka",
+      "berkas": "aksara_titik_garis/angka_1.svg",
+      "garis": 2,
+      "titik": 0
+    },
+    {
+      "karakter": "2",
+      "jenis": "angka",
+      "berkas": "aksara_titik_garis/angka_2.svg",
+      "garis": 1,
+      "titik": 0
+    },
+    {
+      "karakter": "3",
+      "jenis": "angka",
+      "berkas": "aksara_titik_garis/angka_3.svg",
+      "garis": 1,
+      "titik": 0
+    },
+    {
+      "karakter": "4",
+      "jenis": "angka",
+      "berkas": "aksara_titik_garis/angka_4.svg",
+      "garis": 3,
+      "titik": 0
+    },
+    {
+      "karakter": "5",
+      "jenis": "angka",
+      "berkas": "aksara_titik_garis/angka_5.svg",
+      "garis": 1,
+      "titik": 0
+    },
+    {
+      "karakter": "6",
+      "jenis": "angka",
+      "berkas": "aksara_titik_garis/angka_6.svg",
+      "garis": 1,
+      "titik": 0
+    },
+    {
+      "karakter": "7",
+      "jenis": "angka",
+      "berkas": "aksara_titik_garis/angka_7.svg",
+      "garis": 1,
+      "titik": 0
+    },
+    {
+      "karakter": "8",
+      "jenis": "angka",
+      "berkas": "aksara_titik_garis/angka_8.svg",
+      "garis": 2,
+      "titik": 0
+    },
+    {
+      "karakter": "9",
+      "jenis": "angka",
+      "berkas": "aksara_titik_garis/angka_9.svg",
+      "garis": 1,
+      "titik": 0
+    },
+    {
+      "karakter": ".",
+      "jenis": "titik",
+      "berkas": "aksara_titik_garis/titik.svg",
+      "garis": 0,
+      "titik": 1
+    },
+    {
+      "karakter": "_",
+      "jenis": "garis_bawah",
+      "berkas": "aksara_titik_garis/garis_bawah.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "i",
+      "jenis": "huruf_kecil",
+      "berkas": "aksara_titik_garis/huruf_kecil_i.svg",
+      "garis": 1,
+      "titik": 1
+    },
+    {
+      "karakter": "a",
+      "jenis": "huruf_kecil",
+      "berkas": "aksara_titik_garis/huruf_kecil_a.svg",
+      "garis": 2,
+      "titik": 0
+    },
+    {
+      "karakter": "b",
+      "jenis": "huruf_kecil",
+      "berkas": "aksara_titik_garis/huruf_kecil_b.svg",
+      "garis": 3,
+      "titik": 0
+    },
+    {
+      "karakter": "c",
+      "jenis": "huruf_kecil",
+      "berkas": "aksara_titik_garis/huruf_kecil_c.svg",
+      "garis": 1,
+      "titik": 0
+    },
+    {
+      "karakter": "d",
+      "jenis": "huruf_kecil",
+      "berkas": "aksara_titik_garis/huruf_kecil_d.svg",
+      "garis": 2,
+      "titik": 0
+    },
+    {
+      "karakter": "e",
+      "jenis": "huruf_kecil",
+      "berkas": "aksara_titik_garis/huruf_kecil_e.svg",
+      "garis": 4,
+      "titik": 0
+    },
+    {
+      "karakter": "f",
+      "jenis": "huruf_kecil",
+      "berkas": "aksara_titik_garis/huruf_kecil_f.svg",
+      "garis": 3,
+      "titik": 0
+    },
+    {
+      "karakter": "g",
+      "jenis": "huruf_kecil",
+      "berkas": "aksara_titik_garis/huruf_kecil_g.svg",
+      "garis": 1,
+      "titik": 0
+    },
+    {
+      "karakter": "h",
+      "jenis": "huruf_kecil",
+      "berkas": "aksara_titik_garis/huruf_kecil_h.svg",
+      "garis": 3,
+      "titik": 0
+    },
+    {
+      "karakter": "j",
+      "jenis": "huruf_kecil",
+      "berkas": "aksara_titik_garis/huruf_kecil_j.svg",
+      "garis": 1,
+      "titik": 1
+    },
+    {
+      "karakter": "k",
+      "jenis": "huruf_kecil",
+      "berkas": "aksara_titik_garis/huruf_kecil_k.svg",
+      "garis": 3,
+      "titik": 0
+    },
+    {
+      "karakter": "l",
+      "jenis": "huruf_kecil",
+      "berkas": "aksara_titik_garis/huruf_kecil_l.svg",
+      "garis": 2,
+      "titik": 0
+    },
+    {
+      "karakter": "m",
+      "jenis": "huruf_kecil",
+      "berkas": "aksara_titik_garis/huruf_kecil_m.svg",
+      "garis": 1,
+      "titik": 0
+    },
+    {
+      "karakter": "n",
+      "jenis": "huruf_kecil",
+      "berkas": "aksara_titik_garis/huruf_kecil_n.svg",
+      "garis": 3,
+      "titik": 0
+    },
+    {
+      "karakter": "o",
+      "jenis": "huruf_kecil",
+      "berkas": "aksara_titik_garis/huruf_kecil_o.svg",
+      "garis": 1,
+      "titik": 0
+    },
+    {
+      "karakter": "p",
+      "jenis": "huruf_kecil",
+      "berkas": "aksara_titik_garis/huruf_kecil_p.svg",
+      "garis": 2,
+      "titik": 0
+    },
+    {
+      "karakter": "q",
+      "jenis": "huruf_kecil",
+      "berkas": "aksara_titik_garis/huruf_kecil_q.svg",
+      "garis": 2,
+      "titik": 0
+    },
+    {
+      "karakter": "r",
+      "jenis": "huruf_kecil",
+      "berkas": "aksara_titik_garis/huruf_kecil_r.svg",
+      "garis": 3,
+      "titik": 0
+    },
+    {
+      "karakter": "s",
+      "jenis": "huruf_kecil",
+      "berkas": "aksara_titik_garis/huruf_kecil_s.svg",
+      "garis": 1,
+      "titik": 0
+    },
+    {
+      "karakter": "t",
+      "jenis": "huruf_kecil",
+      "berkas": "aksara_titik_garis/huruf_kecil_t.svg",
+      "garis": 2,
+      "titik": 0
+    },
+    {
+      "karakter": "u",
+      "jenis": "huruf_kecil",
+      "berkas": "aksara_titik_garis/huruf_kecil_u.svg",
+      "garis": 1,
+      "titik": 0
+    },
+    {
+      "karakter": "v",
+      "jenis": "huruf_kecil",
+      "berkas": "aksara_titik_garis/huruf_kecil_v.svg",
+      "garis": 2,
+      "titik": 0
+    },
+    {
+      "karakter": "w",
+      "jenis": "huruf_kecil",
+      "berkas": "aksara_titik_garis/huruf_kecil_w.svg",
+      "garis": 4,
+      "titik": 0
+    },
+    {
+      "karakter": "x",
+      "jenis": "huruf_kecil",
+      "berkas": "aksara_titik_garis/huruf_kecil_x.svg",
+      "garis": 2,
+      "titik": 0
+    },
+    {
+      "karakter": "y",
+      "jenis": "huruf_kecil",
+      "berkas": "aksara_titik_garis/huruf_kecil_y.svg",
+      "garis": 3,
+      "titik": 0
+    },
+    {
+      "karakter": "z",
+      "jenis": "huruf_kecil",
+      "berkas": "aksara_titik_garis/huruf_kecil_z.svg",
+      "garis": 1,
+      "titik": 0
+    },
+    {
+      "karakter": "!",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_tanda_seru.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "\"",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_tanda_kutip.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "#",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_tanda_pagar.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "$",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_tanda_dolar.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "%",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_persen.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "&",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_dan.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "'",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_petik_satu.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "(",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_kurung_buka.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": ")",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_kurung_tutup.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "*",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_bintang.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "+",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_tambah.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": ",",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_koma.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "-",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_minus.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "/",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_garis_miring.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": ":",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_titik_dua.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": ";",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_titik_koma.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "<",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_kurang_dari.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "=",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_sama_dengan.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": ">",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_lebih_dari.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "?",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_tanda_tanya.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "@",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_et.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "[",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_kurung_siku_buka.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "\\",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_garis_miring_balik.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "]",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_kurung_siku_tutup.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "^",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_sisip.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "`",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_petik_miring.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "{",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_kurawal_buka.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "|",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_garis_tegak.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "}",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_kurawal_tutup.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "~",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_gelombang.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "·",
+      "jenis": "simbol_titik",
+      "berkas": "aksara_titik_garis/simbol_titik_tengah.svg",
+      "garis": 1,
+      "titik": 3
+    },
+    {
+      "karakter": "•",
+      "jenis": "simbol_titik",
+      "berkas": "aksara_titik_garis/simbol_titik_penuh.svg",
+      "garis": 1,
+      "titik": 3
+    },
+    {
+      "karakter": "‧",
+      "jenis": "simbol_titik",
+      "berkas": "aksara_titik_garis/simbol_titik_kecil.svg",
+      "garis": 1,
+      "titik": 3
+    },
+    {
+      "karakter": "∙",
+      "jenis": "simbol_titik",
+      "berkas": "aksara_titik_garis/simbol_titik_bulat.svg",
+      "garis": 1,
+      "titik": 3
+    },
+    {
+      "karakter": "⋅",
+      "jenis": "simbol_titik",
+      "berkas": "aksara_titik_garis/simbol_titik_kali.svg",
+      "garis": 1,
+      "titik": 3
+    },
+    {
+      "karakter": "∘",
+      "jenis": "simbol_titik",
+      "berkas": "aksara_titik_garis/simbol_lingkaran_kecil.svg",
+      "garis": 1,
+      "titik": 3
+    },
+    {
+      "karakter": "○",
+      "jenis": "simbol_titik",
+      "berkas": "aksara_titik_garis/simbol_lingkaran_kosong.svg",
+      "garis": 1,
+      "titik": 3
+    },
+    {
+      "karakter": "●",
+      "jenis": "simbol_titik",
+      "berkas": "aksara_titik_garis/simbol_lingkaran_penuh.svg",
+      "garis": 1,
+      "titik": 3
+    },
+    {
+      "karakter": "◦",
+      "jenis": "simbol_titik",
+      "berkas": "aksara_titik_garis/simbol_lingkaran_titik.svg",
+      "garis": 1,
+      "titik": 3
+    },
+    {
+      "karakter": "∴",
+      "jenis": "simbol_titik",
+      "berkas": "aksara_titik_garis/simbol_maka.svg",
+      "garis": 1,
+      "titik": 3
+    },
+    {
+      "karakter": "∵",
+      "jenis": "simbol_titik",
+      "berkas": "aksara_titik_garis/simbol_karena.svg",
+      "garis": 1,
+      "titik": 3
+    },
+    {
+      "karakter": "…",
+      "jenis": "simbol_titik",
+      "berkas": "aksara_titik_garis/simbol_elipsis.svg",
+      "garis": 1,
+      "titik": 3
+    },
+    {
+      "karakter": "⋯",
+      "jenis": "simbol_titik",
+      "berkas": "aksara_titik_garis/simbol_titik_mendatar.svg",
+      "garis": 1,
+      "titik": 3
+    },
+    {
+      "karakter": "⋮",
+      "jenis": "simbol_titik",
+      "berkas": "aksara_titik_garis/simbol_titik_tegak.svg",
+      "garis": 1,
+      "titik": 3
+    },
+    {
+      "karakter": "⋰",
+      "jenis": "simbol_titik",
+      "berkas": "aksara_titik_garis/simbol_titik_diagonal_naik.svg",
+      "garis": 1,
+      "titik": 3
+    },
+    {
+      "karakter": "⋱",
+      "jenis": "simbol_titik",
+      "berkas": "aksara_titik_garis/simbol_titik_diagonal_turun.svg",
+      "garis": 1,
+      "titik": 3
+    },
+    {
+      "karakter": "‗",
+      "jenis": "simbol_garis",
+      "berkas": "aksara_titik_garis/simbol_garis_ganda_bawah.svg",
+      "garis": 2,
+      "titik": 2
+    },
+    {
+      "karakter": "＿",
+      "jenis": "simbol_garis",
+      "berkas": "aksara_titik_garis/simbol_garis_bawah_lebar.svg",
+      "garis": 2,
+      "titik": 2
+    },
+    {
+      "karakter": "﹍",
+      "jenis": "simbol_garis",
+      "berkas": "aksara_titik_garis/simbol_garis_bawah_putus_satu.svg",
+      "garis": 2,
+      "titik": 2
+    },
+    {
+      "karakter": "﹎",
+      "jenis": "simbol_garis",
+      "berkas": "aksara_titik_garis/simbol_garis_bawah_putus_dua.svg",
+      "garis": 2,
+      "titik": 2
+    },
+    {
+      "karakter": "﹏",
+      "jenis": "simbol_garis",
+      "berkas": "aksara_titik_garis/simbol_garis_bawah_bergelombang.svg",
+      "garis": 2,
+      "titik": 2
+    },
+    {
+      "karakter": "‾",
+      "jenis": "simbol_garis",
+      "berkas": "aksara_titik_garis/simbol_garis_atas.svg",
+      "garis": 2,
+      "titik": 2
+    },
+    {
+      "karakter": "¯",
+      "jenis": "simbol_garis",
+      "berkas": "aksara_titik_garis/simbol_garis_datar_atas.svg",
+      "garis": 2,
+      "titik": 2
+    },
+    {
+      "karakter": "―",
+      "jenis": "simbol_garis",
+      "berkas": "aksara_titik_garis/simbol_garis_panjang.svg",
+      "garis": 2,
+      "titik": 2
+    },
+    {
+      "karakter": "—",
+      "jenis": "simbol_garis",
+      "berkas": "aksara_titik_garis/simbol_garis_panjang_em.svg",
+      "garis": 2,
+      "titik": 2
+    },
+    {
+      "karakter": "–",
+      "jenis": "simbol_garis",
+      "berkas": "aksara_titik_garis/simbol_garis_panjang_en.svg",
+      "garis": 2,
+      "titik": 2
+    },
+    {
+      "karakter": "−",
+      "jenis": "simbol_garis",
+      "berkas": "aksara_titik_garis/simbol_garis_pengurangan.svg",
+      "garis": 2,
+      "titik": 2
+    },
+    {
+      "karakter": "‐",
+      "jenis": "simbol_garis",
+      "berkas": "aksara_titik_garis/simbol_garis_penyambung.svg",
+      "garis": 2,
+      "titik": 2
+    },
+    {
+      "karakter": "‑",
+      "jenis": "simbol_garis",
+      "berkas": "aksara_titik_garis/simbol_garis_penyambung_tetap.svg",
+      "garis": 2,
+      "titik": 2
+    },
+    {
+      "karakter": "─",
+      "jenis": "simbol_garis",
+      "berkas": "aksara_titik_garis/simbol_garis_mendatar.svg",
+      "garis": 2,
+      "titik": 2
+    },
+    {
+      "karakter": "━",
+      "jenis": "simbol_garis",
+      "berkas": "aksara_titik_garis/simbol_garis_mendatar_tebal.svg",
+      "garis": 2,
+      "titik": 2
+    },
+    {
+      "karakter": "│",
+      "jenis": "simbol_garis",
+      "berkas": "aksara_titik_garis/simbol_garis_tegak.svg",
+      "garis": 2,
+      "titik": 2
+    },
+    {
+      "karakter": "┃",
+      "jenis": "simbol_garis",
+      "berkas": "aksara_titik_garis/simbol_garis_tegak_tebal.svg",
+      "garis": 2,
+      "titik": 2
+    },
+    {
+      "karakter": "┆",
+      "jenis": "simbol_garis",
+      "berkas": "aksara_titik_garis/simbol_garis_tegak_titik.svg",
+      "garis": 2,
+      "titik": 2
+    },
+    {
+      "karakter": "┊",
+      "jenis": "simbol_garis",
+      "berkas": "aksara_titik_garis/simbol_garis_tegak_putus.svg",
+      "garis": 2,
+      "titik": 2
+    },
+    {
+      "karakter": "╱",
+      "jenis": "simbol_garis",
+      "berkas": "aksara_titik_garis/simbol_garis_miring_naik.svg",
+      "garis": 2,
+      "titik": 2
+    },
+    {
+      "karakter": "╲",
+      "jenis": "simbol_garis",
+      "berkas": "aksara_titik_garis/simbol_garis_miring_turun.svg",
+      "garis": 2,
+      "titik": 2
+    },
+    {
+      "karakter": "╳",
+      "jenis": "simbol_garis",
+      "berkas": "aksara_titik_garis/simbol_garis_silang.svg",
+      "garis": 2,
+      "titik": 2
+    },
+    {
+      "karakter": "┼",
+      "jenis": "simbol_garis",
+      "berkas": "aksara_titik_garis/simbol_persilangan.svg",
+      "garis": 2,
+      "titik": 2
+    },
+    {
+      "karakter": "┬",
+      "jenis": "simbol_garis",
+      "berkas": "aksara_titik_garis/simbol_cabang_atas.svg",
+      "garis": 2,
+      "titik": 2
+    },
+    {
+      "karakter": "┴",
+      "jenis": "simbol_garis",
+      "berkas": "aksara_titik_garis/simbol_cabang_bawah.svg",
+      "garis": 2,
+      "titik": 2
+    },
+    {
+      "karakter": "├",
+      "jenis": "simbol_garis",
+      "berkas": "aksara_titik_garis/simbol_cabang_kiri.svg",
+      "garis": 2,
+      "titik": 2
+    },
+    {
+      "karakter": "┤",
+      "jenis": "simbol_garis",
+      "berkas": "aksara_titik_garis/simbol_cabang_kanan.svg",
+      "garis": 2,
+      "titik": 2
+    },
+    {
+      "karakter": "┌",
+      "jenis": "simbol_garis",
+      "berkas": "aksara_titik_garis/simbol_sudut_kiri_atas.svg",
+      "garis": 2,
+      "titik": 2
+    },
+    {
+      "karakter": "┐",
+      "jenis": "simbol_garis",
+      "berkas": "aksara_titik_garis/simbol_sudut_kanan_atas.svg",
+      "garis": 2,
+      "titik": 2
+    },
+    {
+      "karakter": "└",
+      "jenis": "simbol_garis",
+      "berkas": "aksara_titik_garis/simbol_sudut_kiri_bawah.svg",
+      "garis": 2,
+      "titik": 2
+    },
+    {
+      "karakter": "┘",
+      "jenis": "simbol_garis",
+      "berkas": "aksara_titik_garis/simbol_sudut_kanan_bawah.svg",
+      "garis": 2,
+      "titik": 2
+    },
+    {
+      "karakter": "╭",
+      "jenis": "simbol_garis",
+      "berkas": "aksara_titik_garis/simbol_lengkung_kiri_atas.svg",
+      "garis": 2,
+      "titik": 2
+    },
+    {
+      "karakter": "╮",
+      "jenis": "simbol_garis",
+      "berkas": "aksara_titik_garis/simbol_lengkung_kanan_atas.svg",
+      "garis": 2,
+      "titik": 2
+    },
+    {
+      "karakter": "╰",
+      "jenis": "simbol_garis",
+      "berkas": "aksara_titik_garis/simbol_lengkung_kiri_bawah.svg",
+      "garis": 2,
+      "titik": 2
+    },
+    {
+      "karakter": "╯",
+      "jenis": "simbol_garis",
+      "berkas": "aksara_titik_garis/simbol_lengkung_kanan_bawah.svg",
+      "garis": 2,
+      "titik": 2
+    },
+    {
+      "karakter": "±",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_tambah_kurang.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "×",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_kali.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "÷",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_bagi.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "≠",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_tidak_sama.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "≈",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_hampir_sama.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "≤",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_kurang_sama.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "≥",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_lebih_sama.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "∞",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_tak_hingga.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "∑",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_sigma.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "∏",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_pi.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "∂",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_turunan.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "∆",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_delta.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "∇",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_nabla.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "∫",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_integral.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "∝",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_sebanding.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "∠",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_sudut.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "⊕",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_lingkar_tambah.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "⊗",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_lingkar_kali.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "⊙",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_lingkar_titik.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "∪",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_gabungan.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "∩",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_irisan.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "∈",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_anggota.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "∉",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_bukan_anggota.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "∅",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_himpunan_kosong.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "€",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_euro.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "£",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_pound.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "¥",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_yen.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "₹",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_rupee.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "¢",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_sen.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "₩",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_won.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "©",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_hak_cipta.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "®",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_merek_terdaftar.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "™",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_merek_dagang.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "§",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_bagian.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "¶",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_paragraf.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "°",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_derajat.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "µ",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_mikro.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "←",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_panah_kiri.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "↑",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_panah_atas.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "→",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_panah_kanan.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "↓",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_panah_bawah.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "↔",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_panah_kiri_kanan.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "↕",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_panah_atas_bawah.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "↖",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_panah_kiri_atas.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "↗",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_panah_kanan_atas.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "↘",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_panah_kanan_bawah.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "↙",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_panah_kiri_bawah.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "⇐",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_panah_ganda_kiri.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "⇒",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_panah_ganda_kanan.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "⇔",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_panah_ganda_dua.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "□",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_persegi_kosong.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "■",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_persegi_penuh.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "▢",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_persegi_garis.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "▣",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_persegi_titik.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "△",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_segitiga_kosong.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "▲",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_segitiga_penuh.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "▽",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_segitiga_bawah.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "▼",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_segitiga_bawah_penuh.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "◇",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_belah_ketupat_kosong.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "◆",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_belah_ketupat_penuh.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "☆",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_bintang_kosong.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "★",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_bintang_penuh.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "♡",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_hati_kosong.svg",
+      "garis": 1,
+      "titik": 2
+    },
+    {
+      "karakter": "♥",
+      "jenis": "simbol_umum",
+      "berkas": "aksara_titik_garis/simbol_hati_penuh.svg",
+      "garis": 1,
+      "titik": 2
+    }
+  ]
+}

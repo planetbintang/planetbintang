@@ -1,0 +1,21 @@
+# Configuration for Hardware Abstraction
+name: Hardware Abstraction
+category: System
+version: 1.0.0
+
+settings:
+  debug: false
+  log_level: INFO
+  max_retries: 3
+  timeout: 30
+  
+dependencies:
+  - python3
+  - php
+  - flask
+  
+endpoints:
+  - path: /api/Hardware_Abstraction
+    method: GET
+  - path: /php/Hardware_Abstraction.php
+    method: GET

@@ -1,0 +1,1300 @@
+PB.NZ √ | SISTEM_INDUK_INVENTARIS_GEOMETRI_FILEMANAJER
+Versi: 1.0.0
+Pemilik: planetbintang
+Repositori: planetbintang/pb_
+Cabang: io
+Waktu pencatatan: 2026-12-31T16:24:00+07:00
+Zona waktu: Asia/Jakarta UTC+07:00
+Status: dokumentasi dasar berdasarkan hitungan terdahulu
+Pusat koordinasi: √
+Tujuan: katalog garis, titik, bentuk, komponen, validasi, dan riwayat FileManajer.
+Bahasa antarmuka: Bahasa Indonesia
+Tema visual: putih dan biru
+Aturan perubahan: pertahankan berkas dan fungsi yang sudah ada.
+Penamaan: gunakan huruf, angka, dan pemisah garis bawah.
+Sumber inventaris: 209 SVG
+Jumlah garis: 304
+Jumlah titik: 311
+Jumlah geometris: 615
+Jumlah pola tekstur: 36
+Pemeriksaan aritmetika: 304 + 311 = 615; hasil sesuai.
+Catatan: hitungan SVG bukan hitungan piksel atau jumlah elemen DOM.
+Catatan: HTML dan CSS merupakan inventaris terpisah dari geometri.
+Ringkasan kelompok mengikuti angka hasil hitung terdahulu.
+KELOMPOK huruf_besar | garis=55 | titik=0 | total=55
+Aturan huruf_besar: hitung garis dan titik secara terpisah; jangan menggandakan objek.
+KELOMPOK huruf_kecil | garis=54 | titik=2 | total=56
+Aturan huruf_kecil: hitung garis dan titik secara terpisah; jangan menggandakan objek.
+KELOMPOK angka | garis=14 | titik=0 | total=14
+Aturan angka: hitung garis dan titik secara terpisah; jangan menggandakan objek.
+KELOMPOK titik_dasar | garis=0 | titik=1 | total=1
+Aturan titik_dasar: hitung garis dan titik secara terpisah; jangan menggandakan objek.
+KELOMPOK garis_bawah | garis=1 | titik=2 | total=3
+Aturan garis_bawah: hitung garis dan titik secara terpisah; jangan menggandakan objek.
+KELOMPOK simbol_titik | garis=16 | titik=48 | total=64
+Aturan simbol_titik: hitung garis dan titik secara terpisah; jangan menggandakan objek.
+KELOMPOK simbol_garis | garis=70 | titik=70 | total=140
+Aturan simbol_garis: hitung garis dan titik secara terpisah; jangan menggandakan objek.
+KELOMPOK simbol_umum | garis=94 | titik=188 | total=282
+Aturan simbol_umum: hitung garis dan titik secara terpisah; jangan menggandakan objek.
+REKAP HTML CSS
+elemen_html=255
+class=118
+id=52
+tombol=26
+input=6
+textarea=4
+bagian=5
+div=42
+tautan=35
+select=1
+iframe=1
+paragraf=10
+judul_h3=4
+stylesheet=18
+blok_css_perkiraan=1192
+Catatan: seluruh angka HTML CSS tidak dijumlahkan ke total 615 objek geometris.
+MODUL FileManajer: panel kiri, panel utama, bilah alat, bilah lokasi, pencarian, daftar, kisi.
+Panel kiri: Berkas saya, Terbaru, Favorit, Dokumen, Gambar, Unduhan, Video, repositori lokal, modul sistem.
+Navigasi: kembali, maju, induk, pencarian, breadcrumb.
+Operasi: folder baru, berkas baru, unggah, buka, sunting, unduh, ubah nama, pindah, hapus, favorit.
+Interaksi: klik kanan, klik dua kali, seret dan lepas.
+Pintasan: Ctrl+F, Ctrl+Shift+N, Alt+Kiri, Alt+Kanan, Alt+Atas, Enter, Delete.
+Berkas terkait: pb_file_manager_tampilan.css, pb_file_manager_kendali.js, PANDUAN_TAMPILAN_FILE_MANAGER.md.
+Integrasi terdahulu: index.html dan pb_inti.js.
+Status uji browser terdahulu: belum tercatat.
+GEOMETRI huruf_besar 001 | bentuk=garis_berdiri | posisi=pusat | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 002 | bentuk=garis_mendatar | posisi=pusat | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 003 | bentuk=garis_miring_kiri | posisi=pusat | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 004 | bentuk=garis_miring_kanan | posisi=pusat | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 005 | bentuk=garis_lengkung | posisi=pusat | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 006 | bentuk=garis_siku | posisi=pusat | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 007 | bentuk=garis_bercabang | posisi=pusat | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 008 | bentuk=garis_berbingkai | posisi=pusat | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 009 | bentuk=titik_tunggal | posisi=pusat | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 010 | bentuk=titik_berkelompok | posisi=pusat | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 011 | bentuk=garis_berdiri | posisi=kiri | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 012 | bentuk=garis_mendatar | posisi=kiri | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 013 | bentuk=garis_miring_kiri | posisi=kiri | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 014 | bentuk=garis_miring_kanan | posisi=kiri | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 015 | bentuk=garis_lengkung | posisi=kiri | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 016 | bentuk=garis_siku | posisi=kiri | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 017 | bentuk=garis_bercabang | posisi=kiri | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 018 | bentuk=garis_berbingkai | posisi=kiri | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 019 | bentuk=titik_tunggal | posisi=kiri | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 020 | bentuk=titik_berkelompok | posisi=kiri | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 021 | bentuk=garis_berdiri | posisi=kanan | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 022 | bentuk=garis_mendatar | posisi=kanan | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 023 | bentuk=garis_miring_kiri | posisi=kanan | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 024 | bentuk=garis_miring_kanan | posisi=kanan | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 025 | bentuk=garis_lengkung | posisi=kanan | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 026 | bentuk=garis_siku | posisi=kanan | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 027 | bentuk=garis_bercabang | posisi=kanan | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 028 | bentuk=garis_berbingkai | posisi=kanan | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 029 | bentuk=titik_tunggal | posisi=kanan | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 030 | bentuk=titik_berkelompok | posisi=kanan | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 031 | bentuk=garis_berdiri | posisi=atas | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 032 | bentuk=garis_mendatar | posisi=atas | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 033 | bentuk=garis_miring_kiri | posisi=atas | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 034 | bentuk=garis_miring_kanan | posisi=atas | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 035 | bentuk=garis_lengkung | posisi=atas | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 036 | bentuk=garis_siku | posisi=atas | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 037 | bentuk=garis_bercabang | posisi=atas | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 038 | bentuk=garis_berbingkai | posisi=atas | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 039 | bentuk=titik_tunggal | posisi=atas | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 040 | bentuk=titik_berkelompok | posisi=atas | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 041 | bentuk=garis_berdiri | posisi=bawah | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 042 | bentuk=garis_mendatar | posisi=bawah | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 043 | bentuk=garis_miring_kiri | posisi=bawah | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 044 | bentuk=garis_miring_kanan | posisi=bawah | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 045 | bentuk=garis_lengkung | posisi=bawah | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 046 | bentuk=garis_siku | posisi=bawah | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 047 | bentuk=garis_bercabang | posisi=bawah | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 048 | bentuk=garis_berbingkai | posisi=bawah | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 049 | bentuk=titik_tunggal | posisi=bawah | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 050 | bentuk=titik_berkelompok | posisi=bawah | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 051 | bentuk=garis_berdiri | posisi=sudut_kiri_atas | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 052 | bentuk=garis_mendatar | posisi=sudut_kiri_atas | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 053 | bentuk=garis_miring_kiri | posisi=sudut_kiri_atas | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 054 | bentuk=garis_miring_kanan | posisi=sudut_kiri_atas | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 055 | bentuk=garis_lengkung | posisi=sudut_kiri_atas | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 056 | bentuk=garis_siku | posisi=sudut_kiri_atas | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 057 | bentuk=garis_bercabang | posisi=sudut_kiri_atas | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 058 | bentuk=garis_berbingkai | posisi=sudut_kiri_atas | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 059 | bentuk=titik_tunggal | posisi=sudut_kiri_atas | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 060 | bentuk=titik_berkelompok | posisi=sudut_kiri_atas | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 061 | bentuk=garis_berdiri | posisi=sudut_kanan_atas | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 062 | bentuk=garis_mendatar | posisi=sudut_kanan_atas | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 063 | bentuk=garis_miring_kiri | posisi=sudut_kanan_atas | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 064 | bentuk=garis_miring_kanan | posisi=sudut_kanan_atas | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 065 | bentuk=garis_lengkung | posisi=sudut_kanan_atas | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 066 | bentuk=garis_siku | posisi=sudut_kanan_atas | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 067 | bentuk=garis_bercabang | posisi=sudut_kanan_atas | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 068 | bentuk=garis_berbingkai | posisi=sudut_kanan_atas | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 069 | bentuk=titik_tunggal | posisi=sudut_kanan_atas | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 070 | bentuk=titik_berkelompok | posisi=sudut_kanan_atas | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 071 | bentuk=garis_berdiri | posisi=sudut_kiri_bawah | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 072 | bentuk=garis_mendatar | posisi=sudut_kiri_bawah | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 073 | bentuk=garis_miring_kiri | posisi=sudut_kiri_bawah | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 074 | bentuk=garis_miring_kanan | posisi=sudut_kiri_bawah | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 075 | bentuk=garis_lengkung | posisi=sudut_kiri_bawah | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 076 | bentuk=garis_siku | posisi=sudut_kiri_bawah | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 077 | bentuk=garis_bercabang | posisi=sudut_kiri_bawah | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 078 | bentuk=garis_berbingkai | posisi=sudut_kiri_bawah | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 079 | bentuk=titik_tunggal | posisi=sudut_kiri_bawah | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 080 | bentuk=titik_berkelompok | posisi=sudut_kiri_bawah | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 081 | bentuk=garis_berdiri | posisi=sudut_kanan_bawah | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 082 | bentuk=garis_mendatar | posisi=sudut_kanan_bawah | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 083 | bentuk=garis_miring_kiri | posisi=sudut_kanan_bawah | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 084 | bentuk=garis_miring_kanan | posisi=sudut_kanan_bawah | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 085 | bentuk=garis_lengkung | posisi=sudut_kanan_bawah | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 086 | bentuk=garis_siku | posisi=sudut_kanan_bawah | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 087 | bentuk=garis_bercabang | posisi=sudut_kanan_bawah | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 088 | bentuk=garis_berbingkai | posisi=sudut_kanan_bawah | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 089 | bentuk=titik_tunggal | posisi=sudut_kanan_bawah | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 090 | bentuk=titik_berkelompok | posisi=sudut_kanan_bawah | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 091 | bentuk=garis_berdiri | posisi=tengah_bidang | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 092 | bentuk=garis_mendatar | posisi=tengah_bidang | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 093 | bentuk=garis_miring_kiri | posisi=tengah_bidang | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 094 | bentuk=garis_miring_kanan | posisi=tengah_bidang | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 095 | bentuk=garis_lengkung | posisi=tengah_bidang | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 096 | bentuk=garis_siku | posisi=tengah_bidang | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 097 | bentuk=garis_bercabang | posisi=tengah_bidang | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 098 | bentuk=garis_berbingkai | posisi=tengah_bidang | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 099 | bentuk=titik_tunggal | posisi=tengah_bidang | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_besar 100 | bentuk=titik_berkelompok | posisi=tengah_bidang | garis_kelompok=55 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 001 | bentuk=garis_berdiri | posisi=pusat | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 002 | bentuk=garis_mendatar | posisi=pusat | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 003 | bentuk=garis_miring_kiri | posisi=pusat | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 004 | bentuk=garis_miring_kanan | posisi=pusat | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 005 | bentuk=garis_lengkung | posisi=pusat | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 006 | bentuk=garis_siku | posisi=pusat | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 007 | bentuk=garis_bercabang | posisi=pusat | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 008 | bentuk=garis_berbingkai | posisi=pusat | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 009 | bentuk=titik_tunggal | posisi=pusat | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 010 | bentuk=titik_berkelompok | posisi=pusat | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 011 | bentuk=garis_berdiri | posisi=kiri | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 012 | bentuk=garis_mendatar | posisi=kiri | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 013 | bentuk=garis_miring_kiri | posisi=kiri | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 014 | bentuk=garis_miring_kanan | posisi=kiri | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 015 | bentuk=garis_lengkung | posisi=kiri | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 016 | bentuk=garis_siku | posisi=kiri | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 017 | bentuk=garis_bercabang | posisi=kiri | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 018 | bentuk=garis_berbingkai | posisi=kiri | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 019 | bentuk=titik_tunggal | posisi=kiri | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 020 | bentuk=titik_berkelompok | posisi=kiri | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 021 | bentuk=garis_berdiri | posisi=kanan | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 022 | bentuk=garis_mendatar | posisi=kanan | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 023 | bentuk=garis_miring_kiri | posisi=kanan | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 024 | bentuk=garis_miring_kanan | posisi=kanan | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 025 | bentuk=garis_lengkung | posisi=kanan | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 026 | bentuk=garis_siku | posisi=kanan | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 027 | bentuk=garis_bercabang | posisi=kanan | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 028 | bentuk=garis_berbingkai | posisi=kanan | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 029 | bentuk=titik_tunggal | posisi=kanan | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 030 | bentuk=titik_berkelompok | posisi=kanan | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 031 | bentuk=garis_berdiri | posisi=atas | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 032 | bentuk=garis_mendatar | posisi=atas | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 033 | bentuk=garis_miring_kiri | posisi=atas | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 034 | bentuk=garis_miring_kanan | posisi=atas | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 035 | bentuk=garis_lengkung | posisi=atas | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 036 | bentuk=garis_siku | posisi=atas | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 037 | bentuk=garis_bercabang | posisi=atas | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 038 | bentuk=garis_berbingkai | posisi=atas | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 039 | bentuk=titik_tunggal | posisi=atas | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 040 | bentuk=titik_berkelompok | posisi=atas | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 041 | bentuk=garis_berdiri | posisi=bawah | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 042 | bentuk=garis_mendatar | posisi=bawah | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 043 | bentuk=garis_miring_kiri | posisi=bawah | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 044 | bentuk=garis_miring_kanan | posisi=bawah | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 045 | bentuk=garis_lengkung | posisi=bawah | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 046 | bentuk=garis_siku | posisi=bawah | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 047 | bentuk=garis_bercabang | posisi=bawah | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 048 | bentuk=garis_berbingkai | posisi=bawah | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 049 | bentuk=titik_tunggal | posisi=bawah | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 050 | bentuk=titik_berkelompok | posisi=bawah | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 051 | bentuk=garis_berdiri | posisi=sudut_kiri_atas | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 052 | bentuk=garis_mendatar | posisi=sudut_kiri_atas | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 053 | bentuk=garis_miring_kiri | posisi=sudut_kiri_atas | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 054 | bentuk=garis_miring_kanan | posisi=sudut_kiri_atas | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 055 | bentuk=garis_lengkung | posisi=sudut_kiri_atas | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 056 | bentuk=garis_siku | posisi=sudut_kiri_atas | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 057 | bentuk=garis_bercabang | posisi=sudut_kiri_atas | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 058 | bentuk=garis_berbingkai | posisi=sudut_kiri_atas | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 059 | bentuk=titik_tunggal | posisi=sudut_kiri_atas | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 060 | bentuk=titik_berkelompok | posisi=sudut_kiri_atas | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 061 | bentuk=garis_berdiri | posisi=sudut_kanan_atas | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 062 | bentuk=garis_mendatar | posisi=sudut_kanan_atas | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 063 | bentuk=garis_miring_kiri | posisi=sudut_kanan_atas | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 064 | bentuk=garis_miring_kanan | posisi=sudut_kanan_atas | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 065 | bentuk=garis_lengkung | posisi=sudut_kanan_atas | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 066 | bentuk=garis_siku | posisi=sudut_kanan_atas | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 067 | bentuk=garis_bercabang | posisi=sudut_kanan_atas | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 068 | bentuk=garis_berbingkai | posisi=sudut_kanan_atas | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 069 | bentuk=titik_tunggal | posisi=sudut_kanan_atas | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 070 | bentuk=titik_berkelompok | posisi=sudut_kanan_atas | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 071 | bentuk=garis_berdiri | posisi=sudut_kiri_bawah | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 072 | bentuk=garis_mendatar | posisi=sudut_kiri_bawah | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 073 | bentuk=garis_miring_kiri | posisi=sudut_kiri_bawah | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 074 | bentuk=garis_miring_kanan | posisi=sudut_kiri_bawah | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 075 | bentuk=garis_lengkung | posisi=sudut_kiri_bawah | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 076 | bentuk=garis_siku | posisi=sudut_kiri_bawah | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 077 | bentuk=garis_bercabang | posisi=sudut_kiri_bawah | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 078 | bentuk=garis_berbingkai | posisi=sudut_kiri_bawah | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 079 | bentuk=titik_tunggal | posisi=sudut_kiri_bawah | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 080 | bentuk=titik_berkelompok | posisi=sudut_kiri_bawah | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 081 | bentuk=garis_berdiri | posisi=sudut_kanan_bawah | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 082 | bentuk=garis_mendatar | posisi=sudut_kanan_bawah | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 083 | bentuk=garis_miring_kiri | posisi=sudut_kanan_bawah | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 084 | bentuk=garis_miring_kanan | posisi=sudut_kanan_bawah | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 085 | bentuk=garis_lengkung | posisi=sudut_kanan_bawah | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 086 | bentuk=garis_siku | posisi=sudut_kanan_bawah | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 087 | bentuk=garis_bercabang | posisi=sudut_kanan_bawah | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 088 | bentuk=garis_berbingkai | posisi=sudut_kanan_bawah | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 089 | bentuk=titik_tunggal | posisi=sudut_kanan_bawah | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 090 | bentuk=titik_berkelompok | posisi=sudut_kanan_bawah | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 091 | bentuk=garis_berdiri | posisi=tengah_bidang | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 092 | bentuk=garis_mendatar | posisi=tengah_bidang | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 093 | bentuk=garis_miring_kiri | posisi=tengah_bidang | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 094 | bentuk=garis_miring_kanan | posisi=tengah_bidang | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 095 | bentuk=garis_lengkung | posisi=tengah_bidang | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 096 | bentuk=garis_siku | posisi=tengah_bidang | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 097 | bentuk=garis_bercabang | posisi=tengah_bidang | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 098 | bentuk=garis_berbingkai | posisi=tengah_bidang | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 099 | bentuk=titik_tunggal | posisi=tengah_bidang | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI huruf_kecil 100 | bentuk=titik_berkelompok | posisi=tengah_bidang | garis_kelompok=54 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 001 | bentuk=garis_berdiri | posisi=pusat | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 002 | bentuk=garis_mendatar | posisi=pusat | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 003 | bentuk=garis_miring_kiri | posisi=pusat | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 004 | bentuk=garis_miring_kanan | posisi=pusat | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 005 | bentuk=garis_lengkung | posisi=pusat | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 006 | bentuk=garis_siku | posisi=pusat | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 007 | bentuk=garis_bercabang | posisi=pusat | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 008 | bentuk=garis_berbingkai | posisi=pusat | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 009 | bentuk=titik_tunggal | posisi=pusat | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 010 | bentuk=titik_berkelompok | posisi=pusat | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 011 | bentuk=garis_berdiri | posisi=kiri | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 012 | bentuk=garis_mendatar | posisi=kiri | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 013 | bentuk=garis_miring_kiri | posisi=kiri | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 014 | bentuk=garis_miring_kanan | posisi=kiri | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 015 | bentuk=garis_lengkung | posisi=kiri | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 016 | bentuk=garis_siku | posisi=kiri | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 017 | bentuk=garis_bercabang | posisi=kiri | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 018 | bentuk=garis_berbingkai | posisi=kiri | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 019 | bentuk=titik_tunggal | posisi=kiri | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 020 | bentuk=titik_berkelompok | posisi=kiri | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 021 | bentuk=garis_berdiri | posisi=kanan | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 022 | bentuk=garis_mendatar | posisi=kanan | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 023 | bentuk=garis_miring_kiri | posisi=kanan | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 024 | bentuk=garis_miring_kanan | posisi=kanan | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 025 | bentuk=garis_lengkung | posisi=kanan | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 026 | bentuk=garis_siku | posisi=kanan | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 027 | bentuk=garis_bercabang | posisi=kanan | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 028 | bentuk=garis_berbingkai | posisi=kanan | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 029 | bentuk=titik_tunggal | posisi=kanan | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 030 | bentuk=titik_berkelompok | posisi=kanan | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 031 | bentuk=garis_berdiri | posisi=atas | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 032 | bentuk=garis_mendatar | posisi=atas | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 033 | bentuk=garis_miring_kiri | posisi=atas | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 034 | bentuk=garis_miring_kanan | posisi=atas | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 035 | bentuk=garis_lengkung | posisi=atas | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 036 | bentuk=garis_siku | posisi=atas | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 037 | bentuk=garis_bercabang | posisi=atas | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 038 | bentuk=garis_berbingkai | posisi=atas | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 039 | bentuk=titik_tunggal | posisi=atas | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 040 | bentuk=titik_berkelompok | posisi=atas | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 041 | bentuk=garis_berdiri | posisi=bawah | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 042 | bentuk=garis_mendatar | posisi=bawah | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 043 | bentuk=garis_miring_kiri | posisi=bawah | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 044 | bentuk=garis_miring_kanan | posisi=bawah | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 045 | bentuk=garis_lengkung | posisi=bawah | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 046 | bentuk=garis_siku | posisi=bawah | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 047 | bentuk=garis_bercabang | posisi=bawah | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 048 | bentuk=garis_berbingkai | posisi=bawah | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 049 | bentuk=titik_tunggal | posisi=bawah | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 050 | bentuk=titik_berkelompok | posisi=bawah | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 051 | bentuk=garis_berdiri | posisi=sudut_kiri_atas | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 052 | bentuk=garis_mendatar | posisi=sudut_kiri_atas | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 053 | bentuk=garis_miring_kiri | posisi=sudut_kiri_atas | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 054 | bentuk=garis_miring_kanan | posisi=sudut_kiri_atas | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 055 | bentuk=garis_lengkung | posisi=sudut_kiri_atas | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 056 | bentuk=garis_siku | posisi=sudut_kiri_atas | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 057 | bentuk=garis_bercabang | posisi=sudut_kiri_atas | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 058 | bentuk=garis_berbingkai | posisi=sudut_kiri_atas | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 059 | bentuk=titik_tunggal | posisi=sudut_kiri_atas | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 060 | bentuk=titik_berkelompok | posisi=sudut_kiri_atas | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 061 | bentuk=garis_berdiri | posisi=sudut_kanan_atas | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 062 | bentuk=garis_mendatar | posisi=sudut_kanan_atas | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 063 | bentuk=garis_miring_kiri | posisi=sudut_kanan_atas | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 064 | bentuk=garis_miring_kanan | posisi=sudut_kanan_atas | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 065 | bentuk=garis_lengkung | posisi=sudut_kanan_atas | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 066 | bentuk=garis_siku | posisi=sudut_kanan_atas | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 067 | bentuk=garis_bercabang | posisi=sudut_kanan_atas | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 068 | bentuk=garis_berbingkai | posisi=sudut_kanan_atas | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 069 | bentuk=titik_tunggal | posisi=sudut_kanan_atas | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 070 | bentuk=titik_berkelompok | posisi=sudut_kanan_atas | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 071 | bentuk=garis_berdiri | posisi=sudut_kiri_bawah | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 072 | bentuk=garis_mendatar | posisi=sudut_kiri_bawah | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 073 | bentuk=garis_miring_kiri | posisi=sudut_kiri_bawah | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 074 | bentuk=garis_miring_kanan | posisi=sudut_kiri_bawah | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 075 | bentuk=garis_lengkung | posisi=sudut_kiri_bawah | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 076 | bentuk=garis_siku | posisi=sudut_kiri_bawah | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 077 | bentuk=garis_bercabang | posisi=sudut_kiri_bawah | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 078 | bentuk=garis_berbingkai | posisi=sudut_kiri_bawah | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 079 | bentuk=titik_tunggal | posisi=sudut_kiri_bawah | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 080 | bentuk=titik_berkelompok | posisi=sudut_kiri_bawah | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 081 | bentuk=garis_berdiri | posisi=sudut_kanan_bawah | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 082 | bentuk=garis_mendatar | posisi=sudut_kanan_bawah | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 083 | bentuk=garis_miring_kiri | posisi=sudut_kanan_bawah | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 084 | bentuk=garis_miring_kanan | posisi=sudut_kanan_bawah | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 085 | bentuk=garis_lengkung | posisi=sudut_kanan_bawah | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 086 | bentuk=garis_siku | posisi=sudut_kanan_bawah | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 087 | bentuk=garis_bercabang | posisi=sudut_kanan_bawah | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 088 | bentuk=garis_berbingkai | posisi=sudut_kanan_bawah | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 089 | bentuk=titik_tunggal | posisi=sudut_kanan_bawah | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 090 | bentuk=titik_berkelompok | posisi=sudut_kanan_bawah | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 091 | bentuk=garis_berdiri | posisi=tengah_bidang | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 092 | bentuk=garis_mendatar | posisi=tengah_bidang | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 093 | bentuk=garis_miring_kiri | posisi=tengah_bidang | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 094 | bentuk=garis_miring_kanan | posisi=tengah_bidang | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 095 | bentuk=garis_lengkung | posisi=tengah_bidang | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 096 | bentuk=garis_siku | posisi=tengah_bidang | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 097 | bentuk=garis_bercabang | posisi=tengah_bidang | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 098 | bentuk=garis_berbingkai | posisi=tengah_bidang | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 099 | bentuk=titik_tunggal | posisi=tengah_bidang | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI angka 100 | bentuk=titik_berkelompok | posisi=tengah_bidang | garis_kelompok=14 | titik_kelompok=0 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 001 | bentuk=garis_berdiri | posisi=pusat | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 002 | bentuk=garis_mendatar | posisi=pusat | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 003 | bentuk=garis_miring_kiri | posisi=pusat | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 004 | bentuk=garis_miring_kanan | posisi=pusat | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 005 | bentuk=garis_lengkung | posisi=pusat | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 006 | bentuk=garis_siku | posisi=pusat | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 007 | bentuk=garis_bercabang | posisi=pusat | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 008 | bentuk=garis_berbingkai | posisi=pusat | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 009 | bentuk=titik_tunggal | posisi=pusat | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 010 | bentuk=titik_berkelompok | posisi=pusat | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 011 | bentuk=garis_berdiri | posisi=kiri | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 012 | bentuk=garis_mendatar | posisi=kiri | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 013 | bentuk=garis_miring_kiri | posisi=kiri | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 014 | bentuk=garis_miring_kanan | posisi=kiri | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 015 | bentuk=garis_lengkung | posisi=kiri | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 016 | bentuk=garis_siku | posisi=kiri | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 017 | bentuk=garis_bercabang | posisi=kiri | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 018 | bentuk=garis_berbingkai | posisi=kiri | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 019 | bentuk=titik_tunggal | posisi=kiri | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 020 | bentuk=titik_berkelompok | posisi=kiri | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 021 | bentuk=garis_berdiri | posisi=kanan | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 022 | bentuk=garis_mendatar | posisi=kanan | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 023 | bentuk=garis_miring_kiri | posisi=kanan | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 024 | bentuk=garis_miring_kanan | posisi=kanan | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 025 | bentuk=garis_lengkung | posisi=kanan | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 026 | bentuk=garis_siku | posisi=kanan | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 027 | bentuk=garis_bercabang | posisi=kanan | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 028 | bentuk=garis_berbingkai | posisi=kanan | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 029 | bentuk=titik_tunggal | posisi=kanan | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 030 | bentuk=titik_berkelompok | posisi=kanan | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 031 | bentuk=garis_berdiri | posisi=atas | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 032 | bentuk=garis_mendatar | posisi=atas | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 033 | bentuk=garis_miring_kiri | posisi=atas | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 034 | bentuk=garis_miring_kanan | posisi=atas | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 035 | bentuk=garis_lengkung | posisi=atas | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 036 | bentuk=garis_siku | posisi=atas | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 037 | bentuk=garis_bercabang | posisi=atas | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 038 | bentuk=garis_berbingkai | posisi=atas | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 039 | bentuk=titik_tunggal | posisi=atas | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 040 | bentuk=titik_berkelompok | posisi=atas | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 041 | bentuk=garis_berdiri | posisi=bawah | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 042 | bentuk=garis_mendatar | posisi=bawah | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 043 | bentuk=garis_miring_kiri | posisi=bawah | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 044 | bentuk=garis_miring_kanan | posisi=bawah | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 045 | bentuk=garis_lengkung | posisi=bawah | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 046 | bentuk=garis_siku | posisi=bawah | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 047 | bentuk=garis_bercabang | posisi=bawah | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 048 | bentuk=garis_berbingkai | posisi=bawah | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 049 | bentuk=titik_tunggal | posisi=bawah | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 050 | bentuk=titik_berkelompok | posisi=bawah | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 051 | bentuk=garis_berdiri | posisi=sudut_kiri_atas | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 052 | bentuk=garis_mendatar | posisi=sudut_kiri_atas | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 053 | bentuk=garis_miring_kiri | posisi=sudut_kiri_atas | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 054 | bentuk=garis_miring_kanan | posisi=sudut_kiri_atas | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 055 | bentuk=garis_lengkung | posisi=sudut_kiri_atas | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 056 | bentuk=garis_siku | posisi=sudut_kiri_atas | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 057 | bentuk=garis_bercabang | posisi=sudut_kiri_atas | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 058 | bentuk=garis_berbingkai | posisi=sudut_kiri_atas | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 059 | bentuk=titik_tunggal | posisi=sudut_kiri_atas | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 060 | bentuk=titik_berkelompok | posisi=sudut_kiri_atas | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 061 | bentuk=garis_berdiri | posisi=sudut_kanan_atas | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 062 | bentuk=garis_mendatar | posisi=sudut_kanan_atas | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 063 | bentuk=garis_miring_kiri | posisi=sudut_kanan_atas | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 064 | bentuk=garis_miring_kanan | posisi=sudut_kanan_atas | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 065 | bentuk=garis_lengkung | posisi=sudut_kanan_atas | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 066 | bentuk=garis_siku | posisi=sudut_kanan_atas | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 067 | bentuk=garis_bercabang | posisi=sudut_kanan_atas | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 068 | bentuk=garis_berbingkai | posisi=sudut_kanan_atas | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 069 | bentuk=titik_tunggal | posisi=sudut_kanan_atas | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 070 | bentuk=titik_berkelompok | posisi=sudut_kanan_atas | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 071 | bentuk=garis_berdiri | posisi=sudut_kiri_bawah | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 072 | bentuk=garis_mendatar | posisi=sudut_kiri_bawah | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 073 | bentuk=garis_miring_kiri | posisi=sudut_kiri_bawah | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 074 | bentuk=garis_miring_kanan | posisi=sudut_kiri_bawah | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 075 | bentuk=garis_lengkung | posisi=sudut_kiri_bawah | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 076 | bentuk=garis_siku | posisi=sudut_kiri_bawah | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 077 | bentuk=garis_bercabang | posisi=sudut_kiri_bawah | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 078 | bentuk=garis_berbingkai | posisi=sudut_kiri_bawah | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 079 | bentuk=titik_tunggal | posisi=sudut_kiri_bawah | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 080 | bentuk=titik_berkelompok | posisi=sudut_kiri_bawah | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 081 | bentuk=garis_berdiri | posisi=sudut_kanan_bawah | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 082 | bentuk=garis_mendatar | posisi=sudut_kanan_bawah | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 083 | bentuk=garis_miring_kiri | posisi=sudut_kanan_bawah | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 084 | bentuk=garis_miring_kanan | posisi=sudut_kanan_bawah | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 085 | bentuk=garis_lengkung | posisi=sudut_kanan_bawah | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 086 | bentuk=garis_siku | posisi=sudut_kanan_bawah | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 087 | bentuk=garis_bercabang | posisi=sudut_kanan_bawah | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 088 | bentuk=garis_berbingkai | posisi=sudut_kanan_bawah | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 089 | bentuk=titik_tunggal | posisi=sudut_kanan_bawah | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 090 | bentuk=titik_berkelompok | posisi=sudut_kanan_bawah | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 091 | bentuk=garis_berdiri | posisi=tengah_bidang | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 092 | bentuk=garis_mendatar | posisi=tengah_bidang | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 093 | bentuk=garis_miring_kiri | posisi=tengah_bidang | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 094 | bentuk=garis_miring_kanan | posisi=tengah_bidang | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 095 | bentuk=garis_lengkung | posisi=tengah_bidang | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 096 | bentuk=garis_siku | posisi=tengah_bidang | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 097 | bentuk=garis_bercabang | posisi=tengah_bidang | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 098 | bentuk=garis_berbingkai | posisi=tengah_bidang | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 099 | bentuk=titik_tunggal | posisi=tengah_bidang | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI titik_dasar 100 | bentuk=titik_berkelompok | posisi=tengah_bidang | garis_kelompok=0 | titik_kelompok=1 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 001 | bentuk=garis_berdiri | posisi=pusat | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 002 | bentuk=garis_mendatar | posisi=pusat | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 003 | bentuk=garis_miring_kiri | posisi=pusat | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 004 | bentuk=garis_miring_kanan | posisi=pusat | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 005 | bentuk=garis_lengkung | posisi=pusat | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 006 | bentuk=garis_siku | posisi=pusat | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 007 | bentuk=garis_bercabang | posisi=pusat | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 008 | bentuk=garis_berbingkai | posisi=pusat | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 009 | bentuk=titik_tunggal | posisi=pusat | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 010 | bentuk=titik_berkelompok | posisi=pusat | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 011 | bentuk=garis_berdiri | posisi=kiri | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 012 | bentuk=garis_mendatar | posisi=kiri | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 013 | bentuk=garis_miring_kiri | posisi=kiri | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 014 | bentuk=garis_miring_kanan | posisi=kiri | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 015 | bentuk=garis_lengkung | posisi=kiri | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 016 | bentuk=garis_siku | posisi=kiri | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 017 | bentuk=garis_bercabang | posisi=kiri | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 018 | bentuk=garis_berbingkai | posisi=kiri | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 019 | bentuk=titik_tunggal | posisi=kiri | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 020 | bentuk=titik_berkelompok | posisi=kiri | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 021 | bentuk=garis_berdiri | posisi=kanan | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 022 | bentuk=garis_mendatar | posisi=kanan | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 023 | bentuk=garis_miring_kiri | posisi=kanan | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 024 | bentuk=garis_miring_kanan | posisi=kanan | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 025 | bentuk=garis_lengkung | posisi=kanan | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 026 | bentuk=garis_siku | posisi=kanan | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 027 | bentuk=garis_bercabang | posisi=kanan | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 028 | bentuk=garis_berbingkai | posisi=kanan | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 029 | bentuk=titik_tunggal | posisi=kanan | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 030 | bentuk=titik_berkelompok | posisi=kanan | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 031 | bentuk=garis_berdiri | posisi=atas | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 032 | bentuk=garis_mendatar | posisi=atas | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 033 | bentuk=garis_miring_kiri | posisi=atas | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 034 | bentuk=garis_miring_kanan | posisi=atas | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 035 | bentuk=garis_lengkung | posisi=atas | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 036 | bentuk=garis_siku | posisi=atas | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 037 | bentuk=garis_bercabang | posisi=atas | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 038 | bentuk=garis_berbingkai | posisi=atas | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 039 | bentuk=titik_tunggal | posisi=atas | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 040 | bentuk=titik_berkelompok | posisi=atas | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 041 | bentuk=garis_berdiri | posisi=bawah | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 042 | bentuk=garis_mendatar | posisi=bawah | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 043 | bentuk=garis_miring_kiri | posisi=bawah | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 044 | bentuk=garis_miring_kanan | posisi=bawah | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 045 | bentuk=garis_lengkung | posisi=bawah | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 046 | bentuk=garis_siku | posisi=bawah | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 047 | bentuk=garis_bercabang | posisi=bawah | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 048 | bentuk=garis_berbingkai | posisi=bawah | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 049 | bentuk=titik_tunggal | posisi=bawah | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 050 | bentuk=titik_berkelompok | posisi=bawah | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 051 | bentuk=garis_berdiri | posisi=sudut_kiri_atas | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 052 | bentuk=garis_mendatar | posisi=sudut_kiri_atas | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 053 | bentuk=garis_miring_kiri | posisi=sudut_kiri_atas | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 054 | bentuk=garis_miring_kanan | posisi=sudut_kiri_atas | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 055 | bentuk=garis_lengkung | posisi=sudut_kiri_atas | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 056 | bentuk=garis_siku | posisi=sudut_kiri_atas | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 057 | bentuk=garis_bercabang | posisi=sudut_kiri_atas | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 058 | bentuk=garis_berbingkai | posisi=sudut_kiri_atas | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 059 | bentuk=titik_tunggal | posisi=sudut_kiri_atas | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 060 | bentuk=titik_berkelompok | posisi=sudut_kiri_atas | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 061 | bentuk=garis_berdiri | posisi=sudut_kanan_atas | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 062 | bentuk=garis_mendatar | posisi=sudut_kanan_atas | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 063 | bentuk=garis_miring_kiri | posisi=sudut_kanan_atas | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 064 | bentuk=garis_miring_kanan | posisi=sudut_kanan_atas | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 065 | bentuk=garis_lengkung | posisi=sudut_kanan_atas | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 066 | bentuk=garis_siku | posisi=sudut_kanan_atas | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 067 | bentuk=garis_bercabang | posisi=sudut_kanan_atas | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 068 | bentuk=garis_berbingkai | posisi=sudut_kanan_atas | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 069 | bentuk=titik_tunggal | posisi=sudut_kanan_atas | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 070 | bentuk=titik_berkelompok | posisi=sudut_kanan_atas | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 071 | bentuk=garis_berdiri | posisi=sudut_kiri_bawah | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 072 | bentuk=garis_mendatar | posisi=sudut_kiri_bawah | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 073 | bentuk=garis_miring_kiri | posisi=sudut_kiri_bawah | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 074 | bentuk=garis_miring_kanan | posisi=sudut_kiri_bawah | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 075 | bentuk=garis_lengkung | posisi=sudut_kiri_bawah | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 076 | bentuk=garis_siku | posisi=sudut_kiri_bawah | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 077 | bentuk=garis_bercabang | posisi=sudut_kiri_bawah | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 078 | bentuk=garis_berbingkai | posisi=sudut_kiri_bawah | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 079 | bentuk=titik_tunggal | posisi=sudut_kiri_bawah | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 080 | bentuk=titik_berkelompok | posisi=sudut_kiri_bawah | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 081 | bentuk=garis_berdiri | posisi=sudut_kanan_bawah | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 082 | bentuk=garis_mendatar | posisi=sudut_kanan_bawah | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 083 | bentuk=garis_miring_kiri | posisi=sudut_kanan_bawah | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 084 | bentuk=garis_miring_kanan | posisi=sudut_kanan_bawah | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 085 | bentuk=garis_lengkung | posisi=sudut_kanan_bawah | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 086 | bentuk=garis_siku | posisi=sudut_kanan_bawah | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 087 | bentuk=garis_bercabang | posisi=sudut_kanan_bawah | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 088 | bentuk=garis_berbingkai | posisi=sudut_kanan_bawah | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 089 | bentuk=titik_tunggal | posisi=sudut_kanan_bawah | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 090 | bentuk=titik_berkelompok | posisi=sudut_kanan_bawah | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 091 | bentuk=garis_berdiri | posisi=tengah_bidang | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 092 | bentuk=garis_mendatar | posisi=tengah_bidang | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 093 | bentuk=garis_miring_kiri | posisi=tengah_bidang | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 094 | bentuk=garis_miring_kanan | posisi=tengah_bidang | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 095 | bentuk=garis_lengkung | posisi=tengah_bidang | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 096 | bentuk=garis_siku | posisi=tengah_bidang | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 097 | bentuk=garis_bercabang | posisi=tengah_bidang | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 098 | bentuk=garis_berbingkai | posisi=tengah_bidang | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 099 | bentuk=titik_tunggal | posisi=tengah_bidang | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI garis_bawah 100 | bentuk=titik_berkelompok | posisi=tengah_bidang | garis_kelompok=1 | titik_kelompok=2 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 001 | bentuk=garis_berdiri | posisi=pusat | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 002 | bentuk=garis_mendatar | posisi=pusat | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 003 | bentuk=garis_miring_kiri | posisi=pusat | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 004 | bentuk=garis_miring_kanan | posisi=pusat | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 005 | bentuk=garis_lengkung | posisi=pusat | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 006 | bentuk=garis_siku | posisi=pusat | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 007 | bentuk=garis_bercabang | posisi=pusat | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 008 | bentuk=garis_berbingkai | posisi=pusat | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 009 | bentuk=titik_tunggal | posisi=pusat | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 010 | bentuk=titik_berkelompok | posisi=pusat | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 011 | bentuk=garis_berdiri | posisi=kiri | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 012 | bentuk=garis_mendatar | posisi=kiri | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 013 | bentuk=garis_miring_kiri | posisi=kiri | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 014 | bentuk=garis_miring_kanan | posisi=kiri | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 015 | bentuk=garis_lengkung | posisi=kiri | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 016 | bentuk=garis_siku | posisi=kiri | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 017 | bentuk=garis_bercabang | posisi=kiri | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 018 | bentuk=garis_berbingkai | posisi=kiri | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 019 | bentuk=titik_tunggal | posisi=kiri | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 020 | bentuk=titik_berkelompok | posisi=kiri | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 021 | bentuk=garis_berdiri | posisi=kanan | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 022 | bentuk=garis_mendatar | posisi=kanan | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 023 | bentuk=garis_miring_kiri | posisi=kanan | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 024 | bentuk=garis_miring_kanan | posisi=kanan | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 025 | bentuk=garis_lengkung | posisi=kanan | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 026 | bentuk=garis_siku | posisi=kanan | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 027 | bentuk=garis_bercabang | posisi=kanan | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 028 | bentuk=garis_berbingkai | posisi=kanan | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 029 | bentuk=titik_tunggal | posisi=kanan | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 030 | bentuk=titik_berkelompok | posisi=kanan | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 031 | bentuk=garis_berdiri | posisi=atas | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 032 | bentuk=garis_mendatar | posisi=atas | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 033 | bentuk=garis_miring_kiri | posisi=atas | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 034 | bentuk=garis_miring_kanan | posisi=atas | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 035 | bentuk=garis_lengkung | posisi=atas | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 036 | bentuk=garis_siku | posisi=atas | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 037 | bentuk=garis_bercabang | posisi=atas | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 038 | bentuk=garis_berbingkai | posisi=atas | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 039 | bentuk=titik_tunggal | posisi=atas | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 040 | bentuk=titik_berkelompok | posisi=atas | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 041 | bentuk=garis_berdiri | posisi=bawah | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 042 | bentuk=garis_mendatar | posisi=bawah | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 043 | bentuk=garis_miring_kiri | posisi=bawah | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 044 | bentuk=garis_miring_kanan | posisi=bawah | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 045 | bentuk=garis_lengkung | posisi=bawah | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 046 | bentuk=garis_siku | posisi=bawah | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 047 | bentuk=garis_bercabang | posisi=bawah | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 048 | bentuk=garis_berbingkai | posisi=bawah | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 049 | bentuk=titik_tunggal | posisi=bawah | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 050 | bentuk=titik_berkelompok | posisi=bawah | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 051 | bentuk=garis_berdiri | posisi=sudut_kiri_atas | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 052 | bentuk=garis_mendatar | posisi=sudut_kiri_atas | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 053 | bentuk=garis_miring_kiri | posisi=sudut_kiri_atas | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 054 | bentuk=garis_miring_kanan | posisi=sudut_kiri_atas | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 055 | bentuk=garis_lengkung | posisi=sudut_kiri_atas | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 056 | bentuk=garis_siku | posisi=sudut_kiri_atas | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 057 | bentuk=garis_bercabang | posisi=sudut_kiri_atas | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 058 | bentuk=garis_berbingkai | posisi=sudut_kiri_atas | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 059 | bentuk=titik_tunggal | posisi=sudut_kiri_atas | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 060 | bentuk=titik_berkelompok | posisi=sudut_kiri_atas | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 061 | bentuk=garis_berdiri | posisi=sudut_kanan_atas | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 062 | bentuk=garis_mendatar | posisi=sudut_kanan_atas | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 063 | bentuk=garis_miring_kiri | posisi=sudut_kanan_atas | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 064 | bentuk=garis_miring_kanan | posisi=sudut_kanan_atas | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 065 | bentuk=garis_lengkung | posisi=sudut_kanan_atas | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 066 | bentuk=garis_siku | posisi=sudut_kanan_atas | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 067 | bentuk=garis_bercabang | posisi=sudut_kanan_atas | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 068 | bentuk=garis_berbingkai | posisi=sudut_kanan_atas | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 069 | bentuk=titik_tunggal | posisi=sudut_kanan_atas | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 070 | bentuk=titik_berkelompok | posisi=sudut_kanan_atas | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 071 | bentuk=garis_berdiri | posisi=sudut_kiri_bawah | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 072 | bentuk=garis_mendatar | posisi=sudut_kiri_bawah | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 073 | bentuk=garis_miring_kiri | posisi=sudut_kiri_bawah | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 074 | bentuk=garis_miring_kanan | posisi=sudut_kiri_bawah | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 075 | bentuk=garis_lengkung | posisi=sudut_kiri_bawah | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 076 | bentuk=garis_siku | posisi=sudut_kiri_bawah | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 077 | bentuk=garis_bercabang | posisi=sudut_kiri_bawah | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 078 | bentuk=garis_berbingkai | posisi=sudut_kiri_bawah | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 079 | bentuk=titik_tunggal | posisi=sudut_kiri_bawah | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 080 | bentuk=titik_berkelompok | posisi=sudut_kiri_bawah | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 081 | bentuk=garis_berdiri | posisi=sudut_kanan_bawah | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 082 | bentuk=garis_mendatar | posisi=sudut_kanan_bawah | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 083 | bentuk=garis_miring_kiri | posisi=sudut_kanan_bawah | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 084 | bentuk=garis_miring_kanan | posisi=sudut_kanan_bawah | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 085 | bentuk=garis_lengkung | posisi=sudut_kanan_bawah | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 086 | bentuk=garis_siku | posisi=sudut_kanan_bawah | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 087 | bentuk=garis_bercabang | posisi=sudut_kanan_bawah | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 088 | bentuk=garis_berbingkai | posisi=sudut_kanan_bawah | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 089 | bentuk=titik_tunggal | posisi=sudut_kanan_bawah | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 090 | bentuk=titik_berkelompok | posisi=sudut_kanan_bawah | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 091 | bentuk=garis_berdiri | posisi=tengah_bidang | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 092 | bentuk=garis_mendatar | posisi=tengah_bidang | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 093 | bentuk=garis_miring_kiri | posisi=tengah_bidang | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 094 | bentuk=garis_miring_kanan | posisi=tengah_bidang | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 095 | bentuk=garis_lengkung | posisi=tengah_bidang | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 096 | bentuk=garis_siku | posisi=tengah_bidang | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 097 | bentuk=garis_bercabang | posisi=tengah_bidang | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 098 | bentuk=garis_berbingkai | posisi=tengah_bidang | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 099 | bentuk=titik_tunggal | posisi=tengah_bidang | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_titik 100 | bentuk=titik_berkelompok | posisi=tengah_bidang | garis_kelompok=16 | titik_kelompok=48 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 001 | bentuk=garis_berdiri | posisi=pusat | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 002 | bentuk=garis_mendatar | posisi=pusat | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 003 | bentuk=garis_miring_kiri | posisi=pusat | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 004 | bentuk=garis_miring_kanan | posisi=pusat | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 005 | bentuk=garis_lengkung | posisi=pusat | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 006 | bentuk=garis_siku | posisi=pusat | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 007 | bentuk=garis_bercabang | posisi=pusat | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 008 | bentuk=garis_berbingkai | posisi=pusat | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 009 | bentuk=titik_tunggal | posisi=pusat | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 010 | bentuk=titik_berkelompok | posisi=pusat | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 011 | bentuk=garis_berdiri | posisi=kiri | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 012 | bentuk=garis_mendatar | posisi=kiri | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 013 | bentuk=garis_miring_kiri | posisi=kiri | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 014 | bentuk=garis_miring_kanan | posisi=kiri | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 015 | bentuk=garis_lengkung | posisi=kiri | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 016 | bentuk=garis_siku | posisi=kiri | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 017 | bentuk=garis_bercabang | posisi=kiri | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 018 | bentuk=garis_berbingkai | posisi=kiri | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 019 | bentuk=titik_tunggal | posisi=kiri | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 020 | bentuk=titik_berkelompok | posisi=kiri | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 021 | bentuk=garis_berdiri | posisi=kanan | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 022 | bentuk=garis_mendatar | posisi=kanan | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 023 | bentuk=garis_miring_kiri | posisi=kanan | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 024 | bentuk=garis_miring_kanan | posisi=kanan | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 025 | bentuk=garis_lengkung | posisi=kanan | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 026 | bentuk=garis_siku | posisi=kanan | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 027 | bentuk=garis_bercabang | posisi=kanan | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 028 | bentuk=garis_berbingkai | posisi=kanan | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 029 | bentuk=titik_tunggal | posisi=kanan | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 030 | bentuk=titik_berkelompok | posisi=kanan | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 031 | bentuk=garis_berdiri | posisi=atas | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 032 | bentuk=garis_mendatar | posisi=atas | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 033 | bentuk=garis_miring_kiri | posisi=atas | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 034 | bentuk=garis_miring_kanan | posisi=atas | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 035 | bentuk=garis_lengkung | posisi=atas | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 036 | bentuk=garis_siku | posisi=atas | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 037 | bentuk=garis_bercabang | posisi=atas | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 038 | bentuk=garis_berbingkai | posisi=atas | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 039 | bentuk=titik_tunggal | posisi=atas | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 040 | bentuk=titik_berkelompok | posisi=atas | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 041 | bentuk=garis_berdiri | posisi=bawah | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 042 | bentuk=garis_mendatar | posisi=bawah | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 043 | bentuk=garis_miring_kiri | posisi=bawah | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 044 | bentuk=garis_miring_kanan | posisi=bawah | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 045 | bentuk=garis_lengkung | posisi=bawah | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 046 | bentuk=garis_siku | posisi=bawah | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 047 | bentuk=garis_bercabang | posisi=bawah | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 048 | bentuk=garis_berbingkai | posisi=bawah | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 049 | bentuk=titik_tunggal | posisi=bawah | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 050 | bentuk=titik_berkelompok | posisi=bawah | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 051 | bentuk=garis_berdiri | posisi=sudut_kiri_atas | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 052 | bentuk=garis_mendatar | posisi=sudut_kiri_atas | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 053 | bentuk=garis_miring_kiri | posisi=sudut_kiri_atas | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 054 | bentuk=garis_miring_kanan | posisi=sudut_kiri_atas | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 055 | bentuk=garis_lengkung | posisi=sudut_kiri_atas | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 056 | bentuk=garis_siku | posisi=sudut_kiri_atas | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 057 | bentuk=garis_bercabang | posisi=sudut_kiri_atas | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 058 | bentuk=garis_berbingkai | posisi=sudut_kiri_atas | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 059 | bentuk=titik_tunggal | posisi=sudut_kiri_atas | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 060 | bentuk=titik_berkelompok | posisi=sudut_kiri_atas | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 061 | bentuk=garis_berdiri | posisi=sudut_kanan_atas | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 062 | bentuk=garis_mendatar | posisi=sudut_kanan_atas | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 063 | bentuk=garis_miring_kiri | posisi=sudut_kanan_atas | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 064 | bentuk=garis_miring_kanan | posisi=sudut_kanan_atas | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 065 | bentuk=garis_lengkung | posisi=sudut_kanan_atas | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 066 | bentuk=garis_siku | posisi=sudut_kanan_atas | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 067 | bentuk=garis_bercabang | posisi=sudut_kanan_atas | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 068 | bentuk=garis_berbingkai | posisi=sudut_kanan_atas | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 069 | bentuk=titik_tunggal | posisi=sudut_kanan_atas | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 070 | bentuk=titik_berkelompok | posisi=sudut_kanan_atas | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 071 | bentuk=garis_berdiri | posisi=sudut_kiri_bawah | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 072 | bentuk=garis_mendatar | posisi=sudut_kiri_bawah | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 073 | bentuk=garis_miring_kiri | posisi=sudut_kiri_bawah | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 074 | bentuk=garis_miring_kanan | posisi=sudut_kiri_bawah | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 075 | bentuk=garis_lengkung | posisi=sudut_kiri_bawah | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 076 | bentuk=garis_siku | posisi=sudut_kiri_bawah | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 077 | bentuk=garis_bercabang | posisi=sudut_kiri_bawah | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 078 | bentuk=garis_berbingkai | posisi=sudut_kiri_bawah | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 079 | bentuk=titik_tunggal | posisi=sudut_kiri_bawah | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 080 | bentuk=titik_berkelompok | posisi=sudut_kiri_bawah | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 081 | bentuk=garis_berdiri | posisi=sudut_kanan_bawah | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 082 | bentuk=garis_mendatar | posisi=sudut_kanan_bawah | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 083 | bentuk=garis_miring_kiri | posisi=sudut_kanan_bawah | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 084 | bentuk=garis_miring_kanan | posisi=sudut_kanan_bawah | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 085 | bentuk=garis_lengkung | posisi=sudut_kanan_bawah | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 086 | bentuk=garis_siku | posisi=sudut_kanan_bawah | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 087 | bentuk=garis_bercabang | posisi=sudut_kanan_bawah | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 088 | bentuk=garis_berbingkai | posisi=sudut_kanan_bawah | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 089 | bentuk=titik_tunggal | posisi=sudut_kanan_bawah | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 090 | bentuk=titik_berkelompok | posisi=sudut_kanan_bawah | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 091 | bentuk=garis_berdiri | posisi=tengah_bidang | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 092 | bentuk=garis_mendatar | posisi=tengah_bidang | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 093 | bentuk=garis_miring_kiri | posisi=tengah_bidang | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 094 | bentuk=garis_miring_kanan | posisi=tengah_bidang | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 095 | bentuk=garis_lengkung | posisi=tengah_bidang | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 096 | bentuk=garis_siku | posisi=tengah_bidang | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 097 | bentuk=garis_bercabang | posisi=tengah_bidang | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 098 | bentuk=garis_berbingkai | posisi=tengah_bidang | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 099 | bentuk=titik_tunggal | posisi=tengah_bidang | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_garis 100 | bentuk=titik_berkelompok | posisi=tengah_bidang | garis_kelompok=70 | titik_kelompok=70 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 001 | bentuk=garis_berdiri | posisi=pusat | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 002 | bentuk=garis_mendatar | posisi=pusat | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 003 | bentuk=garis_miring_kiri | posisi=pusat | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 004 | bentuk=garis_miring_kanan | posisi=pusat | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 005 | bentuk=garis_lengkung | posisi=pusat | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 006 | bentuk=garis_siku | posisi=pusat | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 007 | bentuk=garis_bercabang | posisi=pusat | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 008 | bentuk=garis_berbingkai | posisi=pusat | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 009 | bentuk=titik_tunggal | posisi=pusat | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 010 | bentuk=titik_berkelompok | posisi=pusat | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 011 | bentuk=garis_berdiri | posisi=kiri | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 012 | bentuk=garis_mendatar | posisi=kiri | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 013 | bentuk=garis_miring_kiri | posisi=kiri | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 014 | bentuk=garis_miring_kanan | posisi=kiri | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 015 | bentuk=garis_lengkung | posisi=kiri | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 016 | bentuk=garis_siku | posisi=kiri | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 017 | bentuk=garis_bercabang | posisi=kiri | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 018 | bentuk=garis_berbingkai | posisi=kiri | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 019 | bentuk=titik_tunggal | posisi=kiri | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 020 | bentuk=titik_berkelompok | posisi=kiri | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 021 | bentuk=garis_berdiri | posisi=kanan | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 022 | bentuk=garis_mendatar | posisi=kanan | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 023 | bentuk=garis_miring_kiri | posisi=kanan | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 024 | bentuk=garis_miring_kanan | posisi=kanan | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 025 | bentuk=garis_lengkung | posisi=kanan | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 026 | bentuk=garis_siku | posisi=kanan | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 027 | bentuk=garis_bercabang | posisi=kanan | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 028 | bentuk=garis_berbingkai | posisi=kanan | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 029 | bentuk=titik_tunggal | posisi=kanan | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 030 | bentuk=titik_berkelompok | posisi=kanan | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 031 | bentuk=garis_berdiri | posisi=atas | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 032 | bentuk=garis_mendatar | posisi=atas | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 033 | bentuk=garis_miring_kiri | posisi=atas | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 034 | bentuk=garis_miring_kanan | posisi=atas | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 035 | bentuk=garis_lengkung | posisi=atas | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 036 | bentuk=garis_siku | posisi=atas | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 037 | bentuk=garis_bercabang | posisi=atas | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 038 | bentuk=garis_berbingkai | posisi=atas | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 039 | bentuk=titik_tunggal | posisi=atas | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 040 | bentuk=titik_berkelompok | posisi=atas | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 041 | bentuk=garis_berdiri | posisi=bawah | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 042 | bentuk=garis_mendatar | posisi=bawah | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 043 | bentuk=garis_miring_kiri | posisi=bawah | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 044 | bentuk=garis_miring_kanan | posisi=bawah | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 045 | bentuk=garis_lengkung | posisi=bawah | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 046 | bentuk=garis_siku | posisi=bawah | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 047 | bentuk=garis_bercabang | posisi=bawah | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 048 | bentuk=garis_berbingkai | posisi=bawah | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 049 | bentuk=titik_tunggal | posisi=bawah | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 050 | bentuk=titik_berkelompok | posisi=bawah | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 051 | bentuk=garis_berdiri | posisi=sudut_kiri_atas | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 052 | bentuk=garis_mendatar | posisi=sudut_kiri_atas | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 053 | bentuk=garis_miring_kiri | posisi=sudut_kiri_atas | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 054 | bentuk=garis_miring_kanan | posisi=sudut_kiri_atas | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 055 | bentuk=garis_lengkung | posisi=sudut_kiri_atas | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 056 | bentuk=garis_siku | posisi=sudut_kiri_atas | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 057 | bentuk=garis_bercabang | posisi=sudut_kiri_atas | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 058 | bentuk=garis_berbingkai | posisi=sudut_kiri_atas | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 059 | bentuk=titik_tunggal | posisi=sudut_kiri_atas | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 060 | bentuk=titik_berkelompok | posisi=sudut_kiri_atas | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 061 | bentuk=garis_berdiri | posisi=sudut_kanan_atas | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 062 | bentuk=garis_mendatar | posisi=sudut_kanan_atas | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 063 | bentuk=garis_miring_kiri | posisi=sudut_kanan_atas | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 064 | bentuk=garis_miring_kanan | posisi=sudut_kanan_atas | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 065 | bentuk=garis_lengkung | posisi=sudut_kanan_atas | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 066 | bentuk=garis_siku | posisi=sudut_kanan_atas | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 067 | bentuk=garis_bercabang | posisi=sudut_kanan_atas | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 068 | bentuk=garis_berbingkai | posisi=sudut_kanan_atas | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 069 | bentuk=titik_tunggal | posisi=sudut_kanan_atas | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 070 | bentuk=titik_berkelompok | posisi=sudut_kanan_atas | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 071 | bentuk=garis_berdiri | posisi=sudut_kiri_bawah | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 072 | bentuk=garis_mendatar | posisi=sudut_kiri_bawah | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 073 | bentuk=garis_miring_kiri | posisi=sudut_kiri_bawah | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 074 | bentuk=garis_miring_kanan | posisi=sudut_kiri_bawah | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 075 | bentuk=garis_lengkung | posisi=sudut_kiri_bawah | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 076 | bentuk=garis_siku | posisi=sudut_kiri_bawah | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 077 | bentuk=garis_bercabang | posisi=sudut_kiri_bawah | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 078 | bentuk=garis_berbingkai | posisi=sudut_kiri_bawah | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 079 | bentuk=titik_tunggal | posisi=sudut_kiri_bawah | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 080 | bentuk=titik_berkelompok | posisi=sudut_kiri_bawah | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 081 | bentuk=garis_berdiri | posisi=sudut_kanan_bawah | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 082 | bentuk=garis_mendatar | posisi=sudut_kanan_bawah | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 083 | bentuk=garis_miring_kiri | posisi=sudut_kanan_bawah | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 084 | bentuk=garis_miring_kanan | posisi=sudut_kanan_bawah | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 085 | bentuk=garis_lengkung | posisi=sudut_kanan_bawah | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 086 | bentuk=garis_siku | posisi=sudut_kanan_bawah | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 087 | bentuk=garis_bercabang | posisi=sudut_kanan_bawah | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 088 | bentuk=garis_berbingkai | posisi=sudut_kanan_bawah | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 089 | bentuk=titik_tunggal | posisi=sudut_kanan_bawah | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 090 | bentuk=titik_berkelompok | posisi=sudut_kanan_bawah | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 091 | bentuk=garis_berdiri | posisi=tengah_bidang | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 092 | bentuk=garis_mendatar | posisi=tengah_bidang | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 093 | bentuk=garis_miring_kiri | posisi=tengah_bidang | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 094 | bentuk=garis_miring_kanan | posisi=tengah_bidang | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 095 | bentuk=garis_lengkung | posisi=tengah_bidang | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 096 | bentuk=garis_siku | posisi=tengah_bidang | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 097 | bentuk=garis_bercabang | posisi=tengah_bidang | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 098 | bentuk=garis_berbingkai | posisi=tengah_bidang | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 099 | bentuk=titik_tunggal | posisi=tengah_bidang | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+GEOMETRI simbol_umum 100 | bentuk=titik_berkelompok | posisi=tengah_bidang | garis_kelompok=94 | titik_kelompok=188 | pusat=√ | validasi=aktif | hitung_objek_individu=tidak_diasumsikan
+KOMPONEN bingkai_kotak 1 | fungsi=batas luar dan batas dalam kotak | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN bingkai_kotak 2 | fungsi=batas luar dan batas dalam kotak | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN bingkai_kotak 3 | fungsi=batas luar dan batas dalam kotak | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN bingkai_kotak 4 | fungsi=batas luar dan batas dalam kotak | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN panel_samping 1 | fungsi=wadah navigasi kategori | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN panel_samping 2 | fungsi=wadah navigasi kategori | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN panel_samping 3 | fungsi=wadah navigasi kategori | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN panel_samping 4 | fungsi=wadah navigasi kategori | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN panel_utama 1 | fungsi=wadah daftar dan ikon berkas | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN panel_utama 2 | fungsi=wadah daftar dan ikon berkas | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN panel_utama 3 | fungsi=wadah daftar dan ikon berkas | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN panel_utama 4 | fungsi=wadah daftar dan ikon berkas | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN bilah_alat 1 | fungsi=wadah tindakan utama | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN bilah_alat 2 | fungsi=wadah tindakan utama | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN bilah_alat 3 | fungsi=wadah tindakan utama | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN bilah_alat 4 | fungsi=wadah tindakan utama | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN bilah_lokasi 1 | fungsi=jalur breadcrumb | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN bilah_lokasi 2 | fungsi=jalur breadcrumb | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN bilah_lokasi 3 | fungsi=jalur breadcrumb | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN bilah_lokasi 4 | fungsi=jalur breadcrumb | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN kolom_pencarian 1 | fungsi=masukan pencarian berkas | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN kolom_pencarian 2 | fungsi=masukan pencarian berkas | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN kolom_pencarian 3 | fungsi=masukan pencarian berkas | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN kolom_pencarian 4 | fungsi=masukan pencarian berkas | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN tombol_buat 1 | fungsi=membuat berkas atau folder | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN tombol_buat 2 | fungsi=membuat berkas atau folder | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN tombol_buat 3 | fungsi=membuat berkas atau folder | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN tombol_buat 4 | fungsi=membuat berkas atau folder | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN tombol_unggah 1 | fungsi=mengunggah berkas | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN tombol_unggah 2 | fungsi=mengunggah berkas | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN tombol_unggah 3 | fungsi=mengunggah berkas | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN tombol_unggah 4 | fungsi=mengunggah berkas | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN tombol_unduh 1 | fungsi=mengunduh berkas | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN tombol_unduh 2 | fungsi=mengunduh berkas | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN tombol_unduh 3 | fungsi=mengunduh berkas | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN tombol_unduh 4 | fungsi=mengunduh berkas | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN tombol_ubah_nama 1 | fungsi=mengubah nama | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN tombol_ubah_nama 2 | fungsi=mengubah nama | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN tombol_ubah_nama 3 | fungsi=mengubah nama | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN tombol_ubah_nama 4 | fungsi=mengubah nama | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN tombol_pindah 1 | fungsi=memindahkan berkas | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN tombol_pindah 2 | fungsi=memindahkan berkas | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN tombol_pindah 3 | fungsi=memindahkan berkas | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN tombol_pindah 4 | fungsi=memindahkan berkas | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN tombol_hapus 1 | fungsi=menghapus dengan konfirmasi | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN tombol_hapus 2 | fungsi=menghapus dengan konfirmasi | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN tombol_hapus 3 | fungsi=menghapus dengan konfirmasi | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN tombol_hapus 4 | fungsi=menghapus dengan konfirmasi | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN tombol_favorit 1 | fungsi=menandai favorit | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN tombol_favorit 2 | fungsi=menandai favorit | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN tombol_favorit 3 | fungsi=menandai favorit | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN tombol_favorit 4 | fungsi=menandai favorit | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN menu_konteks 1 | fungsi=daftar tindakan klik kanan | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN menu_konteks 2 | fungsi=daftar tindakan klik kanan | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN menu_konteks 3 | fungsi=daftar tindakan klik kanan | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN menu_konteks 4 | fungsi=daftar tindakan klik kanan | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN kartu_berkas 1 | fungsi=wadah metadata satu berkas | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN kartu_berkas 2 | fungsi=wadah metadata satu berkas | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN kartu_berkas 3 | fungsi=wadah metadata satu berkas | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN kartu_berkas 4 | fungsi=wadah metadata satu berkas | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN ikon_folder 1 | fungsi=penanda folder | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN ikon_folder 2 | fungsi=penanda folder | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN ikon_folder 3 | fungsi=penanda folder | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN ikon_folder 4 | fungsi=penanda folder | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN ikon_dokumen 1 | fungsi=penanda dokumen | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN ikon_dokumen 2 | fungsi=penanda dokumen | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN ikon_dokumen 3 | fungsi=penanda dokumen | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN ikon_dokumen 4 | fungsi=penanda dokumen | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN ikon_gambar 1 | fungsi=penanda gambar | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN ikon_gambar 2 | fungsi=penanda gambar | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN ikon_gambar 3 | fungsi=penanda gambar | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN ikon_gambar 4 | fungsi=penanda gambar | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN ikon_video 1 | fungsi=penanda video | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN ikon_video 2 | fungsi=penanda video | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN ikon_video 3 | fungsi=penanda video | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN ikon_video 4 | fungsi=penanda video | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN daftar_berkas 1 | fungsi=tampilan berbentuk baris | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN daftar_berkas 2 | fungsi=tampilan berbentuk baris | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN daftar_berkas 3 | fungsi=tampilan berbentuk baris | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN daftar_berkas 4 | fungsi=tampilan berbentuk baris | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN tampilan_kisi 1 | fungsi=tampilan berbentuk kisi | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN tampilan_kisi 2 | fungsi=tampilan berbentuk kisi | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN tampilan_kisi 3 | fungsi=tampilan berbentuk kisi | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN tampilan_kisi 4 | fungsi=tampilan berbentuk kisi | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN status_kosong 1 | fungsi=pesan tanpa berkas | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN status_kosong 2 | fungsi=pesan tanpa berkas | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN status_kosong 3 | fungsi=pesan tanpa berkas | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN status_kosong 4 | fungsi=pesan tanpa berkas | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN status_memuat 1 | fungsi=indikator pemuatan | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN status_memuat 2 | fungsi=indikator pemuatan | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN status_memuat 3 | fungsi=indikator pemuatan | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN status_memuat 4 | fungsi=indikator pemuatan | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN status_gagal 1 | fungsi=pesan kegagalan | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN status_gagal 2 | fungsi=pesan kegagalan | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN status_gagal 3 | fungsi=pesan kegagalan | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN status_gagal 4 | fungsi=pesan kegagalan | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN dialog_konfirmasi 1 | fungsi=konfirmasi tindakan penting | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN dialog_konfirmasi 2 | fungsi=konfirmasi tindakan penting | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN dialog_konfirmasi 3 | fungsi=konfirmasi tindakan penting | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN dialog_konfirmasi 4 | fungsi=konfirmasi tindakan penting | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN dialog_unggah 1 | fungsi=pemilihan berkas | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN dialog_unggah 2 | fungsi=pemilihan berkas | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN dialog_unggah 3 | fungsi=pemilihan berkas | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN dialog_unggah 4 | fungsi=pemilihan berkas | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN penanda_pilihan 1 | fungsi=indikator item terpilih | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN penanda_pilihan 2 | fungsi=indikator item terpilih | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN penanda_pilihan 3 | fungsi=indikator item terpilih | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN penanda_pilihan 4 | fungsi=indikator item terpilih | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN penanda_fokus 1 | fungsi=indikator fokus papan ketik | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN penanda_fokus 2 | fungsi=indikator fokus papan ketik | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN penanda_fokus 3 | fungsi=indikator fokus papan ketik | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN penanda_fokus 4 | fungsi=indikator fokus papan ketik | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN pembatas_panel 1 | fungsi=garis pemisah panel | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN pembatas_panel 2 | fungsi=garis pemisah panel | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN pembatas_panel 3 | fungsi=garis pemisah panel | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN pembatas_panel 4 | fungsi=garis pemisah panel | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN sudut_kotak 1 | fungsi=radius sudut wadah | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN sudut_kotak 2 | fungsi=radius sudut wadah | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN sudut_kotak 3 | fungsi=radius sudut wadah | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN sudut_kotak 4 | fungsi=radius sudut wadah | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN bayangan_kotak 1 | fungsi=kedalaman visual wadah | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN bayangan_kotak 2 | fungsi=kedalaman visual wadah | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN bayangan_kotak 3 | fungsi=kedalaman visual wadah | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN bayangan_kotak 4 | fungsi=kedalaman visual wadah | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN titik_status 1 | fungsi=indikator status | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN titik_status 2 | fungsi=indikator status | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN titik_status 3 | fungsi=indikator status | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN titik_status 4 | fungsi=indikator status | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN garis_pemilah 1 | fungsi=pembatas daftar | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN garis_pemilah 2 | fungsi=pembatas daftar | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN garis_pemilah 3 | fungsi=pembatas daftar | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN garis_pemilah 4 | fungsi=pembatas daftar | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN garis_fokus 1 | fungsi=penanda fokus komponen | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN garis_fokus 2 | fungsi=penanda fokus komponen | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN garis_fokus 3 | fungsi=penanda fokus komponen | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN garis_fokus 4 | fungsi=penanda fokus komponen | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN garis_pilihan 1 | fungsi=penanda pilihan aktif | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN garis_pilihan 2 | fungsi=penanda pilihan aktif | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN garis_pilihan 3 | fungsi=penanda pilihan aktif | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN garis_pilihan 4 | fungsi=penanda pilihan aktif | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN lencana_jenis 1 | fungsi=label tipe berkas | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN lencana_jenis 2 | fungsi=label tipe berkas | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN lencana_jenis 3 | fungsi=label tipe berkas | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN lencana_jenis 4 | fungsi=label tipe berkas | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN lencana_ukuran 1 | fungsi=label ukuran berkas | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN lencana_ukuran 2 | fungsi=label ukuran berkas | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN lencana_ukuran 3 | fungsi=label ukuran berkas | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN lencana_ukuran 4 | fungsi=label ukuran berkas | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN lencana_waktu 1 | fungsi=label waktu perubahan | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN lencana_waktu 2 | fungsi=label waktu perubahan | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN lencana_waktu 3 | fungsi=label waktu perubahan | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN lencana_waktu 4 | fungsi=label waktu perubahan | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN pengendali_urut 1 | fungsi=pilihan pengurutan | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN pengendali_urut 2 | fungsi=pilihan pengurutan | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN pengendali_urut 3 | fungsi=pilihan pengurutan | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN pengendali_urut 4 | fungsi=pilihan pengurutan | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN pengendali_tampilan 1 | fungsi=pilihan daftar atau kisi | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN pengendali_tampilan 2 | fungsi=pilihan daftar atau kisi | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN pengendali_tampilan 3 | fungsi=pilihan daftar atau kisi | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+KOMPONEN pengendali_tampilan 4 | fungsi=pilihan daftar atau kisi | aturan=terukur | aksesibilitas=label_jelas | tema=putih_biru
+VALIDASI 001 | tombol memiliki nama tindakan yang jelas | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 002 | masukan memiliki label terbaca | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 003 | fokus papan ketik terlihat | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 004 | kontras teks memenuhi keterbacaan | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 005 | ikon tidak menggantikan label tindakan kritis | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 006 | tindakan hapus meminta konfirmasi | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 007 | nama berkas mempertahankan data asli | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 008 | breadcrumb sesuai lokasi aktif | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 009 | navigasi kembali mempertahankan konteks | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 010 | navigasi maju hanya aktif jika riwayat tersedia | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 011 | pencarian tidak mengubah isi berkas | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 012 | unggah menampilkan hasil berhasil atau gagal | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 013 | unduh mempertahankan nama berkas | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 014 | ubah nama menolak nama kosong | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 015 | pindah memeriksa tujuan sah | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 016 | favorit tidak menggandakan entri | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 017 | daftar kosong menampilkan status kosong | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 018 | kesalahan jaringan ditampilkan terbaca | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 019 | ponsel tidak memotong kontrol | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 020 | tablet mengatur ulang panel | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 021 | desktop menjaga hierarki panel | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 022 | latar utama putih | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 023 | aksen utama biru | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 024 | animasi tidak mengganggu | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 025 | perubahan tidak menghapus berkas lama | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 026 | perubahan tidak menimpa fungsi tidak terkait | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 027 | pintasan tidak mengganggu kolom teks | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 028 | klik dua kali membuka item terpilih | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 029 | klik kanan membuka menu sesuai konteks | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 030 | seret lepas menunjukkan sasaran sah | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 031 | status proses diumumkan secara aksesibel | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 032 | waktu simpan memakai zona waktu eksplisit | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 033 | hitungan menyertakan satuan objek | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 034 | garis dan titik dicatat terpisah | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 035 | jumlah kelompok sama dengan rekap | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 036 | rekap dihitung ulang sebelum rilis | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 037 | hasil audit mencatat sumber dan waktu | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 038 | data belum diverifikasi diberi penanda | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 039 | metadata SVG tidak disamakan dengan DOM | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 040 | tekstur tidak ditambahkan ke hitungan titik | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 041 | tombol memiliki nama tindakan yang jelas | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 042 | masukan memiliki label terbaca | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 043 | fokus papan ketik terlihat | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 044 | kontras teks memenuhi keterbacaan | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 045 | ikon tidak menggantikan label tindakan kritis | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 046 | tindakan hapus meminta konfirmasi | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 047 | nama berkas mempertahankan data asli | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 048 | breadcrumb sesuai lokasi aktif | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 049 | navigasi kembali mempertahankan konteks | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 050 | navigasi maju hanya aktif jika riwayat tersedia | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 051 | pencarian tidak mengubah isi berkas | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 052 | unggah menampilkan hasil berhasil atau gagal | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 053 | unduh mempertahankan nama berkas | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 054 | ubah nama menolak nama kosong | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 055 | pindah memeriksa tujuan sah | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 056 | favorit tidak menggandakan entri | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 057 | daftar kosong menampilkan status kosong | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 058 | kesalahan jaringan ditampilkan terbaca | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 059 | ponsel tidak memotong kontrol | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 060 | tablet mengatur ulang panel | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 061 | desktop menjaga hierarki panel | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 062 | latar utama putih | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 063 | aksen utama biru | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 064 | animasi tidak mengganggu | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 065 | perubahan tidak menghapus berkas lama | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 066 | perubahan tidak menimpa fungsi tidak terkait | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 067 | pintasan tidak mengganggu kolom teks | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 068 | klik dua kali membuka item terpilih | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 069 | klik kanan membuka menu sesuai konteks | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 070 | seret lepas menunjukkan sasaran sah | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 071 | status proses diumumkan secara aksesibel | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 072 | waktu simpan memakai zona waktu eksplisit | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 073 | hitungan menyertakan satuan objek | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 074 | garis dan titik dicatat terpisah | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 075 | jumlah kelompok sama dengan rekap | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 076 | rekap dihitung ulang sebelum rilis | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 077 | hasil audit mencatat sumber dan waktu | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 078 | data belum diverifikasi diberi penanda | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 079 | metadata SVG tidak disamakan dengan DOM | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 080 | tekstur tidak ditambahkan ke hitungan titik | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 081 | tombol memiliki nama tindakan yang jelas | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 082 | masukan memiliki label terbaca | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 083 | fokus papan ketik terlihat | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 084 | kontras teks memenuhi keterbacaan | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 085 | ikon tidak menggantikan label tindakan kritis | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 086 | tindakan hapus meminta konfirmasi | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 087 | nama berkas mempertahankan data asli | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 088 | breadcrumb sesuai lokasi aktif | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 089 | navigasi kembali mempertahankan konteks | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 090 | navigasi maju hanya aktif jika riwayat tersedia | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 091 | pencarian tidak mengubah isi berkas | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 092 | unggah menampilkan hasil berhasil atau gagal | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 093 | unduh mempertahankan nama berkas | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 094 | ubah nama menolak nama kosong | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 095 | pindah memeriksa tujuan sah | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 096 | favorit tidak menggandakan entri | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 097 | daftar kosong menampilkan status kosong | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 098 | kesalahan jaringan ditampilkan terbaca | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 099 | ponsel tidak memotong kontrol | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+VALIDASI 100 | tablet mengatur ulang panel | hasil_diharapkan=sesuai | status=perlu_uji_pada_implementasi
+PROSEDUR 001 | langkah=ambil_sumber_svg | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 002 | langkah=identifikasi_garis | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 003 | langkah=identifikasi_titik | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 004 | langkah=kelompokkan_kategori | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 005 | langkah=hitung_per_kategori | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 006 | langkah=jumlahkan_garis | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 007 | langkah=jumlahkan_titik | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 008 | langkah=periksa_duplikasi | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 009 | langkah=bandingkan_rekap | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 010 | langkah=catat_waktu_dan_sumber | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 011 | langkah=ambil_sumber_svg | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 012 | langkah=identifikasi_garis | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 013 | langkah=identifikasi_titik | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 014 | langkah=kelompokkan_kategori | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 015 | langkah=hitung_per_kategori | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 016 | langkah=jumlahkan_garis | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 017 | langkah=jumlahkan_titik | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 018 | langkah=periksa_duplikasi | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 019 | langkah=bandingkan_rekap | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 020 | langkah=catat_waktu_dan_sumber | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 021 | langkah=ambil_sumber_svg | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 022 | langkah=identifikasi_garis | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 023 | langkah=identifikasi_titik | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 024 | langkah=kelompokkan_kategori | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 025 | langkah=hitung_per_kategori | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 026 | langkah=jumlahkan_garis | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 027 | langkah=jumlahkan_titik | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 028 | langkah=periksa_duplikasi | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 029 | langkah=bandingkan_rekap | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 030 | langkah=catat_waktu_dan_sumber | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 031 | langkah=ambil_sumber_svg | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 032 | langkah=identifikasi_garis | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 033 | langkah=identifikasi_titik | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 034 | langkah=kelompokkan_kategori | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 035 | langkah=hitung_per_kategori | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 036 | langkah=jumlahkan_garis | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 037 | langkah=jumlahkan_titik | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 038 | langkah=periksa_duplikasi | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 039 | langkah=bandingkan_rekap | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 040 | langkah=catat_waktu_dan_sumber | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 041 | langkah=ambil_sumber_svg | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 042 | langkah=identifikasi_garis | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 043 | langkah=identifikasi_titik | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 044 | langkah=kelompokkan_kategori | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 045 | langkah=hitung_per_kategori | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 046 | langkah=jumlahkan_garis | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 047 | langkah=jumlahkan_titik | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 048 | langkah=periksa_duplikasi | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 049 | langkah=bandingkan_rekap | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 050 | langkah=catat_waktu_dan_sumber | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 051 | langkah=ambil_sumber_svg | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 052 | langkah=identifikasi_garis | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 053 | langkah=identifikasi_titik | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 054 | langkah=kelompokkan_kategori | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 055 | langkah=hitung_per_kategori | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 056 | langkah=jumlahkan_garis | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 057 | langkah=jumlahkan_titik | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 058 | langkah=periksa_duplikasi | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 059 | langkah=bandingkan_rekap | keluaran=catatan_terstruktur | pusat=√
+PROSEDUR 060 | langkah=catat_waktu_dan_sumber | keluaran=catatan_terstruktur | pusat=√
+CATATAN_PENGENDALIAN 1186 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1187 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1188 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1189 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1190 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1191 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1192 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1193 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1194 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1195 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1196 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1197 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1198 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1199 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1200 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1201 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1202 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1203 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1204 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1205 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1206 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1207 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1208 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1209 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1210 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1211 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1212 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1213 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1214 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1215 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1216 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1217 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1218 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1219 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1220 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1221 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1222 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1223 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1224 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1225 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1226 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1227 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1228 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1229 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1230 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1231 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1232 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1233 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1234 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1235 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1236 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1237 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1238 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1239 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1240 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1241 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1242 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1243 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1244 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1245 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1246 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1247 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1248 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1249 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1250 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1251 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1252 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1253 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1254 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1255 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1256 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1257 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1258 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1259 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1260 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1261 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1262 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1263 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1264 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1265 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1266 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1267 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1268 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1269 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1270 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1271 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1272 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1273 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1274 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1275 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1276 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1277 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1278 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1279 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1280 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1281 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1282 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1283 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1284 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1285 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1286 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1287 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1288 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1289 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1290 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1291 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1292 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1293 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1294 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1295 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1296 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1297 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1298 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1299 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√
+CATATAN_PENGENDALIAN 1300 | inventaris=FileManajer | kelompok=garis_dan_titik | aturan=pertahankan_data | validasi=ulangi_sebelum_pembaruan | pusat=√

@@ -1,0 +1,21 @@
+# Configuration for UPS Integration
+name: UPS Integration
+category: Power
+version: 1.0.0
+
+settings:
+  debug: false
+  log_level: INFO
+  max_retries: 3
+  timeout: 30
+  
+dependencies:
+  - python3
+  - php
+  - flask
+  
+endpoints:
+  - path: /api/UPS_Integration
+    method: GET
+  - path: /php/UPS_Integration.php
+    method: GET

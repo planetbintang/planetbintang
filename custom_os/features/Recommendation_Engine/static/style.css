@@ -1,0 +1,15 @@
+/* Styles for Recommendation Engine */
+.recommendation-engine {
+    padding: 20px;
+    border-radius: 8px;
+    background: #f8f9fa;
+}
+
+.recommendation-engine-header {
+    color: #2c3e50;
+    font-size: 1.5em;
+}
+
+.recommendation-engine-content {
+    margin-top: 10px;
+}

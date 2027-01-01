@@ -1,0 +1,21 @@
+# Configuration for Neural Network
+name: Neural Network
+category: AI
+version: 1.0.0
+
+settings:
+  debug: false
+  log_level: INFO
+  max_retries: 3
+  timeout: 30
+  
+dependencies:
+  - python3
+  - php
+  - flask
+  
+endpoints:
+  - path: /api/Neural_Network
+    method: GET
+  - path: /php/Neural_Network.php
+    method: GET

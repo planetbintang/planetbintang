@@ -1,0 +1,12 @@
+{
+  "name": "TCP/IP Stack",
+  "category": "Network",
+  "enabled": true,
+  "version": "1.0.0",
+  "settings": {
+    "debug": false,
+    "log_level": "INFO",
+    "max_retries": 3,
+    "timeout": 30
+  }
+}

@@ -1,0 +1,21 @@
+# Configuration for Threat Intelligence
+name: Threat Intelligence
+category: Security
+version: 1.0.0
+
+settings:
+  debug: false
+  log_level: INFO
+  max_retries: 3
+  timeout: 30
+  
+dependencies:
+  - python3
+  - php
+  - flask
+  
+endpoints:
+  - path: /api/Threat_Intelligence
+    method: GET
+  - path: /php/Threat_Intelligence.php
+    method: GET

@@ -1,0 +1,337 @@
+/* √ PENATAAN AKSARA TITIK DAN GARIS · GARIS BAWAH DOMINAN */
+.pb_aksara_panel {
+ display: grid;
+ grid-template-columns: minmax(0,1fr);
+ gap: 14px;
+ margin: 18px 0;
+ padding: clamp(12px,2.2vw,20px);
+ border: 1px solid #b9d3ed;
+ border-radius: 15px;
+ background: linear-gradient(145deg,#fff 0%,#f3f8ff 68%,#eaf3ff 100%);
+ color: #173d64;
+ box-shadow: 0 8px 24px rgba(27,83,137,.07);
+}
+.pb_aksara_kepala {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ flex-wrap: wrap;
+ gap: 10px 16px;
+ padding-bottom: 11px;
+ border-bottom: 2px solid #c8def3;
+}
+.pb_aksara_kepala b {
+ color: #124b83;
+ font-size: clamp(12px,1.5vw,14px);
+ letter-spacing: .075em;
+}
+.pb_aksara_keterangan {
+ max-width: 78ch;
+ margin: 0;
+ color: #5c7896;
+ font-size: 12px;
+ line-height: 1.75;
+}
+.pb_aksara_terapkan {
+ width: fit-content;
+ max-width: 100%;
+ display: inline-flex;
+ align-items: center;
+ gap: 9px;
+ padding: 9px 13px;
+ border: 1px solid #a9c9e9;
+ border-bottom: 3px solid #2675c9;
+ border-radius: 9px;
+ background: #eaf4ff;
+ color: #164e88;
+ font-size: 12px;
+ font-weight: 750;
+ cursor: pointer;
+}
+.pb_aksara_terapkan input {
+ accent-color: #2675c9;
+ width: 16px;
+ height: 16px;
+}
+.pb_aksara_masukan {
+ display: grid;
+ gap: 7px;
+ color: #164e88;
+ font-size: 12px;
+ font-weight: 750;
+}
+.pb_aksara_masukan input {
+ width: 100%;
+ min-width: 0;
+ box-sizing: border-box;
+ padding: 12px 14px;
+ border: 1px solid #a9c9e9;
+ border-bottom: 3px solid #2675c9;
+ border-radius: 9px;
+ color: #123e69;
+ background: #fff;
+ font: 650 15px ui-monospace,monospace;
+}
+.pb_aksara_hasil {
+ display: flex;
+ align-items: center;
+ align-content: center;
+ gap: 7px;
+ flex-wrap: wrap;
+ min-height: 94px;
+ padding: 14px;
+ border: 1px solid #b7d1eb;
+ border-bottom: 4px solid #2675c9;
+ border-radius: 10px;
+ background: #fff;
+ box-shadow: inset 0 0 0 1px #edf5fd;
+}
+.pb_aksara_glyph {
+ width: 35px;
+ height: 48px;
+ object-fit: contain;
+ flex: 0 0 auto;
+ padding: 2px;
+ border-bottom: 2px solid #2675c9;
+}
+.pb_aksara_glyph[data-karakter="_"],
+.pb_aksara_inline[data-jenis="garis_bawah"] {
+ width: .95em;
+ height: .42em;
+ border-bottom: 3px solid #164e88;
+ vertical-align: -.08em;
+}
+.pb_aksara_hitung {
+ display: grid;
+ grid-template-columns: repeat(3,minmax(0,1fr));
+ gap: 8px;
+}
+.pb_aksara_hitung span {
+ min-width: 0;
+ padding: 10px 8px;
+ border: 1px solid #c4d9ee;
+ border-bottom: 3px solid #2675c9;
+ border-radius: 8px;
+ background: #fff;
+ color: #164e88;
+ font: 750 11px ui-monospace,monospace;
+ text-align: center;
+ overflow-wrap: anywhere;
+}
+.pb_aksara_katalog {
+ display: grid;
+ grid-template-columns: repeat(auto-fill,minmax(58px,1fr));
+ gap: 8px;
+}
+.pb_aksara_item {
+ display: grid;
+ justify-items: center;
+ align-content: center;
+ gap: 5px;
+ min-height: 72px;
+ padding: 8px 5px;
+ border: 1px solid #c5dbee;
+ border-bottom: 3px solid #8fb7df;
+ border-radius: 9px;
+ background: #fff;
+ color: #164e88;
+ cursor: pointer;
+ transition: border-color .15s,background .15s,transform .15s;
+}
+.pb_aksara_item img {
+ width: 32px;
+ height: 42px;
+ object-fit: contain;
+}
+.pb_aksara_item small {
+ font: 750 11px ui-monospace,monospace;
+}
+.pb_aksara_item:hover {
+ border-color: #2675c9;
+ border-bottom-color: #164e88;
+ background: #edf6ff;
+ transform: translateY(-1px);
+}
+.pb_aksara_panel button {
+ min-height: 36px;
+ padding: 8px 13px;
+ border: 1px solid #a9c9e9;
+ border-bottom: 3px solid #2675c9;
+ border-radius: 8px;
+ background: #eaf4ff;
+ color: #164e88;
+ font-weight: 750;
+ cursor: pointer;
+}
+.pb_aksara_panel button:focus-visible,
+.pb_aksara_masukan input:focus-visible,
+.pb_aksara_terapkan:focus-within {
+ outline: 2px solid #2675c9;
+ outline-offset: 3px;
+}
+.pb_aksara_panel a {
+ color: #2675c9;
+ text-decoration: none;
+ font-weight: 700;
+}
+.pb_aksara_panel a:hover {
+ text-decoration: underline;
+}
+.pb_teks_aksara {
+ display: inline;
+ line-height: 1.7;
+ overflow-wrap: anywhere;
+}
+.pb_aksara_inline {
+ display: inline-block;
+ width: .82em;
+ height: 1.18em;
+ margin: 0 .025em;
+ padding: 0 0 .025em;
+ vertical-align: -.2em;
+ object-fit: fill;
+ border-bottom: 1px solid rgba(38,117,201,.65);
+ flex: none;
+}
+.pb_teks_aksara .pb_aksara_inline[data-jenis="angka"] {
+ width: .8em;
+}
+.pb_teks_aksara .pb_aksara_inline[data-jenis="huruf_besar"] {
+ width: .9em;
+ height: 1.28em;
+}
+.pb_teks_aksara .pb_aksara_inline[data-jenis="huruf_kecil"] {
+ width: .73em;
+ height: 1.02em;
+}
+.pb_teks_aksara .pb_aksara_inline[data-jenis="titik"] {
+ width: .3em;
+ height: .3em;
+ vertical-align: baseline;
+ border: 0;
+}
+.pb_teks_aksara .pb_aksara_inline[data-jenis="garis_bawah"] {
+ width: .92em;
+ height: .38em;
+ vertical-align: -.08em;
+ border-bottom: 3px solid #164e88;
+}
+@media (min-width:760px) {
+ .pb_aksara_panel {
+  gap: 15px;
+ }
+ .pb_aksara_katalog {
+  grid-template-columns: repeat(auto-fill,minmax(62px,1fr));
+ }
+}
+@media (max-width:560px) {
+ .pb_aksara_hitung {
+  grid-template-columns: 1fr;
+ }
+ .pb_aksara_hasil {
+  gap: 5px;
+  min-height: 76px;
+  padding: 10px;
+ }
+ .pb_aksara_glyph {
+  width: 29px;
+  height: 42px;
+ }
+ .pb_aksara_katalog {
+  grid-template-columns: repeat(6,minmax(0,1fr));
+  gap: 5px;
+ }
+ .pb_aksara_item {
+  min-height: 64px;
+  padding: 5px 2px;
+ }
+ .pb_aksara_item img {
+  width: 27px;
+  height: 36px;
+ }
+ .pb_aksara_panel {
+  padding: 11px;
+  gap: 11px;
+ }
+}
+@media (prefers-reduced-motion:reduce) {
+ .pb_aksara_panel * {
+  scroll-behavior: auto;
+  transition: none;
+  animation: none;
+ }
+}
+@media print {
+ .pb_aksara_panel {
+  break-inside: avoid;
+  box-shadow: none;
+ }
+ .pb_teks_aksara {
+  color: #164e88;
+ }
+}
+
+/* √ PENERAPAN AKSARA BERDASARKAN JUMLAH GORESAN PADA SELURUH KOMPONEN FILE MANAGER */
+@scope (#berkasTab) {
+ :scope{
+  --pb_aksara_garis:#2675c9;
+  --pb_aksara_titik:#164e88;
+  --pb_aksara_ukuran:1em;
+ }
+ .pb_teks_aksara{
+  display:inline;
+  max-width:100%;
+  line-height:1.8;
+  overflow-wrap:anywhere;
+  vertical-align:baseline;
+ }
+ .pb_aksara_inline{
+  display:inline-block;
+  width:var(--pb_aksara_ukuran);
+  height:1.28em;
+  max-width:1.15em;
+  margin:0 .035em;
+  padding:0;
+  object-fit:fill;
+  vertical-align:-.24em;
+  border:0;
+  border-bottom:1px solid rgba(38,117,201,.48);
+  box-sizing:border-box;
+ }
+ .pb_aksara_inline[data-jenis="angka"]{width:.88em;height:1.28em}
+ .pb_aksara_inline[data-garis="1"]{border-bottom:1px solid #8fb9df}
+ .pb_aksara_inline[data-titik="1"]{filter:drop-shadow(0 0 1px rgba(22,78,136,.18))}
+ .pb_teks_aksara img{pointer-events:none}
+ :is(.panel,.area,.editor,.daftar,.daftarRepositori,.pb_geometri_kartu,.pb_storage_daftar,.pb_hosting_kartu,.pb_menu_konteks,.pb_komponen_isi,.pb_aksara_panel) .pb_teks_aksara{max-width:100%}
+ :is(button,.tombol,.ikonPerkakas,.menuItem,.pb_hosting_menu,.pb_menu_konteks button) .pb_aksara_inline{height:1.22em;vertical-align:-.2em}
+ :is(h1,h2,h3,h4) .pb_aksara_inline{height:1.12em;width:.82em;vertical-align:-.16em}
+ .pb_aksara_glyph{object-fit:contain}
+ @media(max-width:760px){
+  .pb_aksara_inline{height:1.2em;margin-inline:.02em}
+  .pb_teks_aksara{line-height:1.9}
+ }
+ @media(prefers-reduced-motion:reduce){.pb_aksara_inline{transition:none;animation:none}}
+}
+
+/* √ TEKS AKSARA TANPA ELEMEN PEMBUNGKUS */
+@scope (#berkasTab) {
+ img.pb_aksara_inline[data-pb-aksara-karakter]{
+  display:inline-block;
+  width:.84em;
+  height:1.22em;
+  max-width:1.1em;
+  margin:0 .025em;
+  padding:0;
+  object-fit:fill;
+  vertical-align:-.22em;
+  border:0;
+  border-bottom:1px solid rgba(38,117,201,.5);
+  box-sizing:border-box;
+  pointer-events:none;
+ }
+ img.pb_aksara_inline[data-jenis="huruf_besar"]{width:.9em;height:1.28em}
+ img.pb_aksara_inline[data-jenis="huruf_kecil"]{width:.76em;height:1.12em}
+ img.pb_aksara_inline[data-jenis="angka"]{width:.86em;height:1.25em}
+ img.pb_aksara_inline[data-jenis="titik"]{width:.3em;height:.3em;vertical-align:baseline;border:0}
+ img.pb_aksara_inline[data-jenis="garis_bawah"]{width:.9em;height:.4em;vertical-align:-.08em;border-bottom:3px solid #164e88}
+}

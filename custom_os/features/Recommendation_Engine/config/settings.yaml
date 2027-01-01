@@ -1,0 +1,21 @@
+# Configuration for Recommendation Engine
+name: Recommendation Engine
+category: AI
+version: 1.0.0
+
+settings:
+  debug: false
+  log_level: INFO
+  max_retries: 3
+  timeout: 30
+  
+dependencies:
+  - python3
+  - php
+  - flask
+  
+endpoints:
+  - path: /api/Recommendation_Engine
+    method: GET
+  - path: /php/Recommendation_Engine.php
+    method: GET

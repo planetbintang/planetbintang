@@ -1,0 +1,15 @@
+/* Styles for Cloud Sync */
+.cloud-sync {
+    padding: 20px;
+    border-radius: 8px;
+    background: #f8f9fa;
+}
+
+.cloud-sync-header {
+    color: #2c3e50;
+    font-size: 1.5em;
+}
+
+.cloud-sync-content {
+    margin-top: 10px;
+}

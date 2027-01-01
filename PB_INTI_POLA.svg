@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="judul uraian">
+<title id="judul">PB INTI pola garis dan bentuk</title>
+<desc id="uraian">Pola geometris garis sejajar, kisi, lingkaran, segitiga, dan simbol centang.</desc>
+<defs>
+  <pattern id="kisi" width="48" height="48" patternUnits="userSpaceOnUse">
+    <path d="M48 0H0V48" fill="none" stroke="#65b7ff" stroke-opacity=".16" stroke-width="1"/>
+  </pattern>
+  <pattern id="garis" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M0 12H24" stroke="#73e0bd" stroke-opacity=".2" stroke-width="2"/>
+  </pattern>
+  <linearGradient id="latar" x2="1" y2="1">
+    <stop stop-color="#071426"/>
+    <stop offset="1" stop-color="#102b45"/>
+  </linearGradient>
+</defs>
+<rect width="1200" height="800" fill="url(#latar)"/>
+<rect width="1200" height="800" fill="url(#kisi)"/>
+<rect x="40" y="40" width="1120" height="720" rx="28" fill="none" stroke="#73e0bd" stroke-opacity=".45" stroke-width="2"/>
+<path d="M80 160H1120M80 184H1120M80 208H1120" stroke="#65b7ff" stroke-opacity=".4" stroke-width="3"/>
+<path d="M80 590L280 390L480 590L680 390L880 590L1080 390" fill="none" stroke="#73e0bd" stroke-opacity=".35" stroke-width="4"/>
+<circle cx="230" cy="330" r="78" fill="none" stroke="#73e0bd" stroke-width="5"/>
+<circle cx="230" cy="330" r="54" fill="none" stroke="#65b7ff" stroke-opacity=".65" stroke-width="2"/>
+<path d="M520 410L610 250L700 410Z" fill="none" stroke="#65b7ff" stroke-width="5"/>
+<rect x="790" y="260" width="150" height="150" rx="12" fill="url(#garis)" stroke="#73e0bd" stroke-width="4"/>
+<path d="M965 330l38 40 92-112" fill="none" stroke="#73e0bd" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#edf5ff" font-family="system-ui,sans-serif">
+  <text x="82" y="112" font-size="34" font-weight="700" letter-spacing="8">PB INTI √ PATTEREN</text>
+  <text x="82" y="690" font-size="18" opacity=".72" letter-spacing="4">GARIS · KISI · BENTUK · SIMBOL · SISTEM</text>
+</g>
+</svg>

@@ -1,0 +1,60 @@
+/* √ Cakupan tekstur dibatasi pada ruang File Manager. */
+@scope (#berkasTab) {
+/* ._ SISTEM GEOMETRI MENYELURUH √
+   PUSAT AKSEN AKTIF PB INTI · PUTIH BIRU
+   SUMBER SISTEM: PB_BAHASA_GEOMETRI_MENYELURUH.css
+   CAKUPAN: BORDER TOMBOL KARTU IKON TEKS ANGKA SIMBOL
+   FILE INI ADALAH LAPISAN SISTEM TAMBAHAN YANG DAPAT DIMUAT LANGSUNG.
+*/
+:scope{
+ --pb_sistem_aktif:1;
+ --pb_sistem_biru:#176fc1;
+ --pb_sistem_biru_muda:#eaf4ff;
+ --pb_sistem_garis:#9fc5e8;
+ --pb_sistem_putih:#ffffff;
+ --pb_sistem_tinta:#174f82;
+ --pb_sistem_titik:1px;
+ --pb_sistem_tebal:1px;
+ --pb_sistem_sudut:6px;
+}
+html{color-scheme:light}
+body{background-color:var(--pb_sistem_putih);color:var(--pb_sistem_tinta)}
+*{border-color:var(--pb_sistem_garis)}
+button,a,input,select,textarea,[role="button"]{
+ border:var(--pb_sistem_tebal) solid var(--pb_sistem_biru);
+ border-radius:var(--pb_sistem_sudut);
+}
+button,.tombol,[role="button"]{
+ color:var(--pb_sistem_tinta);
+ background-color:var(--pb_sistem_putih);
+}
+.kartu,.card,.panel,.kotak,.folder,.berkas,.item{
+ border:var(--pb_sistem_tebal) solid var(--pb_sistem_garis);
+ background-color:var(--pb_sistem_putih);
+}
+.ikon,.icon,.lambang,.simbol,.simbolBesar{color:var(--pb_sistem_biru)}
+svg{color:var(--pb_sistem_biru);stroke:currentColor}
+h1,h2,h3,h4,h5,h6,p,span,label,strong,b,a,li{
+ text-decoration-color:var(--pb_sistem_garis);
+}
+.angka,.nomor,.nilai,[data-angka]{
+ color:var(--pb_sistem_tinta);
+ font-variant-numeric:tabular-nums lining-nums;
+}
+.simbol,[data-simbol]{color:var(--pb_sistem_biru)}
+hr{border:0;border-top:1px dashed var(--pb_sistem_biru)}
+:focus-visible{outline:2px dashed var(--pb_sistem_biru);outline-offset:3px}
+::selection{background:#cfe6ff;color:#123e68}
+
+button:hover,a:hover,.tombol:hover{border-style:double;border-color:var(--pb_sistem_biru)}
+.kartu:hover,.card:hover,.panel:hover{outline:1px dashed var(--pb_sistem_garis);outline-offset:2px}
+input,select,textarea{background:var(--pb_sistem_putih);color:var(--pb_sistem_tinta)}
+code,pre,kbd,samp{border:1px dotted var(--pb_sistem_garis);color:var(--pb_sistem_tinta)}
+th{border-bottom:2px solid var(--pb_sistem_biru)}
+td{border-bottom:1px dotted var(--pb_sistem_garis)}
+::marker{color:var(--pb_sistem_biru)}
+progress,meter{accent-color:var(--pb_sistem_biru)}
+img,video,iframe,canvas{outline:1px solid var(--pb_sistem_garis);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+}

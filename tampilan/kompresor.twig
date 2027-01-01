@@ -1,0 +1,42 @@
+{% extends "kerangka.twig" %}
+{% block isi %}
+<section class="panel halaman lebar">
+  <span class="label">PERANGKAT PENGEMBANGAN</span>
+  <h2>Kompresor HTML</h2>
+  <p>Padatkan dokumen HTML melalui layanan PHP. Hasil diproses pada peladen dan ditampilkan kembali melalui templat Twig.</p>
+  {% if pesan %}<div class="peringatan">{{ pesan }}</div>{% endif %}
+  <form method="post" action="/kompresor" class="form_sumber">
+    <input type="hidden" name="_token" value="{{ csrf }}">
+    <label>Jenis kompresi
+      <select name="jenis">
+        <option value="ringan" {% if jenis == 'ringan' %}selected{% endif %}>Ringan</option>
+        <option value="standar" {% if jenis == 'standar' %}selected{% endif %}>Standar</option>
+        <option value="padat" {% if jenis == 'padat' %}selected{% endif %}>Padat</option>
+      </select>
+    </label>
+    <label>HTML sumber
+      <textarea name="sumber" rows="16" spellcheck="false" required>{{ sumber }}</textarea>
+    </label>
+    <button class="tombol" type="submit">Kompresi melalui PHP</button>
+  </form>
+  {% if hasil is not null %}
+  <div class="judul_bagian"><h3>Hasil kompresi</h3><small>Hasil berikut dibuat oleh KompresorHtml dan ditampilkan oleh Twig.</small></div>
+  <div class="ringkasan">
+    <article class="kartu_metrik"><small>Ukuran sumber</small><strong>{{ ukuran_awal }} bita</strong></article>
+    <article class="kartu_metrik"><small>Ukuran hasil</small><strong>{{ ukuran_akhir }} bita</strong></article>
+    <article class="kartu_metrik"><small>Penghematan</small><strong>{{ hemat }}%</strong></article>
+  </div>
+  <label>HTML hasil
+    <textarea id="hasil_kompresi" rows="16" readonly spellcheck="false">{{ hasil }}</textarea>
+  </label>
+  <button class="tombol sekunder" type="button" id="salin_hasil">Salin hasil</button>
+  <script>
+    document.getElementById('salin_hasil')?.addEventListener('click', async () => {
+      const area = document.getElementById('hasil_kompresi');
+      try { await navigator.clipboard.writeText(area.value); document.getElementById('salin_hasil').textContent = 'Hasil tersalin'; }
+      catch (galat) { area.select(); document.execCommand('copy'); document.getElementById('salin_hasil').textContent = 'Hasil disalin'; }
+    });
+  </script>
+  {% endif %}
+</section>
+{% endblock %}

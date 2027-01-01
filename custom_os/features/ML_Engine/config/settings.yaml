@@ -1,0 +1,21 @@
+# Configuration for ML Engine
+name: ML Engine
+category: AI
+version: 1.0.0
+
+settings:
+  debug: false
+  log_level: INFO
+  max_retries: 3
+  timeout: 30
+  
+dependencies:
+  - python3
+  - php
+  - flask
+  
+endpoints:
+  - path: /api/ML_Engine
+    method: GET
+  - path: /php/ML_Engine.php
+    method: GET

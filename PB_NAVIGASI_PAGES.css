@@ -1,0 +1,86 @@
+/* PB NAVIGASI ALAMAT GITHUB PAGES √ */
+.pb_inti_navigasi_baru{
+position:relative;display:flex;align-items:center;z-index:60}
+
+.pb_inti_menu_tombol{
+border:1px solid #b8d4ee;border-radius:10px;padding:10px 15px;background:#edf6ff;color:#145b98;font-size:12px;font-weight:900;letter-spacing:.04em;cursor:pointer;white-space:nowrap}
+
+.pb_inti_menu_tombol:hover,.pb_inti_menu_tombol:focus-visible{
+background:#dcecff;border-color:#398bd5;outline:2px solid #9bc8ef;outline-offset:2px}
+
+.pb_inti_menu_panel{
+position:absolute;top:calc(100% + 10px);right:0;width:min(760px,calc(100vw - 24px));max-height:min(76vh,720px);overflow:auto;padding:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:#fff;border:1px solid #c8dcf2;border-radius:15px;box-shadow:0 18px 48px #173c6026;color:#173957}
+
+.pb_inti_menu_panel[hidden]{
+display:none!important}
+
+.pb_inti_menu_panel section{
+min-width:0;padding:12px;border:1px solid #d8e7f5;border-radius:11px;background:#f8fbff}
+
+.pb_inti_menu_panel section>b{
+display:block;margin-bottom:10px;color:#145b98;font-size:11px;letter-spacing:.08em}
+
+.pb_inti_menu_panel section>a{
+display:block;padding:7px 8px;border-radius:7px;color:#315f86;text-decoration:none;font-size:11px}
+
+.pb_inti_menu_panel section>a:hover{
+background:#e5f1ff;color:#145b98}
+
+.pb_inti_daftar_pages{
+display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+
+.pb_inti_daftar_pages a{
+display:block;min-width:0;padding:8px 7px;border:1px solid #d5e5f4;border-radius:8px;background:#fff;color:#1767aa;text-decoration:none;font-size:9px;line-height:1.35;overflow-wrap:anywhere}
+
+.pb_inti_daftar_pages a:hover{
+border-color:#82b7e6;background:#eaf4ff;color:#104d83}
+
+.pb_inti_pages_judul{
+grid-column:1/-1;color:#145b98;font-size:11px;font-weight:900}
+
+.pb_inti_pages_catatan{
+grid-column:1/-1;margin:0;color:#71869a;font-size:9px;line-height:1.5}
+
+.pb_inti_buka_pencarian{
+grid-column:1/-1;display:block;padding:10px;border-radius:8px;background:#176fc1;color:#fff;text-align:center;text-decoration:none;font-size:11px;font-weight:800}
+
+@media(max-width:760px){
+.kepala{
+gap:8px}
+.pb_inti_menu_tombol{
+padding:8px 9px;font-size:10px}
+.pb_inti_menu_panel{
+right:-6px;width:calc(100vw - 18px);grid-template-columns:1fr;padding:10px;gap:9px}
+.pb_inti_daftar_pages{
+grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.pb_inti_daftar_pages a{
+font-size:8px;padding:7px 5px}
+}
+
+@media(max-width:390px){
+.pb_inti_menu_tombol{
+font-size:9px;padding:7px}
+.pb_inti_daftar_pages a{
+font-size:7px}
+}
+
+.pb_inti_daftar_pages a:nth-child(1){text-decoration:none;}
+.pb_inti_daftar_pages a:nth-child(2){text-decoration:none;}
+.pb_inti_daftar_pages a:nth-child(3){text-decoration:none;}
+.pb_inti_daftar_pages a:nth-child(4){text-decoration:none;}
+.pb_inti_daftar_pages a:nth-child(5){text-decoration:none;}
+.pb_inti_daftar_pages a:nth-child(6){text-decoration:none;}
+.pb_inti_daftar_pages a:nth-child(7){text-decoration:none;}
+.pb_inti_daftar_pages a:nth-child(8){text-decoration:none;}
+.pb_inti_daftar_pages a:nth-child(9){text-decoration:none;}
+.pb_inti_daftar_pages a:nth-child(10){text-decoration:none;}
+.pb_inti_daftar_pages a:nth-child(11){text-decoration:none;}
+.pb_inti_daftar_pages a:nth-child(12){text-decoration:none;}
+.pb_inti_daftar_pages a:nth-child(13){text-decoration:none;}
+.pb_inti_daftar_pages a:nth-child(14){text-decoration:none;}
+.pb_inti_daftar_pages a:nth-child(15){text-decoration:none;}
+.pb_inti_daftar_pages a:nth-child(16){text-decoration:none;}
+.pb_inti_daftar_pages a:nth-child(17){text-decoration:none;}
+.pb_inti_daftar_pages a:nth-child(18){text-decoration:none;}
+.pb_inti_daftar_pages a:nth-child(19){text-decoration:none;}
+.pb_inti_daftar_pages a:nth-child(20){text-decoration:none;}

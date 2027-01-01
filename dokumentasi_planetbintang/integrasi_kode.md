@@ -1,46 +1,22 @@
-# Integrasi dan Kode Sistem — hubcodepanel
+# Integrasi dan Kode Sistem — datapost
 
-Repositori: `planetbintang/hubcodepanel`  
-Sasaran: **PlanetBintang PutihBiru**
-
-## Kontrak integrasi
-
-Gunakan pengenal repositori `hubcodepanel` dan alamat kanonis `https://github.com/planetbintang/hubcodepanel`. Potongan berikut merupakan JavaScript yang dapat dijalankan pada halaman web untuk mendaftarkan identitas sistem dan mengirim peristiwa kesiapan ke wadah PlanetBintang. Potongan ini tidak menggantikan API backend atau autentikasi.
-
-## Kode pendaftaran sistem
+Kode berikut aktif pada peramban untuk mendaftarkan sistem ke wadah PB.
 
 ```javascript
 (function () {
   "use strict";
-  const planetBintang = window.PB = window.PB || {};
-  planetBintang.sistem = planetBintang.sistem || {};
-  planetBintang.sistem["hubcodepanel"] = {
-    nama: "hubcodepanel",
-    repositori: "https://github.com/planetbintang/hubcodepanel",
-    status: "terdaftar",
-    waktuPendaftaran: new Date().toISOString()
+  const pb = window.PB = window.PB || {};
+  pb.sistem = pb.sistem || {};
+  pb.sistem["datapost"] = {
+    nama: "datapost", jenis: "Sistem pengiriman data",
+    repositori: "https://github.com/planetbintang/datapost", status: "terdaftar",
+    waktu: new Date().toISOString()
   };
-  window.dispatchEvent(new CustomEvent("pb:sistem:terdaftar", {
-    detail: planetBintang.sistem["hubcodepanel"]
-  }));
+  window.dispatchEvent(new CustomEvent("pb:sistem:terdaftar", {detail: pb.sistem["datapost"]}));
 })();
-```
-
-## Kode penerima peristiwa
-
-```javascript
-window.addEventListener("pb:sistem:terdaftar", function (peristiwa) {
-  const sistem = peristiwa.detail;
-  if (!sistem || !sistem.nama || !sistem.repositori) return;
-  console.info("Sistem PlanetBintang terdaftar:", sistem.nama);
+window.addEventListener("pb:sistem:terdaftar", e => {
+  if (e.detail?.nama) console.info("PB:", e.detail.nama);
 });
 ```
 
-## Pemeriksaan sebelum produksi
-
-- Pastikan skrip dimuat hanya sekali.
-- Verifikasi asal repositori dan cabang rilis.
-- Hubungkan API melalui backend yang memiliki autentikasi; jangan menaruh token di JavaScript publik.
-- Validasi setiap masukan dan keluaran.
-- Uji kegagalan jaringan, izin ditolak, dan respons tidak valid.
-- Kode di atas aktif sebagai jembatan peristiwa pada peramban; koneksi data, penyimpanan, dan operasi tulis memerlukan layanan tersendiri.
+Kode adalah jembatan peristiwa peramban, bukan API backend. Rahasia disimpan di server. Verifikasi asal, izin, cabang, dan validasi sebelum produksi.

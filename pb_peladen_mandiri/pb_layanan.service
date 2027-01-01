@@ -1,0 +1,24 @@
+[Unit]
+Description=PB PELADEN MANDIRI PUSAT √
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pbpeladen
+Group=pbpeladen
+WorkingDirectory=/opt/pb_peladen_mandiri
+Environment=NODE_ENV=production
+EnvironmentFile=/etc/pb_peladen/lingkungan
+ExecStart=/usr/bin/node /opt/pb_peladen_mandiri/server.js
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/pb_peladen
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

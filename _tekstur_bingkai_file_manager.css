@@ -1,0 +1,51 @@
+/* √ PB FILE MANAGER · TEKSTUR BINGKAI */
+:root { --pb_putih:#ffffff; --pb_latar:#f4f8fd; --pb_biru:#2675c9; --pb_biru_tua:#164e88; --pb_biru_muda:#e7f2ff; --pb_teks:#20364d; --pb_redup:#6e8298; --pb_garis:#cbdced; }
+* { box-sizing:border-box; }
+.pb_tekstur_bingkai { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:12px; width:100%; }
+.pb_tekstur_bingkai .pb_kartu_tekstur { min-width:0; display:flex; flex-direction:column; gap:7px; padding:12px; border:1px solid var(--pb_garis); border-radius:12px; background:#fff; color:var(--pb_teks); }
+.pb_tekstur_bingkai .pb_contoh_tekstur { display:grid; place-items:center; min-height:94px; border:1px solid #dce9f6; border-radius:9px; background-image:linear-gradient(#e9f2fc 1px,transparent 1px),linear-gradient(90deg,#e9f2fc 1px,transparent 1px); background-size:18px 18px; color:var(--pb_biru); }
+.pb_tekstur_bingkai_bingkai_file_manager { position:relative; display:grid; place-items:center; min-height:94px; padding:10px; overflow:hidden; border:1px solid var(--pb_garis); border-radius:10px; background:#fff; color:var(--pb_biru); }
+.pb_tekstur_bingkai_bingkai_file_manager::before { content:"┌ √ ┐"; color:var(--pb_biru); font:800 42px/1.1 ui-monospace,monospace; white-space:pre-wrap; }
+.pb_tekstur_bingkai_bingkai_file_manager::after { content:"√"; position:absolute; right:6px; bottom:4px; color:var(--pb_biru_tua); font:800 9px/1 monospace; }
+.pb_tekstur_bingkai_bingkai_file_manager:hover { border-color:var(--pb_biru); background-color:#fbfdff; box-shadow:0 8px 22px #1c5d9412; }
+.pb_tekstur_bingkai_bingkai_file_manager:focus-visible { outline:2px dashed var(--pb_biru); outline-offset:3px; }
+.pb_tekstur_bingkai_bingkai_file_manager[data_aktif="ya"] { border-color:var(--pb_biru); background:var(--pb_biru_muda); }
+@media(max-width:560px){
+.pb_tekstur_bingkai{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.pb_tekstur_bingkai .pb_contoh_tekstur{min-height:76px;}
+}
+@media(prefers-reduced-motion:reduce){
+.pb_tekstur_bingkai,.pb_tekstur_bingkai *{scroll-behavior:auto;transition:none;animation:none;}
+}
+@media print {
+.pb_tekstur_bingkai .pb_kartu_tekstur{break-inside:avoid;box-shadow:none;}
+}
+/* Acuan: PB_GEOMETRI_FILE_MANAGER.html · 1 pola · putih biru · pusat √ */
+.pb_tekstur_bingkai .pb_kartu_tekstur:nth-child(24) { border-color:var(--pb_garis); background-color:var(--pb_putih); }
+.pb_tekstur_bingkai .pb_kartu_tekstur:nth-child(25) { border-color:var(--pb_garis); background-color:var(--pb_putih); }
+.pb_tekstur_bingkai .pb_kartu_tekstur:nth-child(26) { border-color:var(--pb_garis); background-color:var(--pb_putih); }
+.pb_tekstur_bingkai .pb_kartu_tekstur:nth-child(27) { border-color:var(--pb_garis); background-color:var(--pb_putih); }
+.pb_tekstur_bingkai .pb_kartu_tekstur:nth-child(28) { border-color:var(--pb_garis); background-color:var(--pb_putih); }
+.pb_tekstur_bingkai .pb_kartu_tekstur:nth-child(29) { border-color:var(--pb_garis); background-color:var(--pb_putih); }
+.pb_tekstur_bingkai .pb_kartu_tekstur:nth-child(30) { border-color:var(--pb_garis); background-color:var(--pb_putih); }
+.pb_tekstur_bingkai .pb_kartu_tekstur:nth-child(31) { border-color:var(--pb_garis); background-color:var(--pb_putih); }
+.pb_tekstur_bingkai .pb_kartu_tekstur:nth-child(32) { border-color:var(--pb_garis); background-color:var(--pb_putih); }
+.pb_tekstur_bingkai .pb_kartu_tekstur:nth-child(33) { border-color:var(--pb_garis); background-color:var(--pb_putih); }
+.pb_tekstur_bingkai .pb_kartu_tekstur:nth-child(34) { border-color:var(--pb_garis); background-color:var(--pb_putih); }
+.pb_tekstur_bingkai .pb_kartu_tekstur:nth-child(35) { border-color:var(--pb_garis); background-color:var(--pb_putih); }
+.pb_tekstur_bingkai .pb_kartu_tekstur:nth-child(36) { border-color:var(--pb_garis); background-color:var(--pb_putih); }
+.pb_tekstur_bingkai .pb_kartu_tekstur:nth-child(37) { border-color:var(--pb_garis); background-color:var(--pb_putih); }
+.pb_tekstur_bingkai .pb_kartu_tekstur:nth-child(38) { border-color:var(--pb_garis); background-color:var(--pb_putih); }
+.pb_tekstur_bingkai .pb_kartu_tekstur:nth-child(39) { border-color:var(--pb_garis); background-color:var(--pb_putih); }
+.pb_tekstur_bingkai .pb_kartu_tekstur:nth-child(40) { border-color:var(--pb_garis); background-color:var(--pb_putih); }
+.pb_tekstur_bingkai .pb_kartu_tekstur:nth-child(41) { border-color:var(--pb_garis); background-color:var(--pb_putih); }
+.pb_tekstur_bingkai .pb_kartu_tekstur:nth-child(42) { border-color:var(--pb_garis); background-color:var(--pb_putih); }
+.pb_tekstur_bingkai .pb_kartu_tekstur:nth-child(43) { border-color:var(--pb_garis); background-color:var(--pb_putih); }
+.pb_tekstur_bingkai .pb_kartu_tekstur:nth-child(44) { border-color:var(--pb_garis); background-color:var(--pb_putih); }
+.pb_tekstur_bingkai .pb_kartu_tekstur:nth-child(45) { border-color:var(--pb_garis); background-color:var(--pb_putih); }
+.pb_tekstur_bingkai .pb_kartu_tekstur:nth-child(46) { border-color:var(--pb_garis); background-color:var(--pb_putih); }
+.pb_tekstur_bingkai .pb_kartu_tekstur:nth-child(47) { border-color:var(--pb_garis); background-color:var(--pb_putih); }
+.pb_tekstur_bingkai .pb_kartu_tekstur:nth-child(48) { border-color:var(--pb_garis); background-color:var(--pb_putih); }
+.pb_tekstur_bingkai .pb_kartu_tekstur:nth-child(49) { border-color:var(--pb_garis); background-color:var(--pb_putih); }
+.pb_tekstur_bingkai .pb_kartu_tekstur:nth-child(50) { border-color:var(--pb_garis); background-color:var(--pb_putih); }
+.pb_tekstur_bingkai .pb_kartu_tekstur:nth-child(51) { border-color:var(--pb_garis); background-color:var(--pb_putih); }

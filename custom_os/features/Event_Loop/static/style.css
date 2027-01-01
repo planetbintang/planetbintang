@@ -1,0 +1,15 @@
+/* Styles for Event Loop */
+.event-loop {
+    padding: 20px;
+    border-radius: 8px;
+    background: #f8f9fa;
+}
+
+.event-loop-header {
+    color: #2c3e50;
+    font-size: 1.5em;
+}
+
+.event-loop-content {
+    margin-top: 10px;
+}

@@ -1,0 +1,218 @@
+/* √ Semua pemilih dibatasi pada kotak File Manager. */
+@scope (#berkasTab) {
+/* √ TEKSTUR FILE MANAGER REPOSITORI PB_ */
+/* Menggunakan lima kategori pola dari katalog pusat pada komponen nyata File Manager. */
+
+#berkasTab{
+ --pb_fm_tekstur_putih:#ffffff;
+ --pb_fm_tekstur_biru:#2675c9;
+ --pb_fm_tekstur_biru_tua:#164e88;
+ --pb_fm_tekstur_garis:#cbdced;
+ --pb_fm_tekstur_kisi:#edf4fc;
+ --pb_fm_tekstur_latar:#f7faff;
+ --pb_fm_tekstur_jarak:18px;
+}
+#berkasTab .ruangDesktop{
+ background-color:var(--pb_fm_tekstur_putih)!important;
+ background-image:linear-gradient(var(--pb_fm_tekstur_kisi) 1px,transparent 1px),linear-gradient(90deg,var(--pb_fm_tekstur_kisi) 1px,transparent 1px)!important;
+ background-size:var(--pb_fm_tekstur_jarak) var(--pb_fm_tekstur_jarak)!important;
+ border:1px solid var(--pb_fm_tekstur_garis)!important;
+}
+#berkasTab .navigasiDesktop{
+ background-color:#f0f6fd!important;
+ background-image:linear-gradient(#e4eef9 1px,transparent 1px),linear-gradient(90deg,#e4eef9 1px,transparent 1px)!important;
+ background-size:var(--pb_fm_tekstur_jarak) var(--pb_fm_tekstur_jarak)!important;
+}
+#berkasTab .navigasiDesktop>a,
+#berkasTab .navigasiJudul,
+#berkasTab .navigasiStatus{
+ border-radius:8px!important;
+ border:1px solid transparent;
+}
+#berkasTab .navigasiDesktop>a:hover,
+#berkasTab .navigasiDesktop>a.navigasiAktif{
+ border-color:#bdd5ed!important;
+ background-color:#e6f2ff!important;
+}
+#berkasTab .bilahPerkakas,
+#berkasTab .alatAtas,
+#berkasTab .jejak,
+#berkasTab .aksiPilihan{
+ background-image:linear-gradient(90deg,transparent 0 17px,#edf4fc 17px 18px,transparent 18px);
+ background-size:18px 100%;
+}
+#berkasTab .bilahPerkakas,
+#berkasTab .lokasiAktif,
+#berkasTab .jejak{
+ border-color:var(--pb_fm_tekstur_garis)!important;
+}
+#berkasTab .ikonPerkakas,
+#berkasTab .tombol,
+#berkasTab .pilihFile,
+#berkasTab .menuItem{
+ border:1px solid var(--pb_fm_tekstur_garis)!important;
+ border-radius:8px!important;
+ background-color:#fff!important;
+ background-image:linear-gradient(90deg,transparent 0 8px,#edf4fc 8px 9px,transparent 9px)!important;
+ background-size:18px 100%!important;
+}
+#berkasTab .ikonPerkakas:hover,
+#berkasTab .ikonPerkakas.terpilih,
+#berkasTab .tombol:hover,
+#berkasTab .pilihFile:hover{
+ border-color:#91b9df!important;
+ background-color:#edf6ff!important;
+}
+#berkasTab .tombol.utama{
+ color:#fff!important;
+ background-color:#2675c9!important;
+ border-color:#2675c9!important;
+}
+#berkasTab #daftarBerkas{
+ background-color:#fff!important;
+ background-image:linear-gradient(#f0f5fb 1px,transparent 1px),linear-gradient(90deg,#f0f5fb 1px,transparent 1px)!important;
+ background-size:18px 18px!important;
+ border:1px solid var(--pb_fm_tekstur_garis)!important;
+ border-radius:10px!important;
+}
+#berkasTab #daftarBerkas .item{
+ position:relative;
+ background-color:#fff!important;
+ background-image:linear-gradient(90deg,transparent 0 13px,#f0f5fb 13px 14px,transparent 14px)!important;
+ background-size:18px 100%!important;
+ border:1px solid #e0eaf5!important;
+ border-radius:7px!important;
+ margin:3px 5px!important;
+}
+#berkasTab #daftarBerkas .item:hover{
+ background-color:#f2f8ff!important;
+ border-color:#a9c9e8!important;
+}
+#berkasTab #daftarBerkas .item.itemTerpilih{
+ background-color:#e3f1ff!important;
+ border-color:#7fb0df!important;
+}
+#berkasTab #daftarBerkas .namaItem{
+ color:#284b6c!important;
+}
+#berkasTab #daftarBerkas .jenisIkon{
+ border:1px solid #c5dced!important;
+ border-radius:8px!important;
+ background-color:#eaf4ff!important;
+ color:#1e68ad!important;
+}
+#berkasTab #daftarBerkas .ukuran{
+ color:#70869b!important;
+}
+#berkasTab #daftarBerkas .item button{
+ border:1px solid transparent!important;
+ border-radius:6px!important;
+}
+#berkasTab #daftarBerkas .item button:hover{
+ border-color:#a9c9e8!important;
+ background-color:#e8f3ff!important;
+}
+#berkasTab .daftar.tampilanIkon .item{
+ min-height:130px!important;
+ border:1px solid #dce8f4!important;
+ border-radius:10px!important;
+ background-color:#fff!important;
+ background-image:linear-gradient(#edf4fc 1px,transparent 1px),linear-gradient(90deg,#edf4fc 1px,transparent 1px)!important;
+ background-size:18px 18px!important;
+}
+#berkasTab .daftar.tampilanIkon .item:hover{
+ border-color:#8db8df!important;
+ background-color:#f4f9ff!important;
+}
+#berkasTab .daftar.tampilanIkon .itemTerpilih{
+ border:1px solid #6da6d9!important;
+ background-color:#e5f2ff!important;
+}
+#berkasTab #pilihanPanel,
+#berkasTab .editor{
+ border:1px solid #cbdced!important;
+ border-radius:10px!important;
+ background-color:#f8fbff!important;
+ background-image:linear-gradient(#eaf2fb 1px,transparent 1px),linear-gradient(90deg,#eaf2fb 1px,transparent 1px)!important;
+ background-size:18px 18px!important;
+}
+#berkasTab #editorIsi{
+ border:1px solid #bcd2e8!important;
+ border-radius:8px!important;
+ background-color:#fff!important;
+ background-image:linear-gradient(#edf4fc 1px,transparent 1px)!important;
+ background-size:100% 24px!important;
+}
+#berkasTab #cariBerkas,
+#berkasTab input,
+#berkasTab select,
+#berkasTab textarea{
+ border:1px solid #cbdced!important;
+ border-radius:8px!important;
+}
+#berkasTab .pb_menu_konteks{
+ border:1px solid #bcd2e8!important;
+ border-radius:10px!important;
+ background-color:#fff!important;
+ background-image:linear-gradient(#edf4fc 1px,transparent 1px),linear-gradient(90deg,#edf4fc 1px,transparent 1px)!important;
+ background-size:18px 18px!important;
+}
+#berkasTab .pb_menu_konteks button{
+ border:1px solid transparent!important;
+ border-radius:7px!important;
+}
+#berkasTab .pb_menu_konteks button:hover{
+ border-color:#b4d0eb!important;
+ background-color:#eaf4ff!important;
+}
+#berkasTab .pb_geometri_pusat,
+#berkasTab .pb_geometri_kartu,
+#berkasTab .pb_geometri_node{
+ border-color:#cbdced!important;
+}
+#berkasTab .pb_geometri_kartu{
+ background-image:linear-gradient(#edf4fc 1px,transparent 1px),linear-gradient(90deg,#edf4fc 1px,transparent 1px)!important;
+ background-size:18px 18px!important;
+}
+#berkasTab .pb_drop_aktif{
+ outline:2px dashed var(--pb_fm_tekstur_biru)!important;
+ outline-offset:3px!important;
+ background-color:#eaf4ff!important;
+}
+#berkasTab button:focus-visible,
+#berkasTab a:focus-visible,
+#berkasTab input:focus-visible,
+#berkasTab select:focus-visible,
+#berkasTab textarea:focus-visible{
+ outline:2px dashed var(--pb_fm_tekstur_biru)!important;
+ outline-offset:3px!important;
+}
+@media(max-width:760px){
+ #berkasTab .ruangDesktop{#berkasTab background-size:16px 16px!important}
+ #daftarBerkas .item{#berkasTab margin:2px!important}
+ .daftar.tampilanIkon .item{#berkasTab min-height:112px!important}
+ .alatAtas,
+#berkasTab .aksiPilihan{#berkasTab gap:6px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #berkasTab #daftarBerkas .item,
+#berkasTab .tombol,
+#berkasTab .ikonPerkakas,
+#berkasTab .pb_menu_konteks button{
+  animation:none!important;transition:none!important;
+ }
+}
+@media print{
+ #berkasTab .ruangDesktop,
+#berkasTab #daftarBerkas,
+#berkasTab .editor,
+#berkasTab #pilihanPanel{
+  box-shadow:none!important;break-inside:avoid;
+ }
+}
+/* √ Seluruh tekstur dikelola dari katalog pusat; fungsi pengelola berkas tetap dipertahankan. */
+
+@import url("PB_KOMPONEN_ISI_TITIK_GARIS.css");}
+/* √ Hanya untuk #berkasTab dan seluruh komponen turunannya. */
+
+}

@@ -1,0 +1,15 @@
+/* Styles for Service Manager */
+.service-manager {
+    padding: 20px;
+    border-radius: 8px;
+    background: #f8f9fa;
+}
+
+.service-manager-header {
+    color: #2c3e50;
+    font-size: 1.5em;
+}
+
+.service-manager-content {
+    margin-top: 10px;
+}

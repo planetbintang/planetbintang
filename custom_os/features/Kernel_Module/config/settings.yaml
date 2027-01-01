@@ -1,0 +1,21 @@
+# Configuration for Kernel Module
+name: Kernel Module
+category: System
+version: 1.0.0
+
+settings:
+  debug: false
+  log_level: INFO
+  max_retries: 3
+  timeout: 30
+  
+dependencies:
+  - python3
+  - php
+  - flask
+  
+endpoints:
+  - path: /api/Kernel_Module
+    method: GET
+  - path: /php/Kernel_Module.php
+    method: GET

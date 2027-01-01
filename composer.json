@@ -1,0 +1,1 @@
+{"name":"planetbintang/pb-panel-kontrol","description":"Panel administrasi hosting PlanetBintang","type":"project","require":{"php":">=8.2","twig/twig":"^3.0","vlucas/phpdotenv":"^5.6"},"autoload":{"psr-4":{"PlanetBintang\\Panel\\":"aplikasi/"}},"config":{"optimize-autoloader":true}}

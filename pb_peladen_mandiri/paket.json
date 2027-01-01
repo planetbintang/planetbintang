@@ -1,0 +1,20 @@
+{
+  "name": "pb_peladen_mandiri",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API pusat √ planetbintang dan autentikasi pemilik acctsysstorage",
+  "main": "server.js",
+  "scripts": {
+    "mulai": "node server.js",
+    "periksa": "node --check server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "helmet": "^8.1.0",
+    "pg": "^8.16.3"
+  }
+}

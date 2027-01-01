@@ -1,0 +1,20 @@
+# Salin menjadi .env privat pada mesin peladen; jangan unggah berkas .env.
+# compose.yaml menyusun PB_DATABASE_URL secara internal untuk jaringan kontainer.
+NODE_ENV=production
+PB_PORT=8080
+PB_DB_PASSWORD=GANTI_DENGAN_KATA_SANDI_ACAK_PANJANG
+PB_TRUST_PROXY=false
+PB_DATABASE_SSL=false
+PB_GITHUB_CLIENT_ID=ISI_CLIENT_ID_OAUTH
+PB_GITHUB_CLIENT_SECRET=ISI_RAHASIA_OAUTH_DI_MESIN_PELADEN
+PB_GITHUB_CALLBACK_URL=https://API_ANDA/api/auth/github/callback
+PB_WEB_ORIGIN=https://SITUS_ANDA
+PB_SESSION_HOURS=12
+
+# Identitas pemilik yang diizinkan:
+# GitHub login: planetbintang
+# GitHub ID: 290618517
+# Identitas sistem: acctsysstorage
+
+# Jika Nginx menjadi satu-satunya proksi di depan API, ubah PB_TRUST_PROXY=true.
+# Jangan aktifkan pengaturan proksi sebelum topologi jaringan diverifikasi.

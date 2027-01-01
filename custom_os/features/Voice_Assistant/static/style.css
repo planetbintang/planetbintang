@@ -1,0 +1,15 @@
+/* Styles for Voice Assistant */
+.voice-assistant {
+    padding: 20px;
+    border-radius: 8px;
+    background: #f8f9fa;
+}
+
+.voice-assistant-header {
+    color: #2c3e50;
+    font-size: 1.5em;
+}
+
+.voice-assistant-content {
+    margin-top: 10px;
+}

@@ -1,0 +1,21 @@
+# Configuration for Energy Monitor
+name: Energy Monitor
+category: Power
+version: 1.0.0
+
+settings:
+  debug: false
+  log_level: INFO
+  max_retries: 3
+  timeout: 30
+  
+dependencies:
+  - python3
+  - php
+  - flask
+  
+endpoints:
+  - path: /api/Energy_Monitor
+    method: GET
+  - path: /php/Energy_Monitor.php
+    method: GET

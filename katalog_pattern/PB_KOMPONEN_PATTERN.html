@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="Katalog komponen pola PB INTI planetbintang.">
+<title>Katalog Komponen Pattern √</title>
+<link rel="stylesheet" href="PB_KOMPONEN_PATTERN.css">
+<script src="PB_KOMPONEN_PATTERN.js" defer></script>
+</head>
+<body>
+<header class="kepala">
+<a class="merek" href="../index.html">√ PB INTI</a>
+<div class="status" id="statusPola" role="status">Katalog komponen siap</div>
+</header>
+<main class="wadah">
+<section class="pengenal">
+<p class="alis">PLANETBINTANG · KOMPONEN VISUAL</p>
+<h1>Katalog Pattern √</h1>
+<p class="pengantar">Pustaka pola visual yang dapat dipilih, diperiksa, dan digunakan kembali dalam antarmuka PB.</p>
+<a class="tombol" href="../index.html">Kembali ke File Manager</a>
+<a class="tombol" href="inti_biner/README.md">Pusat 1.500 Simbol Inti √</a>
+</section>
+<section class="panel" aria-labelledby="judulPola">
+<div class="judulBagian">
+<div><p class="alis">PUSTAKA KOMPONEN</p><h2 id="judulPola">Pola tersedia</h2></div>
+<label class="pencarian" for="cariPola">Cari pola
+<input id="cariPola" type="search" placeholder="Nama atau jenis pola">
+</label>
+</div>
+<div id="daftarPola" class="kisiPola" aria-live="polite">
+<article class="kartuPola"><div class="contohPola garisSejajar"></div><h3>Garis sejajar</h3><p>Pengulangan garis mendatar.</p></article>
+<article class="kartuPola"><div class="contohPola garisSilang"></div><h3>Garis silang</h3><p>Persilangan dua arah.</p></article>
+<article class="kartuPola"><div class="contohPola kisiKotak"></div><h3>Kisi kotak</h3><p>Susunan bidang teratur.</p></article>
+<article class="kartuPola"><div class="contohPola titikTeratur"></div><h3>Titik teratur</h3><p>Ritme titik berulang.</p></article>
+<article class="kartuPola"><div class="contohPola lingkaran"></div><h3>Lingkaran</h3><p>Bentuk lengkung tertutup.</p></article>
+<article class="kartuPola"><div class="contohPola segitiga"></div><h3>Segitiga</h3><p>Bidang dengan tiga sisi.</p></article>
+<article class="kartuPola"><div class="contohPola persegi"></div><h3>Persegi</h3><p>Bidang empat sisi seimbang.</p></article>
+<article class="kartuPola"><div class="contohPola belahKetupat"></div><h3>Belah ketupat</h3><p>Bidang dengan diagonal.</p></article>
+<article class="kartuPola"><div class="contohPola gelombang"></div><h3>Gelombang</h3><p>Lengkung berulang.</p></article>
+<article class="kartuPola"><div class="contohPola simbolInti">√</div><h3>Simbol inti</h3><p>Penanda pusat sistem.</p></article>
+</div>
+</section>
+<section class="panel pratinjau" aria-labelledby="judulPratinjau">
+<p class="alis">PENGATURAN KOMPONEN</p><h2 id="judulPratinjau">Pratinjau pola</h2>
+<div id="kanvasPola" class="kanvasPola" aria-label="Pratinjau pola terpilih"><span>Pilih salah satu komponen pola di atas.</span></div>
+<div class="alatPola">
+<label for="warnaPola">Warna pola<input id="warnaPola" type="color" value="#73e0bd"></label>
+<label for="ukuranPola">Ukuran pola<select id="ukuranPola"><option value="12">Kecil</option><option value="20" selected>Sedang</option><option value="32">Besar</option></select></label>
+<button id="aturUlang" class="tombol">Atur ulang</button>
+</div>
+<p id="pesanPola" class="pesan" role="status">Belum ada pola dipilih.</p>
+</section>
+</main>
+<footer>√ planetbintang · Katalog komponen visual · PB INTI</footer>
+</body>
+</html>

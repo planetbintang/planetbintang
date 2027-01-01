@@ -1,0 +1,21 @@
+# Configuration for Antivirus Engine
+name: Antivirus Engine
+category: Security
+version: 1.0.0
+
+settings:
+  debug: false
+  log_level: INFO
+  max_retries: 3
+  timeout: 30
+  
+dependencies:
+  - python3
+  - php
+  - flask
+  
+endpoints:
+  - path: /api/Antivirus_Engine
+    method: GET
+  - path: /php/Antivirus_Engine.php
+    method: GET

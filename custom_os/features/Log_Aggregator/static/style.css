@@ -1,0 +1,15 @@
+/* Styles for Log Aggregator */
+.log-aggregator {
+    padding: 20px;
+    border-radius: 8px;
+    background: #f8f9fa;
+}
+
+.log-aggregator-header {
+    color: #2c3e50;
+    font-size: 1.5em;
+}
+
+.log-aggregator-content {
+    margin-top: 10px;
+}

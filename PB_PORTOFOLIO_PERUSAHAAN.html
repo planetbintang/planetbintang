@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Portofolio perusahaan PT PLANETBINTANG dan PT PUTIHBIRU: teknologi, media, pendidikan, bisnis, infrastruktur, dan pengembangan digital.">
+<title>Portofolio Perusahaan | PLANETBINTANG</title>
+<style>
+:root{color-scheme:light;--biru:#145da0;--birutua:#0b3158;--birumuda:#eaf4ff;--garis:#d7e7f6;--teks:#19344f;--redup:#607b96;--putih:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f6faff;color:var(--teks);font-family:Arial,Helvetica,sans-serif;line-height:1.65}
+a{color:var(--biru);text-decoration:none}
+a:hover{text-decoration:underline}
+button,a{touch-action:manipulation}
+.bilah{position:sticky;top:0;z-index:10;background:#ffffffed;border-bottom:1px solid var(--garis);backdrop-filter:blur(12px)}
+.bilah_dalam{max-width:1180px;margin:auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.merek{display:flex;align-items:center;gap:10px;color:var(--birutua)}
+.simbol{width:38px;height:38px;border:1px solid #9bc8f2;border-radius:12px;display:grid;place-items:center;color:var(--biru);font-weight:900;font-size:22px}
+.merek strong{display:block;letter-spacing:.07em;font-size:14px}
+.merek small{display:block;color:var(--redup);font-size:10px}
+.menu{display:flex;align-items:center;gap:17px;flex-wrap:wrap;font-size:12px}
+.menu a{font-weight:700}
+.tombol{display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;border:1px solid #9fc5e9;border-radius:9px;background:white;color:var(--birutua);font-weight:700;font-size:12px}
+.tombol_utama{background:var(--biru);border-color:var(--biru);color:white}
+.wadah{max-width:1180px;margin:auto;padding:0 22px}
+.hero{margin:28px 0 22px;padding:clamp(28px,6vw,68px);border:1px solid var(--garis);border-radius:22px;background:linear-gradient(125deg,#fff 0%,#f0f7ff 62%,#e2f1ff 100%);position:relative;overflow:hidden}
+.hero:after{content:"√";position:absolute;right:5%;top:4%;font-size:clamp(120px,24vw,260px);font-weight:900;color:#d8eaff;line-height:1}
+.alis{position:relative;z-index:1;color:var(--biru);font-size:11px;font-weight:800;letter-spacing:.15em}
+h1{position:relative;z-index:1;max-width:760px;margin:10px 0;color:var(--birutua);font-size:clamp(32px,6vw,62px);line-height:1.08}
+.hero p{position:relative;z-index:1;max-width:670px;color:#4e6b88;font-size:clamp(14px,2vw,17px)}
+.aksi{position:relative;z-index:1;display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.bagian{padding:38px 0}
+.kepala_bagian{max-width:720px;margin-bottom:20px}
+.kepala_bagian h2{margin:4px 0;color:var(--birutua);font-size:clamp(23px,4vw,34px)}
+.kepala_bagian p{margin:5px 0;color:var(--redup);font-size:14px}
+.identitas{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+.panel{background:white;border:1px solid var(--garis);border-radius:15px;padding:22px}
+.panel h3{margin:0 0 8px;color:var(--birutua)}
+.panel p{margin:6px 0;color:#58728b;font-size:14px}
+.nilai{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.nilai div{padding:12px;border:1px solid var(--garis);border-radius:10px;background:#fbfdff}
+.nilai b{display:block;color:var(--biru);font-size:12px}
+.nilai span{font-size:12px;color:var(--redup)}
+.grid_bidang{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.bidang{padding:19px;background:white;border:1px solid var(--garis);border-radius:14px;min-height:170px}
+.bidang .nomor{color:#6ba4d8;font-size:11px;font-weight:800;letter-spacing:.12em}
+.bidang h3{margin:8px 0 5px;color:var(--birutua);font-size:17px}
+.bidang p{margin:0;color:var(--redup);font-size:13px}
+.daftar{padding-left:19px;color:#58728b;font-size:13px}
+.daftar li{margin:6px 0}
+.proyek{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.proyek_item{padding:18px;background:white;border:1px solid var(--garis);border-radius:13px}
+.proyek_item h3{margin:0 0 5px;color:var(--birutua);font-size:15px}
+.proyek_item p{margin:0 0 12px;color:var(--redup);font-size:13px}
+.label{display:inline-block;padding:4px 8px;border-radius:20px;background:var(--birumuda);color:var(--biru);font-size:10px;font-weight:700}
+.alur{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.alur div{padding:15px;border-left:3px solid #72afe8;background:white;border-radius:8px}
+.alur b{display:block;color:var(--birutua);font-size:13px}
+.alur span{color:var(--redup);font-size:12px}
+.kontak{background:var(--birutua);color:white;border-radius:18px;padding:clamp(22px,5vw,42px)}
+.kontak h2{margin:0 0 8px;font-size:28px}
+.kontak p{max-width:700px;color:#d5e8fa;font-size:14px}
+.kontak a{color:white}
+.kaki{margin-top:36px;background:white;border-top:1px solid var(--garis)}
+.kaki_dalam{max-width:1180px;margin:auto;padding:22px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--redup);font-size:11px}
+@media(max-width:760px){.menu{gap:9px}.menu a:not(.tombol){display:none}.identitas{grid-template-columns:1fr}.grid_bidang{grid-template-columns:repeat(2,minmax(0,1fr))}.alur{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.bilah_dalam{padding:10px 14px}.wadah{padding:0 14px}.grid_bidang,.proyek{grid-template-columns:1fr}.hero{border-radius:15px}.nilai{grid-template-columns:1fr}.bagian{padding:27px 0}}
+</style>
+</head>
+<body>
+<header class="bilah">
+<div class="bilah_dalam">
+<a class="merek" href="index.html" aria-label="Kembali ke PB INTI">
+<span class="simbol">√</span>
+<span><strong>PLANETBINTANG</strong><small>PT PLANETBINTANG · PT PUTIHBIRU</small></span>
+</a>
+<nav class="menu" aria-label="Navigasi utama">
+<a href="#perusahaan">Perusahaan</a>
+<a href="#bidang">Bidang</a>
+<a href="#portofolio">Portofolio</a>
+<a href="#proses">Proses</a>
+<a class="tombol" href="PB_PENJELAJAH_REPOSITORI.html">Repositori √</a>
+<a class="tombol" href="PORTOFOLIO_PERUSAHAAN/index.html">Direktori Perusahaan</a>
+</nav>
+</div>
+</header>
+<main class="wadah">
+<section class="hero" id="atas">
+<div class="alis">PORTOFOLIO PERUSAHAAN · INDONESIA</div>
+<h1>Membangun sistem digital yang terhubung.</h1>
+<p>PLANETBINTANG mengembangkan kerangka teknologi, media, pendidikan, bisnis, infrastruktur, dan solusi digital melalui pendekatan modular, terukur, serta saling terintegrasi.</p>
+<div class="aksi">
+<a class="tombol tombol_utama" href="#bidang">Jelajahi bidang usaha</a>
+<a class="tombol" href="https://github.com/planetbintang">Repositori GitHub</a>
+<a class="tombol" href="PORTOFOLIO_PERUSAHAAN/index.html">Buka katalog seluruh bidang</a>
+</div>
+</section>
+<section class="bagian" id="perusahaan">
+<div class="kepala_bagian"><div class="alis">IDENTITAS DAN ARAH</div><h2>Perusahaan dan pusat pengembangan</h2><p>Identitas induk untuk menghubungkan sistem, unit bidang, karya, dan layanan digital.</p></div>
+<div class="identitas">
+<article class="panel">
+<h3>PT PLANETBINTANG</h3>
+<p>Kerangka perusahaan dan pusat pengembangan sistem digital yang menaungi rancangan, integrasi, dokumentasi, serta pengelolaan portofolio lintas bidang.</p>
+<h3 style="margin-top:18px">PT PUTIHBIRU</h3>
+<p>Identitas perusahaan yang berjalan berdampingan dalam ekosistem PLANETBINTANG. Rincian legal, alamat, dan susunan badan usaha ditampilkan setelah data resminya ditetapkan.</p>
+</article>
+<article class="panel">
+<h3>Prinsip kerja</h3>
+<div class="nilai">
+<div><b>Terintegrasi</b><span>Modul saling terhubung</span></div>
+<div><b>Modular</b><span>Dapat dikembangkan bertahap</span></div>
+<div><b>Terbuka</b><span>Dokumentasi dan repositori</span></div>
+<div><b>Responsif</b><span>Lintas ukuran perangkat</span></div>
+</div>
+</article>
+</div>
+</section>
+<section class="bagian" id="bidang">
+<div class="kepala_bagian"><div class="alis">RUANG LINGKUP</div><h2>Enam bidang pengembangan</h2><p>Setiap bidang menjadi kelompok kerja dan katalog layanan yang dapat diperluas.</p></div>
+<div class="grid_bidang">
+<article class="bidang"><span class="nomor">BIDANG 01</span><h3>Teknologi</h3><p>Perangkat lunak, aplikasi, website, sistem informasi, integrasi API, dan rekayasa solusi digital.</p></article>
+<article class="bidang"><span class="nomor">BIDANG 02</span><h3>Media</h3><p>Penerbitan digital, dokumentasi, desain komunikasi, galeri, publikasi, dan produksi konten.</p></article>
+<article class="bidang"><span class="nomor">BIDANG 03</span><h3>Pendidikan</h3><p>Platform pembelajaran, bahan ajar, pustaka pengetahuan, pelatihan, dan dokumentasi edukasi.</p></article>
+<article class="bidang"><span class="nomor">BIDANG 04</span><h3>Bisnis</h3><p>Katalog produk, layanan digital, marketplace, sistem usaha, dan dukungan kemitraan.</p></article>
+<article class="bidang"><span class="nomor">BIDANG 05</span><h3>Infrastruktur</h3><p>Hosting, penerbitan situs, domain, penyimpanan, jaringan, pusat data, dan keamanan sistem.</p></article>
+<article class="bidang"><span class="nomor">BIDANG 06</span><h3>Pengembangan</h3><p>Riset, prototipe, desain sistem, otomasi, kecerdasan buatan, perangkat, dan peningkatan berkelanjutan.</p></article>
+</div>
+</section>
+<section class="bagian" id="portofolio">
+<div class="kepala_bagian"><div class="alis">KARYA DAN PLATFORM</div><h2>Portofolio sistem digital</h2><p>Direktori awal untuk menampilkan sistem yang tersedia pada ekosistem repositori.</p></div>
+<div class="proyek">
+<article class="proyek_item"><h3>PB INTI √</h3><p>Pusat sistem dan ruang kerja untuk file manager, modul, terminal, serta pengelolaan komponen.</p><span class="label">Pusat sistem</span> <a href="index.html">Buka PB INTI ↗</a></article>
+<article class="proyek_item"><h3>Penjelajah Repositori</h3><p>Gerbang penelusuran repositori dan berkas publik dalam ekosistem GitHub planetbintang.</p><span class="label">Direktori repositori</span> <a href="PB_PENJELAJAH_REPOSITORI.html">Jelajahi ↗</a></article>
+<article class="proyek_item"><h3>Pusat Pencarian PB</h3><p>Ruang pencarian dan navigasi menuju sumber, Pages, publikasi, website, serta media.</p><span class="label">Pencarian</span> <a href="PB_PENCARIAN.html">Buka pencarian ↗</a></article>
+<article class="proyek_item"><h3>Ekosistem GitHub Pages</h3><p>Publikasi halaman web statis yang bersumber dari repositori publik dan dikelola sesuai konfigurasi masing-masing.</p><span class="label">Penerbitan web</span> <a href="https://github.com/planetbintang?tab=repositories">Lihat repositori ↗</a></article>
+</div>
+<p class="daftar">Catatan: daftar ini merupakan katalog awal. Status produk, versi, pengguna, hasil bisnis, dan capaian proyek perlu diisi berdasarkan bukti serta data yang telah diverifikasi.</p>
+</section>
+<section class="bagian" id="proses">
+<div class="kepala_bagian"><div class="alis">METODE PENGEMBANGAN</div><h2>Dari kebutuhan menuju sistem</h2><p>Alur kerja ringkas untuk menjaga keterlacakan dan mutu setiap hasil.</p></div>
+<div class="alur">
+<div><b>01 · Analisis</b><span>Tujuan, kebutuhan, ruang lingkup, dan pengguna.</span></div>
+<div><b>02 · Rancangan</b><span>Arsitektur, antarmuka, modul, dan standar.</span></div>
+<div><b>03 · Pembangunan</b><span>Implementasi, integrasi, dan dokumentasi.</span></div>
+<div><b>04 · Pemeriksaan</b><span>Uji fungsi, perbaikan, rilis, dan pemeliharaan.</span></div>
+</div>
+</section>
+<section class="bagian" id="kontak">
+<div class="kontak">
+<div class="alis" style="color:#a9d5ff">KEMITRAAN DAN INFORMASI</div>
+<h2>Hubungkan kebutuhan dengan pengembangan.</h2>
+<p>Untuk sementara, akses publik dan penelusuran karya tersedia melalui repositori GitHub. Alamat, nomor telepon, surel, dan kanal layanan resmi belum dicantumkan agar tidak menampilkan informasi yang belum diverifikasi.</p>
+<div class="aksi">
+<a class="tombol tombol_utama" href="https://github.com/planetbintang">Kunjungi GitHub planetbintang ↗</a>
+<a class="tombol" href="PB_PENJELAJAH_REPOSITORI.html">Jelajahi sistem √</a>
+<a class="tombol" href="PORTOFOLIO_PERUSAHAAN/index.html">Katalog perusahaan</a>
+</div>
+</div>
+</section>
+</main>
+<footer class="kaki">
+<div class="kaki_dalam">
+<span>PLANETBINTANG · PT PLANETBINTANG · PT PUTIHBIRU</span>
+<span>Portofolio perusahaan · Indonesia</span>
+<span>© <span id="tahun">2027</span></span>
+</div>
+</footer>
+<script>
+document.getElementById("tahun").textContent=String(new Date().getFullYear());
+document.querySelectorAll('a[href^="#"]').forEach(function(link){
+link.addEventListener("click",function(){
+var tujuan=document.querySelector(link.getAttribute("href"));
+if(tujuan){tujuan.setAttribute("tabindex","-1");}
+});
+});
+</script>
+</body>
+</html>

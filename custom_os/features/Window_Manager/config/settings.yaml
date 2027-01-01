@@ -1,0 +1,21 @@
+# Configuration for Window Manager
+name: Window Manager
+category: UX
+version: 1.0.0
+
+settings:
+  debug: false
+  log_level: INFO
+  max_retries: 3
+  timeout: 30
+  
+dependencies:
+  - python3
+  - php
+  - flask
+  
+endpoints:
+  - path: /api/Window_Manager
+    method: GET
+  - path: /php/Window_Manager.php
+    method: GET

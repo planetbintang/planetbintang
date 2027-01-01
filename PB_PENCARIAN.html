@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eef6ff">
+<meta name="description" content="PB Pencarian √ · pencarian indeks dan WebView PlanetBintang.">
+<title>PB PENCARIAN √</title>
+<link rel="stylesheet" href="pb_pencarian.css">
+</head>
+<body class="pb_search_page">
+<main class="pb_search_shell">
+<header class="pb_top_browser">
+<div class="pb_top_identity"><span>|√|</span><b>PLANETBINTANG</b></div>
+<div class="pb_tab_strip" id="pbOpenTabs" aria-label="Tab yang sedang terbuka">
+<button type="button" class="pb_tab_aktif" data-tab="1" aria-current="page"><span id="pbTabJudul">PB PENCARIAN √</span><span class="pb_tab_tutup" aria-hidden="true">×</span></button>
+</div>
+<div class="pb_top_actions">
+<button type="button" id="pbTabBaru" title="Tambah tab">＋ TAB</button>
+<details class="pb_menu_turun">
+<summary>MENU ▾</summary>
+<div class="pb_menu_turun_isi">
+<button type="button" id="pbSegarkan">SEGARKAN</button>
+<button type="button" id="pbUnduh">UNDUH HALAMAN</button>
+<button type="button" id="pbTampilanPonsel">TAMPILAN PONSEL</button>
+<button type="button" id="pbTampilanDesktop">TAMPILAN DESKTOP</button>
+<button type="button" id="pbTabBaruMenu">BUKA TAB BARU</button>
+<button type="button" id="pbHistoriTombol">HISTORI</button>
+<div id="pbHistoriPanel" class="pb_histori_panel" hidden aria-label="Riwayat situs yang dibuka"></div>
+</div>
+</details>
+</div>
+<div class="pb_browser_status" id="pbIndexStatus">Indeks √ · menyiapkan sumber</div>
+</header>
+<div class="pb_search_top_area" id="pbSearchTopArea" hidden></div>
+<div class="pb_navigation_row">
+<nav class="pb_search_categories" hidden id="pbSearchCategories" aria-label="Jenis hasil pencarian">
+<button type="button" data-kind="ai" aria-pressed="false">AI</button>
+<button type="button" data-kind="semua" aria-pressed="true">Semua</button>
+<button type="button" data-kind="gambar" aria-pressed="false">Gambar</button>
+<button type="button" data-kind="video" aria-pressed="false">Video</button>
+<button type="button" data-kind="film" aria-pressed="false">Film</button>
+<button type="button" data-kind="berita" aria-pressed="false">Berita</button>
+<button type="button" data-kind="produk" aria-pressed="false">Produk</button>
+<button type="button" data-kind="belanja" aria-pressed="false">Belanja</button>
+<button type="button" data-kind="map" aria-pressed="false">Map</button>
+<button type="button" data-kind="bisnis" aria-pressed="false">Bisnis</button>
+<button type="button" data-kind="pendidikan" aria-pressed="false">Pendidikan</button>
+<button type="button" data-kind="travel" aria-pressed="false">Travel</button>
+<button type="button" data-kind="repositori" aria-pressed="false">Repositori</button>
+</nav>
+<details class="pb_layanan_menu"><summary aria-label="PB Layanan"><span class="pb_layanan_ikon">☷</span><span>PB LAYANAN</span></summary><div class="pb_layanan_menu_isi">
+<a href="mailto:layanan@planetbintang.id?subject=Pengiriman%20Dokumen%20PlanetBintang">EMAIL DOKUMEN</a>
+</div></details></div>
+<section class="pb_search_hero" id="beranda">
+<div class="pb_hero_logo">|√|</div>
+<h1>PB PENCARIAN</h1>
+<p class="pb_hero_caption">PUSAT PENJELAJAHAN DAN SUMBER INFORMASI</p>
+<form class="pb_search_form" id="pbSearchForm">
+<div class="pb_search_input_wrap"><span class="pbp_search_mark" aria-label="PBP PlanetBintang">PBP √</span><button type="button" id="pbTombolPTL" class="pb_keyboard_toggle" aria-expanded="false" aria-controls="pbKeyboardPanel" title="Buka papan ketik lengkap">|√|PTL</button><input id="pbSearchQuery" type="search" placeholder="Cari judul, repositori, atau isi indeks |√|..." autocomplete="off" aria-label="Kolom pencarian"><button type="submit" id="pbTombolCari" aria-label="Cari di Wikipedia dan indeks PlanetBintang" title="Cari"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button></div><section id="pbKeyboardPanel" class="pb_keyboard_panel" hidden aria-label="Papan ketik lengkap"><div class="pb_keyboard_head"><b>PTL √ · PAPAN KETIK INDONESIA</b><button type="button" id="pbKeyboardClose" aria-label="Tutup papan ketik">TUTUP</button></div><nav class="pb_keyboard_modes" aria-label="Jenis papan ketik"><button type="button" data-ptl-mode="huruf" class="aktif">HURUF</button><button type="button" data-ptl-mode="angka">ANGKA</button><button type="button" data-ptl-mode="simbol">SIMBOL</button><button type="button" data-ptl-mode="emoji">EMOJI</button></nav><div id="pbKeyboardKeys" class="pb_keyboard_keys"></div><div class="pb_keyboard_actions"><button type="button" data-ptl-action="shift">⇧ UBAH HURUF</button><button type="button" data-ptl-action="backspace">⌫ HAPUS</button><button type="button" data-ptl-action="clear">BERSIHKAN</button><button type="button" data-ptl-action="space">PTL</button><button type="button" data-ptl-action="enter">INTER</button></div><p class="pb_keyboard_note">Tombol PTL memasukkan spasi biasa; papan ketik perangkat tetap dapat digunakan.</p></section>
+</form>
+<div class="pb_search_hint" id="pbSearchHint">Masukkan kata kunci untuk menampilkan daftar hasil yang sesuai.</div>
+<details class="pb_storage_panel" id="pbStoragePanel">
+ <summary>√ INTEGRASI STORAGE EKSTERNAL DAN DATA MASUKAN</summary>
+ <div class="pb_storage_grid">
+  <label>Alamat sumber HTTPS JSON
+   <input id="pbStorageUrl" type="url" inputmode="url" placeholder="https://contoh.id/data.json">
+  </label>
+  <button type="button" id="pbStorageAmbil">Hubungkan sumber HTTPS</button>
+  <label>Impor berkas JSON, JSONL, atau CSV
+   <input id="pbStorageFile" type="file" accept=".json,.jsonl,.ndjson,.csv,application/json,text/csv">
+  </label>
+  <label>Tempel data JSON atau CSV
+   <textarea id="pbStoragePaste" rows="4" placeholder='[{"nama":"Dokumen","url":"https://contoh.id"}]'></textarea>
+  </label>
+  <div class="pb_storage_actions">
+   <button type="button" id="pbStorageImpor">Impor data masukan</button>
+   <button type="button" id="pbStorageSegarkan">Muat data tersimpan</button>
+   <button type="button" id="pbStorageHapus">Hapus data eksternal lokal</button>
+  </div>
+  <p id="pbStorageStatus" role="status" aria-live="polite">Data yang diimpor disimpan di perangkat ini. Sumber HTTPS memerlukan izin CORS dari penyedia.</p>
+ </div>
+</details>
+</section>
+<div class="pb_search_workspace">
+<div class="pb_search_main">
+
+<section class="pb_webview_panel" id="pbWebViewPanel" hidden aria-label="Sistem WebView dan daftar hasil">
+<div id="pbListView"><div class="pb_webview_heading">
+<div><b>√ WEBVIEW PB</b><p id="pbResultSummary">Daftar hasil pencarian akan muncul setelah kata kunci diisi.</p></div>
+<div class="pb_result_limit"><label for="pbResultLimit">Tampilan</label><select id="pbResultLimit"><option value="20">20 hasil</option><option value="50">50 hasil</option><option value="100">100 hasil</option></select></div>
+</div>
+<div class="pb_webview_results" id="pbWebViewResults" aria-live="polite" hidden></div>
+<nav class="pb_pagination" id="pbPagination" aria-label="Halaman hasil" hidden>
+<button type="button" id="pbPagePrev" disabled>SEBELUMNYA</button>
+<span id="pbPageInfo">Halaman 0 dari 0</span>
+<button type="button" id="pbPageNext" disabled>LANJUTAN</button>
+<label for="pbPageJump">Halaman</label><input id="pbPageJump" type="number" min="1" value="1">
+<button type="button" id="pbPageGo">BUKA</button>
+</nav>
+</div><section class="pb_detail_view" id="pbDetailView" hidden>
+<div class="pb_detail_toolbar"><button type="button" id="pbKembaliKeHasil">← KEMBALI KE HASIL</button><span id="pbDetailStatus">Tampilan detail sumber</span></div>
+<div class="pb_detail_grid"><div class="pb_detail_web">
+<div class="pb_detail_title" id="pbDetailTitle">Judul sumber</div><div id="pbDetailMeta" hidden></div>
+<aside class="pb_detail_info pb_panel_penting" id="pbPanelPenting" aria-label="Informasi inti sumber terpilih">
+<b class="pb_penting_label">|√| PENTING</b>
+<h2>RINGKASAN SUMBER UTAMA</h2>
+<div id="pbPentingDinamika" class="pb_penting_dinamika"><p>Ringkasan sumber yang memiliki sinyal indeks, popularitas, atau identitas terstruktur akan tampil di sini.</p></div>
+</aside>
+<div class="pb_webview_controls"><button type="button" id="pbWebViewKembali">← Kembali</button><button type="button" id="pbWebViewMuat">Muat ulang</button><span id="pbWebViewStatus">Pilih hasil pencarian untuk membukanya di WebView.</span></div>
+<div class="pb_webview_frame_wrap" id="pbWebViewFrameWrap" hidden><iframe id="pbWebViewFrame" title="WebView sistem PB" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-forms allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe></div>
+
+</div></div></section>
+</div>
+
+</div>
+<footer class="pb_search_footer">
+
+<details><summary>LOKASI</summary><p id="pbLocationInfo">Lokasi perangkat tidak diakses tanpa izin.</p><button type="button" id="pbLocationButton">PERIKSA LOKASI</button></details>
+<details><summary>LEGAL DAN LISENSI</summary><p>Konten, merek, dan sistem mengikuti hak pemilik masing-masing. Penggunaan indeks PB tunduk pada ketentuan dan lisensi sumber.</p><a href="https://github.com/planetbintang/pb_/blob/io/LICENSE" target="_blank" rel="noopener">Lihat lisensi repositori</a></details>
+</footer>
+</main>
+<script src="PB_MESIN_PENCARIAN.js" defer></script>
+<script src="pb_pencarian.js" defer></script>
+<script src="PB_INTEGRASI_STORAGE.js" defer></script>
+</body>
+</html>

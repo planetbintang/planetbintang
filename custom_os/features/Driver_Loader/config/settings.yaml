@@ -1,0 +1,21 @@
+# Configuration for Driver Loader
+name: Driver Loader
+category: System
+version: 1.0.0
+
+settings:
+  debug: false
+  log_level: INFO
+  max_retries: 3
+  timeout: 30
+  
+dependencies:
+  - python3
+  - php
+  - flask
+  
+endpoints:
+  - path: /api/Driver_Loader
+    method: GET
+  - path: /php/Driver_Loader.php
+    method: GET

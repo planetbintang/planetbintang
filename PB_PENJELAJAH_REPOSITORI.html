@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Penjelajah seluruh repositori planetbintang, folder, berkas, dan isi berkas dengan perlindungan repositori privat.">
+<title>PB Penjelajah Repositori √</title>
+<style>
+:root{color-scheme:light;--biru:#1457bd;--biru2:#eaf2ff;--garis:#cbdcf5;--teks:#14233b;--redup:#61738e}
+*{box-sizing:border-box}body{margin:0;background:#f4f8ff;color:var(--teks);font:15px/1.55 system-ui,Arial,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--garis);padding:18px max(18px,calc((100% - 1200px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}
+.merek{font-weight:800;color:var(--biru);font-size:20px}.merek small{display:block;font-size:11px;color:var(--redup);letter-spacing:1px}
+main{max-width:1200px;margin:24px auto;padding:0 16px}.judul{background:#fff;border:1px solid var(--garis);border-radius:18px;padding:22px;margin-bottom:18px}
+h1{margin:0 0 6px;font-size:clamp(24px,4vw,36px)}h2{font-size:18px;margin:0 0 10px}p{margin:6px 0;color:var(--redup)}
+.kisi{display:grid;grid-template-columns:minmax(270px,360px) 1fr;gap:16px}.panel{background:#fff;border:1px solid var(--garis);border-radius:16px;padding:16px;min-width:0}
+label{display:block;font-weight:700;margin:10px 0 5px}input,button{font:inherit}input{width:100%;padding:11px;border:1px solid var(--garis);border-radius:10px}
+button{border:1px solid var(--garis);border-radius:10px;padding:9px 12px;background:#fff;color:var(--biru);font-weight:700;cursor:pointer}
+button.primer{background:var(--biru);color:#fff;border-color:var(--biru)}button:disabled{opacity:.5;cursor:wait}
+.aksi{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.status{padding:9px 11px;background:var(--biru2);border-radius:10px;color:#174b98;font-size:13px;white-space:pre-wrap}
+#daftar{max-height:65vh;overflow:auto;margin-top:12px}.repo{border:1px solid var(--garis);border-radius:11px;margin:8px 0;overflow:hidden}
+.repo>button{width:100%;text-align:left;border:0;border-radius:0;background:#f8fbff;color:var(--teks);display:flex;justify-content:space-between;gap:8px}
+.repoIsi{padding:8px 10px}.cabang{margin-left:12px;border-left:1px solid var(--garis);padding-left:9px}
+.item{display:block;width:100%;text-align:left;border:0;border-radius:7px;padding:5px 7px;color:#25466f;font-weight:500;overflow-wrap:anywhere}
+.item:hover{background:var(--biru2)}.folder{font-weight:750;color:#174b98}
+#isi{min-height:380px;max-height:70vh;overflow:auto;background:#f8fbff;border:1px solid var(--garis);border-radius:12px;padding:14px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font:13px/1.55 ui-monospace,Consolas,monospace}
+.kepalaIsi{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.pengaman{border-left:4px solid #e0a126;padding:9px 12px;background:#fff9e9;border-radius:8px;margin-top:12px;color:#684a0b;font-size:13px}
+small{color:var(--redup)}a{color:var(--biru)}
+
+/* √ Penyesuaian tipografi agar nyaman dibaca pada ponsel, tablet, dan desktop */
+html{font-size:16px;text-size-adjust:100%;-webkit-text-size-adjust:100%}
+body{font-size:clamp(14px,1.15vw,16px);line-height:1.6}
+header{font-size:clamp(14px,1.2vw,16px)}
+.merek{font-size:clamp(18px,2vw,22px);line-height:1.25}
+.merek small{font-size:clamp(10px,.85vw,12px);line-height:1.4}
+.judul{padding:clamp(16px,2.4vw,26px)}
+h1{font-size:clamp(25px,3.2vw,36px);line-height:1.2;letter-spacing:-.025em}
+h2{font-size:clamp(17px,1.55vw,20px);line-height:1.35}
+p{font-size:clamp(14px,1.05vw,16px);line-height:1.65}
+label{font-size:clamp(14px,1vw,15px);line-height:1.45}
+input,button{font-size:clamp(13px,.98vw,15px);line-height:1.45}
+input{min-height:44px}
+button{min-height:40px}
+.status,.pengaman{font-size:clamp(12px,.92vw,14px);line-height:1.55}
+small{font-size:clamp(11px,.82vw,13px);line-height:1.5}
+.repo>button{font-size:clamp(13px,1vw,15px);line-height:1.45;padding:11px 12px}
+.repo>button small{font-size:clamp(10px,.78vw,12px)}
+.item{font-size:clamp(13px,.98vw,15px);line-height:1.5;padding:7px 8px}
+.folder{font-size:clamp(13px,1vw,15px)}
+#jumlah{display:inline-block;margin:4px 0 8px}
+#isi{font-size:clamp(13px,.98vw,15px);line-height:1.6}
+pre{font-size:clamp(12px,.9vw,14px);line-height:1.65;tab-size:2}
+.kepalaIsi h2{margin-bottom:4px}
+a{font-size:inherit;text-underline-offset:3px}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #79aaff;outline-offset:2px}
+@media(max-width:760px){
+ body{font-size:14px;line-height:1.55}
+ header{padding:13px 15px;gap:10px}
+ .merek{font-size:18px}
+ .merek small{font-size:10px}
+ main{margin:16px auto;padding:0 12px}
+ .judul{padding:16px;border-radius:14px}
+ h1{font-size:clamp(23px,6vw,29px)}
+ h2{font-size:17px}
+ p{font-size:14px}
+ .panel{padding:13px;border-radius:13px}
+ label{font-size:14px}
+ input,button{font-size:14px}
+ .status,.pengaman{font-size:12px}
+ small{font-size:11px}
+ .repo>button{font-size:13px;padding:11px 9px}
+ .repo>button small{font-size:10px}
+ .item,.folder{font-size:13px;line-height:1.5}
+ #isi{padding:11px;font-size:13px}
+ pre{font-size:12px;line-height:1.6}
+}
+@media(min-width:761px) and (max-width:1050px){
+ main{padding:0 20px}
+ .kisi{grid-template-columns:minmax(245px,310px) 1fr;gap:13px}
+ .panel{padding:14px}
+}
+
+@media(max-width:760px){.kisi{grid-template-columns:1fr}#daftar{max-height:42vh}#isi{min-height:300px}}
+</style>
+</head>
+<body>
+<header><div class="merek">√ PB PENJELAJAH<small>REPOSITORI · FOLDER · BERKAS</small></div><a href="./index.html">Pusat Sistem PB_ ↗</a></header>
+<main>
+<section class="judul"><h1>Seluruh Repositori √</h1><p>Jelajahi nama repositori, struktur folder, subfolder, dan isi berkas langsung dari GitHub.</p><div class="aksi"><button class="primer" id="muatPublik">Muat repositori publik</button><button id="muatSemua">Muat semua repositori dengan token</button></div><div id="status" class="status">Siap. Repositori publik dapat dilihat tanpa token.</div>
+<label for="token">Token GitHub untuk repositori privat (opsional)</label><input id="token" type="password" autocomplete="off" placeholder="Tempel token dengan izin Contents: Read dan Metadata: Read">
+<div class="pengaman">Token hanya digunakan sementara di memori halaman ini dan tidak disimpan. Jangan bagikan token. Isi repositori privat tidak dipublikasikan ke GitHub Pages; akses privat tetap memerlukan token yang sah.</div></section>
+<div class="kisi">
+<section class="panel"><h2>Daftar repositori</h2><small id="jumlah">Belum dimuat</small><div id="daftar"></div></section>
+<section class="panel"><div class="kepalaIsi"><div><h2 id="judulIsi">Isi folder dan berkas</h2><small id="jalur">Pilih repositori di sebelah kiri.</small></div><button id="unduh" disabled>Unduh isi berkas</button></div><div id="isi"><p>Struktur folder akan ditampilkan setelah repositori dipilih. Pilih berkas untuk membaca isinya.</p></div></section>
+</div>
+</main>
+<script>
+"use strict";
+(()=>{
+const pemilik="planetbintang";
+const el=id=>document.getElementById(id);
+let token="",berkasAktif=null,isiAktif="",repositori=[];
+const tulisStatus=pesan=>el("status").textContent=pesan;
+async function api(url){
+ const kepala={Accept:"application/vnd.github+json"};
+ if(token)kepala.Authorization="Bearer "+token;
+ const jawaban=await fetch("https://api.github.com"+url,{headers:kepala});
+ const data=await jawaban.json().catch(()=>({}));
+ if(!jawaban.ok)throw new Error(data.message||"GitHub HTTP "+jawaban.status);
+ return data;
+}
+async function daftarRepositori(semua){
+ token=semua?el("token").value.trim():"";
+ if(semua&&!token){tulisStatus("Masukkan token GitHub terlebih dahulu.");return;}
+ el("daftar").replaceChildren();repositori=[];
+ try{
+  let halaman=1,selesai=false;
+  while(!selesai){
+   const url=semua?"/user/repos?per_page=100&page="+halaman+"&sort=updated&affiliation=owner,collaborator,organization_member":"/users/"+pemilik+"/repos?per_page=100&page="+halaman+"&type=public&sort=updated";
+   const bagian=await api(url);
+   repositori.push(...bagian.filter(r=>r.owner&&r.owner.login===pemilik));
+   selesai=bagian.length<100;halaman++;
+  }
+  repositori.sort((a,b)=>a.name.localeCompare(b.name));
+  el("jumlah").textContent=repositori.length+" repositori ditemukan";
+  repositori.forEach(repo=>buatBarisRepo(repo));
+  tulisStatus("Daftar selesai dimuat: "+repositori.length+" repositori. Pilih nama repositori untuk membuka struktur folder.");
+ }catch(galat){tulisStatus("Gagal memuat repositori: "+galat.message);}
+}
+function buatBarisRepo(repo){
+ const wadah=document.createElement("div");wadah.className="repo";
+ const tombol=document.createElement("button");tombol.innerHTML="<span></span><small>BUKA FOLDER</small>";
+ tombol.firstElementChild.textContent="▸ "+repo.name;
+ const isi=document.createElement("div");isi.className="repoIsi";isi.hidden=true;
+ const meta=document.createElement("small");meta.textContent=(repo.private?"PRIVAT":"PUBLIK")+" · "+repo.default_branch;isi.append(meta);
+ tombol.addEventListener("click",async()=>{
+  isi.hidden=!isi.hidden;
+  if(isi.dataset.dimuat==="ya"||isi.hidden)return;
+  isi.dataset.dimuat="ya";const tunggu=document.createElement("p");tunggu.textContent="Memuat struktur folder…";isi.append(tunggu);
+  try{const pohon=await api("/repos/"+repo.full_name+"/git/trees/"+encodeURIComponent(repo.default_branch)+"?recursive=1");
+   tunggu.remove();if(pohon.truncated)throw new Error("Pohon terlalu besar dan dipotong GitHub.");
+   gambarPohon(isi,pohon.tree||[],repo);
+  }catch(galat){tunggu.textContent="Gagal memuat: "+galat.message;isi.dataset.dimuat="";}
+ });
+ wadah.append(tombol,isi);el("daftar").append(wadah);
+}
+function gambarPohon(wadah,pohon,repo){
+ const akar={nama:repo.name,anak:{}};
+ pohon.forEach(entri=>{
+  const bagian=entri.path.split("/");let simpul=akar;
+  bagian.forEach((nama,indeks)=>{
+   if(!simpul.anak[nama])simpul.anak[nama]={nama,anak:{},entri:null};
+   simpul=simpul.anak[nama];if(indeks===bagian.length-1)simpul.entri=entri;
+  });
+ });
+ const gambar=(simpul,target,jalur)=>{
+  Object.values(simpul.anak).sort((a,b)=>{
+   const af=Object.keys(a.anak).length>0,bf=Object.keys(b.anak).length>0;
+   return af===bf?a.nama.localeCompare(b.nama):af?-1:1;
+  }).forEach(cabang=>{
+   const lintasan=jalur?jalur+"/"+cabang.nama:cabang.nama;
+   if(Object.keys(cabang.anak).length){
+    const detail=document.createElement("details");detail.className="cabang";
+    const ringkas=document.createElement("summary");ringkas.className="item folder";ringkas.textContent="📁 "+cabang.nama;detail.append(ringkas);
+    gambar(cabang,detail,lintasan);target.append(detail);
+   }else{
+    const tombol=document.createElement("button");tombol.className="item";tombol.textContent="▤ "+cabang.nama;
+    tombol.addEventListener("click",()=>bacaBerkas(repo,cabang.entri,lintasan));target.append(tombol);
+   }
+  });
+ };
+ gambar(akar,wadah,"");
+}
+async function bacaBerkas(repo,entri,jalur){
+ if(!entri){tulisStatus("Data berkas tidak tersedia.");return;}
+ el("judulIsi").textContent=entri.path.split("/").pop();el("jalur").textContent=repo.full_name+" / "+jalur;
+ el("isi").textContent="Membaca isi berkas…";el("unduh").disabled=true;
+ try{
+  const data=await api("/repos/"+repo.full_name+"/git/blobs/"+entri.sha);
+  if(data.encoding!=="base64")throw new Error("Jenis isi berkas tidak didukung.");
+  const mentah=atob(data.content.replace(/\s/g,""));
+  const byte=Uint8Array.from(mentah,c=>c.charCodeAt(0));
+  const teks=new TextDecoder("utf-8",{fatal:false}).decode(byte);
+  const biner=byte.slice(0,2048).some(x=>x===0);
+  isiAktif=teks;berkasAktif={nama:entri.path,blob:new Blob([byte],{type:"application/octet-stream"})};
+  el("isi").replaceChildren();
+  if(biner){const p=document.createElement("p");p.textContent="Berkas biner atau bukan teks. Unduh untuk membukanya.";el("isi").append(p);}
+  else{const pre=document.createElement("pre");pre.textContent=teks;el("isi").append(pre);}
+  el("unduh").disabled=false;tulisStatus("Berkas dimuat: "+repo.full_name+"/"+jalur);
+ }catch(galat){el("isi").textContent="Tidak dapat membaca berkas: "+galat.message;tulisStatus(galat.message);}
+}
+el("muatPublik").addEventListener("click",()=>daftarRepositori(false));
+el("muatSemua").addEventListener("click",()=>daftarRepositori(true));
+el("unduh").addEventListener("click",()=>{
+ if(!berkasAktif)return;const alamat=URL.createObjectURL(berkasAktif.blob);
+ const tautan=document.createElement("a");tautan.href=alamat;tautan.download=berkasAktif.nama.split("/").pop();tautan.click();URL.revokeObjectURL(alamat);
+});
+daftarRepositori(false);
+})();
+</script>
+</body>
+</html>

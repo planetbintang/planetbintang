@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1769c2"><title>Kompresor HTML · PB Panel Kontrol</title>
+<link rel="stylesheet" href="/aset/gaya.css">
+<style>
+.alat{max-width:1180px;margin:25px auto}.alat_kepala{display:flex;justify-content:space-between;align-items:start;gap:20px;margin-bottom:18px}.alat_kepala h2{font-size:24px;margin:5px 0}.alat_kepala p{max-width:650px;color:#718198}.alat_kontrol{display:flex;gap:10px;flex-wrap:wrap;align-items:end;background:#fff;border:1px solid #e2eaf3;padding:16px;border-radius:11px}.alat_kontrol label{display:grid;gap:6px;font-size:11px;color:#53657b;font-weight:700}.alat_kontrol select,.alat_kontrol input{min-width:190px;padding:10px;border:1px solid #dce5f0;border-radius:7px;background:#fff}.alat_kontrol button{cursor:pointer;border:0;border-radius:7px;padding:11px 16px;background:#1769c2;color:#fff;font-weight:700}.alat_kontrol .sekunder{background:#edf4fc;color:#315475}.alat_editor{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:14px}.alat_editor label{display:grid;gap:7px;font-weight:700;font-size:11px;color:#53657b}.alat_editor textarea{width:100%;min-height:380px;resize:vertical;padding:14px;border:1px solid #dce5f0;border-radius:9px;background:#fff;color:#18304d;font:12px/1.6 ui-monospace,monospace;tab-size:2}.alat_hasil{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.alat_hasil article{padding:14px;background:#fff;border:1px solid #e2eaf3;border-radius:9px}.alat_hasil small,.alat_hasil strong{display:block}.alat_hasil small{color:#8291a4;font-size:10px}.alat_hasil strong{font-size:20px;margin-top:5px}.alat_catatan{padding:13px 15px;background:#f2f7fd;border:1px solid #e0eaf6;border-radius:9px;color:#5d7189;font-size:11px;line-height:1.7;margin-top:14px}.alat_jenis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.alat_jenis article{background:#fff;border:1px solid #e2eaf3;border-radius:9px;padding:14px}.alat_jenis b{font-size:12px}.alat_jenis p{font-size:10px;color:#718198;margin-bottom:0}@media(max-width:760px){.alat_editor{grid-template-columns:1fr}.alat_jenis,.alat_hasil{grid-template-columns:1fr}.alat_kepala{display:block}.alat_editor textarea{min-height:260px}}
+</style>
+</head>
+<body>
+<div class="kerangka">
+<aside class="sisi"><a class="merek" href="/dashboard.html"><b class="logo">PB</b><span><b>PLANETBINTANG</b><small>PANEL KONTROL</small></span></a><p class="label">PENGELOLAAN LAYANAN</p><nav><a href="/dashboard.html">Dasbor utama</a><a href="/domain">Domain</a><a href="/dns">DNS</a><a href="/surel">Surel</a><a href="/basis_data">Basis data</a><a href="/ftp">FTP dan SFTP</a><a href="/berkas">Manajer berkas</a><a href="/cadangan">Cadangan</a><a href="/tls">TLS dan HTTPS</a><a href="/keamanan">Keamanan</a><a href="/pelanggan">Pelanggan WHM</a><a href="/peladen">Peladen</a><a href="/log">Catatan aktivitas</a><a href="/kompresor.html">Kompresor HTML</a></nav><small class="status">● PB PANEL</small></aside>
+<main class="utama"><header><div><small>PlanetBintang / Perangkat pengembangan</small><h1>Kompresor HTML</h1></div><div class="profil">PB Core</div></header>
+<div class="alat">
+<section class="alat_kepala"><div><span class="label">OPTIMASI DOKUMEN WEB</span><h2>Pemadat HTML</h2><p>Padatkan dokumen HTML secara lokal di peramban. Isi skrip, gaya, SVG, kode, dan area teks dipertahankan agar spasi yang bermakna tidak berubah.</p></div></section>
+<section class="alat_kontrol"><label>Jenis kompresi<select id="jenis"><option value="ringan">Ringan</option><option value="standar" selected>Standar</option><option value="padat">Padat</option></select></label><label>Masukkan berkas HTML<input id="berkas" type="file" accept=".html,.htm,text/html"></label><button id="proses">Kompresi HTML</button><button class="sekunder" id="salin" type="button">Salin hasil</button><button class="sekunder" id="unduh" type="button">Unduh HTML</button></section>
+<section class="alat_editor"><label>HTML sumber<textarea id="sumber" spellcheck="false" placeholder="Tempelkan kode HTML di sini..."></textarea></label><label>Hasil kompresi<textarea id="hasil" spellcheck="false" readonly placeholder="Hasil kompresi akan tampil di sini..."></textarea></label></section>
+<section class="alat_hasil"><article><small>Ukuran sumber</small><strong id="ukuran_awal">0 B</strong></article><article><small>Ukuran hasil</small><strong id="ukuran_akhir">0 B</strong></article><article><small>Penghematan</small><strong id="hemat">0%</strong></article></section>
+<section class="alat_jenis"><article><b>Ringan</b><p>Menghapus komentar biasa dan spasi di antara tag. Cocok untuk pemadatan berisiko rendah.</p></article><article><b>Standar</b><p>Menata spasi teks di luar elemen peka seperti pre, textarea, script, style, code, dan SVG.</p></article><article><b>Padat</b><p>Profil standar dengan penghapusan komentar nonkondisional. Komentar lisensi dan kondisi tetap dijaga.</p></article></section>
+<div class="alat_catatan"><b>Catatan kompatibilitas:</b> alat ini tidak menghapus tanda kutip atribut, tidak mengubah nama atribut, dan tidak mengompresi isi JavaScript atau CSS. Periksa hasil pada lingkungan uji sebelum mengganti berkas produksi. Pemrosesan halaman ini berlangsung di peramban; tidak ada unggahan otomatis ke peladen.</div>
+<footer>PB Panel Kontrol · Kompresor HTML · PlanetBintang</footer>
+</div></main></div>
+<script>
+(()=>{'use strict';
+const ambil=id=>document.getElementById(id);
+const format=nilai=>{if(nilai<1024)return nilai+' B';if(nilai<1048576)return (nilai/1024).toFixed(2)+' KB';return (nilai/1048576).toFixed(2)+' MB';};
+function hapusKomentar(teks){return teks.replace(/<!--[\s\S]*?-->/g,komentar=>/^<!--[\s]*(?:\[if|!|\[endif)/i.test(komentar)?komentar:'');}
+function kompres(teks,jenis){
+if(jenis!=='standar')teks=hapusKomentar(teks);
+if(jenis==='ringan')return teks.replace(/>\s+</g,'><').trim();
+const peka=['pre','textarea','script','style','code','svg'];let hasil='',pos=0,aktif=null;
+while(pos<teks.length){
+if(aktif){const pola=new RegExp('</'+aktif+'\\s*>','ig');pola.lastIndex=pos;const cocok=pola.exec(teks);if(!cocok){hasil+=teks.slice(pos);break;}hasil+=teks.slice(pos,pola.lastIndex);pos=pola.lastIndex;aktif=null;continue;}
+const awal=teks.indexOf('<',pos);if(awal<0){hasil+=teks.slice(pos).replace(/[\t\r\n ]+/g,' ');break;}
+if(awal>pos)hasil+=teks.slice(pos,awal).replace(/[\t\r\n ]+/g,' ');
+if(teks.slice(awal,awal+4)==='<!--'){const akhir=teks.indexOf('-->',awal+4);if(akhir<0){hasil+=teks.slice(awal);break;}const c=teks.slice(awal,akhir+3);if(jenis==='standar'||/^<!--[\\s]*(?:\\[if|!|\\[endif)/i.test(c))hasil+=c;pos=akhir+3;continue;}
+const akhir=teks.indexOf('>',awal+1);if(akhir<0){hasil+=teks.slice(awal);break;}
+const tag=teks.slice(awal,akhir+1);hasil+=tag;const nama=tag.match(/^<([a-z][a-z0-9:-]*)\b/i);if(nama&&!/\/\s*>$/.test(tag)&&peka.includes(nama[1].toLowerCase()))aktif=nama[1].toLowerCase();pos=akhir+1;
+}
+return hasil.replace(/>\s+</g,'><').trim();
+}
+function jalankan(){const awal=ambil('sumber').value;const akhir=kompres(awal,ambil('jenis').value);ambil('hasil').value=akhir;const a=new Blob([awal]).size,b=new Blob([akhir]).size;ambil('ukuran_awal').textContent=format(a);ambil('ukuran_akhir').textContent=format(b);ambil('hemat').textContent=(a?((1-b/a)*100):0).toFixed(2)+'%';}
+ambil('proses').addEventListener('click',jalankan);
+ambil('berkas').addEventListener('change',async e=>{const file=e.target.files&&e.target.files[0];if(file){ambil('sumber').value=await file.text();jalankan();}});
+ambil('salin').addEventListener('click',async()=>{if(!ambil('hasil').value)jalankan();try{await navigator.clipboard.writeText(ambil('hasil').value);ambil('salin').textContent='Tersalin';}catch(e){ambil('hasil').select();document.execCommand('copy');ambil('salin').textContent='Disalin';}});
+ambil('unduh').addEventListener('click',()=>{if(!ambil('hasil').value)jalankan();const url=URL.createObjectURL(new Blob([ambil('hasil').value],{type:'text/html;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='hasil_kompresi.html';a.click();URL.revokeObjectURL(url);});
+})();
+</script>
+</body></html>

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b70">
+<title>√ Pusat Sistem planetbintang</title>
+<link rel="stylesheet" href="./PB_TAMPILAN_FILEMANAJER.css">
+<style>
+:root{font-family:system-ui,Arial,sans-serif;color:#17365d;background:#f4f8ff}
+*{box-sizing:border-box}body{margin:0}header{background:#123b70;color:white;padding:24px}
+main{max-width:1180px;margin:auto;padding:22px}.panel{background:white;border:1px solid #c8d9f2;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 5px 22px #123b7010}
+h1{margin:0}a{color:#145ca8}button,input{font:inherit;border:1px solid #a9c2e5;border-radius:9px;padding:10px;background:white;color:#17365d}
+button{cursor:pointer;background:#eaf3ff}button:hover{background:#d8eaff}.bar{display:flex;gap:8px;flex-wrap:wrap}
+input{flex:1;min-width:220px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.repo{border:1px solid #d2e0f3;border-radius:12px;padding:14px;background:#fbfdff;min-width:0}
+.repo h3{overflow-wrap:anywhere;margin:0 0 8px}.muted{color:#58708e;font-size:.9rem}
+#keluaran{min-height:90px;white-space:pre-wrap;background:#0c1d35;color:#d9eaff;border-radius:10px;padding:14px}
+code{background:#eaf2fc;padding:2px 5px;border-radius:5px}
+footer{padding:24px;text-align:center;color:#58708e}
+</style>
+</head>
+<body>
+<header><main><div>√ planetbintang</div><h1>Pusat Sistem dan Filemanager</h1><p>Satu pintu untuk katalog repositori publik, halaman proyek dan perintah pb_.</p></main></header>
+<main>
+<section class="panel"><h2>Ringkasan sistem</h2><p id="ringkasan">Menghubungkan katalog GitHub…</p><div class="bar"><a href="https://github.com/planetbintang">Akun GitHub</a><a href="https://github.com/planetbintang/pb_">Repositori pusat pb_</a><a href="https://github.com/planetbintang?tab=repositories">Semua repositori</a><a href="./PB_PETA_INTEGRASI.json">Peta integrasi</a><a href="./PB_KATALOG_DIREKTORI.json">Katalog direktori</a><a href="./PB_ATURAN_DIREKTORI.md">Aturan direktori</a><a href="./PB_TAHAPAN_INTEGRASI.md">Tahapan</a><a href="./PB_INDEKS_DIREKTORI.json">Indeks direktori</a><a href="./PB_ATURAN_KENDALI_DIREKTORI.md">Aturan kendali</a></div></section>
+<section class="panel"><h2>Katalog repositori</h2><div class="bar"><input id="cari" placeholder="Cari nama repositori atau deskripsi…" aria-label="Cari repositori"><button id="muat">Segarkan katalog</button></div><p class="muted" id="status">Menunggu data…</p><div class="grid" id="daftar"></div></section>
+<section class="panel" id="filemanager-direktori"><h2>Filemanager direktori √</h2><p class="muted">Menjelajah pohon direktori dan subdirektori langsung dari GitHub. Mode baca dan navigasi; perubahan isi memerlukan autentikasi sisi server.</p><div class="bar"><input id="repoDirektori" list="daftarRepoDirektori" placeholder="Nama repositori, contoh elit.pb"><datalist id="daftarRepoDirektori"></datalist><input id="jalurDirektori" placeholder="Jalur direktori, kosongkan untuk akar"><button id="muatDirektori">Buka direktori</button></div><div class="bar"><input id="cariDirektori" placeholder="Cari nama berkas atau subdirektori"><button id="cariPohon">Cari dalam pohon</button></div><p class="muted" id="statusDirektori">Pilih repositori untuk memuat struktur.</p><pre id="hasilDirektori">√ Filemanager siap.</pre></section>
+<section class="panel"><h2>Terminal perintah pb_</h2><p class="muted">Terminal antarmuka untuk perintah katalog dan navigasi. Tidak menjalankan perintah sistem operasi atau kode jarak jauh.</p><div class="bar"><input id="perintah" placeholder="pb_bantuan" aria-label="Perintah pb_"><button id="jalankan">Jalankan</button></div><pre id="keluaran" aria-live="polite">√ Terminal pb_ siap. Ketik pb_bantuan.</pre></section>
+<section class="panel"><h2>Kelompok modul terhubung</h2><div class="grid" id="kelompok"></div></section>
+<section class="panel"><h2>Modul pusat</h2><div class="grid">
+<article class="repo"><h3>√ Katalog</h3><p>Daftar repositori dan status keterlihatan publik.</p></article>
+<article class="repo"><h3>Filemanager</h3><p>Navigasi ke berkas melalui antarmuka GitHub.</p></article>
+<article class="repo"><h3>Pages</h3><p>Pengarah menuju halaman proyek yang sudah diterbitkan.</p></article>
+<article class="repo"><h3>Terminal pb_</h3><p>Perintah aman untuk pencarian dan navigasi katalog.</p></article>
+</div></section>
+</main>
+<footer>√ planetbintang · Pusat navigasi · Putih dan biru</footer>
+<script>
+"use strict";
+const PEMILIK="planetbintang";
+const API="https://api.github.com/users/"+PEMILIK+"/repos?type=public&per_page=100&sort=updated";
+const PETA="https://raw.githubusercontent.com/planetbintang/pb_/io/PB_PETA_INTEGRASI.json";
+const INDEKS="https://raw.githubusercontent.com/planetbintang/pb_/io/PB_INDEKS_DIREKTORI.json";
+let indeksDirektori={};
+const INDEKS_DIREKTORI="https://raw.githubusercontent.com/planetbintang/pb_/io/PB_INDEKS_DIREKTORI.json";
+let repositori=[];
+let petaModul={};
+let indeksDirektori={};
+const el=id=>document.getElementById(id);
+function teks(n){return String(n??"");}
+function tampilkan(){
+ const q=el("cari").value.trim().toLowerCase();
+ const hasil=repositori.filter(r=>(r.name+" "+(r.description||" ")+(petaModul[r.name]?.kelompok||"").replaceAll("_"," ")).toLowerCase().includes(q));
+ el("daftar").replaceChildren();
+ hasil.forEach(r=>{
+  const kartu=document.createElement("article");kartu.className="repo";
+  const judul=document.createElement("h3");judul.textContent=r.name;
+  const uraian=document.createElement("p");uraian.className="muted";uraian.textContent=r.description||"Repositori planetbintang";
+  const cabang=document.createElement("p");cabang.className="muted";cabang.textContent="Cabang utama: "+r.default_branch;
+  const modul=document.createElement("p");modul.className="muted";modul.textContent="Kelompok: "+(petaModul[r.name]?.kelompok||"belum dipetakan");
+  const tautan=document.createElement("a");tautan.href=r.html_url;tautan.textContent="Buka repositori";tautan.target="_blank";tautan.rel="noopener";
+  kartu.append(judul,uraian,cabang,modul,tautan);el("daftar").append(kartu);
+ });
+ el("status").textContent=hasil.length+" dari "+repositori.length+" repositori publik ditampilkan.";
+ tampilkanKelompok();
+}
+function tampilkanKelompok(){
+ const wadah=el("kelompok");if(!wadah)return;wadah.replaceChildren();
+ const kelompok={};Object.values(petaModul).forEach(m=>{const k=m.kelompok||"modul_umum";kelompok[k]=(kelompok[k]||0)+1;});
+ Object.entries(kelompok).sort((a,b)=>a[0].localeCompare(b[0])).forEach(([nama,jumlah])=>{
+  const kartu=document.createElement("article");kartu.className="repo";
+  const judul=document.createElement("h3");judul.textContent=nama.replaceAll("_"," ");
+  const uraian=document.createElement("p");uraian.className="muted";uraian.textContent=jumlah+" repositori tercatat dalam kelompok ini.";
+  const tombol=document.createElement("button");tombol.textContent="Lihat kelompok";tombol.addEventListener("click",()=>{el("cari").value=nama.replaceAll("_"," ");tampilkan();});
+  kartu.append(judul,uraian,tombol);wadah.append(kartu);
+ });
+}
+async function muatKatalog(){
+ el("status").textContent="Mengambil daftar publik dari GitHub…";
+ try{
+  const [jawaban, petaJawaban, katalogJawaban, indeksJawaban]=await Promise.all([fetch(API,{headers:{Accept:"application/vnd.github+json"}}),fetch(PETA),fetch(KATALOG),fetch(INDEKS_DIREKTORI)]);
+  if(!jawaban.ok)throw new Error("GitHub API memberi status "+jawaban.status);
+  repositori=(await jawaban.json()).filter(r=>!r.private);
+  if(petaJawaban.ok){const peta=await petaJawaban.json();petaModul=Object.fromEntries((peta.repositori||[]).map(m=>[m.nama,m]));}
+  if(katalogJawaban.ok){katalogDirektori=await katalogJawaban.json();}
+  if(indeksJawaban.ok)indeksDirektori=await indeksJawaban.json();
+  repositori.sort((a,b)=>a.name.localeCompare(b.name));
+  isiPilihanDirektori();
+  el("ringkasan").textContent=repositori.length+" repositori publik berhasil dimuat; "+Object.keys(petaModul).length+" entri peta integrasi; "+(indeksDirektori.jumlah_repositori||0)+" repositori pada indeks direktori √.";
+  tampilkan();
+ }catch(galat){
+  el("status").textContent="Katalog daring tidak tersedia: "+galat.message;
+  el("ringkasan").textContent="Gunakan tautan akun GitHub untuk membuka katalog secara langsung.";
+ }
+}
+const pohonDirektori={};
+function cariRepo(n){return repositori.find(r=>r.name.toLowerCase()===String(n||"").toLowerCase());}
+function cabangRepo(r){return petaModul[r.name]?.cabang_utama||r.default_branch||"main";}
+function alamatRepo(r){return "https://github.com/"+PEMILIK+"/"+encodeURIComponent(r.name);}
+async function muatPohon(r){
+ const k=r.name+"@"+cabangRepo(r);if(pohonDirektori[k])return pohonDirektori[k];
+ const u="https://api.github.com/repos/"+PEMILIK+"/"+encodeURIComponent(r.name)+"/git/trees/"+encodeURIComponent(cabangRepo(r))+"?recursive=1";
+ const res=await fetch(u,{headers:{Accept:"application/vnd.github+json"}});
+ if(!res.ok)throw new Error("GitHub API "+res.status+" saat membaca "+r.name);
+ const d=await res.json();pohonDirektori[k]={tree:d.tree||[],truncated:!!d.truncated,sha:d.sha||""};return pohonDirektori[k];
+}
+async function tampilkanPohon(r,jalur="",kata=""){
+ const d=await muatPohon(r),awalan=jalur?jalur.replace(/^\/+|\/+$/g,"")+"/":"",q=kata.toLowerCase();
+ let sumber=d.tree,mode="Pohon Git";
+ if(d.truncated){
+  const jalurApi=jalur?"/"+jalur.split("/").map(encodeURIComponent).join("/"):"";
+  const url="https://api.github.com/repos/"+PEMILIK+"/"+encodeURIComponent(r.name)+"/contents"+jalurApi+"?ref="+encodeURIComponent(cabangRepo(r));
+  const respons=await fetch(url,{headers:{Accept:"application/vnd.github+json"}});
+  if(!respons.ok)throw new Error("GitHub Contents API "+respons.status+" saat membuka direktori "+(jalur||"/"));
+  const isi=await respons.json();
+  if(!Array.isArray(isi))throw new Error("Jalur bukan direktori atau tidak dapat dibaca: "+jalur);
+  sumber=isi.map(x=>({path:x.path,type:x.type==="dir"?"tree":"blob",sha:x.sha||""}));
+  mode="Isi direktori langsung";
+ }
+ const hasil=d.truncated?sumber.filter(x=>!q||x.path.toLowerCase().includes(q)):sumber.filter(x=>(!awalan||x.path.startsWith(awalan))&&(!q||x.path.toLowerCase().includes(q)));
+ const peringatan=d.truncated?"\nPohon keseluruhan terpotong oleh GitHub. Tampilan ini hanya isi langsung direktori yang dipilih; masukkan jalur subdirektori untuk melanjutkan.":"";
+ el("hasilDirektori").textContent="Repositori: "+r.name+"\nCabang: "+cabangRepo(r)+"\nMode: "+mode+"\nEntri ditampilkan: "+hasil.length+peringatan+"\n\n"+(hasil.slice(0,500).map(x=>(x.type==="tree"?"[DIR] ":"[FILE] ")+x.path).join("\n")||"Tidak ada hasil.");
+ el("statusDirektori").textContent=mode+" · "+hasil.length+" entri · "+cabangRepo(r);
+ return hasil.length;
+}
+function isiPilihanDirektori(){const d=el("daftarRepoDirektori");if(!d)return;d.replaceChildren();repositori.forEach(r=>{const o=document.createElement("option");o.value=r.name;d.append(o);});}
+function bukaDirektoriPanel(){const r=cariRepo(el("repoDirektori").value);if(!r){el("statusDirektori").textContent="Repositori tidak ditemukan.";return;}tampilkanPohon(r,el("jalurDirektori").value).catch(e=>el("statusDirektori").textContent=e.message);}
+async function jalankanPerintah(){
+ const masukan=el("perintah").value.trim(),bagian=masukan.split(/\s+/),perintah=bagian.shift()||"",argumen=bagian.join(" ");
+ const hasil=async()=>{
+  if(perintah==="pb_bantuan")return "Perintah tersedia:\npb_bantuan\npb_daftar\npb_cari <kata>\npb_buka <nama>\npb_pohon <repo> [jalur]\npb_direktori <repo> [jalur]\npb_daftar_direktori <repo>\npb_cari_berkas <repo> <kata>\npb_indeks_direktori\npb_ringkasan_direktori\npb_info_direktori <repo>\npb_buka_direktori <repo> <jalur>\npb_buka_berkas <repo> <jalur>\npb_sinkron <repo>\npb_sinkron_direktori [repo]\npb_pindai_direktori [repo]\npb_cari_direktori <kata>\npb_lihat_direktori <repo> [jalur]\npb_ekspor_direktori\npb_status_direktori\npb_segarkan\npb_status";
+  if(perintah==="pb_daftar"){el("cari").value="";tampilkan();return repositori.map(r=>r.name).join("\n")||"Katalog kosong.";}
+  if(perintah==="pb_cari"){el("cari").value=argumen;tampilkan();return "Pencarian repositori: "+argumen;}
+  if(perintah==="pb_buka"){const r=cariRepo(argumen);if(!r)return "Repositori tidak ditemukan: "+argumen;window.open(r.html_url,"_blank","noopener");return "Membuka "+r.full_name;}
+  if(perintah==="pb_indeks_direktori")return "Indeks direktori √: "+(indeksDirektori.jumlah_repositori||0)+" repositori. Mode: "+(indeksDirektori.mode||"baca_dan_navigasi")+".\n"+(indeksDirektori.repositori||[]).map(x=>x.nama+" ["+x.cabang+"]").join("\n");
+  if(perintah==="pb_ringkasan_direktori"){
+   const daftar=indeksDirektori.repositori||[],siap=daftar.filter(x=>x.berhasil===true),gagal=daftar.filter(x=>x.berhasil===false),potong=daftar.filter(x=>x.terpotong===true);
+   const total=nama=>siap.reduce((n,x)=>n+(Number(x[nama])||0),0);
+   return "√ Ringkasan struktur direktori\nRepositori berhasil diperiksa: "+siap.length+"/"+daftar.length+"\nDirektori tercatat: "+total("jumlah_direktori")+"\nBerkas tercatat: "+total("jumlah_berkas")+"\nPohon terpotong: "+potong.length+"\nGagal diperiksa: "+gagal.length+"\nKatalog pohon rinci: "+(katalogDirektori.jumlah_repositori||0)+" repositori.";
+  }
+  if(perintah==="pb_info_direktori"){
+   const r=cariRepo(argumen),x=(indeksDirektori.repositori||[]).find(v=>v.nama===(r?.name||argumen));
+   if(!x)return "Repositori tidak ditemukan dalam indeks: "+argumen;
+   return "√ "+x.nama+"\nCabang: "+x.cabang+"\nStatus: "+(x.berhasil===true?"berhasil":x.berhasil===false?"gagal":"belum diperiksa")+"\nEntri: "+(x.jumlah_entri??"belum tersedia")+"\nDirektori: "+(x.jumlah_direktori??"belum tersedia")+"\nBerkas: "+(x.jumlah_berkas??"belum tersedia")+"\nPohon terpotong: "+(x.terpotong?"ya":"tidak")+"\nSHA pohon: "+(x.sha||"belum tersedia");
+  }
+  if(["pb_pohon","pb_direktori","pb_daftar_direktori","pb_cari_berkas"].includes(perintah)){
+   const sisa=masukan.slice(perintah.length).trim(),batas=sisa.search(/\s/),nama=batas<0?sisa:sisa.slice(0,batas),arg=batas<0?"":sisa.slice(batas).trim();
+   const r=cariRepo(nama);if(!r)return "Repositori tidak ditemukan. Sintaks: "+perintah+" <repositori> [jalur/kata]";
+   const jalur=(perintah==="pb_pohon"||perintah==="pb_direktori")?arg:"",kata=perintah==="pb_cari_berkas"?arg:"";
+   el("repoDirektori").value=r.name;el("jalurDirektori").value=jalur;el("cariDirektori").value=kata;
+   try{const jumlah=await tampilkanPohon(r,jalur,kata);return "Pohon "+r.name+" berhasil dibaca. Entri cocok: "+jumlah+".";}catch(e){el("hasilDirektori").textContent=e.message;return "Gagal membaca pohon: "+e.message;}
+  }
+  if(perintah==="pb_buka_direktori"||perintah==="pb_buka_berkas"){
+   const sisa=masukan.slice(perintah.length).trim(),batas=sisa.search(/\s/),nama=batas<0?sisa:sisa.slice(0,batas),jalur=batas<0?"":sisa.slice(batas).trim();
+   const r=cariRepo(nama);if(!r||!jalur)return "Sintaks: "+perintah+" <repositori> <jalur>";
+   try{
+    const d=await muatPohon(r),jenis=perintah==="pb_buka_berkas"?"blob":"tree",tipe=jenis==="blob"?"blob":"tree";
+    if(!d.tree.some(x=>x.path===jalur&&x.type===tipe))return "Jalur tidak ditemukan atau jenisnya tidak sesuai: "+jalur;
+    const url=alamatRepo(r)+"/"+jenis+"/"+encodeURIComponent(cabangRepo(r))+"/"+jalur.split("/").map(encodeURIComponent).join("/");
+    window.open(url,"_blank","noopener");return "Jalur terverifikasi. Membuka "+url;
+   }catch(e){return "Tidak dapat memverifikasi jalur: "+e.message;}
+  }
+  if(perintah==="pb_sinkron"){const r=cariRepo(argumen);if(!r)return "Sintaks: pb_sinkron <repositori>";const k=(indeksDirektori.repositori||[]).find(x=>x.nama===r.name);delete pohonDirektori[r.name+"@"+cabangRepo(r)];muatPohon(r).then(d=>{const cocok=k&&k.sha===d.sha;el("keluaran").textContent="√ Sinkronisasi pemeriksaan selesai: "+r.name+"\nStatus katalog: "+(k?(cocok?"sesuai":"berbeda dari katalog"):"belum tercatat") +"\nEntri aktual: "+d.tree.length+"\nMode: baca saja; tidak mengubah berkas.";}).catch(e=>el("keluaran").textContent=e.message);return "Memeriksa struktur langsung dari GitHub…";}
+  if(perintah==="pb_status_direktori")return "Cache pohon: "+Object.keys(pohonDirektori).length+" repositori. Katalog pusat: "+(indeksDirektori.repositori||[]).length+" repositori; pohon utuh: "+(indeksDirektori.repositori||[]).filter(x=>x.berhasil&&!x.terpotong).length+". Pemeriksaan sinkronisasi bersifat baca saja.";
+  if(perintah==="pb_segarkan"){Object.keys(pohonDirektori).forEach(k=>delete pohonDirektori[k]);muatKatalog();return "Cache pohon dibersihkan; katalog dan indeks dimuat ulang.";}
+  if(perintah==="pb_status")return "√ Katalog aktif. Repositori: "+repositori.length+". Peta modul: "+Object.keys(petaModul).length+". Katalog direktori: "+(indeksDirektori.repositori||[]).length+". Pohon dimuat: "+Object.keys(pohonDirektori).length+". Mode perubahan: perlu akses terautentikasi.";
+  return "Perintah tidak dikenal. Ketik pb_bantuan.";
+ };
+ el("keluaran").textContent="Memproses perintah…";
+ hasil().then(teks=>el("keluaran").textContent=teks).catch(e=>el("keluaran").textContent="Kesalahan: "+e.message);
+}
+el("cari").addEventListener("input",tampilkan);
+el("muat").addEventListener("click",muatKatalog);
+el("jalankan").addEventListener("click",jalankanPerintah);
+el("muatDirektori").addEventListener("click",bukaDirektoriPanel);
+el("cariPohon").addEventListener("click",()=>{const r=cariRepo(el("repoDirektori").value);if(r)tampilkanPohon(r,"",el("cariDirektori").value).catch(e=>el("statusDirektori").textContent=e.message);});
+el("perintah").addEventListener("keydown",e=>{if(e.key==="Enter")jalankanPerintah();});
+muatKatalog();
+</script>
+<script defer src="./PB_PENGELOLA_DIREKTORI.js"></script>
+</body>
+</html>

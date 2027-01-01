@@ -1,0 +1,15 @@
+/* Styles for Process Manager */
+.process-manager {
+    padding: 20px;
+    border-radius: 8px;
+    background: #f8f9fa;
+}
+
+.process-manager-header {
+    color: #2c3e50;
+    font-size: 1.5em;
+}
+
+.process-manager-content {
+    margin-top: 10px;
+}

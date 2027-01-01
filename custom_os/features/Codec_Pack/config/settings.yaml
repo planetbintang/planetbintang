@@ -1,0 +1,21 @@
+# Configuration for Codec Pack
+name: Codec Pack
+category: Multimedia
+version: 1.0.0
+
+settings:
+  debug: false
+  log_level: INFO
+  max_retries: 3
+  timeout: 30
+  
+dependencies:
+  - python3
+  - php
+  - flask
+  
+endpoints:
+  - path: /api/Codec_Pack
+    method: GET
+  - path: /php/Codec_Pack.php
+    method: GET

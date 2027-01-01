@@ -1,0 +1,81 @@
+/* √ PEMISAH VISUAL TEKS BIASA DAN KOMPONEN TOMBOL FILE MANAGER */
+@scope (#berkasTab) {
+  /* Teks isi tampil datar, tanpa bingkai atau bidang seperti tombol. */
+  :is(p, h1, h2, h3, h4, h5, small, label, strong, b, em, li, dt, dd) {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+    cursor: text;
+  }
+
+  /* Tautan biasa tetap berupa teks tautan, bukan kotak tombol. */
+  a:not(.tombol):not(.menuItem):not(.pb_geometri_node):not(.navigasiAktif) {
+    display: inline;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+    color: #2675c9;
+    text-decoration: underline;
+    text-underline-offset: .16em;
+    cursor: pointer;
+  }
+
+  a:not(.tombol):not(.menuItem):not(.pb_geometri_node):not(.navigasiAktif):hover {
+    color: #164e88;
+    background: transparent;
+    text-decoration-thickness: 2px;
+  }
+
+  /* Elemen teks pendek tidak menerima tekstur kotak dan garis bawah. */
+  :is(p, h1, h2, h3, h4, small, label, strong, b, em, li, dt, dd)
+    :not(button):not(input):not(select):not(textarea) {
+    box-shadow: none;
+  }
+
+  /* Aksara gambar menyatu dengan baris teks dan tidak menyerupai tombol. */
+  img.pb_aksara_inline[data-pb-aksara-karakter] {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    outline: 0;
+  }
+
+  /* Hanya kontrol interaktif yang menampilkan bentuk tombol. */
+  :is(button, .tombol, .ikonPerkakas, .menuItem, .pb_hosting_menu,
+      .pb_menu_konteks button, .pb_aksara_item) {
+    cursor: pointer;
+  }
+
+  /* Teks status dan keterangan tetap rata sebagai bagian isi. */
+  :is(.redup, .catatan, .pesan, .alis, .pb_aksara_keterangan,
+      .pb_geometri_alis, .pb_ringkasan_nilai) {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+    cursor: text;
+  }
+
+  /* Jangan mengubah bidang masukan dan tombol yang memang interaktif. */
+  :is(input, select, textarea, button) {
+    font: inherit;
+  }
+
+  @media (max-width: 560px) {
+    :is(p, small, label, li) {
+      line-height: 1.6;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    a:not(.tombol):not(.menuItem) {
+      transition: none;
+      animation: none;
+    }
+  }
+}

@@ -1,0 +1,76 @@
+/* √ Cakupan tekstur dibatasi pada ruang File Manager. */
+@scope (#berkasTab) {
+/* √ SISTEM BAHASA TITIK DAN GARIS BAWAH DI DALAM KOTAK BERKAS */
+.pb_kotak_bahasa{
+ display:grid;
+ grid-template-columns:minmax(0,1fr);
+ gap:3px;
+ width:100%;
+ max-width:100%;
+ min-width:0;
+ margin:5px 0 0;
+ padding:5px 7px;
+ overflow:hidden;
+ border:1px solid #d5e5f5;
+ border-radius:6px;
+ background-color:#f7fbff;
+ background-image:linear-gradient(#e8f1fb 1px,transparent 1px),linear-gradient(90deg,#e8f1fb 1px,transparent 1px);
+ background-size:10px 10px;
+ color:#28639c;
+}
+.pb_kotak_bahasa_baris{
+ display:flex;
+ align-items:center;
+ flex-wrap:nowrap;
+ gap:5px;
+ min-width:0;
+ font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+ font-size:10px;
+ font-weight:700;
+ line-height:1.45;
+ letter-spacing:.025em;
+}
+.pb_kotak_bahasa_nomor{
+ flex:0 0 auto;
+ color:#164e88;
+}
+.pb_kotak_bahasa_jenis{
+ flex:0 0 auto;
+ color:#2675c9;
+}
+.pb_kotak_bahasa_nama{
+ display:block;
+ min-width:0;
+ overflow:hidden;
+ color:#66829f;
+ text-overflow:ellipsis;
+ white-space:nowrap;
+}
+.pb_kotak_bahasa_tanda{
+ flex:0 0 auto;
+ color:#2675c9;
+}
+#daftarBerkas .item .namaItem{
+ min-width:0;
+}
+#daftarBerkas .item .pb_kotak_bahasa{
+ box-sizing:border-box;
+}
+.daftar.tampilanIkon .item .pb_kotak_bahasa{
+ text-align:left;
+}
+.daftar.tampilanIkon .item .pb_kotak_bahasa_baris{
+ font-size:9px;
+}
+@media(max-width:760px){
+ .pb_kotak_bahasa{padding:4px 5px}
+ .pb_kotak_bahasa_baris{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+ .pb_kotak_bahasa{animation:none;transition:none}
+}
+@media print{
+ .pb_kotak_bahasa{break-inside:avoid;box-shadow:none}
+}
+
+}

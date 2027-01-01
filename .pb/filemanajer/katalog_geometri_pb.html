@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>√ Katalog Geometri PB Filemanajer</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#173b68;background:#f3f8ff;--biru:#1769c2;--biru2:#0d478c;--garis:#c8dcf4;--putih:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(140deg,#fff,#edf5ff);min-height:100vh}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--garis);padding:14px 4%;display:flex;align-items:center;justify-content:space-between;gap:14px;z-index:3}
+.merek{font-weight:900;letter-spacing:.08em;color:var(--biru2)}
+.merek strong{display:inline-grid;place-items:center;border:2px solid var(--biru);border-radius:10px;width:38px;height:38px;margin-right:8px}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;border:1px solid var(--garis);border-radius:9px;padding:9px 13px;background:#fff;color:var(--biru2);cursor:pointer}
+button:hover,button.aktif{background:#e6f1ff;border-color:var(--biru)}
+main{max-width:1500px;margin:auto;padding:28px 4%}
+h1{font-size:clamp(26px,4vw,44px);margin:8px 0;color:#123d76}
+h2{font-size:14px;letter-spacing:.12em;color:#47709f}
+p{color:#6d83a0;line-height:1.65}
+.panel{background:#fff;border:1px solid var(--garis);border-radius:17px;padding:20px;margin:16px 0;box-shadow:0 10px 28px #174b8410}
+.katalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.item{min-height:128px;border:1px solid #dce9f8;border-radius:12px;padding:12px;display:grid;place-items:center;gap:8px;background:#fbfdff}
+.item b{font-size:12px}.item small{font-size:10px;color:#7890ad}
+.garis{width:74px;height:48px;position:relative;display:block}
+.garis:before,.garis:after{content:"";position:absolute;background:var(--biru);border-radius:5px}
+.tegak:before{width:3px;height:46px;left:35px}
+.datar:before{height:3px;width:72px;top:22px}
+.miring_kiri:before{height:3px;width:72px;top:22px;transform:rotate(-32deg)}
+.miring_kanan:before{height:3px;width:72px;top:22px;transform:rotate(32deg)}
+.silang:before,.silang:after{height:3px;width:54px;left:10px;top:22px}
+.silang:before{transform:rotate(45deg)}.silang:after{transform:rotate(-45deg)}
+.lengkung:before{width:48px;height:28px;left:12px;top:8px;background:transparent;border:3px solid var(--biru);border-bottom:0;border-radius:48px 48px 0 0}
+.lengkung_bawah:before{width:48px;height:28px;left:12px;top:8px;background:transparent;border:3px solid var(--biru);border-top:0;border-radius:0 0 48px 48px}
+.titik:before{width:8px;height:8px;border-radius:50%;left:33px;top:20px}
+.kotak_garis:before{inset:5px 12px;border:2px solid var(--biru);background:transparent}
+.simbol{font-size:28px;font-weight:900;color:var(--biru);letter-spacing:.12em}
+.posisi{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.posisi button{min-height:58px;font-size:11px}
+.posisi button:nth-child(5){background:#e5f1ff;border:2px solid var(--biru);font-weight:900}
+.tombol_demo{display:flex;gap:10px;flex-wrap:wrap}
+.tombol_demo .utama{background:var(--biru);color:white}
+.tombol_demo .bulat{border-radius:999px}
+.tombol_demo .sudut{border-radius:2px}
+.tombol_demo .lengkung{border-radius:18px 4px 18px 4px}
+.media{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.kartu{border:1px solid var(--garis);border-radius:12px;padding:12px;background:#fbfdff}
+.pratinjau{height:76px;border-radius:8px;background:#eaf3ff;display:grid;place-items:center;color:var(--biru);font-size:25px;font-weight:900}
+.pratinjau.grafik{background:linear-gradient(to top,#7eb1e9 20%,transparent 20%) 12% 100%/12px 100% repeat-x,#eaf3ff}
+.pratinjau.film{background:linear-gradient(135deg,#dcecff,#8db9ed);font-size:32px}
+.kartu b{display:block;margin-top:9px;font-size:12px}
+.kartu small{color:#7890ad;font-size:10px}
+#hasil{padding:12px;background:#eff6ff;border-radius:9px;color:#174f91;font-size:12px}
+footer{padding:18px 0;color:#7890ad;border-top:1px solid var(--garis);font-size:10px;letter-spacing:.1em}
+@media(max-width:600px){header{align-items:flex-start;flex-direction:column}main{padding-top:18px}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<header>
+<div class="merek"><strong>√</strong> PB FILEMANAJER</div>
+<nav aria-label="Navigasi katalog">
+<button data-lompat="garis">Garis</button><button data-lompat="posisi">Posisi</button><button data-lompat="komponen">Tombol</button><button data-lompat="isi">Isi kotak</button>
+</nav>
+</header>
+<main>
+<section>
+<small>PUSAT KENDALI √ / KATALOG BENTUK</small>
+<h1>Bahasa visual titik, garis, dan kotak</h1>
+<p>Susunan bentuk untuk mengatur tampilan folder, berkas, menu, tombol, teks, angka, simbol, grafik, gambar, video, dan film.</p>
+</section>
+<section class="panel" id="garis">
+<h2>01 / JENIS GARIS DAN BENTUK</h2>
+<div class="katalog">
+<div class="item"><i class="garis tegak"></i><b>Tegak berdiri</b><small>| lurus ke atas</small></div>
+<div class="item"><i class="garis datar"></i><b>Datar terbaring</b><small>_ lurus ke samping</small></div>
+<div class="item"><i class="garis miring_kiri"></i><b>Miring kiri</b><small>\ diagonal kiri</small></div>
+<div class="item"><i class="garis miring_kanan"></i><b>Miring kanan</b><small>/ diagonal kanan</small></div>
+<div class="item"><i class="garis silang"></i><b>Silang</b><small>x perpotongan</small></div>
+<div class="item"><i class="garis lengkung"></i><b>Lengkung atas</b><small>busur melengkung</small></div>
+<div class="item"><i class="garis lengkung_bawah"></i><b>Lengkung bawah</b><small>busur terbalik</small></div>
+<div class="item"><i class="garis titik"></i><b>Titik pusat</b><small>. titik tunggal</small></div>
+<div class="item"><i class="garis kotak_garis"></i><b>Bingkai kotak</b><small>+ garis pembatas</small></div>
+</div>
+</section>
+<section class="panel" id="posisi">
+<h2>02 / SEMBILAN TITIK POSISI</h2>
+<div class="posisi">
+<button data-posisi="kiri atas">. kiri atas</button><button data-posisi="tengah atas">. tengah atas</button><button data-posisi="kanan atas">. kanan atas</button>
+<button data-posisi="kiri tengah">. kiri tengah</button><button data-posisi="pusat">√ . pusat . √</button><button data-posisi="kanan tengah">. kanan tengah</button>
+<button data-posisi="kiri bawah">. kiri bawah</button><button data-posisi="tengah bawah">. tengah bawah</button><button data-posisi="kanan bawah">. kanan bawah</button>
+</div>
+<p id="hasil" aria-live="polite">Pusat aktif: √ · pilih titik posisi atau komponen.</p>
+</section>
+<section class="panel" id="komponen">
+<h2>03 / BENTUK TOMBOL DAN MENU</h2>
+<div class="tombol_demo">
+<button class="utama">√ Pilih</button><button>+ Tambah</button><button class="sudut">□ Folder</button><button class="bulat">··· Menu</button><button class="lengkung">× Tutup</button><button>_ Minimalkan</button><button>x Hapus pilihan</button>
+</div>
+</section>
+<section class="panel" id="isi">
+<h2>04 / KOMPONEN DI DALAM KOTAK FILEMANAJER</h2>
+<div class="media">
+<article class="kartu"><div class="pratinjau">Aa</div><b>Teks</b><small>Dokumen dan catatan</small></article>
+<article class="kartu"><div class="pratinjau">012345</div><b>Angka</b><small>Data dan hitungan</small></article>
+<article class="kartu"><div class="pratinjau">√ . _ + x</div><b>Simbol</b><small>Karakter dan pola</small></article>
+<article class="kartu"><div class="pratinjau grafik"></div><b>Grafik</b><small>Diagram dan bagan</small></article>
+<article class="kartu"><div class="pratinjau">▧</div><b>Gambar</b><small>Foto dan ilustrasi</small></article>
+<article class="kartu"><div class="pratinjau">▶</div><b>Video</b><small>Rekaman bergerak</small></article>
+<article class="kartu"><div class="pratinjau film">▣</div><b>Film</b><small>Pratinjau sinematik</small></article>
+</div>
+</section>
+<footer>√ PB · TITIK + GARIS + KOTAK · PT PLANETBINTANG · PT PUTIHBIRU</footer>
+</main>
+<script>
+"use strict";
+const hasil=document.getElementById("hasil");
+document.querySelectorAll("[data-lompat]").forEach(t=>{
+t.addEventListener("click",()=>document.getElementById(t.dataset.lompat).scrollIntoView({behavior:"smooth"}));
+});
+document.querySelectorAll("[data-posisi]").forEach(t=>{
+t.addEventListener("click",()=>{
+document.querySelectorAll("[data-posisi]").forEach(x=>x.classList.remove("aktif"));
+t.classList.add("aktif");
+hasil.textContent="√ Pusat posisi dipindahkan ke: "+t.dataset.posisi;
+});
+});
+document.querySelectorAll(".tombol_demo button").forEach(t=>{
+t.addEventListener("click",()=>{
+document.querySelectorAll(".tombol_demo button").forEach(x=>x.classList.remove("aktif"));
+t.classList.add("aktif");
+hasil.textContent="√ Komponen terpilih: "+t.textContent.trim();
+});
+});
+</script>
+</body>
+</html>

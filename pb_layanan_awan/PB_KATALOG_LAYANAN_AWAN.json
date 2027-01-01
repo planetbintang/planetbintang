@@ -1,0 +1,84 @@
+{
+  "pusat": "√",
+  "produk": "PB_Awan",
+  "pemilik_sistem": "planetbintang",
+  "repositori_pusat": "planetbintang/pb_",
+  "cabang": "io",
+  "skema_logis": "pb://",
+  "alamat_publik": null,
+  "status": "integrasi_kode_bertahap",
+  "penyedia_infrastruktur": {
+    "strategi": "multi_penyedia",
+    "penyedia_awal": null,
+    "status_koneksi": "belum_dipilih",
+    "rahasia_di_repositori": false
+  },
+  "modul": [
+    {
+      "id": "identitas",
+      "nama": "Pusat Identitas",
+      "status": "tersedia_dasar",
+      "sumber": "pb_peladen_mandiri/server.js"
+    },
+    {
+      "id": "gerbang_api",
+      "nama": "Gerbang API",
+      "status": "tersedia_dasar",
+      "sumber": "pb_peladen_mandiri/server.js"
+    },
+    {
+      "id": "komputasi",
+      "nama": "Pengelola Komputasi",
+      "status": "rancangan"
+    },
+    {
+      "id": "penyimpanan",
+      "nama": "Pengelola Penyimpanan",
+      "status": "rancangan"
+    },
+    {
+      "id": "basis_data",
+      "nama": "Pengelola Basis Data",
+      "status": "tersedia_dasar",
+      "sumber": "pb_peladen_mandiri/compose.yaml"
+    },
+    {
+      "id": "hosting",
+      "nama": "Pengelola Hosting",
+      "status": "rancangan"
+    },
+    {
+      "id": "repositori",
+      "nama": "Pengelola Repositori",
+      "status": "integrasi_bertahap"
+    },
+    {
+      "id": "pengawasan",
+      "nama": "Pengawasan dan Pemulihan",
+      "status": "rancangan"
+    },
+    {
+      "id": "panel_awan",
+      "nama": "Panel Koneksi PB Awan",
+      "status": "integrasi_tampilan_dasar",
+      "sumber": "pb_layanan_awan/pb_panel_awan.js"
+    }
+  ],
+  "tahapan": [
+    "fondasi",
+    "infrastruktur",
+    "penyimpanan_dan_hosting",
+    "integrasi_repositori",
+    "operasi"
+  ],
+  "kebijakan": {
+    "tanpa_github_actions": true,
+    "tanpa_github_workflows": true,
+    "tanpa_penghapusan_otomatis": true,
+    "autentikasi_pemilik_wajib": true,
+    "aksen": [
+      "putih",
+      "biru"
+    ]
+  }
+}

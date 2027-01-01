@@ -1,0 +1,160 @@
+/* √ Semua pemilih dibatasi pada kotak File Manager. */
+@scope (#berkasTab) {
+/* √ PB INTI · PENERAPAN TEKSTUR SELURUH KOTAK DAN ISI */
+/* Mengikat katalog garis, sudut, posisi, isi berkas, dan bingkai ke seluruh antarmuka. */
+:scope{
+ --pb_kotak_putih:#fff;
+ --pb_kotak_biru:#2675c9;
+ --pb_kotak_biru_tua:#164e88;
+ --pb_kotak_garis:#cbdced;
+ --pb_kotak_kisi:#edf4fc;
+ --pb_kotak_latar:#f7faff;
+ --pb_kotak_sudut:12px;
+ --pb_kotak_jarak:18px;
+}
+html{background:var(--pb_kotak_latar)}
+body{background-color:var(--pb_kotak_latar)}
+/* Lapisan kotak: panel, ruang kerja, kartu, dialog, dan bidang konten. */
+.panel,.area,.intiVisual,.pb_geometri_pusat,.pb_geometri_kepala,
+.pb_geometri_kartu,.pb_geometri_node,.pb_geometri_inti,
+.pb_hosting_bagian,.pb_hosting_kartu,.pb_hosting_callout,
+.chatgptKartu,.repoKoneksi,.info,.contoh,.terminalBingkai,
+.editor,.pilihan,.daftar,.daftarRepositori,.pb_storage_daftar,
+#setupPanel,#loginPanel{
+ background-color:var(--pb_kotak_putih);
+ background-image:
+  linear-gradient(var(--pb_kotak_kisi) 1px,transparent 1px),
+  linear-gradient(90deg,var(--pb_kotak_kisi) 1px,transparent 1px);
+ background-size:var(--pb_kotak_jarak) var(--pb_kotak_jarak);
+ border-color:var(--pb_kotak_garis);
+ border-radius:var(--pb_kotak_sudut);
+}
+/* Bingkai pusat dengan empat sudut geometri dan garis penghubung. */
+.panel,.intiVisual,.pb_geometri_pusat,.pb_hosting_bagian,
+.pb_hosting_kartu,.chatgptKartu,.repoKoneksi,.info,.contoh,
+.editor,.pilihan,.daftar,.daftarRepositori{
+ position:relative;
+}
+.panel::before,.intiVisual::before,.pb_geometri_pusat::before,
+.pb_hosting_bagian::before,.chatgptKartu::before,.repoKoneksi::before{
+ content:"┌";
+ position:absolute;
+ z-index:1;
+ top:7px;
+ left:9px;
+ color:var(--pb_kotak_biru);
+ font:700 13px/1 ui-monospace,monospace;
+ pointer-events:none;
+}
+.panel::after,.intiVisual::after,.pb_geometri_pusat::after,
+.pb_hosting_bagian::after,.chatgptKartu::after,.repoKoneksi::after{
+ content:"┘";
+ position:absolute;
+ z-index:1;
+ right:9px;
+ bottom:7px;
+ color:var(--pb_kotak_biru);
+ font:700 13px/1 ui-monospace,monospace;
+ pointer-events:none;
+}
+.panel[hidden]::before,.panel[hidden]::after,
+.area[hidden]::before,.area[hidden]::after{display:none}
+/* Semua tombol dan kontrol memakai garis tegak, mendatar, dan sudut katalog. */
+button,.tombol,.menuItem,.pb_hosting_menu,.ikonPerkakas,
+input,select,textarea,.lokasiAktif,.jejak button{
+ border-color:var(--pb_kotak_garis);
+ border-radius:8px;
+}
+button,.tombol,.menuItem,.pb_hosting_menu,.ikonPerkakas{
+ background-image:linear-gradient(90deg,transparent 0 8px,var(--pb_kotak_kisi) 8px 9px,transparent 9px);
+ background-size:18px 100%;
+}
+button:focus-visible,.tombol:focus-visible,.menuItem:focus-visible,
+input:focus-visible,select:focus-visible,textarea:focus-visible,
+a:focus-visible{
+ outline:2px dashed var(--pb_kotak_biru);
+ outline-offset:3px;
+}
+button:hover,.tombol:hover,.menuItem:hover,.pb_hosting_menu:hover,
+.ikonPerkakas:hover{
+ border-color:var(--pb_kotak_biru);
+}
+button:active,.tombol:active,.menuItem:active{
+ background-color:#e7f2ff;
+}
+/* Aksen utama, tombol tindakan, dan status pilihan. */
+.tombol.utama,.menuItem.aktif,.pb_hosting_menu.aktif,
+.navigasiDesktop>a.navigasiAktif{
+ background-color:#e4f1ff;
+ border-color:#a9cbed;
+ color:var(--pb_kotak_biru_tua);
+}
+.tombol.utama{
+ background-image:linear-gradient(90deg,#2675c9 0 8px,#3182d5 8px 9px,#2675c9 9px);
+ color:#fff;
+}
+.tombol.utama:hover{background-color:#1f68b5;color:#fff}
+.tombol.bahaya{background-color:#fff7f7;border-color:#e8c5c8}
+/* Semua isi kotak: teks, angka, simbol, grafik, gambar, dan media. */
+.panel p,.panel h1,.panel h2,.panel h3,.panel label,
+.pb_hosting_bagian p,.pb_hosting_bagian li,
+.info small,.info b,.contoh b,.contoh small,
+.pb_hosting_kartu small,.pb_hosting_kartu strong,
+.pb_hosting_kartu p,.chatgptKartu p{
+ overflow-wrap:anywhere;
+}
+.daftar .item,.daftarRepositori>*,
+.pb_geometri_kartu,.pb_hosting_kartu,.info,.contoh,
+.pb_storage_daftar>*{
+ border:1px solid var(--pb_kotak_garis);
+ border-radius:9px;
+ background-color:#fff;
+ background-image:linear-gradient(var(--pb_kotak_kisi) 1px,transparent 1px);
+ background-size:18px 18px;
+}
+.daftar .item:hover,.pb_geometri_kartu:hover,
+.pb_hosting_kartu:hover,.info:hover,.contoh:hover{
+ border-color:#9fc4e8;
+ background-color:#f8fbff;
+}
+.namaItem,.jenisIkon,.pb_geometri_ikon,.pb_geometri_sudut,
+.pb_geometri_status,.pb_geometri_kaki,.tag{
+ color:var(--pb_kotak_biru_tua);
+}
+.jenisIkon,.pb_geometri_ikon,.pb_geometri_lingkar{
+ border:1px solid #cbdced;
+ background-color:#eaf3fc;
+}
+input,select,textarea{
+ background-color:#fff;
+ color:#20364d;
+}
+input:hover,select:hover,textarea:hover{border-color:#9fc4e8}
+textarea{background-image:linear-gradient(#edf4fc 1px,transparent 1px);background-size:100% 24px}
+.terminalBingkai iframe{border:0;border-radius:8px}
+.navigasiDesktop,.pb_hosting_nav{
+ background-color:#f1f6fc;
+ background-image:linear-gradient(#e7f0fa 1px,transparent 1px),linear-gradient(90deg,#e7f0fa 1px,transparent 1px);
+ background-size:18px 18px;
+}
+.bilahPerkakas,.barisJudul,.aksiPilihan,.alatAtas,.jejak{
+ border-color:#dce8f4;
+}
+.pb_geometri_peta{background-image:linear-gradient(#eaf2fb 1px,transparent 1px),linear-gradient(90deg,#eaf2fb 1px,transparent 1px);background-size:18px 18px}
+.pb_geometri_node,.pb_geometri_kartu{box-shadow:0 4px 14px #164e880b}
+.pb_geometri_kartu{border:1px solid var(--pb_kotak_garis)}
+/* Responsif dan gerak tenang. */
+@media(max-width:720px){
+ :scope{--pb_kotak_sudut:10px;--pb_kotak_jarak:16px}
+ .panel::before,.panel::after{font-size:11px}
+ .pb_geometri_kartu,.pb_hosting_kartu,.info{min-width:0}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+@media print{
+ .panel,.area,.pb_geometri_pusat,.pb_hosting_kartu,.info{box-shadow:none!important;break-inside:avoid}
+}
+/* Pusat penerapan: √ · tanpa mengubah fungsi JavaScript atau menghapus komponen lama. */
+
+}

@@ -1,0 +1,23 @@
+#!/bin/bash
+# Jenis OS File Manager Application
+
+echo "Jenis File Manager v1.0"
+echo "======================="
+echo ""
+echo "Current directory: /home/user"
+echo ""
+echo "Files and Folders:"
+echo "  📁 Documents"
+echo "  📁 Downloads"
+echo "  📁 Pictures"
+echo "  📁 Music"
+echo "  📁 Videos"
+echo "  📄 readme.txt"
+echo "  📄 notes.md"
+echo ""
+echo "Commands:"
+echo "  open <folder>  - Open folder"
+echo "  create <name>  - Create new file/folder"
+echo "  delete <name>  - Delete file/folder"
+echo "  back           - Go back"
+echo "  exit           - Exit file manager"

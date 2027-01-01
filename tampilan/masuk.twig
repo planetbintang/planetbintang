@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Masuk Owner · PB Panel</title>
+  <link rel="stylesheet" href="/aset/gaya.css">
+</head>
+<body class="latar_masuk">
+  <main class="kartu_masuk" aria-labelledby="judul_masuk">
+    <header class="merek">
+      <b class="logo" aria-hidden="true">PB</b>
+      <span>
+        <b>PLANETBINTANG</b>
+        <small>PANEL KONTROL</small>
+      </span>
+    </header>
+    <section class="bagian_masuk">
+      <p class="penanda_masuk">AKSES PEMILIK</p>
+      <h1 id="judul_masuk">Masuk sebagai Owner</h1>
+      <p class="keterangan_masuk">
+        Gunakan alamat surel dan kata sandi akun Owner yang sudah terdaftar.
+      </p>
+      <form method="post" action="/api/masuk" autocomplete="on">
+        <input type="hidden" name="_token" value="{{ token }}">
+        <label for="email_owner">Alamat surel Owner</label>
+        <input
+          id="email_owner"
+          type="email"
+          name="email"
+          autocomplete="username"
+          inputmode="email"
+          placeholder="nama@contoh.com"
+          required
+        >
+        <label for="kata_sandi_owner">Kata sandi akun</label>
+        <input
+          id="kata_sandi_owner"
+          type="password"
+          name="kata_sandi"
+          autocomplete="current-password"
+          placeholder="Masukkan kata sandi yang sudah dimiliki"
+          required
+        >
+        <button class="tombol" type="submit">Masuk ke panel Owner</button>
+      </form>
+      <p class="catatan_keamanan">
+        Formulir ini hanya untuk masuk. Tidak ada pembuatan akun atau sandi baru.
+      </p>
+    </section>
+    <footer class="kaki_masuk">
+      <small>√ PLANETBINTANG · AKSES PEMILIK</small>
+    </footer>
+  </main>
+</body>
+</html>

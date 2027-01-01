@@ -1,0 +1,52 @@
+/* _ LAPISAN GARIS · PUSAT PB INTI √ */
+:root{
+ --garis_biru:#176fc1;
+ --garis_muda:#9fc5e8;
+ --garis_putih:#ffffff;
+ --garis_tebal:1px;
+}
+.kepala{border-bottom:2px solid var(--garis_biru)}
+.pusat,.kartu,.peta,.detail,.aturan{
+ border:var(--garis_tebal) solid var(--garis_muda);
+ box-shadow:inset 0 -3px 0 #eaf4ff;
+}
+.merek,.lambang,.simbol{color:var(--garis_biru)}
+.status{border:1px dashed var(--garis_biru)}
+.peta_induk{border:2px double var(--garis_biru)}
+.penghubung{position:relative}
+.penghubung::before{
+ content:"";display:block;width:1px;height:16px;
+ margin:0 auto;background:var(--garis_biru);
+}
+.simpul{border:1px solid var(--garis_biru);position:relative}
+.simpul::before{
+ content:"";position:absolute;width:12px;height:12px;top:-7px;
+ left:calc(50% - 6px);border:1px solid var(--garis_biru);
+ border-radius:50%;background:#fff;
+}
+.detail h2,.aturan h2,.peta h2{
+ padding-bottom:10px;border-bottom:1px dashed var(--garis_biru);
+}
+.detail ul{padding-left:22px}
+.detail li::marker{color:var(--garis_biru)}
+a{border-bottom:1px dotted var(--garis_muda)}
+a:hover{border-bottom:2px double var(--garis_biru)}
+.kartu:hover,.detail:hover,.aturan:hover{
+ outline:1px dashed var(--garis_biru);outline-offset:3px;
+}
+.pusat{border-top:3px double var(--garis_biru)}
+footer{border-top:2px solid var(--garis_biru)}
+:focus-visible{outline:2px dashed var(--garis_biru);outline-offset:4px}
+@media(max-width:620px){
+ .simpul{border-radius:5px}
+ .peta_induk{width:94px;height:78px}
+}
+@media(prefers-reduced-motion:reduce){
+ *{scroll-behavior:auto!important;transition:none!important}
+}
+.kepala .merek{border-bottom:1px dotted var(--garis_muda)}
+.peta_anak{border-top:1px dashed var(--garis_muda);padding-top:10px}
+.aturan{border-left:3px double var(--garis_biru)}
+.kartu strong{border-bottom:1px dotted var(--garis_muda)}
+.status{border-radius:18px}
+@media print{.kepala,.pusat,.kartu,.detail{break-inside:avoid}}

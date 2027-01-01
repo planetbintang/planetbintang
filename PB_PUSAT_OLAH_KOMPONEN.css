@@ -1,0 +1,66 @@
+/* √ PUSAT OLAH KOMPONEN · UKURAN ADAPTIF PUTIH BIRU */
+@scope (#berkasTab) {
+  #pbPusatOlah {
+    --pb_teks:clamp(13px,.82rem + .12vw,15px);
+    --pb_teks_kecil:clamp(11px,.7rem + .08vw,13px);
+    --pb_judul:clamp(19px,1.1rem + .7vw,25px);
+    --pb_tombol:clamp(12px,.76rem + .1vw,14px);
+    --pb_tinggi:clamp(40px,2.5rem + .2vw,46px);
+    display:grid;gap:clamp(12px,1.6vw,20px);margin:18px 0;
+    padding:clamp(12px,2vw,22px);min-width:0;
+    border:1px solid #c4d9ee;border-radius:14px;
+    background:linear-gradient(145deg,#fff 0%,#f5f9ff 72%,#eaf3ff 100%);
+    color:#16436d;font-size:var(--pb_teks);line-height:1.55;
+    box-shadow:0 8px 24px rgba(27,83,137,.07);
+  }
+  #pbPusatOlah *{box-sizing:border-box;min-width:0}
+  #pbPusatOlah :is(h3,p){margin:0}
+  #pbPusatOlah h3{font-size:var(--pb_judul);line-height:1.25;color:#123f6d}
+  #pbPusatOlah .pb_olah_kepala{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:13px;border-bottom:1px solid #cbdff2}
+  #pbPusatOlah .pb_olah_alis{font-size:var(--pb_teks_kecil);font-weight:800;letter-spacing:.09em;color:#2675c9}
+  #pbPusatOlah .pb_olah_kepala p{margin-top:6px;color:#607c98;max-width:72ch}
+  #pbPusatOlah .pb_olah_status{flex:0 0 auto;padding:6px 9px;border:1px solid #a9c9e9;border-radius:7px;color:#164e88;background:#edf6ff;font-size:var(--pb_teks_kecil);font-weight:800}
+  #pbPusatOlah .pb_olah_grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,1.8vw,22px);align-items:start}
+  #pbPusatOlah .pb_olah_kontrol{display:grid;gap:8px;align-content:start}
+  #pbPusatOlah label{font-weight:750;color:#28577f;font-size:var(--pb_teks_kecil)}
+  #pbPusatOlah :is(input,select,textarea){width:100%;max-width:100%;min-height:var(--pb_tinggi);padding:10px 12px;border:1px solid #bcd3e9;border-bottom:2px solid #8db8df;border-radius:8px;background:#fff;color:#163e63;font:inherit;font-size:max(14px,var(--pb_teks));}
+  #pbPusatOlah textarea{min-height:88px;resize:vertical;font-family:ui-monospace,monospace;font-size:clamp(12px,.78rem + .08vw,14px);line-height:1.5;tab-size:2}
+  #pbPusatOlah :is(input,select,textarea):focus-visible{outline:2px solid #2675c9;outline-offset:2px}
+  #pbPusatOlah .pb_olah_tindakan{display:flex;flex-wrap:wrap;gap:8px;margin-top:5px}
+  #pbPusatOlah .pb_olah_tindakan button{flex:1 1 130px;min-height:var(--pb_tinggi);padding:9px 12px;border:1px solid #a9c9e9;border-bottom:3px solid #2675c9;border-radius:8px;background:#fff;color:#164e88;font-size:var(--pb_tombol);font-weight:750;cursor:pointer}
+  #pbPusatOlah .pb_olah_tindakan .utama{background:#e8f3ff}
+  #pbPusatOlah .pb_olah_tindakan button:hover{background:#dcecff;border-color:#2675c9}
+  #pbPusatOlah .pb_olah_pesan{padding:8px 0;color:#527391;font-size:var(--pb_teks_kecil)}
+  #pbPusatOlah .pb_olah_hasil{display:grid;grid-template-rows:auto minmax(300px,1fr) auto;gap:8px;min-height:390px;border:1px solid #c4d9ee;border-radius:10px;background:#fff;padding:10px}
+  #pbPusatOlah .pb_olah_hasil_kepala{display:flex;justify-content:space-between;gap:8px;color:#164e88;font-size:var(--pb_teks_kecil);font-weight:800}
+  #pbPusatOlah .pb_olah_hasil_kepala span{color:#6685a2;font-weight:600}
+  #pbPusatOlah iframe{width:100%;height:100%;min-height:300px;border:1px solid #d7e5f3;border-radius:7px;background:#fff}
+  #pbPusatOlah .pb_olah_catatan{color:#66809a;font-size:var(--pb_teks_kecil)}
+  #pbPusatOlah .pb_olah_media_daftar{display:grid;gap:5px;padding:8px;border:1px dashed #b6cfe7;border-radius:8px;color:#66809a;font-size:var(--pb_teks_kecil)}
+  #pbPusatOlah .pb_media_item{display:flex;justify-content:space-between;gap:8px;overflow-wrap:anywhere}
+  #pbPusatOlah .pb_olah_kategori{display:grid;gap:8px;padding-top:12px;border-top:1px solid #d2e2f1}
+  #pbPusatOlah .pb_olah_kategori>span{font-size:var(--pb_teks_kecil);font-weight:850;color:#2675c9}
+  #pbPusatOlah .pb_olah_kategori>div{display:flex;flex-wrap:wrap;gap:6px}
+  #pbPusatOlah .pb_olah_kategori b{padding:6px 9px;border:1px solid #d0e0ef;border-radius:6px;background:#fff;color:#426b91;font-size:var(--pb_teks_kecil)}
+  @media(max-width:760px){#pbPusatOlah .pb_olah_grid{grid-template-columns:minmax(0,1fr)}#pbPusatOlah .pb_olah_hasil{min-height:360px}}
+  @media(max-width:420px){#pbPusatOlah{padding:10px}#pbPusatOlah .pb_olah_kepala{display:grid}#pbPusatOlah .pb_olah_tindakan button{flex-basis:100%}#pbPusatOlah .pb_olah_hasil{padding:7px;min-height:320px}}
+  @media(prefers-reduced-motion:reduce){#pbPusatOlah *{scroll-behavior:auto;transition:none;animation:none}}
+}
+
+/* √ HIERARKI UKURAN UNTUK TEKS ANGKA SIMBOL DAN IKON */
+@scope (#berkasTab) {
+  #pbPusatOlah :is(h1,h2,h3,h4){font-weight:800;letter-spacing:-.02em}
+  #pbPusatOlah :is(code,pre){font-size:clamp(11px,.76rem + .08vw,14px);overflow-wrap:anywhere}
+  #pbPusatOlah :is(.pb_olah_status,.pb_olah_kategori b){letter-spacing:.025em}
+  #pbPusatOlah button:focus-visible{outline:3px solid #2675c9;outline-offset:3px}
+  #pbPusatOlah .pb_olah_media_daftar:empty{display:none}
+  #pbPusatOlah figure{min-width:0}
+  #pbPusatOlah figcaption{overflow-wrap:anywhere}
+  #pbPusatOlah :is(video,audio,img,svg,canvas){max-width:100%}
+  #pbPusatOlah .pb_olah_tindakan button:active{transform:translateY(1px)}
+  #pbPusatOlah .pb_olah_kategori b{font-weight:700}
+  #pbPusatOlah .pb_olah_hasil_kepala b{font-size:clamp(12px,.78rem + .1vw,14px)}
+  #pbPusatOlah .pb_olah_hasil_kepala span{font-size:clamp(10px,.68rem + .06vw,12px)}
+  #pbPusatOlah .pb_olah_pesan{overflow-wrap:anywhere}
+  #pbPusatOlah ::selection{background:#cfe5fb;color:#123f6d}
+}

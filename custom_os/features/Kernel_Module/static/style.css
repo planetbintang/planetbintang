@@ -1,0 +1,15 @@
+/* Styles for Kernel Module */
+.kernel-module {
+    padding: 20px;
+    border-radius: 8px;
+    background: #f8f9fa;
+}
+
+.kernel-module-header {
+    color: #2c3e50;
+    font-size: 1.5em;
+}
+
+.kernel-module-content {
+    margin-top: 10px;
+}

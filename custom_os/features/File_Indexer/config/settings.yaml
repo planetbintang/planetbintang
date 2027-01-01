@@ -1,0 +1,21 @@
+# Configuration for File Indexer
+name: File Indexer
+category: Filesystem
+version: 1.0.0
+
+settings:
+  debug: false
+  log_level: INFO
+  max_retries: 3
+  timeout: 30
+  
+dependencies:
+  - python3
+  - php
+  - flask
+  
+endpoints:
+  - path: /api/File_Indexer
+    method: GET
+  - path: /php/File_Indexer.php
+    method: GET

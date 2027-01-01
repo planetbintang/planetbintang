@@ -1,0 +1,21 @@
+# Configuration for Auto Backup
+name: Auto Backup
+category: Filesystem
+version: 1.0.0
+
+settings:
+  debug: false
+  log_level: INFO
+  max_retries: 3
+  timeout: 30
+  
+dependencies:
+  - python3
+  - php
+  - flask
+  
+endpoints:
+  - path: /api/Auto_Backup
+    method: GET
+  - path: /php/Auto_Backup.php
+    method: GET

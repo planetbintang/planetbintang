@@ -1,0 +1,21 @@
+# Configuration for Service Mesh
+name: Service Mesh
+category: DevOps
+version: 1.0.0
+
+settings:
+  debug: false
+  log_level: INFO
+  max_retries: 3
+  timeout: 30
+  
+dependencies:
+  - python3
+  - php
+  - flask
+  
+endpoints:
+  - path: /api/Service_Mesh
+    method: GET
+  - path: /php/Service_Mesh.php
+    method: GET

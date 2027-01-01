@@ -1,0 +1,21 @@
+# Configuration for Disk Cleaner
+name: Disk Cleaner
+category: Filesystem
+version: 1.0.0
+
+settings:
+  debug: false
+  log_level: INFO
+  max_retries: 3
+  timeout: 30
+  
+dependencies:
+  - python3
+  - php
+  - flask
+  
+endpoints:
+  - path: /api/Disk_Cleaner
+    method: GET
+  - path: /php/Disk_Cleaner.php
+    method: GET

@@ -1,0 +1,294 @@
+{
+  "pusat": "√",
+  "sumber": "PB_GEOMETRI_FILE_MANAGER.html",
+  "jumlah_pola": 36,
+  "jumlah_lembar_gaya": 6,
+  "kategori": [
+    {
+      "nama": "garis",
+      "jumlah": 6,
+      "berkas": "_tekstur_garis_file_manager.css"
+    },
+    {
+      "nama": "sudut",
+      "jumlah": 8,
+      "berkas": "_tekstur_sudut_lengkung.css"
+    },
+    {
+      "nama": "posisi",
+      "jumlah": 9,
+      "berkas": "_tekstur_sembilan_posisi.css"
+    },
+    {
+      "nama": "isi_berkas",
+      "jumlah": 6,
+      "berkas": "_tekstur_isi_berkas.css"
+    },
+    {
+      "nama": "bingkai",
+      "jumlah": 1,
+      "berkas": "_tekstur_bingkai_file_manager.css"
+    },
+    {
+      "nama": "bahasa_titik_dan_garis_bawah",
+      "jumlah": 6,
+      "berkas": "PB_TEKSTUR_TITIK_GARIS_BAWAH.css"
+    }
+  ],
+  "pola": [
+    {
+      "kategori": "garis",
+      "nama": "Garis tegak",
+      "simbol": "│",
+      "kelas": "pb_tekstur_garis_tegak",
+      "lembar_gaya": "_tekstur_garis_file_manager.css"
+    },
+    {
+      "kategori": "garis",
+      "nama": "Garis mendatar",
+      "simbol": "─",
+      "kelas": "pb_tekstur_garis_mendatar",
+      "lembar_gaya": "_tekstur_garis_file_manager.css"
+    },
+    {
+      "kategori": "garis",
+      "nama": "Miring kiri",
+      "simbol": "╱",
+      "kelas": "pb_tekstur_garis_miring_kiri",
+      "lembar_gaya": "_tekstur_garis_file_manager.css"
+    },
+    {
+      "kategori": "garis",
+      "nama": "Miring kanan",
+      "simbol": "╲",
+      "kelas": "pb_tekstur_garis_miring_kanan",
+      "lembar_gaya": "_tekstur_garis_file_manager.css"
+    },
+    {
+      "kategori": "garis",
+      "nama": "Bahasa dasar",
+      "simbol": "._ + x",
+      "kelas": "pb_tekstur_garis_bahasa_dasar",
+      "lembar_gaya": "_tekstur_garis_file_manager.css"
+    },
+    {
+      "kategori": "garis",
+      "nama": "Persilangan pusat",
+      "simbol": "┼",
+      "kelas": "pb_tekstur_garis_persilangan_pusat",
+      "lembar_gaya": "_tekstur_garis_file_manager.css"
+    },
+    {
+      "kategori": "sudut",
+      "nama": "Sudut kiri atas",
+      "simbol": "┌",
+      "kelas": "pb_tekstur_sudut_sudut_kiri_atas",
+      "lembar_gaya": "_tekstur_sudut_lengkung.css"
+    },
+    {
+      "kategori": "sudut",
+      "nama": "Sudut kanan atas",
+      "simbol": "┐",
+      "kelas": "pb_tekstur_sudut_sudut_kanan_atas",
+      "lembar_gaya": "_tekstur_sudut_lengkung.css"
+    },
+    {
+      "kategori": "sudut",
+      "nama": "Sudut kiri bawah",
+      "simbol": "└",
+      "kelas": "pb_tekstur_sudut_sudut_kiri_bawah",
+      "lembar_gaya": "_tekstur_sudut_lengkung.css"
+    },
+    {
+      "kategori": "sudut",
+      "nama": "Sudut kanan bawah",
+      "simbol": "┘",
+      "kelas": "pb_tekstur_sudut_sudut_kanan_bawah",
+      "lembar_gaya": "_tekstur_sudut_lengkung.css"
+    },
+    {
+      "kategori": "sudut",
+      "nama": "Lengkung kiri atas",
+      "simbol": "╭",
+      "kelas": "pb_tekstur_sudut_lengkung_kiri_atas",
+      "lembar_gaya": "_tekstur_sudut_lengkung.css"
+    },
+    {
+      "kategori": "sudut",
+      "nama": "Lengkung kanan atas",
+      "simbol": "╮",
+      "kelas": "pb_tekstur_sudut_lengkung_kanan_atas",
+      "lembar_gaya": "_tekstur_sudut_lengkung.css"
+    },
+    {
+      "kategori": "sudut",
+      "nama": "Lengkung kiri bawah",
+      "simbol": "╰",
+      "kelas": "pb_tekstur_sudut_lengkung_kiri_bawah",
+      "lembar_gaya": "_tekstur_sudut_lengkung.css"
+    },
+    {
+      "kategori": "sudut",
+      "nama": "Lengkung kanan bawah",
+      "simbol": "╯",
+      "kelas": "pb_tekstur_sudut_lengkung_kanan_bawah",
+      "lembar_gaya": "_tekstur_sudut_lengkung.css"
+    },
+    {
+      "kategori": "posisi",
+      "nama": "Tengah atas",
+      "simbol": "•",
+      "kelas": "pb_tekstur_posisi_tengah_atas",
+      "lembar_gaya": "_tekstur_sembilan_posisi.css"
+    },
+    {
+      "kategori": "posisi",
+      "nama": "Kiri atas",
+      "simbol": "•",
+      "kelas": "pb_tekstur_posisi_kiri_atas",
+      "lembar_gaya": "_tekstur_sembilan_posisi.css"
+    },
+    {
+      "kategori": "posisi",
+      "nama": "Kanan atas",
+      "simbol": "•",
+      "kelas": "pb_tekstur_posisi_kanan_atas",
+      "lembar_gaya": "_tekstur_sembilan_posisi.css"
+    },
+    {
+      "kategori": "posisi",
+      "nama": "Tengah kiri",
+      "simbol": "•",
+      "kelas": "pb_tekstur_posisi_tengah_kiri",
+      "lembar_gaya": "_tekstur_sembilan_posisi.css"
+    },
+    {
+      "kategori": "posisi",
+      "nama": "Pusat tengah",
+      "simbol": "√",
+      "kelas": "pb_tekstur_posisi_pusat_tengah",
+      "lembar_gaya": "_tekstur_sembilan_posisi.css"
+    },
+    {
+      "kategori": "posisi",
+      "nama": "Tengah kanan",
+      "simbol": "•",
+      "kelas": "pb_tekstur_posisi_tengah_kanan",
+      "lembar_gaya": "_tekstur_sembilan_posisi.css"
+    },
+    {
+      "kategori": "posisi",
+      "nama": "Kiri bawah",
+      "simbol": "•",
+      "kelas": "pb_tekstur_posisi_kiri_bawah",
+      "lembar_gaya": "_tekstur_sembilan_posisi.css"
+    },
+    {
+      "kategori": "posisi",
+      "nama": "Tengah bawah",
+      "simbol": "•",
+      "kelas": "pb_tekstur_posisi_tengah_bawah",
+      "lembar_gaya": "_tekstur_sembilan_posisi.css"
+    },
+    {
+      "kategori": "posisi",
+      "nama": "Kanan bawah",
+      "simbol": "•",
+      "kelas": "pb_tekstur_posisi_kanan_bawah",
+      "lembar_gaya": "_tekstur_sembilan_posisi.css"
+    },
+    {
+      "kategori": "isi_berkas",
+      "nama": "Teks",
+      "simbol": "Aa",
+      "kelas": "pb_tekstur_isi_berkas_teks",
+      "lembar_gaya": "_tekstur_isi_berkas.css"
+    },
+    {
+      "kategori": "isi_berkas",
+      "nama": "Angka",
+      "simbol": "0123",
+      "kelas": "pb_tekstur_isi_berkas_angka",
+      "lembar_gaya": "_tekstur_isi_berkas.css"
+    },
+    {
+      "kategori": "isi_berkas",
+      "nama": "Simbol",
+      "simbol": "√ + x .",
+      "kelas": "pb_tekstur_isi_berkas_simbol",
+      "lembar_gaya": "_tekstur_isi_berkas.css"
+    },
+    {
+      "kategori": "isi_berkas",
+      "nama": "Grafik",
+      "simbol": "▥ ◫",
+      "kelas": "pb_tekstur_isi_berkas_grafik",
+      "lembar_gaya": "_tekstur_isi_berkas.css"
+    },
+    {
+      "kategori": "isi_berkas",
+      "nama": "Gambar",
+      "simbol": "▧",
+      "kelas": "pb_tekstur_isi_berkas_gambar",
+      "lembar_gaya": "_tekstur_isi_berkas.css"
+    },
+    {
+      "kategori": "isi_berkas",
+      "nama": "Video dan film",
+      "simbol": "▶ ▣",
+      "kelas": "pb_tekstur_isi_berkas_video_dan_film",
+      "lembar_gaya": "_tekstur_isi_berkas.css"
+    },
+    {
+      "kategori": "bingkai",
+      "nama": "Bingkai File Manager",
+      "simbol": "┌ √ ┐",
+      "kelas": "pb_tekstur_bingkai_bingkai_file_manager",
+      "lembar_gaya": "_tekstur_bingkai_file_manager.css"
+    },
+    {
+      "kategori": "bahasa_titik_dan_garis_bawah",
+      "nama": "Titik untuk teks",
+      "simbol": ". a . b . c",
+      "kelas": "pb_tekstur_titik_teks",
+      "lembar_gaya": "PB_TEKSTUR_TITIK_GARIS_BAWAH.css"
+    },
+    {
+      "kategori": "bahasa_titik_dan_garis_bawah",
+      "nama": "Titik untuk angka",
+      "simbol": "0.1.2.3.4.5",
+      "kelas": "pb_tekstur_titik_angka",
+      "lembar_gaya": "PB_TEKSTUR_TITIK_GARIS_BAWAH.css"
+    },
+    {
+      "kategori": "bahasa_titik_dan_garis_bawah",
+      "nama": "Titik untuk simbol",
+      "simbol": ". : ; · • ∴",
+      "kelas": "pb_tekstur_titik_simbol",
+      "lembar_gaya": "PB_TEKSTUR_TITIK_GARIS_BAWAH.css"
+    },
+    {
+      "kategori": "bahasa_titik_dan_garis_bawah",
+      "nama": "Garis bawah untuk teks",
+      "simbol": "A_B_C_D_E",
+      "kelas": "pb_tekstur_garis_bawah_teks",
+      "lembar_gaya": "PB_TEKSTUR_TITIK_GARIS_BAWAH.css"
+    },
+    {
+      "kategori": "bahasa_titik_dan_garis_bawah",
+      "nama": "Garis bawah untuk angka",
+      "simbol": "0_1_2_3_4",
+      "kelas": "pb_tekstur_garis_bawah_angka",
+      "lembar_gaya": "PB_TEKSTUR_TITIK_GARIS_BAWAH.css"
+    },
+    {
+      "kategori": "bahasa_titik_dan_garis_bawah",
+      "nama": "Garis bawah untuk simbol",
+      "simbol": "_ . _ + _ x _",
+      "kelas": "pb_tekstur_garis_bawah_simbol",
+      "lembar_gaya": "PB_TEKSTUR_TITIK_GARIS_BAWAH.css"
+    }
+  ],
+  "penghubung": "PB_PUSAT_TEKSTUR_FILE_MANAGER.css",
+  "catatan": "36 pola dalam enam lembar gaya kategori. Enam pola baru memetakan bentuk teks, angka, dan simbol berdasarkan titik (.) serta garis bawah (_)."
+}

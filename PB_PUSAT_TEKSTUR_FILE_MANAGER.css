@@ -1,0 +1,56 @@
+/* √ PUSAT TEKSTUR FILE MANAGER */
+@import url("_tekstur_garis_file_manager.css");
+@import url("_tekstur_sudut_lengkung.css");
+@import url("_tekstur_sembilan_posisi.css");
+@import url("_tekstur_isi_berkas.css");
+@import url("_tekstur_bingkai_file_manager.css");
+@import url("PB_TEKSTUR_TITIK_GARIS_BAWAH.css");
+.pb_kartu_tekstur b{font-size:13px;color:#164e88}
+.pb_kartu_tekstur small{font-size:11px;color:#6e8298}
+.pb_kartu_tekstur a{color:#2675c9;font-weight:700}
+.pb_kartu_tekstur:focus-within{outline:2px dashed #2675c9;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.pb_kartu_tekstur{transition:none}}
+.pb_tekstur_pusat [data_pb_aturan="12"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }
+.pb_tekstur_pusat [data_pb_aturan="13"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }
+.pb_tekstur_pusat [data_pb_aturan="14"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }
+.pb_tekstur_pusat [data_pb_aturan="15"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }
+.pb_tekstur_pusat [data_pb_aturan="16"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }
+.pb_tekstur_pusat [data_pb_aturan="17"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }
+.pb_tekstur_pusat [data_pb_aturan="18"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }
+.pb_tekstur_pusat [data_pb_aturan="19"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }
+.pb_tekstur_pusat [data_pb_aturan="20"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }
+.pb_tekstur_pusat [data_pb_aturan="21"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }
+.pb_tekstur_pusat [data_pb_aturan="22"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }
+.pb_tekstur_pusat [data_pb_aturan="23"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }
+.pb_tekstur_pusat [data_pb_aturan="24"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }
+.pb_tekstur_pusat [data_pb_aturan="25"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }
+.pb_tekstur_pusat [data_pb_aturan="26"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }
+.pb_tekstur_pusat [data_pb_aturan="27"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }
+.pb_tekstur_pusat [data_pb_aturan="28"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }
+.pb_tekstur_pusat [data_pb_aturan="29"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }
+.pb_tekstur_pusat [data_pb_aturan="30"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }
+.pb_tekstur_pusat [data_pb_aturan="31"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }
+.pb_tekstur_pusat [data_pb_aturan="32"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }
+.pb_tekstur_pusat [data_pb_aturan="33"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }
+.pb_tekstur_pusat [data_pb_aturan="34"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }
+.pb_tekstur_pusat [data_pb_aturan="35"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }
+.pb_tekstur_pusat [data_pb_aturan="36"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }
+.pb_tekstur_pusat [data_pb_aturan="37"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }
+.pb_tekstur_pusat [data_pb_aturan="38"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }
+.pb_tekstur_pusat [data_pb_aturan="39"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }
+.pb_tekstur_pusat [data_pb_aturan="40"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }
+.pb_tekstur_pusat [data_pb_aturan="41"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }
+.pb_tekstur_pusat [data_pb_aturan="42"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }
+.pb_tekstur_pusat [data_pb_aturan="43"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }
+.pb_tekstur_pusat [data_pb_aturan="44"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }
+.pb_tekstur_pusat [data_pb_aturan="45"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }
+.pb_tekstur_pusat [data_pb_aturan="46"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }
+.pb_tekstur_pusat [data_pb_aturan="47"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }
+.pb_tekstur_pusat [data_pb_aturan="48"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }
+.pb_tekstur_pusat [data_pb_aturan="49"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }
+.pb_tekstur_pusat [data_pb_aturan="50"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }
+.pb_tekstur_pusat [data_pb_aturan="51"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }
+.pb_tekstur_pusat [data_pb_aturan="52"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }
+.pb_tekstur_pusat [data_pb_aturan="53"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }
+.pb_tekstur_pusat [data_pb_aturan="54"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }
+.pb_tekstur_pusat [data_pb_aturan="55"] { color:#164e88; border-color:#cbdced; background-color:#ffffff; }

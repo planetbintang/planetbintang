@@ -1,0 +1,21 @@
+# Configuration for Text Analysis
+name: Text Analysis
+category: AI
+version: 1.0.0
+
+settings:
+  debug: false
+  log_level: INFO
+  max_retries: 3
+  timeout: 30
+  
+dependencies:
+  - python3
+  - php
+  - flask
+  
+endpoints:
+  - path: /api/Text_Analysis
+    method: GET
+  - path: /php/Text_Analysis.php
+    method: GET

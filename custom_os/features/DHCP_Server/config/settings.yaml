@@ -1,0 +1,21 @@
+# Configuration for DHCP Server
+name: DHCP Server
+category: Network
+version: 1.0.0
+
+settings:
+  debug: false
+  log_level: INFO
+  max_retries: 3
+  timeout: 30
+  
+dependencies:
+  - python3
+  - php
+  - flask
+  
+endpoints:
+  - path: /api/DHCP_Server
+    method: GET
+  - path: /php/DHCP_Server.php
+    method: GET

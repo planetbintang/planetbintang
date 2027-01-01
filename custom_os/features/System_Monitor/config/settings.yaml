@@ -1,0 +1,21 @@
+# Configuration for System Monitor
+name: System Monitor
+category: System
+version: 1.0.0
+
+settings:
+  debug: false
+  log_level: INFO
+  max_retries: 3
+  timeout: 30
+  
+dependencies:
+  - python3
+  - php
+  - flask
+  
+endpoints:
+  - path: /api/System_Monitor
+    method: GET
+  - path: /php/System_Monitor.php
+    method: GET

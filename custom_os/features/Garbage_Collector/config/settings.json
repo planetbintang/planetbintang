@@ -1,0 +1,12 @@
+{
+  "name": "Garbage Collector",
+  "category": "Memory",
+  "enabled": true,
+  "version": "1.0.0",
+  "settings": {
+    "debug": false,
+    "log_level": "INFO",
+    "max_retries": 3,
+    "timeout": 30
+  }
+}

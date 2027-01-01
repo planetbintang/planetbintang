@@ -1,0 +1,21 @@
+# Configuration for Task Scheduler
+name: Task Scheduler
+category: System
+version: 1.0.0
+
+settings:
+  debug: false
+  log_level: INFO
+  max_retries: 3
+  timeout: 30
+  
+dependencies:
+  - python3
+  - php
+  - flask
+  
+endpoints:
+  - path: /api/Task_Scheduler
+    method: GET
+  - path: /php/Task_Scheduler.php
+    method: GET

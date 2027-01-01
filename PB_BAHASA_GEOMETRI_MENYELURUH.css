@@ -1,0 +1,482 @@
+/* √ Cakupan tekstur dibatasi pada ruang File Manager. */
+@scope (#berkasTab) {
+/* PB BAHASA GEOMETRI MENYELURUH √ · PUTIH BIRU */
+:scope{
+ --pb_tinta:#153f68;
+ --pb_biru:#176fc1;
+ --pb_biru_muda:#eaf4ff;
+ --pb_garis:#c9def2;
+ --pb_titik:#78aee0;
+ --pb_lengkung:12px;
+ --pb_jarak:8px;
+}
+html{scroll-behavior:smooth}
+body,button,input,select,textarea{
+ font-family:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+body{color:#173b60}
+button,a,input,select,textarea{accent-color:var(--pb_biru)}
+/* Kisi titik dan garis menjadi bahasa visual dasar */
+.panel,.ruangDesktop,.intiVisual,.pb_geometri_pusat,.repoKoneksi,
+.chatgptKartu,.contoh,.info,.pb_hosting_kartu{
+ background-image:radial-gradient(#9fc5e8 0.65px,transparent .8px);
+ background-size:13px 13px;
+}
+.kepala,.menu,.navigasiDesktop,.pb_hosting_nav{
+ background-image:linear-gradient(90deg,#dcecff 1px,transparent 1px);
+ background-size:18px 100%;
+}
+/* Bingkai kotak dengan empat sudut dan titik pusat */
+.tombol,.menuItem,.ikonPerkakas,.pb_hosting_menu,
+.navigasiDesktop>a,.pb_geometri_node,.pb_geometri_kartu{
+ position:relative;
+ isolation:isolate;
+}
+.tombol:before,.menuItem:before,.ikonPerkakas:before,
+.pb_hosting_menu:before,.navigasiDesktop>a:before,
+.pb_geometri_node:before,.pb_geometri_kartu:before{
+ content:".";
+ position:absolute;
+ left:7px;top:1px;
+ color:#438acb;
+ font-size:11px;
+ line-height:1;
+ font-weight:900;
+ pointer-events:none;
+}
+.tombol:after,.menuItem:after,.ikonPerkakas:after,
+.pb_hosting_menu:after,.navigasiDesktop>a:after,
+.pb_geometri_node:after,.pb_geometri_kartu:after{
+ content:"_";
+ position:absolute;
+ right:7px;bottom:0;
+ color:#438acb;
+ font-size:11px;
+ line-height:1;
+ font-weight:900;
+ pointer-events:none;
+}
+.tombol{border-radius:var(--pb_lengkung);border-style:solid}
+.menuItem{border-radius:8px}
+.menuItem.aktif,.tombol.utama{box-shadow:inset 0 0 0 1px #ffffff55,0 3px 10px #176fc11c}
+.navigasiDesktop>a{border-radius:7px}
+.navigasiDesktop>a.navigasiAktif{box-shadow:inset 3px 0 #176fc1}
+input,select,textarea{
+ border-radius:8px;
+ border-style:solid;
+ background-image:linear-gradient(transparent 96%,#dcecff 96%);
+}
+input:focus,select:focus,textarea:focus{
+ outline:2px solid #8fc4f2;
+ outline-offset:1px;
+}
+.pb_geometri_pusat,.intiVisual,.ruangDesktop,.panel{
+ border-radius:14px;
+}
+.pb_geometri_peta{
+ border-radius:10px;
+ background-image:
+  radial-gradient(#a8cbea 1px,transparent 1.2px),
+  linear-gradient(#e3effb 1px,transparent 1px),
+  linear-gradient(90deg,#e3effb 1px,transparent 1px);
+ background-size:14px 14px,28px 28px,28px 28px;
+}
+.pb_geometri_node,.pb_geometri_kartu{
+ border-radius:8px;
+ border-style:solid;
+ box-shadow:inset 0 0 0 1px #ffffff;
+}
+.pb_geometri_inti{
+ border-radius:50% 50% 12px 12px;
+ outline:1px dashed #8bbce8;
+ outline-offset:3px;
+}
+.pb_geometri_lingkar{border-radius:50%;box-shadow:0 0 0 4px #e5f2ff}
+.pb_geometri_sudut{font-family:ui-monospace,monospace;letter-spacing:1px}
+.pb_geometri_kaki{
+ border-top:1px dashed #b8d2ec;
+ letter-spacing:.08em;
+}
+.ruangDesktop>.daftar{border-top:1px dashed #b8d2ec}
+.ruangDesktop .item{border-bottom:1px dotted #d3e3f2}
+.jenisIkon{border-radius:6px 6px 6px 2px}
+.barisJudul h2,.pb_geometri_kepala h3,.pb_hosting_bagian h3{
+ letter-spacing:-.035em;
+}
+.alis,.pb_geometri_alis,.navigasiLabel{
+ font-family:ui-monospace,monospace;
+ letter-spacing:.13em;
+}
+.tag,.pb_geometri_status{
+ border-radius:4px;
+ border:1px dotted #8bbce8;
+}
+.pb_geometri_status i,.status i,.navigasiStatus i{
+ box-shadow:0 0 0 3px #dcecff;
+}
+.jejak{border-bottom:1px dotted #d5e5f5}
+.aksiPilihan{gap:7px}
+.aksiPilihan .tombol{min-height:36px}
+.pb_hosting_menu{border-radius:7px}
+.pb_hosting_menu.aktif{box-shadow:inset 3px 0 #176fc1}
+.pb_hosting_kartu,.repoBaris,.info,.contoh{
+ border-radius:9px;
+ border-style:solid;
+}
+.pb_hosting_callout{border-left:3px solid #176fc1}
+footer:before{content:"√ . _ + x · ";color:#176fc1}
+footer:after{content:" · x + _ . √";color:#176fc1}
+a:focus-visible,button:focus-visible{
+ outline:2px dashed #176fc1;
+ outline-offset:3px;
+}
+::selection{background:#cfe6ff;color:#123e68}
+@media(max-width:720px){
+ body,button,input,select,textarea{font-size:12px}
+ .pb_geometri_peta{background-size:12px 12px,24px 24px,24px 24px}
+ .pb_geometri_node:before,.pb_geometri_kartu:before{left:4px}
+ .pb_geometri_node:after,.pb_geometri_kartu:after{right:4px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+
+/* AKSEN UTAMA MENYELURUH FILE MANAGER √ · TITIK GARIS SIMBOL */
+:scope{
+ --pb_aksen_utama:#176fc1;
+ --pb_aksen_garis:#8bbce8;
+ --pb_aksen_titik:#4b91ce;
+ --pb_aksen_latar:#f5faff;
+ --pb_aksen_bingkai:#c5dcf2;
+ --pb_aksen_teks:#153f68;
+ --pb_aksen_jarak:8px;
+}
+html,body{color:var(--pb_aksen_teks)}
+body,button,input,select,textarea,table,th,td,
+h1,h2,h3,h4,h5,h6,p,small,strong,b,label,summary,
+a,span,code,pre,kbd,samp,output,legend{
+ font-family:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+body{
+ background-color:#f5faff;
+ background-image:
+  radial-gradient(circle,#8bbce866 .8px,transparent 1px),
+  linear-gradient(90deg,#dcecff55 1px,transparent 1px),
+  linear-gradient(#dcecff55 1px,transparent 1px);
+ background-size:14px 14px,28px 28px,28px 28px;
+}
+.ruangDesktop,.panel,.area,.intiVisual,.pb_geometri_pusat,
+.repoKoneksi,.chatgptKartu,.pb_hosting_kartu,
+.daftar,.pilihan,.editor,.info,.contoh,.repoBaris{
+ border:1px solid var(--pb_aksen_bingkai);
+ background-color:#fff;
+ background-image:radial-gradient(circle,#9fc5e855 .75px,transparent .9px);
+ background-size:13px 13px;
+}
+.ruangDesktop>.daftar,.daftar{
+ border-top:1px solid var(--pb_aksen_garis);
+ border-bottom:1px solid var(--pb_aksen_garis);
+}
+.ruangDesktop .item,.item{
+ position:relative;
+ border-bottom:1px dotted #9fc5e8;
+ background-image:linear-gradient(90deg,#eaf4ff 1px,transparent 1px);
+ background-size:24px 100%;
+}
+.ruangDesktop .item:before,.item:before{
+ content:".";
+ position:absolute;left:4px;top:2px;
+ color:var(--pb_aksen_titik);font-weight:900;font-size:12px;
+ pointer-events:none;
+}
+.ruangDesktop .item:hover,.item:hover,.itemTerpilih{
+ background-color:#eaf4ff;
+}
+.tombol,.menuItem,.ikonPerkakas,.navigasiDesktop>a,
+.pb_geometri_node,.pb_geometri_kartu,.pb_hosting_menu,
+input,select,textarea,.tag,.jenisIkon{
+ border:1px solid var(--pb_aksen_bingkai);
+}
+.tombol,.menuItem,.ikonPerkakas,.navigasiDesktop>a,
+.pb_geometri_node,.pb_geometri_kartu,.pb_hosting_menu{
+ background-image:
+  radial-gradient(circle,#8bbce866 .7px,transparent .9px);
+ background-size:9px 9px;
+}
+.tombol:before,.menuItem:before,.ikonPerkakas:before,
+.navigasiDesktop>a:before,.pb_geometri_node:before,
+.pb_geometri_kartu:before,.pb_hosting_menu:before{
+ content:".";
+ position:absolute;left:7px;top:2px;
+ color:var(--pb_aksen_utama);font-size:11px;font-weight:900;
+ pointer-events:none;
+}
+.tombol:after,.menuItem:after,.ikonPerkakas:after,
+.navigasiDesktop>a:after,.pb_geometri_node:after,
+.pb_geometri_kartu:after,.pb_hosting_menu:after{
+ content:"_";
+ position:absolute;right:7px;bottom:0;
+ color:var(--pb_aksen_utama);font-size:11px;font-weight:900;
+ pointer-events:none;
+}
+.tombol{border-radius:8px;box-shadow:inset 0 0 0 1px #fff}
+.tombol.utama,.utama,.menuItem.aktif{
+ color:#fff;background-color:#176fc1;
+ border-color:#176fc1;
+ background-image:radial-gradient(circle,#ffffff77 .7px,transparent .9px);
+}
+.menuItem{border-radius:7px}
+.menuItem.aktif{box-shadow:inset 0 -3px #a9d5ff}
+.navigasiDesktop>a{border-radius:6px}
+.navigasiDesktop>a.navigasiAktif{
+ color:#104f8b;background-color:#e4f1ff;
+ box-shadow:inset 3px 0 var(--pb_aksen_utama);
+}
+input,select,textarea{
+ color:#153f68;background-color:#fbfdff;
+ border-radius:7px;
+ background-image:linear-gradient(transparent 94%,#dcecff 94%);
+}
+input:focus,select:focus,textarea:focus{
+ outline:2px dashed #4b91ce;outline-offset:2px;
+ box-shadow:0 0 0 3px #176fc11c;
+}
+h1,h2,h3,h4,h5,h6{color:#153f68}
+p,small,label,th,td,output{color:inherit}
+a{color:#176fc1;text-decoration-color:#9fc5e8;text-underline-offset:3px}
+a:hover{color:#0e4f8d}
+.alis,.tag,.navigasiLabel,.pb_geometri_alis,
+.pb_geometri_status,.ukuran,.jejak,footer{
+ letter-spacing:.08em;
+}
+.aksiPilihan,.alatAtas,.barisJudul,.bilahPerkakas{
+ border-color:#c5dcf2;
+}
+.aksiPilihan .tombol{min-height:36px}
+.jenisIkon{
+ border-radius:6px 6px 6px 2px;
+ color:#176fc1;background-color:#eaf4ff;
+}
+.jejak{border-bottom:1px dotted #9fc5e8}
+.polaKisi,.pb_geometri_peta{
+ background-image:
+  radial-gradient(circle,#78aee0 1px,transparent 1.2px),
+  linear-gradient(#dcecff 1px,transparent 1px),
+  linear-gradient(90deg,#dcecff 1px,transparent 1px);
+ background-size:14px 14px,28px 28px,28px 28px;
+}
+.garisSatu{
+ background:repeating-linear-gradient(0deg,transparent 0 8px,#176fc1 9px 10px);
+}
+.garisDua{
+ background:repeating-linear-gradient(45deg,transparent 0 9px,#176fc1 10px 11px),
+ repeating-linear-gradient(-45deg,transparent 0 9px,#8bbce8 10px 11px);
+}
+.simbolContoh,.pb_geometri_inti{color:#176fc1}
+.pb_geometri_inti{outline:1px dashed #4b91ce;outline-offset:4px}
+.pb_geometri_kaki{border-top:1px dashed #9fc5e8}
+img,video,iframe,canvas,svg{max-width:100%}
+img,video{border:1px solid #c5dcf2;border-radius:8px}
+table{border-collapse:collapse}
+th,td{border-bottom:1px dotted #9fc5e8;padding:8px}
+hr{border:0;border-top:1px dashed #8bbce8}
+::selection{background:#cfe6ff;color:#123e68}
+:focus-visible{outline:2px dashed #176fc1;outline-offset:3px}
+footer:before{content:"√ . _ + x · ";color:#176fc1}
+footer:after{content:" · x + _ . √";color:#176fc1}
+@media(max-width:720px){
+ body,button,input,select,textarea{font-size:12px}
+ .ruangDesktop .item:before,.item:before{left:2px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+
+
+/* SISTEM GARIS DAN BENTUK MENYELURUH √ */
+:scope{
+ --pb_garis_utama:#176fc1;
+ --pb_garis_tipis:#9fc5e8;
+ --pb_garis_pucat:#d8e9f8;
+ --pb_bentuk_putih:#ffffff;
+ --pb_bentuk_biru:#eaf4ff;
+ --pb_sudut_kecil:3px;
+ --pb_sudut_sedang:8px;
+ --pb_sudut_besar:14px;
+}
+*,*::before,*::after{box-sizing:border-box}
+*:not(svg):not(path):not(line):not(polyline):not(polygon){
+ border-color:var(--pb_garis_tipis);
+}
+:where(main,header,footer,nav,aside,section,article,form,fieldset,
+ .panel,.kartu,.card,.modal,.menu,.daftar,.item,.folder,.berkas,
+ .kotak,.wadah,.ruang,.bagian,.kelompok,.info,.infoGrid,.alatAtas){
+ position:relative;
+}
+:where(main,header,footer,nav,aside,section,article,form,fieldset,
+ .panel,.kartu,.card,.modal,.menu,.daftar,.item,.folder,.berkas,
+ .kotak,.wadah,.ruang,.bagian,.kelompok,.info,.infoGrid){
+ border-color:var(--pb_garis_tipis);
+}
+:where(button,a,.tombol,[role="button"],input,select,textarea,
+ .menu a,.navigasi a,.tab,.chip,.lencana){
+ border-color:var(--pb_garis_utama);
+ border-radius:var(--pb_sudut_kecil);
+}
+:where(button,a,.tombol,[role="button"],.tab,.chip,.lencana){
+ text-decoration-color:var(--pb_garis_utama);
+ text-decoration-thickness:1px;
+ text-underline-offset:4px;
+}
+:where(input,select,textarea,button):focus-visible{
+ outline:2px dashed var(--pb_garis_utama);
+ outline-offset:3px;
+}
+:where(hr, .pemisah, .garis, .pembatas){
+ border:0;
+ border-top:1px dashed var(--pb_garis_utama);
+ background:transparent;
+}
+:where(table){border-collapse:separate;border-spacing:0}
+:where(th,td){border-color:var(--pb_garis_tipis)}
+:where(th){border-bottom:2px solid var(--pb_garis_utama)}
+:where(td){border-bottom:1px dotted var(--pb_garis_tipis)}
+:where(ul,ol){padding-inline-start:1.4em}
+:where(li){text-decoration-color:var(--pb_garis_tipis)}
+:where(figure,blockquote,pre,code,kbd,samp){
+ border:1px dashed var(--pb_garis_tipis);
+ border-radius:var(--pb_sudut_kecil);
+}
+:where(img,video,canvas,iframe,picture){
+ outline:1px solid var(--pb_garis_tipis);
+ outline-offset:2px;
+ border-radius:var(--pb_sudut_sedang);
+}
+:where(svg){overflow:visible}
+:where(svg path,svg line,svg polyline,svg polygon,svg rect,
+ svg circle,svg ellipse){
+ vector-effect:non-scaling-stroke;
+}
+:where(svg line,svg polyline){stroke-dasharray:5 3;stroke-linecap:round}
+:where(svg path){stroke-linecap:round;stroke-linejoin:round}
+:where(svg circle,svg ellipse){stroke-dasharray:2 2}
+:where(svg rect){rx:2}
+:where(details,summary){border-color:var(--pb_garis_tipis)}
+:where(summary){cursor:pointer;text-decoration:underline dotted var(--pb_garis_utama);text-underline-offset:4px}
+:where(.panel,.kartu,.card,.kotak,.folder,.berkas,.item,.info){
+ background-image:linear-gradient(90deg,transparent 0 96%,#eaf4ff 96% 100%);
+}
+:where(.panel,.kartu,.card,.kotak,.folder,.berkas,.item,.info)::before{
+ content:".";
+ position:absolute;
+ inset-block-start:3px;
+ inset-inline-start:7px;
+ color:var(--pb_garis_utama);
+ font-weight:700;
+ pointer-events:none;
+}
+:where(.panel,.kartu,.card,.kotak,.folder,.berkas,.item,.info)::after{
+ content:"_";
+ position:absolute;
+ inset-block-end:0;
+ inset-inline-end:8px;
+ color:var(--pb_garis_utama);
+ font-weight:700;
+ pointer-events:none;
+}
+:where(.panel,.kartu,.card,.kotak,.folder,.berkas,.item,.info){
+ border-style:solid;
+ border-width:1px;
+ border-radius:var(--pb_sudut_sedang);
+}
+:where(.panel,.kartu,.card,.kotak,.folder,.berkas,.item,.info):hover{
+ border-color:var(--pb_garis_utama);
+ outline:1px dashed var(--pb_garis_tipis);
+ outline-offset:2px;
+}
+:where(button,.tombol,[role="button"]):hover{
+ border-style:double;
+ box-shadow:0 2px 0 var(--pb_garis_tipis);
+}
+:where(input,select,textarea){background-color:var(--pb_bentuk_putih)}
+:where(fieldset){border:1px dashed var(--pb_garis_tipis);border-radius:var(--pb_sudut_kecil)}
+:where(progress,meter){accent-color:var(--pb_garis_utama)}
+:where(::marker){color:var(--pb_garis_utama)}
+:where(::placeholder){color:#6486a8;opacity:1}
+:where(:target){outline:2px dashed var(--pb_garis_utama);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){
+ :where(*, *::before, *::after){scroll-behavior:auto!important;transition-duration:0s!important}
+}
+
+/* AKSEN SERAGAM: BORDER TOMBOL KARTU IKON TEKS ANGKA SIMBOL √ */
+:scope{
+ --pb_border_utama:#176fc1;
+ --pb_border_lunak:#9fc5e8;
+ --pb_bidang_putih:#ffffff;
+ --pb_bidang_biru:#eaf4ff;
+ --pb_angka:#174f82;
+ --pb_simbol:#176fc1;
+}
+:where(*, *::before, *::after){border-color:var(--pb_border_lunak)}
+:where(button,.tombol,[role="button"],a,input,select,textarea){
+ color:var(--pb_angka);
+ border:1px solid var(--pb_border_utama);
+ border-radius:4px;
+}
+:where(button,.tombol,[role="button"]){
+ background-color:var(--pb_bidang_putih);
+ box-shadow:inset 0 0 0 1px #eaf4ff;
+}
+:where(.kartu,.card,.panel,.kotak,.folder,.berkas,.item,.info,article,section){
+ border:1px solid var(--pb_border_lunak);
+ border-radius:8px;
+}
+:where(.ikon,.icon,.lambang,.simbol,.simbolBesar,svg){
+ color:var(--pb_simbol);
+}
+:where(svg){stroke:var(--pb_simbol)}
+:where(svg path,svg line,svg polyline,svg polygon,svg rect,svg circle,svg ellipse){
+ stroke:currentColor;
+ stroke-width:1.5;
+}
+:where(h1,h2,h3,h4,h5,h6,p,small,strong,b,label,span,a,li,td,th,dt,dd){
+ text-decoration-color:var(--pb_border_lunak);
+}
+:where(code,pre,kbd,samp,var){
+ color:var(--pb_angka);
+ border:1px dotted var(--pb_border_lunak);
+}
+:where(.angka,.nomor,.nilai,[data-angka]){
+ color:var(--pb_angka);
+ font-variant-numeric:tabular-nums lining-nums;
+}
+:where(.simbol,.ikon,[data-simbol]){
+ color:var(--pb_simbol);
+}
+:where(button,a,.tombol,[role="button"]):hover{
+ border:2px double var(--pb_border_utama);
+}
+:where(button,a,.tombol,[role="button"]):active{
+ outline:1px dashed var(--pb_border_utama);
+ outline-offset:2px;
+}
+:where(input,select,textarea):focus-visible{
+ border:2px solid var(--pb_border_utama);
+ outline:2px dashed var(--pb_border_lunak);
+ outline-offset:2px;
+}
+:where(.kartu,.card,.panel,.kotak,.folder,.berkas,.item)::before{
+ color:var(--pb_simbol);
+}
+:where(.kartu,.card,.panel,.kotak,.folder,.berkas,.item)::after{
+ color:var(--pb_simbol);
+}
+:where(hr){border:0;border-top:1px dashed var(--pb_border_utama)}
+:where(th){border-bottom:2px solid var(--pb_border_utama)}
+:where(td){border-bottom:1px dotted var(--pb_border_lunak)}
+:where(::marker){color:var(--pb_simbol)}
+:where(::selection){background:#cfe6ff;color:#123e68}
+:where(:focus-visible){outline-color:var(--pb_border_utama)}
+:where(progress,meter){accent-color:var(--pb_border_utama)}
+
+}

@@ -1,0 +1,91 @@
+{% extends "kerangka.twig" %}
+{% block isi %}
+<section class="panel halaman lebar">
+ <span class="label">PENGELOLAAN LAYANAN</span><h2>{{ judul }}</h2><p>{{ keterangan }}</p>
+ {% if pesan %}<div class="peringatan">{{ pesan }}</div>{% endif %}
+ {% if judul == 'Pengguna dan Peran' %}
+ <div class="whm_pengguna" data-token="{{ csrf }}">
+  <div class="judul_bagian"><h3>Daftarkan pengguna hosting</h3><small>Gunakan kata sandi awal kuat; pengguna dapat menggantinya setelah masuk.</small></div>
+  <form id="form_pengguna" class="form_sumber">
+   <label>Nama lengkap<input name="nama" maxlength="120" required></label>
+   <label>Alamat surel<input name="email" type="email" maxlength="190" required></label>
+   <label>Kata sandi awal<input name="kata_sandi" type="password" minlength="12" autocomplete="new-password" required></label>
+   <label>Peran<select name="peran"><option value="pelanggan">Pelanggan</option><option value="reseller">Reseller</option><option value="operator">Operator</option><option value="pemantau">Pemantau</option><option value="administrator">Administrator</option></select></label>
+   <label>Status<select name="status"><option value="aktif">Aktif</option><option value="menunggu">Menunggu</option><option value="nonaktif">Nonaktif</option></select></label>
+   <button class="tombol" type="submit">Buat pengguna</button><output aria-live="polite"></output>
+  </form>
+  <div class="judul_bagian"><h3>Daftar pengguna</h3><small>Informasi akun tanpa menampilkan kata sandi.</small></div>
+  <div class="tabel_gulir"><table class="tabel_data"><thead><tr><th>ID</th><th>Nama</th><th>Surel</th><th>Peran</th><th>Status</th><th>Dibuat</th></tr></thead><tbody id="daftar_pengguna"><tr><td colspan="6">Memuat pengguna…</td></tr></tbody></table></div>
+  <output id="status_pengguna" aria-live="polite"></output>
+ </div>
+ {% elseif judul == 'Pelanggan WHM' %}
+
+ <div class="whm_akun" data-token="{{ csrf }}">
+  <div class="judul_bagian"><h3>Buat akun hosting</h3><small>Nama akun hanya huruf kecil, angka, dan garis bawah.</small></div>
+  <form id="form_buat_akun" class="form_sumber">
+   <label>Pelanggan<select name="pengguna_id" id="whm_pengguna" required><option value="">Memuat pelanggan…</option></select></label>
+   <label>Paket hosting<select name="paket_id" id="whm_paket" required><option value="">Memuat paket…</option></select></label>
+   <label>Nama akun<input name="nama_akun" minlength="3" maxlength="32" pattern="[a-z][a-z0-9_]{2,31}" placeholder="akun_pelanggan" required></label>
+   <label>Peladen tujuan<input name="peladen" placeholder="Nama peladen atau kosongkan untuk penempatan otomatis"></label>
+   <button class="tombol" type="submit">Buat akun hosting</button><output aria-live="polite"></output>
+  </form>
+  <div class="judul_bagian"><h3>Daftar akun hosting</h3><small>Kelola status dan paket akun.</small></div>
+  <div class="tabel_gulir"><table class="tabel_data"><thead><tr><th>Akun</th><th>Pelanggan</th><th>Paket dan kuota</th><th>Status akun</th><th>Provisioning peladen</th><th>Pengelolaan</th></tr></thead><tbody id="whm_daftar"><tr><td colspan="5">Memuat akun hosting…</td></tr></tbody></table></div>
+  <div class="judul_bagian"><h3>Antrean pekerjaan peladen</h3><small>30 pekerjaan terakhir dari seluruh akun.</small></div>
+  <div class="tabel_gulir"><table class="tabel_data"><thead><tr><th>Nomor</th><th>Jenis pekerjaan</th><th>Status</th><th>Dibuat</th><th>Mulai</th><th>Selesai</th></tr></thead><tbody id="whm_pekerjaan"><tr><td colspan="6">Memuat antrean…</td></tr></tbody></table></div>
+  <p class="catatan_whm">Pembuatan, penangguhan, pengaktifan, dan perubahan paket dicatat sebagai pekerjaan antrean. Status pada peladen fisik baru berubah setelah adaptor peladen menjalankan dan mengonfirmasi pekerjaan tersebut.</p>
+  <output id="whm_status" aria-live="polite"></output>
+ </div>
+ 
+ {% elseif judul == 'DNS Manager' %}
+ <div class="pengelola_dns" data-token="{{ csrf }}">
+  <div class="judul_bagian"><h3>Pilih domain</h3><small>Zona DNS hanya dapat dikelola oleh pemilik domain yang masuk.</small></div>
+  <label>Domain<select id="dns_domain" required><option value="">Pilih domain</option>{% for domain in domain_pilihan %}<option value="{{ domain.id }}">{{ domain.nama }} · {{ domain.status }}</option>{% endfor %}</select></label>
+  <div class="judul_bagian"><h3>Tambah atau ubah catatan</h3><small>Nama host dapat berupa akar domain, subdomain, atau wildcard dalam domain terpilih.</small></div>
+  <form id="form_dns" class="form_sumber">
+   <input type="hidden" name="id" id="dns_id">
+   <label>Nama host<input name="nama" id="dns_nama" maxlength="253" placeholder="www.contoh.id atau contoh.id" required></label>
+   <label>Jenis catatan<select name="jenis" id="dns_jenis" required><option>A</option><option>AAAA</option><option>CNAME</option><option>MX</option><option>TXT</option><option>NS</option><option>SRV</option><option>CAA</option></select></label>
+   <label>Nilai atau tujuan<input name="nilai" id="dns_nilai" maxlength="4096" required></label>
+   <label>TTL dalam detik<input name="ttl" id="dns_ttl" type="number" min="60" max="604800" value="3600" required></label>
+   <label>Prioritas MX/SRV<input name="prioritas" id="dns_prioritas" type="number" min="0" max="65535" placeholder="Kosongkan jika tidak digunakan"></label>
+   <div class="baris_tombol"><button class="tombol" type="submit">Simpan catatan</button><button class="tombol sekunder" id="dns_batal" type="button">Batal ubah</button></div><output id="dns_pesan" aria-live="polite"></output>
+  </form>
+  <div class="judul_bagian"><h3>Zona DNS</h3><small>Gunakan tombol ubah untuk memuat catatan ke formulir.</small></div>
+  <div class="tabel_gulir"><table class="tabel_data"><thead><tr><th>Host</th><th>Jenis</th><th>Nilai</th><th>TTL</th><th>Prioritas</th><th>Tindakan</th></tr></thead><tbody id="dns_daftar"><tr><td colspan="6">Pilih domain untuk memuat zona DNS.</td></tr></tbody></table></div>
+  <div class="judul_bagian"><h3>DNSSEC</h3><small>Penandatanganan zona melalui PowerDNS. Aktivasi dan penonaktifan diproses melalui antrean.</small></div>
+  <div class="baris_tombol"><button class="tombol" type="button" id="dnssec_aktifkan">Aktifkan DNSSEC</button><button class="tombol sekunder" type="button" id="dnssec_nonaktifkan">Nonaktifkan DNSSEC</button></div>
+  <output id="dnssec_pesan" aria-live="polite">Aktivasi DNSSEC memerlukan pembaruan DS pada registrar. Jangan aktifkan sebelum nameserver dan zona otoritatif siap.</output>
+  <div class="judul_bagian"><h3>Antrean penerapan zona</h3><small>20 pekerjaan DNS terbaru untuk domain terpilih.</small></div>
+  <div class="tabel_gulir"><table class="tabel_data"><thead><tr><th>Nomor</th><th>Operasi</th><th>Status</th><th>Dibuat</th><th>Mulai</th><th>Selesai</th><th>Hasil dan data DS</th></tr></thead><tbody id="dns_pekerjaan"><tr><td colspan="7">Pilih domain untuk melihat antrean.</td></tr></tbody></table></div>
+  <p class="catatan_whm">Penerapan DNS publik memerlukan adaptor PowerDNS atau BIND. Perubahan di panel akan masuk antrean dan tidak dinyatakan aktif sebelum adaptor mengonfirmasi penerapan.</p>
+ </div>
+ {% elseif sumber %}
+ <div class="judul_bagian"><h3>Tambah data {{ judul|lower }}</h3><small>{% if sumber == 'basis_data' %}Pekerjaan provisioning MySQL dibuat otomatis. Kredensial ditampilkan pada daftar setelah provisioning selesai.{% elseif sumber == 'surel' %}Kata sandi kotak surat minimal 12 karakter. Akun dibuat setelah direktori Maildir disiapkan oleh pekerja. Kata sandi tidak dapat ditampilkan kembali.{% elseif sumber == 'ftp' %}Akun FTPS memakai kata sandi minimal 12 karakter. Isi kunci publik SSH jika akun juga memerlukan SFTP. Kunci privat tidak boleh dikirim ke panel.{% else %}Data akan divalidasi dan disimpan ke basis data panel.{% endif %}</small></div>
+ <form class="form_sumber" data-sumber="{{ sumber }}" data-token="{{ csrf }}">
+ {% for bidang_item in bidang %}
+ <label>{{ bidang_item.label }}
+ {% if bidang_item.nama == 'domain_id' %}
+ <select name="domain_id" required>{% for domain in domain_pilihan %}<option value="{{ domain.id }}">{{ domain.nama }} · ID {{ domain.id }}</option>{% endfor %}</select>
+ {% elseif bidang_item.jenis == 'pilihan' %}
+ <select name="{{ bidang_item.nama }}" required>{% for opsi in bidang_item.opsi %}<option value="{{ opsi }}">{{ opsi }}</option>{% endfor %}</select>
+ {% elseif bidang_item.jenis == 'textarea' %}
+ <textarea name="{{ bidang_item.nama }}" rows="4" {% if bidang_item.nama == 'kunci_publik_ssh' %}maxlength="16384" spellcheck="false" autocomplete="off"{% endif %}></textarea>
+ {% else %}
+ <input name="{{ bidang_item.nama }}" type="{{ bidang_item.jenis }}" {% if bidang_item.jenis == 'number' %}min="0"{% endif %} {% if bidang_item.nama == 'kata_sandi' %}minlength="12" maxlength="72" autocomplete="new-password" required{% endif %} {% if bidang_item.nama in ['nama','alamat','jenis','nilai','lokasi','penyedia','direktori','nama_pengguna','nama_akun','pengguna_id','paket_id','domain_id'] %}required{% endif %}>
+ {% endif %}
+ </label>
+ {% endfor %}
+ <button class="tombol" type="submit">Simpan data</button><output aria-live="polite"></output>
+ </form>
+ <div class="judul_bagian"><h3>Data tersimpan</h3><small>Daftar dimuat langsung dari basis data.</small></div>
+ <div class="tabel_gulir"><table class="tabel_data" data-daftar="{{ sumber }}"><thead><tr><th>ID</th><th>Rincian</th><th>Status</th></tr></thead><tbody><tr><td colspan="3">Memuat data…</td></tr></tbody></table></div>
+ {% elseif judul == 'Domain dan Situs' %}
+ <div class="judul_bagian"><h3>Tambah domain</h3></div>
+ <form class="form_domain" data-token="{{ csrf }}"><label>Nama domain<input name="nama" placeholder="contoh.id" required></label><label>Akar dokumen<input name="akar_dokumen" placeholder="public_html/contoh" required></label><button class="tombol">Daftarkan domain</button><output aria-live="polite"></output></form>
+ <div class="tabel_gulir"><table class="tabel_data"><thead><tr><th>Domain</th><th>Status</th><th>Akar dokumen</th><th>Dibuat</th></tr></thead><tbody>{% for item in data %}<tr><td>{{ item.nama }}</td><td>{{ item.status }}</td><td>{{ item.akar_dokumen }}</td><td>{{ item.dibuat_pada }}</td></tr>{% else %}<tr><td colspan="4">Belum ada domain.</td></tr>{% endfor %}</tbody></table></div>
+ {% else %}
+ <p>Bagian ini memerlukan otorisasi dan integrasi layanan khusus. Status koneksi tidak akan ditampilkan sebagai aktif sebelum pemeriksaan berhasil.</p>
+ {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,6 @@
+# Peta kotak surat virtual Postfix.
+user = pb_mail_baca
+password = GANTI_KATA_SANDI_BACA_SUREL
+hosts = 127.0.0.1
+dbname = pb_panel
+query = SELECT a.maildir FROM akses_surel a JOIN akun_surel s ON s.id=a.akun_surel_id WHERE s.alamat='%s' AND s.status='aktif' AND a.status='aktif'

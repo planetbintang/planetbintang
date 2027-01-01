@@ -1,0 +1,21 @@
+# Configuration for DNS Resolver
+name: DNS Resolver
+category: Network
+version: 1.0.0
+
+settings:
+  debug: false
+  log_level: INFO
+  max_retries: 3
+  timeout: 30
+  
+dependencies:
+  - python3
+  - php
+  - flask
+  
+endpoints:
+  - path: /api/DNS_Resolver
+    method: GET
+  - path: /php/DNS_Resolver.php
+    method: GET

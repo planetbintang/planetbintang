@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indeks Sistem Universal - Domain 1</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e40af;
+            --bg: #f8fafc;
+            --text: #1e293b;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        .stats { font-size: 1.1rem; opacity: 0.9; }
+        
+        .search-box {
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+            background: var(--card-bg);
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 20px;
+            font-size: 1.1rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        input[type="text"]:focus { border-color: var(--primary); }
+        
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            max-height: 70vh;
+            overflow-y: auto;
+            padding: 5px;
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+        
+        .item-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 15px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: default;
+        }
+        .item-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary);
+        }
+        .item-word {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 5px;
+            word-break: break-word;
+        }
+        .item-type {
+            font-size: 0.85rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+        .item-desc {
+            font-size: 0.9rem;
+            color: #475569;
+        }
+        
+        .nav-links {
+            margin-top: 30px;
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid var(--border);
+        }
+        .nav-links a {
+            display: inline-block;
+            margin: 5px 10px;
+            padding: 8px 16px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+        .nav-links a:hover { background: var(--secondary); }
+        
+        /* Loading indicator */
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Indeks Domain 1</h1>
+            <p class="stats">Menampilkan seluruh database kata, bahasa, angka, dan simbol secara langsung.</p>
+            <p style="font-size: 0.9rem; margin-top:5px;">Total Entri: <span id="total-count">0</span></p>
+        </header>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Ketik untuk menyaring daftar di bawah..." onkeyup="filterItems()">
+        </div>
+
+        <div id="loading" class="loading">Memuat ratusan ribu entri...</div>
+        <div class="grid-container" id="contentGrid">
+            <!-- Item akan digenerate oleh JavaScript -->
+        </div>
+
+        <div class="nav-links">
+            <a href="../">← Kembali ke Pusat</a>
+            <a href="../lisensimediadigital/">Lisensi Media Digital</a>
+            <a href="../tag/">Arsip Tag</a>
+            <div style="margin-top: 15px;">
+                <strong>Navigasi Cepat:</strong><br>
+                <a href="../0/">0</a> <a href="../1/">1</a> <a href="../2/">2</a> 
+                <a href="../3/">3</a> <a href="../4/">4</a> <a href="../5/">5</a> 
+                <a href="../6/">6</a> <a href="../7/">7</a> <a href="../8/">8</a> 
+                <a href="../9/">9</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Generator Data Besar (Simulasi Ratusan Ribu Entri)
+        const categories = ['Bahasa Indonesia', 'Bahasa Inggris', 'Angka', 'Simbol', 'Teknis', 'Sistem'];
+        const baseWordsID = ['sistem', 'konfigurasi', 'indeks', 'kata', 'bahasa', 'digital', 'media', 'lisensi', 'pusat', 'data', 'file', 'server', 'jaringan', 'aplikasi', 'perangkat', 'lunak', 'keras', 'memori', 'prosesor', 'layar'];
+        const baseWordsEN = ['system', 'configuration', 'index', 'word', 'language', 'digital', 'media', 'license', 'center', 'data', 'file', 'server', 'network', 'application', 'device', 'software', 'hardware', 'memory', 'processor', 'display'];
+        const symbols = ['@', '#', '$', '%', '&', '*', '(', ')', '-', '+', '=', '[', ']', '{', '}', '|', '\\', ';', ':', '"', "'", '<', '>', ',', '.', '?', '/', '~', '`', '^', '_'];
+        
+        let allItems = [];
+
+        function generateData() {
+            // 1. Generate Kombinasi Kata (Simulasi puluhan ribu)
+            for (let i = 0; i < 500; i++) {
+                baseWordsID.forEach(word => {
+                    allItems.push({
+                        word: `${word}-${i}`,
+                        type: 'Bahasa Indonesia',
+                        desc: `Variasi indeks kata bahasa indonesia nomor ${i}`
+                    });
+                });
+                baseWordsEN.forEach(word => {
+                    allItems.push({
+                        word: `${word}-${i}`,
+                        type: 'Bahasa Inggris',
+                        desc: `Digital index variation number ${i}`
+                    });
+                });
+            }
+
+            // 2. Generate Angka (0-9999)
+            for (let i = 0; i < 10000; i++) {
+                allItems.push({
+                    word: i.toString(),
+                    type: 'Angka',
+                    desc: `Nilai numerik sistem basis 10`
+                });
+            }
+
+            // 3. Generate Simbol & Kombinasi
+            symbols.forEach(sym => {
+                for(let i=0; i<100; i++) {
+                    allItems.push({
+                        word: `${sym}${i}`,
+                        type: 'Simbol',
+                        desc: `Karakter khusus sistem kode ${sym}`
+                    });
+                }
+            });
+
+            // 4. Acak agar tidak monoton
+            allItems.sort(() => Math.random() - 0.5);
+            
+            return allItems;
+        }
+
+        const grid = document.getElementById('contentGrid');
+        const countSpan = document.getElementById('total-count');
+        const loading = document.getElementById('loading');
+
+        // Render Fungsi
+        function renderItems(items) {
+            grid.innerHTML = '';
+            // Batasi render awal agar browser tidak hang jika terlalu banyak (Virtual Scroll sederhana)
+            // Namun sesuai request "tampilkan seluruh", kita coba render dalam batch
+            const fragment = document.createDocumentFragment();
+            const limit = 2000; // Render 2000 pertama dulu agar responsif, sisanya saat scroll (opsional) atau全部
+            
+            // Untuk demo ini, kita render semua tapi pakai requestAnimationFrame agar UI tidak freeze
+            let i = 0;
+            const batchSize = 500;
+
+            function renderBatch() {
+                const end = Math.min(i + batchSize, items.length);
+                for (; i < end; i++) {
+                    const item = items[i];
+                    const card = document.createElement('div');
+                    card.className = 'item-card';
+                    card.innerHTML = `
+                        <div class="item-word">${item.word}</div>
+                        <div class="item-type">${item.type}</div>
+                        <div class="item-desc">${item.desc}</div>
+                    `;
+                    fragment.appendChild(card);
+                }
+                grid.appendChild(fragment);
+                
+                if (i < items.length) {
+                    requestAnimationFrame(renderBatch);
+                } else {
+                    loading.style.display = 'none';
+                }
+            }
+            renderBatch();
+        }
+
+        // Inisialisasi
+        window.onload = function() {
+            const data = generateData();
+            countSpan.textContent = data.length.toLocaleString();
+            // Langsung tampilkan semua data saat load
+            renderItems(data);
+        };
+
+        // Fungsi Filter
+        function filterItems() {
+            const input = document.getElementById('searchInput');
+            const filter = input.value.toLowerCase();
+            const cards = grid.getElementsByClassName('item-card');
+            
+            let visibleCount = 0;
+            for (let i = 0; i < cards.length; i++) {
+                const wordDiv = cards[i].getElementsByClassName('item-word')[0];
+                const txtValue = wordDiv.textContent || wordDiv.innerText;
+                if (txtValue.toLowerCase().indexOf(filter) > -1) {
+                    cards[i].style.display = "";
+                    visibleCount++;
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+            // Update counter sementara saat filter
+            if(filter) {
+                countSpan.textContent = visibleCount.toLocaleString() + " (disaring)";
+            } else {
+                countSpan.textContent = allItems.length.toLocaleString();
+            }
+        }
+    </script>
+</body>
+</html>

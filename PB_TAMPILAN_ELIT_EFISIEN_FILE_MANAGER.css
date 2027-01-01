@@ -1,0 +1,227 @@
+/* √ Semua pemilih dibatasi pada kotak File Manager. */
+@scope (#berkasTab) {
+/* √ PB INTI · TAMPILAN ELIT ELEGAN MODERN DAN EFISIEN */
+:scope{
+ --pb_elit_putih:#fff;
+ --pb_elit_latar:#f4f8fd;
+ --pb_elit_biru:#2675c9;
+ --pb_elit_biru_tua:#164e88;
+ --pb_elit_biru_muda:#eaf3fc;
+ --pb_elit_garis:#d5e3f1;
+ --pb_elit_teks:#203b56;
+ --pb_elit_redup:#71869d;
+ --pb_elit_radius:13px;
+ --pb_elit_bayangan:0 5px 18px rgba(22,78,136,.055);
+}
+html{background:var(--pb_elit_latar)}
+body{color:var(--pb_elit_teks)}
+#appPanel{min-width:0}
+.wadah{width:min(1540px,calc(100% - 30px))}
+.panel,.ruangDesktop,.intiVisual,.pb_geometri_pusat,.pb_hosting_bagian,
+.pb_hosting_kartu,.pb_hosting_callout,.chatgptKartu,.repoKoneksi,
+.info,.contoh,.terminalBingkai,.editor,.pilihan,.daftar,
+.daftarRepositori,.pb_aksara_panel,.pb_komponen_isi{
+ border:1px solid var(--pb_elit_garis);
+ border-radius:var(--pb_elit_radius);
+ box-shadow:var(--pb_elit_bayangan);
+}
+.panel,.ruangDesktop,.pb_geometri_pusat,.pb_hosting_bagian,
+.pb_hosting_kartu,.pb_hosting_callout,.chatgptKartu,.repoKoneksi,
+.info,.contoh,.editor,.pilihan,.daftar,.daftarRepositori,
+.pb_aksara_panel,.pb_komponen_isi{
+ background-color:var(--pb_elit_putih);
+}
+.ruangDesktop{overflow:hidden;min-width:0}
+.navigasiDesktop,.pb_hosting_nav{
+ background:linear-gradient(180deg,#f5f9fe,#edf4fb);
+ border-color:var(--pb_elit_garis);
+}
+.navigasiDesktop>a,.pb_hosting_menu{
+ min-height:37px;
+ border:1px solid transparent;
+ border-radius:9px;
+ transition:background-color .14s ease,border-color .14s ease;
+}
+.navigasiDesktop>a:hover,.navigasiDesktop>a.navigasiAktif,
+.pb_hosting_menu:hover,.pb_hosting_menu.aktif{
+ background:#e5f1fd;
+ border-color:#c5dbef;
+ color:var(--pb_elit_biru_tua);
+}
+.barisJudul h1,.barisJudul h2,.barisJudul h3,
+.sambutan h1,.pb_geometri_kepala h3{
+ color:var(--pb_elit_teks);
+ letter-spacing:-.025em;
+}
+.bilahPerkakas,.alatAtas,.jejak,.aksiPilihan{
+ gap:9px;
+ border-color:#e3edf6;
+}
+.tombol,.ikonPerkakas,.menuItem,.pb_hosting_menu,
+input,select,textarea,.lokasiAktif,.jejak button{
+ border-radius:9px;
+}
+.tombol,.ikonPerkakas,.menuItem,.pb_hosting_menu{
+ min-height:35px;
+ box-shadow:none;
+ transition:background-color .14s ease,border-color .14s ease,color .14s ease;
+}
+.tombol{border:1px solid #cbdced}
+.tombol.utama{background:#2675c9;color:#fff;border-color:#2675c9}
+.tombol.utama:hover{background:#1d64ad;color:#fff}
+.tombol:focus-visible,.ikonPerkakas:focus-visible,
+.menuItem:focus-visible,button:focus-visible,
+input:focus-visible,select:focus-visible,textarea:focus-visible,
+a:focus-visible{
+ outline:2px solid #2675c9;
+ outline-offset:2px;
+}
+#daftarBerkas{
+ contain:layout style;
+ overscroll-behavior:contain;
+}
+#daftarBerkas .item{
+ min-width:0;
+ border-bottom:1px solid #eaf0f6;
+ background-color:#fff;
+ content-visibility:auto;
+ contain-intrinsic-size:auto 52px;
+}
+#daftarBerkas .item:hover{
+ background-color:#f4f9ff;
+}
+#daftarBerkas .item.itemTerpilih{
+ background-color:#e5f2ff;
+ border-color:#a8c9e8;
+}
+#daftarBerkas .namaItem{min-width:0;color:#294b6d}
+#daftarBerkas .namaItem>span:last-child{
+ min-width:0;
+ overflow:hidden;
+ text-overflow:ellipsis;
+}
+#daftarBerkas .jenisIkon{
+ border:1px solid #d3e4f3;
+ border-radius:9px;
+ background:#edf5fd;
+ color:#2675c9;
+}
+.daftar.tampilanIkon .item{
+ contain-intrinsic-size:auto 132px;
+ border:1px solid #e1eaf4;
+ border-radius:11px;
+}
+.pb_kotak_bahasa{
+ border:1px solid #dce9f5;
+ border-bottom:2px solid #8db7df;
+ border-radius:7px;
+ background:#f8fbff;
+}
+.pb_garis_jumlah{
+ color:#5c83aa;
+ border-color:#dce9f5;
+}
+.pb_ringkasan_garis{
+ display:flex;
+ flex-wrap:wrap;
+ align-items:center;
+ gap:8px;
+ padding:10px 12px;
+ border:1px solid #d5e5f4;
+ border-left:3px solid #2675c9;
+ border-radius:9px;
+ background:#f7fbff;
+}
+.pb_ringkasan_garis b{color:#164e88}
+.pb_ringkasan_nilai{
+ padding:5px 8px;
+ border:1px solid #d9e7f4;
+ border-bottom:2px solid #8fb9df;
+ border-radius:7px;
+ background:#fff;
+ color:#285d91;
+ font:700 10px ui-monospace,monospace;
+}
+.pb_geometri_kartu,.pb_hosting_kartu,.info,.contoh{
+ border-color:#d9e6f2;
+ border-radius:11px;
+ box-shadow:0 2px 9px rgba(22,78,136,.035);
+}
+.pb_geometri_kartu:hover,.pb_hosting_kartu:hover,.info:hover,.contoh:hover{
+ border-color:#9fc3e5;
+ box-shadow:0 5px 14px rgba(22,78,136,.075);
+}
+.pb_geometri_inti,.pb_geometri_node{
+ border-radius:11px;
+}
+.pb_geometri_lingkar{box-shadow:0 0 0 5px #eaf3fc}
+.pb_aksara_panel,.pb_komponen_isi{
+ box-shadow:none;
+}
+.pb_aksara_hasil,.pb_aksara_item,.pb_aksara_hitung span,
+.pb_komponen_isi_grup{
+ border-radius:9px;
+}
+.terminalBingkai{overflow:hidden;background:#f7faff}
+.terminalBingkai iframe{
+ display:block;
+ width:100%;
+ max-width:100%;
+ border:0;
+}
+#editorIsi{
+ min-height:260px;
+ line-height:1.65;
+ border:1px solid #d4e3f1;
+ border-radius:9px;
+}
+#pilihanPanel,.editor{
+ background:#f8fbff;
+ border-color:#d7e5f2;
+}
+input,select,textarea{
+ border-color:#d2e1ef;
+ background:#fff;
+}
+input:focus,select:focus,textarea:focus{
+ border-color:#78aadd;
+ box-shadow:0 0 0 3px rgba(38,117,201,.10);
+}
+#setupPanel,#loginPanel{
+ max-width:470px;
+ margin:24px auto;
+}
+.pb_menu_konteks{
+ border:1px solid #cbdced;
+ border-radius:11px;
+ box-shadow:0 10px 26px rgba(20,60,100,.13);
+}
+@media(min-width:1100px){
+ .ruangDesktop{grid-template-columns:236px minmax(0,1fr)}
+ .pb_geometri_kotak{gap:12px}
+}
+@media(max-width:820px){
+ .wadah{width:calc(100% - 20px)}
+ .ruangDesktop{grid-template-columns:minmax(0,1fr)}
+ .navigasiDesktop{min-width:0}
+}
+@media(max-width:560px){
+ :scope{--pb_elit_radius:10px}
+ .wadah{width:calc(100% - 12px);margin-top:10px}
+ .panel,.ruangDesktop,.pb_geometri_pusat{border-radius:10px}
+ .pb_ringkasan_garis{gap:5px;padding:8px}
+ .pb_ringkasan_nilai{font-size:9px;padding:4px 6px}
+ .alatAtas,.aksiPilihan{gap:6px}
+ #daftarBerkas .item{contain-intrinsic-size:auto 48px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+@media print{
+ .panel,.ruangDesktop,.pb_geometri_pusat,.pb_hosting_kartu,.info{
+  box-shadow:none!important;
+  break-inside:avoid;
+ }
+}
+/* √ Gaya pusat berlaku untuk seluruh kotak, bukan mengganti fungsi modul. */
+}

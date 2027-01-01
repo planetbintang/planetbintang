@@ -1,24 +1,4 @@
-# INTI.AIUONE — Media Publik Indonesia
-
-Antarmuka media publik statis untuk GitHub Pages.
-
-## Isi
-- Beranda, kategori berita, pencarian, dan tampilan artikel.
-- Formulir antarmuka masuk dan registrasi.
-- Struktur basis data MySQL/MariaDB: `basis_data/inti_aiuone.sql`.
-- Gaya responsif dan interaksi antarmuka berbahasa Indonesia.
-
-## GitHub Pages
-Cabang penerbitan: `io`, folder: `/(root)`. Pilih **Settings → Pages → Deploy from a branch → io → /(root)**. Tidak memakai GitHub Actions.
-
-## Batasan teknis
-GitHub Pages hanya menyajikan berkas statis. PHP tidak dieksekusi dan MySQL/phpMyAdmin tidak disediakan. Untuk mengaktifkan autentikasi, penyimpanan berita, unggah gambar, dan panel redaksi, pasang API PHP pada hosting yang mendukung PHP 8.2+ serta MySQL/MariaDB. Impor SQL melalui phpMyAdmin di hosting tersebut.
-
-## Keamanan
-Jangan simpan rahasia atau kata sandi basis data di repositori. Gunakan `password_hash()`, `password_verify()`, PDO dengan kueri berparameter, perlindungan CSRF, pembatasan percobaan masuk, dan cookie sesi aman.
-
-Status: antarmuka publik awal sudah dibuat; formulir akun belum terhubung ke autentikasi atau penyimpanan sisi peladen.
-
+planetbintang:|https://planetbintang.github.io/.L
 
 ---
 

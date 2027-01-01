@@ -1,0 +1,227 @@
+{
+  "identitas": "PB_INTI_BINER_1500",
+  "versi": "1.0.0",
+  "pusat": "√",
+  "jumlah_simbol": 1500,
+  "jumlah_berkas_kelompok": 30,
+  "kelompok": [
+    {
+      "kelompok": "pusat",
+      "nomor_awal": 1,
+      "nomor_akhir": 50,
+      "jumlah": 50,
+      "jalur": "katalog_pattern/inti_biner/pusat/PB_INTI_PUSAT_001_050.svg"
+    },
+    {
+      "kelompok": "simbol",
+      "nomor_awal": 51,
+      "nomor_akhir": 100,
+      "jumlah": 50,
+      "jalur": "katalog_pattern/inti_biner/simbol/PB_INTI_SIMBOL_001_050.svg"
+    },
+    {
+      "kelompok": "teks",
+      "nomor_awal": 101,
+      "nomor_akhir": 150,
+      "jumlah": 50,
+      "jalur": "katalog_pattern/inti_biner/teks/PB_INTI_TEKS_001_050.svg"
+    },
+    {
+      "kelompok": "angka",
+      "nomor_awal": 151,
+      "nomor_akhir": 200,
+      "jumlah": 50,
+      "jalur": "katalog_pattern/inti_biner/angka/PB_INTI_ANGKA_001_050.svg"
+    },
+    {
+      "kelompok": "geometri",
+      "nomor_awal": 201,
+      "nomor_akhir": 250,
+      "jumlah": 50,
+      "jalur": "katalog_pattern/inti_biner/geometri/PB_INTI_GEOMETRI_001_050.svg"
+    },
+    {
+      "kelompok": "garis",
+      "nomor_awal": 251,
+      "nomor_akhir": 300,
+      "jumlah": 50,
+      "jalur": "katalog_pattern/inti_biner/garis/PB_INTI_GARIS_001_050.svg"
+    },
+    {
+      "kelompok": "arah",
+      "nomor_awal": 301,
+      "nomor_akhir": 350,
+      "jumlah": 50,
+      "jalur": "katalog_pattern/inti_biner/arah/PB_INTI_ARAH_001_050.svg"
+    },
+    {
+      "kelompok": "navigasi",
+      "nomor_awal": 351,
+      "nomor_akhir": 400,
+      "jumlah": 50,
+      "jalur": "katalog_pattern/inti_biner/navigasi/PB_INTI_NAVIGASI_001_050.svg"
+    },
+    {
+      "kelompok": "kendali",
+      "nomor_awal": 401,
+      "nomor_akhir": 450,
+      "jumlah": 50,
+      "jalur": "katalog_pattern/inti_biner/kendali/PB_INTI_KENDALI_001_050.svg"
+    },
+    {
+      "kelompok": "masukan",
+      "nomor_awal": 451,
+      "nomor_akhir": 500,
+      "jumlah": 50,
+      "jalur": "katalog_pattern/inti_biner/masukan/PB_INTI_MASUKAN_001_050.svg"
+    },
+    {
+      "kelompok": "keluaran",
+      "nomor_awal": 501,
+      "nomor_akhir": 550,
+      "jumlah": 50,
+      "jalur": "katalog_pattern/inti_biner/keluaran/PB_INTI_KELUARAN_001_050.svg"
+    },
+    {
+      "kelompok": "data",
+      "nomor_awal": 551,
+      "nomor_akhir": 600,
+      "jumlah": 50,
+      "jalur": "katalog_pattern/inti_biner/data/PB_INTI_DATA_001_050.svg"
+    },
+    {
+      "kelompok": "keamanan",
+      "nomor_awal": 601,
+      "nomor_akhir": 650,
+      "jumlah": 50,
+      "jalur": "katalog_pattern/inti_biner/keamanan/PB_INTI_KEAMANAN_001_050.svg"
+    },
+    {
+      "kelompok": "jaringan",
+      "nomor_awal": 651,
+      "nomor_akhir": 700,
+      "jumlah": 50,
+      "jalur": "katalog_pattern/inti_biner/jaringan/PB_INTI_JARINGAN_001_050.svg"
+    },
+    {
+      "kelompok": "berkas",
+      "nomor_awal": 701,
+      "nomor_akhir": 750,
+      "jumlah": 50,
+      "jalur": "katalog_pattern/inti_biner/berkas/PB_INTI_BERKAS_001_050.svg"
+    },
+    {
+      "kelompok": "folder",
+      "nomor_awal": 751,
+      "nomor_akhir": 800,
+      "jumlah": 50,
+      "jalur": "katalog_pattern/inti_biner/folder/PB_INTI_FOLDER_001_050.svg"
+    },
+    {
+      "kelompok": "aplikasi",
+      "nomor_awal": 801,
+      "nomor_akhir": 850,
+      "jumlah": 50,
+      "jalur": "katalog_pattern/inti_biner/aplikasi/PB_INTI_APLIKASI_001_050.svg"
+    },
+    {
+      "kelompok": "modul",
+      "nomor_awal": 851,
+      "nomor_akhir": 900,
+      "jumlah": 50,
+      "jalur": "katalog_pattern/inti_biner/modul/PB_INTI_MODUL_001_050.svg"
+    },
+    {
+      "kelompok": "status",
+      "nomor_awal": 901,
+      "nomor_akhir": 950,
+      "jumlah": 50,
+      "jalur": "katalog_pattern/inti_biner/status/PB_INTI_STATUS_001_050.svg"
+    },
+    {
+      "kelompok": "waktu",
+      "nomor_awal": 951,
+      "nomor_akhir": 1000,
+      "jumlah": 50,
+      "jalur": "katalog_pattern/inti_biner/waktu/PB_INTI_WAKTU_001_050.svg"
+    },
+    {
+      "kelompok": "media",
+      "nomor_awal": 1001,
+      "nomor_akhir": 1050,
+      "jumlah": 50,
+      "jalur": "katalog_pattern/inti_biner/media/PB_INTI_MEDIA_001_050.svg"
+    },
+    {
+      "kelompok": "warna",
+      "nomor_awal": 1051,
+      "nomor_akhir": 1100,
+      "jumlah": 50,
+      "jalur": "katalog_pattern/inti_biner/warna/PB_INTI_WARNA_001_050.svg"
+    },
+    {
+      "kelompok": "ukuran",
+      "nomor_awal": 1101,
+      "nomor_akhir": 1150,
+      "jumlah": 50,
+      "jalur": "katalog_pattern/inti_biner/ukuran/PB_INTI_UKURAN_001_050.svg"
+    },
+    {
+      "kelompok": "pola",
+      "nomor_awal": 1151,
+      "nomor_akhir": 1200,
+      "jumlah": 50,
+      "jalur": "katalog_pattern/inti_biner/pola/PB_INTI_POLA_001_050.svg"
+    },
+    {
+      "kelompok": "matematika",
+      "nomor_awal": 1201,
+      "nomor_akhir": 1250,
+      "jumlah": 50,
+      "jalur": "katalog_pattern/inti_biner/matematika/PB_INTI_MATEMATIKA_001_050.svg"
+    },
+    {
+      "kelompok": "logika",
+      "nomor_awal": 1251,
+      "nomor_akhir": 1300,
+      "jumlah": 50,
+      "jalur": "katalog_pattern/inti_biner/logika/PB_INTI_LOGIKA_001_050.svg"
+    },
+    {
+      "kelompok": "biner",
+      "nomor_awal": 1301,
+      "nomor_akhir": 1350,
+      "jumlah": 50,
+      "jalur": "katalog_pattern/inti_biner/biner/PB_INTI_BINER_001_050.svg"
+    },
+    {
+      "kelompok": "antarmuka",
+      "nomor_awal": 1351,
+      "nomor_akhir": 1400,
+      "jumlah": 50,
+      "jalur": "katalog_pattern/inti_biner/antarmuka/PB_INTI_ANTARMUKA_001_050.svg"
+    },
+    {
+      "kelompok": "perangkat",
+      "nomor_awal": 1401,
+      "nomor_akhir": 1450,
+      "jumlah": 50,
+      "jalur": "katalog_pattern/inti_biner/perangkat/PB_INTI_PERANGKAT_001_050.svg"
+    },
+    {
+      "kelompok": "integrasi",
+      "nomor_awal": 1451,
+      "nomor_akhir": 1500,
+      "jumlah": 50,
+      "jalur": "katalog_pattern/inti_biner/integrasi/PB_INTI_INTEGRASI_001_050.svg"
+    }
+  ],
+  "standar": {
+    "identitas": "PB_0001 hingga PB_1500",
+    "format": "SVG mandiri",
+    "pengkodean": "UTF-8",
+    "biner": "32 bit deterministik",
+    "bahasa": "Indonesia",
+    "penghapusan_berkas_lama": false
+  }
+}

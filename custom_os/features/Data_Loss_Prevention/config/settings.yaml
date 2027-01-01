@@ -1,0 +1,21 @@
+# Configuration for Data Loss Prevention
+name: Data Loss Prevention
+category: Security
+version: 1.0.0
+
+settings:
+  debug: false
+  log_level: INFO
+  max_retries: 3
+  timeout: 30
+  
+dependencies:
+  - python3
+  - php
+  - flask
+  
+endpoints:
+  - path: /api/Data_Loss_Prevention
+    method: GET
+  - path: /php/Data_Loss_Prevention.php
+    method: GET

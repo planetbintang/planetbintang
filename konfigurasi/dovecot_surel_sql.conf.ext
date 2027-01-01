@@ -1,0 +1,6 @@
+# Konfigurasi autentikasi Dovecot SQL; sesuaikan driver dan jalur koneksi.
+driver = mysql
+connect = host=127.0.0.1 dbname=pb_panel user=pb_mail_baca password=GANTI_KATA_SANDI_BACA_SUREL
+default_pass_scheme = BLF-CRYPT
+password_query = SELECT s.alamat AS user, a.kata_sandi_hash AS password FROM akun_surel s JOIN akses_surel a ON a.akun_surel_id=s.id WHERE s.alamat='%u' AND s.status='aktif' AND a.status='aktif'
+user_query = SELECT 5000 AS uid, 5000 AS gid, CONCAT('/srv/surel/', a.maildir) AS home, CONCAT('maildir:/srv/surel/', a.maildir) AS mail, CASE WHEN s.kuota > 0 THEN CONCAT('*:bytes=', s.kuota) ELSE NULL END AS quota_rule FROM akun_surel s JOIN akses_surel a ON a.akun_surel_id=s.id WHERE s.alamat='%u' AND s.status='aktif' AND a.status='aktif'

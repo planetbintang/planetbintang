@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CustomOS - Debian GNU/Linux 12</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Boot Screen -->
+    <div id="boot-screen">
+        <div class="boot-logo">
+            <i class="fas fa-penguin"></i>
+            <h1>CustomOS</h1>
+            <p>Debian GNU/Linux 12 (bookworm)</p>
+            <div class="boot-loader">
+                <div class="loader-bar"></div>
+            </div>
+            <p class="boot-info">Kernel: 4.19.91-c8dfc93.al7.x86_64</p>
+        </div>
+    </div>
+
+    <!-- Login Screen -->
+    <div id="login-screen" class="hidden">
+        <div class="login-container">
+            <div class="user-avatar">
+                <i class="fas fa-user-circle"></i>
+            </div>
+            <h2>customuser</h2>
+            <form id="login-form">
+                <input type="password" id="password" placeholder="Password" autofocus>
+                <button type="submit" class="login-btn">
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+            <p class="login-hint">Hint: custompass</p>
+        </div>
+    </div>
+
+    <!-- Desktop Environment -->
+    <div id="desktop" class="hidden">
+        <!-- Desktop Icons -->
+        <div class="desktop-icons">
+            <div class="desktop-icon" data-app="filemanager">
+                <i class="fas fa-folder"></i>
+                <span>Home</span>
+            </div>
+            <div class="desktop-icon" data-app="terminal">
+                <i class="fas fa-terminal"></i>
+                <span>Terminal</span>
+            </div>
+            <div class="desktop-icon" data-app="browser">
+                <i class="fas fa-globe"></i>
+                <span>Browser</span>
+            </div>
+            <div class="desktop-icon" data-app="settings">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </div>
+            <div class="desktop-icon" data-app="editor">
+                <i class="fas fa-file-code"></i>
+                <span>Text Editor</span>
+            </div>
+            <div class="desktop-icon" data-app="calculator">
+                <i class="fas fa-calculator"></i>
+                <span>Calculator</span>
+            </div>
+        </div>
+
+        <!-- Windows Container -->
+        <div id="windows-container"></div>
+
+        <!-- Taskbar -->
+        <div class="taskbar">
+            <div class="start-button" id="start-btn">
+                <i class="fas fa-bars"></i>
+                <span>Menu</span>
+            </div>
+            
+            <div class="taskbar-apps" id="taskbar-apps">
+                <!-- Open apps will appear here -->
+            </div>
+            
+            <div class="system-tray">
+                <div class="tray-item" id="network-status">
+                    <i class="fas fa-wifi"></i>
+                </div>
+                <div class="tray-item" id="volume-status">
+                    <i class="fas fa-volume-up"></i>
+                </div>
+                <div class="tray-item" id="battery-status">
+                    <i class="fas fa-battery-full"></i>
+                </div>
+                <div class="tray-item clock" id="clock">
+                    <span>00:00</span>
+                </div>
+                <div class="tray-item power-menu" id="power-btn">
+                    <i class="fas fa-power-off"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Start Menu -->
+        <div class="start-menu hidden" id="start-menu">
+            <div class="start-menu-header">
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span>customuser@customos</span>
+                </div>
+            </div>
+            <div class="start-menu-search">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search applications...">
+            </div>
+            <div class="start-menu-apps">
+                <div class="app-item" data-app="filemanager">
+                    <i class="fas fa-folder"></i>
+                    <span>File Manager</span>
+                </div>
+                <div class="app-item" data-app="terminal">
+                    <i class="fas fa-terminal"></i>
+                    <span>Terminal</span>
+                </div>
+                <div class="app-item" data-app="browser">
+                    <i class="fas fa-globe"></i>
+                    <span>Web Browser</span>
+                </div>
+                <div class="app-item" data-app="editor">
+                    <i class="fas fa-file-code"></i>
+                    <span>Text Editor</span>
+                </div>
+                <div class="app-item" data-app="calculator">
+                    <i class="fas fa-calculator"></i>
+                    <span>Calculator</span>
+                </div>
+                <div class="app-item" data-app="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </div>
+                <div class="app-item" data-app="monitor">
+                    <i class="fas fa-chart-line"></i>
+                    <span>System Monitor</span>
+                </div>
+                <div class="app-item" data-app="about">
+                    <i class="fas fa-info-circle"></i>
+                    <span>About System</span>
+                </div>
+            </div>
+            <div class="start-menu-footer">
+                <div class="menu-btn" id="lock-btn">
+                    <i class="fas fa-lock"></i>
+                    <span>Lock</span>
+                </div>
+                <div class="menu-btn" id="restart-btn">
+                    <i class="fas fa-redo"></i>
+                    <span>Restart</span>
+                </div>
+                <div class="menu-btn" id="shutdown-btn">
+                    <i class="fas fa-power-off"></i>
+                    <span>Shutdown</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Power Menu -->
+        <div class="power-menu-popup hidden" id="power-menu">
+            <div class="power-option" id="shutdown-opt">
+                <i class="fas fa-power-off"></i>
+                <span>Shutdown</span>
+            </div>
+            <div class="power-option" id="restart-opt">
+                <i class="fas fa-redo"></i>
+                <span>Restart</span>
+            </div>
+            <div class="power-option" id="logout-opt">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Window Templates -->
+    <template id="window-template">
+        <div class="window">
+            <div class="window-header">
+                <div class="window-title">
+                    <i class="window-icon"></i>
+                    <span class="window-title-text"></span>
+                </div>
+                <div class="window-controls">
+                    <button class="win-minimize"><i class="fas fa-minus"></i></button>
+                    <button class="win-maximize"><i class="fas fa-square"></i></button>
+                    <button class="win-close"><i class="fas fa-times"></i></button>
+                </div>
+            </div>
+            <div class="window-content"></div>
+            <div class="window-resize"></div>
+        </div>
+    </template>
+
+    <script src="customos_core.js"></script>
+    <script src="customos_apps.js"></script>
+    <script src="customos_filemanager.js"></script>
+    <script src="customos_terminal.js"></script>
+    <script src="customos_settings.js"></script>
+    <script src="customos_features.js"></script>
+</body>
+</html>

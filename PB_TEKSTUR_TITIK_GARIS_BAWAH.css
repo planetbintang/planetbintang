@@ -1,0 +1,58 @@
+/* √ BAHASA TEKSTUR TITIK DAN GARIS BAWAH · FILE MANAGER PB_ */
+/* Bentuk teks, angka, dan simbol disusun dari dasar titik (.) serta garis bawah (_). */
+:root{--pb_bahasa_putih:#fff;--pb_bahasa_biru:#2675c9;--pb_bahasa_biru_tua:#164e88;--pb_bahasa_garis:#cbdced;--pb_bahasa_kisi:#edf4fc;--pb_bahasa_pilih:#e7f2ff}
+.pb_tekstur_bahasa_titik_garis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;width:100%;}
+.pb_tekstur_bahasa_titik_garis .pb_kartu_bahasa{display:grid;gap:8px;min-width:0;padding:12px;border:1px solid var(--pb_bahasa_garis);border-radius:10px;background:#fff;color:var(--pb_bahasa_biru_tua);}
+.pb_tekstur_bahasa_titik_garis .pb_contoh_bahasa{display:grid;place-items:center;min-height:86px;padding:10px;border:1px solid #dce9f6;border-radius:8px;background-image:linear-gradient(var(--pb_bahasa_kisi) 1px,transparent 1px),linear-gradient(90deg,var(--pb_bahasa_kisi) 1px,transparent 1px);background-size:18px 18px;color:var(--pb_bahasa_biru);font:800 21px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;}
+.pb_tekstur_titik_teks{position:relative;display:grid;place-items:center;min-height:86px;padding:10px;border:1px solid var(--pb_bahasa_garis);border-radius:9px;background:#fff;color:var(--pb_bahasa_biru);font:800 22px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;}
+.pb_tekstur_titik_teks::before{content:". a . b . c";display:block;text-align:center;white-space:pre-wrap;}
+.pb_tekstur_titik_teks::after{content:"√";position:absolute;right:6px;bottom:3px;color:var(--pb_bahasa_biru_tua);font:800 9px/1 monospace;}
+.pb_tekstur_titik_teks:hover{border-color:var(--pb_bahasa_biru);background-color:#f7fbff;}
+.pb_tekstur_titik_teks[data_aktif="ya"]{border-color:var(--pb_bahasa_biru);background-color:var(--pb_bahasa_pilih);}
+.pb_tekstur_titik_angka{position:relative;display:grid;place-items:center;min-height:86px;padding:10px;border:1px solid var(--pb_bahasa_garis);border-radius:9px;background:#fff;color:var(--pb_bahasa_biru);font:800 22px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;}
+.pb_tekstur_titik_angka::before{content:"0.1.2.3.4.5";display:block;text-align:center;white-space:pre-wrap;}
+.pb_tekstur_titik_angka::after{content:"√";position:absolute;right:6px;bottom:3px;color:var(--pb_bahasa_biru_tua);font:800 9px/1 monospace;}
+.pb_tekstur_titik_angka:hover{border-color:var(--pb_bahasa_biru);background-color:#f7fbff;}
+.pb_tekstur_titik_angka[data_aktif="ya"]{border-color:var(--pb_bahasa_biru);background-color:var(--pb_bahasa_pilih);}
+.pb_tekstur_titik_simbol{position:relative;display:grid;place-items:center;min-height:86px;padding:10px;border:1px solid var(--pb_bahasa_garis);border-radius:9px;background:#fff;color:var(--pb_bahasa_biru);font:800 22px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;}
+.pb_tekstur_titik_simbol::before{content:". : ; · • ∴";display:block;text-align:center;white-space:pre-wrap;}
+.pb_tekstur_titik_simbol::after{content:"√";position:absolute;right:6px;bottom:3px;color:var(--pb_bahasa_biru_tua);font:800 9px/1 monospace;}
+.pb_tekstur_titik_simbol:hover{border-color:var(--pb_bahasa_biru);background-color:#f7fbff;}
+.pb_tekstur_titik_simbol[data_aktif="ya"]{border-color:var(--pb_bahasa_biru);background-color:var(--pb_bahasa_pilih);}
+.pb_tekstur_garis_bawah_teks{position:relative;display:grid;place-items:center;min-height:86px;padding:10px;border:1px solid var(--pb_bahasa_garis);border-radius:9px;background:#fff;color:var(--pb_bahasa_biru);font:800 22px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;}
+.pb_tekstur_garis_bawah_teks::before{content:"A_B_C_D_E";display:block;text-align:center;white-space:pre-wrap;}
+.pb_tekstur_garis_bawah_teks::after{content:"√";position:absolute;right:6px;bottom:3px;color:var(--pb_bahasa_biru_tua);font:800 9px/1 monospace;}
+.pb_tekstur_garis_bawah_teks:hover{border-color:var(--pb_bahasa_biru);background-color:#f7fbff;}
+.pb_tekstur_garis_bawah_teks[data_aktif="ya"]{border-color:var(--pb_bahasa_biru);background-color:var(--pb_bahasa_pilih);}
+.pb_tekstur_garis_bawah_angka{position:relative;display:grid;place-items:center;min-height:86px;padding:10px;border:1px solid var(--pb_bahasa_garis);border-radius:9px;background:#fff;color:var(--pb_bahasa_biru);font:800 22px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;}
+.pb_tekstur_garis_bawah_angka::before{content:"0_1_2_3_4";display:block;text-align:center;white-space:pre-wrap;}
+.pb_tekstur_garis_bawah_angka::after{content:"√";position:absolute;right:6px;bottom:3px;color:var(--pb_bahasa_biru_tua);font:800 9px/1 monospace;}
+.pb_tekstur_garis_bawah_angka:hover{border-color:var(--pb_bahasa_biru);background-color:#f7fbff;}
+.pb_tekstur_garis_bawah_angka[data_aktif="ya"]{border-color:var(--pb_bahasa_biru);background-color:var(--pb_bahasa_pilih);}
+.pb_tekstur_garis_bawah_simbol{position:relative;display:grid;place-items:center;min-height:86px;padding:10px;border:1px solid var(--pb_bahasa_garis);border-radius:9px;background:#fff;color:var(--pb_bahasa_biru);font:800 22px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;}
+.pb_tekstur_garis_bawah_simbol::before{content:"_ . _ + _ x _";display:block;text-align:center;white-space:pre-wrap;}
+.pb_tekstur_garis_bawah_simbol::after{content:"√";position:absolute;right:6px;bottom:3px;color:var(--pb_bahasa_biru_tua);font:800 9px/1 monospace;}
+.pb_tekstur_garis_bawah_simbol:hover{border-color:var(--pb_bahasa_biru);background-color:#f7fbff;}
+.pb_tekstur_garis_bawah_simbol[data_aktif="ya"]{border-color:var(--pb_bahasa_biru);background-color:var(--pb_bahasa_pilih);}
+.pb_tekstur_titik_teks::before{letter-spacing:3px}
+.pb_tekstur_titik_angka::before{letter-spacing:2px}
+.pb_tekstur_titik_simbol::before{letter-spacing:4px}
+.pb_tekstur_garis_bawah_teks::before{letter-spacing:2px}
+.pb_tekstur_garis_bawah_angka::before{letter-spacing:2px}
+.pb_tekstur_garis_bawah_simbol::before{letter-spacing:3px}
+.pb_tekstur_bahasa_titik_garis .pb_nama_bahasa{font-size:12px;font-weight:750;color:#164e88}
+.pb_tekstur_bahasa_titik_garis code{font:700 12px ui-monospace,monospace;color:#2675c9}
+.pb_tekstur_bahasa_titik_garis .pb_kartu_bahasa:hover{border-color:#91b9df;background:#f8fbff}
+.pb_tekstur_bahasa_titik_garis .pb_kartu_bahasa:focus-within{outline:2px dashed #2675c9;outline-offset:3px}
+.pb_tekstur_titik_teks::before{word-spacing:5px}
+.pb_tekstur_titik_angka::before{font-variant-numeric:tabular-nums}
+.pb_tekstur_titik_simbol::before{font-size:25px}
+.pb_tekstur_garis_bawah_teks::before{text-decoration:underline;text-decoration-color:#9fc4e8;text-underline-offset:5px}
+.pb_tekstur_garis_bawah_angka::before{text-decoration:underline;text-decoration-color:#9fc4e8;text-underline-offset:5px}
+.pb_tekstur_garis_bawah_simbol::before{text-decoration:underline;text-decoration-color:#9fc4e8;text-underline-offset:5px}
+@media(max-width:560px){.pb_tekstur_bahasa_titik_garis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+@media(max-width:560px){.pb_tekstur_bahasa_titik_garis .pb_kartu_bahasa{padding:8px}}
+@media(prefers-reduced-motion:reduce){.pb_tekstur_bahasa_titik_garis,.pb_tekstur_bahasa_titik_garis *{animation:none;transition:none;scroll-behavior:auto}}
+@media print{.pb_tekstur_bahasa_titik_garis .pb_kartu_bahasa{break-inside:avoid;box-shadow:none}}
+/* Titik: penanda dan pemisah. Garis bawah: penghubung karakter dan indeks. */
+/* Pusat √ · Bahasa visual netral · palet putih dan biru · enam pola aktif. */

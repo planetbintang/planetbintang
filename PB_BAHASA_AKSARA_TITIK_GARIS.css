@@ -1,0 +1,168 @@
+/* √ BAHASA AKSARA TITIK DAN GARIS · PUTIH BIRU */
+.pb_aksara_panel{
+ display:grid;
+ gap:12px;
+ margin:16px 0;
+ padding:15px;
+ border:1px solid #c9def2;
+ border-radius:12px;
+ background:linear-gradient(145deg,#fff,#f1f7ff);
+ color:#183b5e;
+}
+.pb_aksara_kepala{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ flex-wrap:wrap;
+ align-items:center;
+}
+.pb_aksara_kepala b{
+ color:#164e88;
+ letter-spacing:.06em;
+}
+.pb_aksara_keterangan{
+ font-size:12px;
+ color:#637f9d;
+ line-height:1.6;
+ margin:0;
+}
+.pb_aksara_masukan{
+ display:grid;
+ gap:6px;
+ font-weight:700;
+}
+.pb_aksara_masukan input{
+ width:100%;
+ min-width:0;
+ box-sizing:border-box;
+ padding:11px;
+ border:1px solid #b9d2ec;
+ border-radius:8px;
+ color:#163c63;
+ background:#fff;
+ font:600 15px ui-monospace,monospace;
+}
+.pb_aksara_hasil{
+ display:flex;
+ align-items:center;
+ gap:4px;
+ flex-wrap:wrap;
+ min-height:82px;
+ padding:10px;
+ border:1px dashed #9bbde0;
+ border-radius:9px;
+ background:#fff;
+}
+.pb_aksara_glyph{
+ width:35px;
+ height:48px;
+ object-fit:contain;
+ flex:0 0 auto;
+}
+.pb_aksara_glyph[data-karakter=" "]{
+ width:13px;
+}
+.pb_aksara_hitung{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:7px;
+}
+.pb_aksara_hitung span{
+ padding:8px;
+ border:1px solid #d5e5f5;
+ border-radius:8px;
+ background:#f8fbff;
+ font:700 11px ui-monospace,monospace;
+ color:#245b91;
+ text-align:center;
+}
+.pb_aksara_katalog{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(55px,1fr));
+ gap:6px;
+}
+.pb_aksara_item{
+ display:grid;
+ justify-items:center;
+ gap:2px;
+ padding:6px;
+ border:1px solid #d7e5f3;
+ border-radius:8px;
+ background:#fff;
+ color:#1c4f80;
+ cursor:pointer;
+}
+.pb_aksara_item img{
+ width:32px;
+ height:42px;
+ object-fit:contain;
+}
+.pb_aksara_item small{
+ font:700 10px ui-monospace,monospace;
+}
+.pb_aksara_item:hover{
+ border-color:#2675c9;
+ background:#edf6ff;
+}
+.pb_aksara_item:active{
+ background:#dceeff;
+}
+.pb_aksara_panel button{
+ border:1px solid #b7d1eb;
+ border-radius:7px;
+ padding:8px 12px;
+ background:#eaf4ff;
+ color:#164e88;
+ font-weight:700;
+}
+.pb_aksara_panel button:focus-visible,
+.pb_aksara_masukan input:focus-visible{
+ outline:2px solid #2675c9;
+ outline-offset:2px;
+}
+.pb_aksara_panel a{
+ color:#2675c9;
+ text-decoration:none;
+}
+.pb_aksara_panel a:hover{
+ text-decoration:underline;
+}
+@media(max-width:560px){
+ .pb_aksara_hitung{
+  grid-template-columns:1fr;
+ }
+ .pb_aksara_glyph{
+  width:29px;
+  height:42px;
+ }
+ .pb_aksara_katalog{
+  grid-template-columns:repeat(6,minmax(0,1fr));
+ }
+ .pb_aksara_panel{
+  padding:11px;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .pb_aksara_panel *{
+  scroll-behavior:auto;
+  transition:none;
+  animation:none;
+ }
+}
+@media print{
+ .pb_aksara_panel{
+  break-inside:avoid;
+  box-shadow:none;
+ }
+}
+
+/* √ KELOMPOK SIMBOL DAN GARIS */
+.pb_aksara_kelompok{display:grid;gap:8px;margin-top:10px}
+.pb_aksara_kelompok h3{margin:0;padding:8px 10px;border-left:3px solid #2675c9;border-radius:5px;background:#edf5ff;color:#164e88;font-size:12px;letter-spacing:.06em}
+.pb_aksara_katalog_grup{display:grid;grid-template-columns:repeat(auto-fill,minmax(55px,1fr));gap:6px}
+.pb_aksara_item[data-jenis^="simbol"] img{width:35px;height:42px}
+.pb_aksara_item[data-jenis="simbol_garis"]{border-bottom:3px solid #2675c9}
+.pb_aksara_item[data-jenis="simbol_titik"]{border-top:3px dotted #2675c9}
+.pb_aksara_inline{width:1em;height:1.2em;object-fit:contain;vertical-align:-.2em;margin:0 .03em}
+.pb_aksara_panel .pb_aksara_hitung span{border-bottom:2px solid #2675c9}
+@media(max-width:560px){.pb_aksara_katalog_grup{grid-template-columns:repeat(6,minmax(0,1fr))}}

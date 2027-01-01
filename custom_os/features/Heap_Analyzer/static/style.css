@@ -1,0 +1,15 @@
+/* Styles for Heap Analyzer */
+.heap-analyzer {
+    padding: 20px;
+    border-radius: 8px;
+    background: #f8f9fa;
+}
+
+.heap-analyzer-header {
+    color: #2c3e50;
+    font-size: 1.5em;
+}
+
+.heap-analyzer-content {
+    margin-top: 10px;
+}

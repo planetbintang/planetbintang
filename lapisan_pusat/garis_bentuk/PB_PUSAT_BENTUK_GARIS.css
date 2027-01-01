@@ -1,0 +1,20 @@
+/* √ PUSAT PENGHUBUNG SEPULUH BENTUK GARIS */
+@import url("_lurus_tegak.css");
+@import url("_lurus_miring_kiri.css");
+@import url("_lurus_miring_kanan.css");
+@import url("_lurus_tengah.css");
+@import url("_lurus_atas.css");
+@import url("_lengkung_atas.css");
+@import url("_lengkung_miring_kiri.css");
+@import url("_lengkung_miring_kanan.css");
+@import url("_lengkung_tengah.css");
+@import url("_lengkung_atas_posisi.css");
+:root { --pb_bentuk_putih: #ffffff; --pb_bentuk_biru: #1769c2; }
+.katalog_bentuk_garis { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+.kartu_bentuk_garis { display:grid; gap:8px; color:#17436f; font:600 12px/1.4 system-ui,sans-serif; }
+.kartu_bentuk_garis p { margin:0; }
+.kartu_bentuk_garis small { color:#527da8; }
+.katalog_bentuk_garis a { color:inherit; text-decoration:none; }
+.katalog_bentuk_garis a:focus-visible { outline:2px solid #1769c2; outline-offset:3px; }
+@media (max-width:560px) { .katalog_bentuk_garis { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } }
+@media (prefers-reduced-motion:reduce) { .kartu_bentuk_garis { scroll-behavior:auto; } }

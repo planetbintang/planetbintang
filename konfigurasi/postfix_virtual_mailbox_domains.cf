@@ -1,0 +1,6 @@
+# Peta domain virtual Postfix; lindungi berkas kredensial basis data dengan izin 0600.
+user = pb_mail_baca
+password = GANTI_KATA_SANDI_BACA_SUREL
+hosts = 127.0.0.1
+dbname = pb_panel
+query = SELECT nama FROM domain WHERE nama='%s' AND status='aktif'

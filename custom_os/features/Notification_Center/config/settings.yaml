@@ -1,0 +1,21 @@
+# Configuration for Notification Center
+name: Notification Center
+category: UX
+version: 1.0.0
+
+settings:
+  debug: false
+  log_level: INFO
+  max_retries: 3
+  timeout: 30
+  
+dependencies:
+  - python3
+  - php
+  - flask
+  
+endpoints:
+  - path: /api/Notification_Center
+    method: GET
+  - path: /php/Notification_Center.php
+    method: GET

@@ -1,0 +1,73 @@
+{
+  "pusat": "√",
+  "produk": "PB_Awan",
+  "pengelola": "planetbintang",
+  "repositori": "planetbintang/pb_",
+  "cabang": "io",
+  "status_koneksi": "belum_terhubung",
+  "penyedia": {
+    "nama": null,
+    "proyek": null,
+    "wilayah": "Indonesia",
+    "wilayah_pilihan_data_center": "Jakarta atau wilayah Indonesia yang tersedia",
+    "status": "belum_dipilih"
+  },
+  "rahasia": {
+    "disimpan_di_repositori": false,
+    "metode": "pengelola_rahasia_atau_variabel_lingkungan",
+    "status": "belum_dipasang"
+  },
+  "anggaran": {
+    "batas_bulanan_idr": 50000000,
+    "persetujuan_pemilik": false,
+    "mata_uang": "IDR"
+  },
+  "provisioning": {
+    "diizinkan": false,
+    "status": "ditunda_atas_keputusan_pemilik"
+  },
+  "kebijakan": {
+    "verifikasi_awal_baca_saja": true,
+    "wajib_tampilkan_estimasi_biaya": true,
+    "wajib_persetujuan_sebelum_pembuatan": true,
+    "hapus_sumber_lama_otomatis": false
+  },
+  "estimasi": {
+    "status": "evaluasi_saja_tanpa_pembelian",
+    "asumsi": "Satu mesin aplikasi Linux untuk tahap awal; harga aktual bergantung penyedia, pajak, kapasitas, cadangan, lalu lintas, dan domain.",
+    "kisaran_awal_bulanan_idr": {
+      "minimum": 500000,
+      "maximum": 3000000
+    },
+    "rincian": [
+      {
+        "komponen": "Mesin aplikasi VPS Indonesia",
+        "estimasi_idr_per_bulan": "195000–695000",
+        "dasar": "Paket 1–4 vCPU dari penawaran publik; kapasitas disesuaikan."
+      },
+      {
+        "komponen": "Cadangan dan penyimpanan tambahan",
+        "estimasi_idr_per_bulan": "100000–750000",
+        "dasar": "Anggaran perencanaan; wajib dikonfirmasi pada penyedia."
+      },
+      {
+        "komponen": "Domain dan DNS",
+        "estimasi_idr_per_bulan": "0–200000",
+        "dasar": "Bergantung domain yang sudah dimiliki dan layanan DNS."
+      },
+      {
+        "komponen": "Pemantauan dan ruang biaya tak terduga",
+        "estimasi_idr_per_bulan": "205000–1355000",
+        "dasar": "Cadangan anggaran; bukan harga vendor."
+      }
+    ],
+    "pajak": "Belum termasuk pajak dan biaya transaksi yang berlaku; verifikasi saat penawaran final.",
+    "batas_anggaran_tidak_untuk_dibelanjakan_otomatis": true
+  },
+  "keputusan_pemilik": {
+    "status": "belum_memilih_penyedia",
+    "batas_evaluasi_awal_idr_per_bulan": 50000000,
+    "persetujuan_penawaran_final": false,
+    "persetujuan_pembuatan_sumber_daya": false
+  }
+}

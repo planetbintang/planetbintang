@@ -1,0 +1,100 @@
+/* √ TEKSTUR TITIK DAN GARIS BAWAH KHUSUS RUANG FILE MANAGER */
+#berkasTab{--pb_ruang_titik:#dceafa;--pb_ruang_garis:#2675c9;--pb_ruang_biru:#164e88;--pb_ruang_putih:#fff;isolation:isolate;min-width:0}
+#berkasTab .pb_ringkasan_garis,#berkasTab .pb_aksara_panel,#berkasTab .pb_geometri_pusat,#berkasTab .pb_komponen_isi,#berkasTab .editor,#berkasTab #pilihanPanel,#berkasTab #daftarBerkas,#berkasTab .bilahPerkakas,#berkasTab .alatAtas,#berkasTab .jejak,#berkasTab .navigasiDesktop{background-color:#fff;background-image:linear-gradient(var(--pb_ruang_titik) 1px,transparent 1px),linear-gradient(90deg,var(--pb_ruang_titik) 1px,transparent 1px);background-size:18px 18px;border-color:#cbdced}
+#berkasTab .pb_komponen_isi_grup,#berkasTab .pb_aksara_hasil,#berkasTab .pb_aksara_item,#berkasTab .pb_geometri_kartu,#berkasTab .pb_geometri_node,#berkasTab #daftarBerkas .item,#berkasTab .pb_kotak_bahasa,#berkasTab .pb_menu_konteks{border:1px solid #cbdced;border-bottom:2px solid #8eb8df;border-radius:8px;background-color:#fff;background-image:linear-gradient(#edf4fc 1px,transparent 1px),linear-gradient(90deg,#edf4fc 1px,transparent 1px);background-size:12px 12px}
+#berkasTab .pb_komponen_isi_grup button,#berkasTab .pb_aksara_panel button,#berkasTab .tombol,#berkasTab .ikonPerkakas,#berkasTab .menuItem,#berkasTab .pb_menu_konteks button{border:1px solid #cbdced;border-bottom:3px solid #8eb8df;border-radius:7px;background-color:#fff;background-image:linear-gradient(90deg,transparent 0 8px,#eaf2fb 8px 9px,transparent 9px);background-size:18px 100%}
+#berkasTab .pb_komponen_isi_grup button:hover,#berkasTab .pb_aksara_panel button:hover,#berkasTab .tombol:hover,#berkasTab .ikonPerkakas:hover,#berkasTab .menuItem:hover,#berkasTab .pb_menu_konteks button:hover{border-color:#2675c9;background-color:#edf6ff}
+#berkasTab .pb_komponen_isi_grup span,#berkasTab .pb_aksara_hitung span,#berkasTab .pb_kotak_bahasa_nomor,#berkasTab .pb_kotak_bahasa_jenis{border-bottom:2px solid #2675c9;color:#164e88}
+#berkasTab .pb_komponen_isi_kepala b:before,#berkasTab .pb_aksara_kepala b:before{content:"._ ";color:#2675c9}
+#berkasTab .pb_komponen_isi_petunjuk:after,#berkasTab .pb_aksara_keterangan:after{content:" . _ √";color:#2675c9;font-weight:800}
+#berkasTab #editorIsi{border:1px solid #bcd2e8;border-bottom:3px solid #2675c9;background-image:linear-gradient(#edf4fc 1px,transparent 1px);background-size:100% 24px}
+#berkasTab input:focus-visible,#berkasTab select:focus-visible,#berkasTab textarea:focus-visible,#berkasTab button:focus-visible,#berkasTab a:focus-visible{outline:2px dashed #2675c9;outline-offset:2px}
+#berkasTab .pb_aksara_inline{border-bottom:2px solid #8eb8df}
+#berkasTab .pb_aksara_inline[data-jenis="simbol_garis"]{border-bottom:3px solid #164e88}
+#berkasTab .pb_aksara_inline[data-jenis="simbol_titik"]{border-bottom:2px dotted #2675c9}
+@media(max-width:760px){#berkasTab .pb_komponen_isi{padding:9px}#berkasTab .pb_aksara_panel{padding:10px}}
+@media(prefers-reduced-motion:reduce){#berkasTab *,#berkasTab *:before,#berkasTab *:after{animation:none!important;transition:none!important}}
+
+/* √ CETAKAN UKURAN ADAPTIF UNTUK SEMUA PERANGKAT */
+#berkasTab{
+  --pb_ukuran_teks:clamp(13px,0.82rem + .12vw,15px);
+  --pb_ukuran_teks_kecil:clamp(11px,.72rem + .08vw,13px);
+  --pb_ukuran_judul:clamp(19px,1.15rem + .7vw,26px);
+  --pb_ukuran_tombol:clamp(12px,.78rem + .1vw,14px);
+  --pb_tinggi_tombol:clamp(38px,2.35rem + .25vw,44px);
+  --pb_radius_bentuk:clamp(8px,1vw,13px);
+  font-size:var(--pb_ukuran_teks);
+  line-height:1.55;
+  container-type:inline-size;
+}
+#berkasTab :is(p,span,label,small,li,a){overflow-wrap:anywhere}
+#berkasTab :is(h1,h2,h3,h4){line-height:1.25;text-wrap:balance}
+#berkasTab :is(.barisJudul h2,.pb_geometri_kepala h3){font-size:var(--pb_ukuran_judul)}
+#berkasTab :is(button,.tombol,.ikonPerkakas,.menuItem,.pb_hosting_menu){
+  min-height:var(--pb_tinggi_tombol);
+  padding:clamp(8px,.65rem + .15vw,12px) clamp(11px,.85rem + .2vw,16px);
+  font-size:var(--pb_ukuran_tombol);
+  line-height:1.25;
+  font-weight:650;
+  white-space:normal;
+  text-align:center;
+  border-radius:var(--pb_radius_bentuk);
+  touch-action:manipulation;
+}
+#berkasTab :is(input,select,textarea){
+  min-height:var(--pb_tinggi_tombol);
+  max-width:100%;
+  font-size:max(16px,var(--pb_ukuran_teks));
+  line-height:1.45;
+  border-radius:var(--pb_radius_bentuk);
+}
+#berkasTab :is(.panel,.ruangDesktop,.pb_geometri_pusat,.pb_aksara_panel,.pb_komponen_isi,.editor,.pilihan,.daftar,.pb_geometri_kartu,.pb_geometri_node){
+  min-width:0;
+  border-radius:var(--pb_radius_bentuk);
+}
+#berkasTab :is(.alatAtas,.aksiPilihan,.bilahPerkakas,.arahFolder,.pb_geometri_kotak,.pb_komponen_isi_grup){
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  min-width:0;
+  gap:clamp(6px,.65vw,11px);
+}
+#berkasTab .alatAtas>*{flex:0 1 auto}
+#berkasTab .alatAtas input[type="search"]{flex:1 1 220px;min-width:min(100%,180px)}
+#berkasTab .pb_geometri_kartu{flex:1 1 220px;min-height:76px;padding:clamp(10px,1.1vw,16px)}
+#berkasTab .pb_geometri_kartu b{font-size:clamp(11px,.76rem + .08vw,13px)}
+#berkasTab .pb_geometri_kartu small{font-size:var(--pb_ukuran_teks_kecil)}
+#berkasTab .pb_geometri_node{min-width:0;padding:clamp(7px,.8vw,12px);font-size:var(--pb_ukuran_teks_kecil)}
+#berkasTab #daftarBerkas .item{min-height:48px;padding:clamp(8px,.8vw,12px);gap:clamp(7px,.7vw,11px)}
+#berkasTab #daftarBerkas .namaItem{font-size:var(--pb_ukuran_teks)}
+#berkasTab .pb_ringkasan_garis{font-size:var(--pb_ukuran_teks_kecil)}
+#berkasTab .pb_ringkasan_nilai{font-size:clamp(9px,.68rem + .05vw,11px)}
+#berkasTab .pb_aksara_katalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,76px),1fr));gap:8px}
+#berkasTab .pb_aksara_hasil{max-width:100%;overflow-x:auto}
+#berkasTab #editorIsi{width:100%;min-width:0;max-width:100%;font-size:clamp(14px,.88rem + .1vw,16px)}
+@media(max-width:760px){
+  #berkasTab .barisJudul{align-items:flex-start;flex-wrap:wrap;gap:9px}
+  #berkasTab .bilahPerkakas{align-items:stretch}
+  #berkasTab .lokasiAktif{flex:1 1 100%;min-width:0}
+  #berkasTab .alatAtas>*{flex:1 1 calc(50% - 8px)}
+  #berkasTab .alatAtas input[type="search"]{flex:1 1 100%}
+  #berkasTab .aksiPilihan>*{flex:1 1 calc(50% - 8px)}
+  #berkasTab .pb_geometri_kotak{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #berkasTab .pb_geometri_kartu{min-width:0}
+  #berkasTab .pb_aksara_kepala{display:flex;flex-wrap:wrap;gap:8px}
+}
+@media(max-width:420px){
+  #berkasTab{--pb_ukuran_teks:13px;--pb_ukuran_tombol:12px;--pb_tinggi_tombol:40px}
+  #berkasTab .pb_geometri_kotak{grid-template-columns:minmax(0,1fr)}
+  #berkasTab .alatAtas>*{flex:1 1 100%}
+  #berkasTab .aksiPilihan>*{flex:1 1 100%}
+  #berkasTab .arahFolder{width:100%;justify-content:space-between}
+  #berkasTab .pb_ringkasan_garis{align-items:flex-start}
+  #berkasTab .pb_ringkasan_nilai{max-width:100%}
+}
+@container (min-width:900px){
+  #berkasTab .pb_geometri_kotak{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){
+  #berkasTab *,#berkasTab *::before,#berkasTab *::after{scroll-behavior:auto;animation:none;transition:none}
+}

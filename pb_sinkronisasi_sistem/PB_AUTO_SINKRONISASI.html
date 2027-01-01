@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Pusat sinkronisasi otomatis seluruh repositori PlanetBintang.">
+<title>PB AUTO SINKRONISASI √</title>
+<link rel="stylesheet" href="PB_AUTO_SINKRONISASI.css">
+<script src="PB_AUTO_SINKRONISASI.js" defer></script>
+</head>
+<body>
+<header class="kepala">
+<a class="merek" href="../index.html"><span>√</span><b>PLANETBINTANG</b></a>
+<nav><a href="../index.html">PB INTI</a><a href="https://github.com/planetbintang" target="_blank" rel="noopener">GitHub ↗</a></nav>
+</header>
+<main class="wadah">
+<section class="hero">
+<p class="alis">PUSAT KENDALI TERPADU · planetbintang</p>
+<h1>√ AUTO SINKRONISASI</h1>
+<p>Pemantauan dan penyelarasan katalog seluruh repositori publik serta privat yang diizinkan akun GitHub.</p>
+<div class="hero_aksi"><button id="pbHubungkan" class="utama">Hubungkan GitHub √</button><button id="pbPeriksa">Periksa sekarang</button><button id="pbJeda">Jeda pemantauan</button></div>
+<p id="pbStatus" class="status" role="status">Belum terhubung. Masukkan token GitHub untuk memulai.</p>
+</section>
+<section class="kartu token">
+<label for="pbToken">Token akses GitHub</label>
+<input id="pbToken" type="password" autocomplete="off" placeholder="github_pat_…" spellcheck="false">
+<p>Gunakan token berizin Metadata: read dan Contents: read. Izin tulis hanya diperlukan untuk mengirim perubahan melalui modul File Manager.</p>
+<label class="centang"><input id="pbIngatSesi" type="checkbox" checked> Simpan token hanya selama sesi browser</label>
+</section>
+<section class="angka" aria-label="Ringkasan repositori">
+<article><small>REPOSITORI</small><strong id="pbJumlah">0</strong></article>
+<article><small>BERKAS TERPANTAU</small><strong id="pbBerkas">0</strong></article>
+<article><small>PERUBAHAN</small><strong id="pbPerubahan">0</strong></article>
+<article><small>GAGAL DIPERIKSA</small><strong id="pbGagal">0</strong></article>
+</section>
+<section class="kartu">
+<div class="baris"><div><p class="alis">DAFTAR SISTEM</p><h2>Seluruh repositori √</h2></div><span id="pbWaktu">Belum diperiksa</span></div>
+<div class="alat"><input id="pbCari" type="search" placeholder="Cari nama repositori…"><select id="pbFilter"><option value="semua">Semua</option><option value="publik">Publik</option><option value="privat">Privat</option><option value="berubah">Ada perubahan</option><option value="gagal">Gagal</option></select></div>
+<div id="pbDaftar" class="daftar"><p class="kosong">Hubungkan GitHub untuk memuat repositori.</p></div>
+</section>
+<section class="kartu">
+<h2>Mode penyelarasan √</h2>
+<div class="mode"><article><b>1. Pemantauan otomatis</b><p>Memeriksa daftar repositori dan sidik perubahan cabang secara berkala saat halaman ini terbuka.</p></article><article><b>2. Impor seluruh isi</b><p>Memakai modul PB File Manager yang sudah ada. Data diimpor ke penyimpanan browser tanpa menghapus berkas lama.</p><button id="pbImpor">Impor seluruh repositori</button></article><article><b>3. Kirim perubahan</b><p>Menggunakan antrean perubahan PB File Manager. Setiap pengiriman tetap memerlukan konfirmasi.</p><button id="pbKirim">Kirim perubahan tertunda</button></article></div>
+<p class="peringatan">√ Perlindungan: modul ini tidak menghapus berkas GitHub, tidak menimpa kode otomatis, dan menandai perubahan cabang untuk diperiksa. Sinkronisasi berjalan selama halaman terbuka; browser tidak menjalankan proses latar belakang setelah ditutup.</p>
+</section>
+<p class="catatan">Halaman ini adalah pusat pemantauan. Impor konten dan pengiriman perubahan dilakukan melalui PB File Manager setelah pemeriksaan dan persetujuan.</p>
+<p class="catatan">Cabang setiap repositori dipantau sesuai cabang bawaan GitHub dan izin token yang diberikan.</p>
+<footer>PLANETBINTANG · PT PLANETBINTANG · PT PUTIHBIRU · PUSAT SISTEM √</footer>
+</main>
+</body>
+</html>

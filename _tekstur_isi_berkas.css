@@ -1,0 +1,53 @@
+/* √ PB FILE MANAGER · TEKSTUR ISI_BERKAS */
+:root { --pb_putih:#ffffff; --pb_latar:#f4f8fd; --pb_biru:#2675c9; --pb_biru_tua:#164e88; --pb_biru_muda:#e7f2ff; --pb_teks:#20364d; --pb_redup:#6e8298; --pb_garis:#cbdced; }
+* { box-sizing:border-box; }
+.pb_tekstur_isi_berkas { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:12px; width:100%; }
+.pb_tekstur_isi_berkas .pb_kartu_tekstur { min-width:0; display:flex; flex-direction:column; gap:7px; padding:12px; border:1px solid var(--pb_garis); border-radius:12px; background:#fff; color:var(--pb_teks); }
+.pb_tekstur_isi_berkas .pb_contoh_tekstur { display:grid; place-items:center; min-height:94px; border:1px solid #dce9f6; border-radius:9px; background-image:linear-gradient(#e9f2fc 1px,transparent 1px),linear-gradient(90deg,#e9f2fc 1px,transparent 1px); background-size:18px 18px; color:var(--pb_biru); }
+.pb_tekstur_isi_berkas_teks { position:relative; display:grid; place-items:center; min-height:94px; padding:10px; overflow:hidden; border:1px solid var(--pb_garis); border-radius:10px; background:#fff; color:var(--pb_biru); }
+.pb_tekstur_isi_berkas_teks::before { content:"Aa"; color:var(--pb_biru); font:800 30px/1.1 ui-monospace,monospace; white-space:pre-wrap; }
+.pb_tekstur_isi_berkas_teks::after { content:"√"; position:absolute; right:6px; bottom:4px; color:var(--pb_biru_tua); font:800 9px/1 monospace; }
+.pb_tekstur_isi_berkas_teks:hover { border-color:var(--pb_biru); background-color:#fbfdff; box-shadow:0 8px 22px #1c5d9412; }
+.pb_tekstur_isi_berkas_teks:focus-visible { outline:2px dashed var(--pb_biru); outline-offset:3px; }
+.pb_tekstur_isi_berkas_teks[data_aktif="ya"] { border-color:var(--pb_biru); background:var(--pb_biru_muda); }
+.pb_tekstur_isi_berkas_angka { position:relative; display:grid; place-items:center; min-height:94px; padding:10px; overflow:hidden; border:1px solid var(--pb_garis); border-radius:10px; background:#fff; color:var(--pb_biru); }
+.pb_tekstur_isi_berkas_angka::before { content:"0123"; color:var(--pb_biru); font:800 30px/1.1 ui-monospace,monospace; white-space:pre-wrap; }
+.pb_tekstur_isi_berkas_angka::after { content:"√"; position:absolute; right:6px; bottom:4px; color:var(--pb_biru_tua); font:800 9px/1 monospace; }
+.pb_tekstur_isi_berkas_angka:hover { border-color:var(--pb_biru); background-color:#fbfdff; box-shadow:0 8px 22px #1c5d9412; }
+.pb_tekstur_isi_berkas_angka:focus-visible { outline:2px dashed var(--pb_biru); outline-offset:3px; }
+.pb_tekstur_isi_berkas_angka[data_aktif="ya"] { border-color:var(--pb_biru); background:var(--pb_biru_muda); }
+.pb_tekstur_isi_berkas_simbol { position:relative; display:grid; place-items:center; min-height:94px; padding:10px; overflow:hidden; border:1px solid var(--pb_garis); border-radius:10px; background:#fff; color:var(--pb_biru); }
+.pb_tekstur_isi_berkas_simbol::before { content:"√ + x ."; color:var(--pb_biru); font:800 30px/1.1 ui-monospace,monospace; white-space:pre-wrap; }
+.pb_tekstur_isi_berkas_simbol::after { content:"√"; position:absolute; right:6px; bottom:4px; color:var(--pb_biru_tua); font:800 9px/1 monospace; }
+.pb_tekstur_isi_berkas_simbol:hover { border-color:var(--pb_biru); background-color:#fbfdff; box-shadow:0 8px 22px #1c5d9412; }
+.pb_tekstur_isi_berkas_simbol:focus-visible { outline:2px dashed var(--pb_biru); outline-offset:3px; }
+.pb_tekstur_isi_berkas_simbol[data_aktif="ya"] { border-color:var(--pb_biru); background:var(--pb_biru_muda); }
+.pb_tekstur_isi_berkas_grafik { position:relative; display:grid; place-items:center; min-height:94px; padding:10px; overflow:hidden; border:1px solid var(--pb_garis); border-radius:10px; background:#fff; color:var(--pb_biru); }
+.pb_tekstur_isi_berkas_grafik::before { content:"▥ ◫"; color:var(--pb_biru); font:800 30px/1.1 ui-monospace,monospace; white-space:pre-wrap; }
+.pb_tekstur_isi_berkas_grafik::after { content:"√"; position:absolute; right:6px; bottom:4px; color:var(--pb_biru_tua); font:800 9px/1 monospace; }
+.pb_tekstur_isi_berkas_grafik:hover { border-color:var(--pb_biru); background-color:#fbfdff; box-shadow:0 8px 22px #1c5d9412; }
+.pb_tekstur_isi_berkas_grafik:focus-visible { outline:2px dashed var(--pb_biru); outline-offset:3px; }
+.pb_tekstur_isi_berkas_grafik[data_aktif="ya"] { border-color:var(--pb_biru); background:var(--pb_biru_muda); }
+.pb_tekstur_isi_berkas_gambar { position:relative; display:grid; place-items:center; min-height:94px; padding:10px; overflow:hidden; border:1px solid var(--pb_garis); border-radius:10px; background:#fff; color:var(--pb_biru); }
+.pb_tekstur_isi_berkas_gambar::before { content:"▧"; color:var(--pb_biru); font:800 30px/1.1 ui-monospace,monospace; white-space:pre-wrap; }
+.pb_tekstur_isi_berkas_gambar::after { content:"√"; position:absolute; right:6px; bottom:4px; color:var(--pb_biru_tua); font:800 9px/1 monospace; }
+.pb_tekstur_isi_berkas_gambar:hover { border-color:var(--pb_biru); background-color:#fbfdff; box-shadow:0 8px 22px #1c5d9412; }
+.pb_tekstur_isi_berkas_gambar:focus-visible { outline:2px dashed var(--pb_biru); outline-offset:3px; }
+.pb_tekstur_isi_berkas_gambar[data_aktif="ya"] { border-color:var(--pb_biru); background:var(--pb_biru_muda); }
+.pb_tekstur_isi_berkas_video_dan_film { position:relative; display:grid; place-items:center; min-height:94px; padding:10px; overflow:hidden; border:1px solid var(--pb_garis); border-radius:10px; background:#fff; color:var(--pb_biru); }
+.pb_tekstur_isi_berkas_video_dan_film::before { content:"▶ ▣"; color:var(--pb_biru); font:800 30px/1.1 ui-monospace,monospace; white-space:pre-wrap; }
+.pb_tekstur_isi_berkas_video_dan_film::after { content:"√"; position:absolute; right:6px; bottom:4px; color:var(--pb_biru_tua); font:800 9px/1 monospace; }
+.pb_tekstur_isi_berkas_video_dan_film:hover { border-color:var(--pb_biru); background-color:#fbfdff; box-shadow:0 8px 22px #1c5d9412; }
+.pb_tekstur_isi_berkas_video_dan_film:focus-visible { outline:2px dashed var(--pb_biru); outline-offset:3px; }
+.pb_tekstur_isi_berkas_video_dan_film[data_aktif="ya"] { border-color:var(--pb_biru); background:var(--pb_biru_muda); }
+@media(max-width:560px){
+.pb_tekstur_isi_berkas{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.pb_tekstur_isi_berkas .pb_contoh_tekstur{min-height:76px;}
+}
+@media(prefers-reduced-motion:reduce){
+.pb_tekstur_isi_berkas,.pb_tekstur_isi_berkas *{scroll-behavior:auto;transition:none;animation:none;}
+}
+@media print {
+.pb_tekstur_isi_berkas .pb_kartu_tekstur{break-inside:avoid;box-shadow:none;}
+}
+/* Acuan: PB_GEOMETRI_FILE_MANAGER.html · 6 pola · putih biru · pusat √ */

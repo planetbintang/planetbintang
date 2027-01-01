@@ -1,0 +1,80 @@
+{% extends "kerangka.twig" %}
+{% block isi %}
+<section class="dasbor_sambutan">
+  <div class="dasbor_sambutan_teks">
+    <span class="label">PUSAT KENDALI PLANETBINTANG</span>
+    <h2>Selamat datang, {{ pengguna.nama|default('Administrator') }}</h2>
+    <p>Kelola infrastruktur, akun, domain, dan layanan hosting dari satu ruang kendali.</p>
+    <div class="dasbor_tindakan">
+      <a class="tombol_dasbor utama" href="/domain">Kelola domain <span>→</span></a>
+      <a class="tombol_dasbor sekunder" href="/pelanggan">Pelanggan WHM</a>
+    </div>
+  </div>
+  <div class="dasbor_identitas">
+    <div class="dasbor_lambang">√</div>
+    <strong>PB</strong>
+    <small>HOSTING CONTROL CENTER</small>
+    <span>INDONESIA · ASIA/JAKARTA</span>
+  </div>
+</section>
+
+<section class="dasbor_judul_bagian">
+  <div><span class="label">IKHTISAR OPERASIONAL</span><h2>Ringkasan sistem</h2></div>
+  <span class="dasbor_status"><i></i> Inti panel tersedia</span>
+</section>
+
+<section class="ringkasan dasbor_metrik">
+  {% for item in ringkasan %}
+  <article class="kartu_metrik">
+    <div class="metrik_kepala"><small>{{ item.nama }}</small><span class="metrik_titik"></span></div>
+    <strong>{{ item.nilai }}</strong>
+    <small>{{ item.keterangan }}</small>
+  </article>
+  {% endfor %}
+</section>
+
+<section class="dasbor_kolom">
+  <div class="dasbor_panel dasbor_layanan">
+    <div class="dasbor_panel_kepala"><div><span class="label">AKSES CEPAT</span><h2>Layanan utama</h2></div><span class="dasbor_panel_catatan">PENGELOLAAN</span></div>
+    <div class="dasbor_kartu_layanan">
+      <a href="/domain"><span class="layanan_simbol">DN</span><span><b>Domain dan situs</b><small>Nama domain dan akar dokumen</small></span><em>→</em></a>
+      <a href="/dns"><span class="layanan_simbol">DS</span><span><b>DNS dan zona</b><small>Catatan DNS dan DNSSEC</small></span><em>→</em></a>
+      <a href="/surel"><span class="layanan_simbol">SR</span><span><b>Akun surel</b><small>Kotak surat dan kuota</small></span><em>→</em></a>
+      <a href="/basis_data"><span class="layanan_simbol">DB</span><span><b>Basis data</b><small>MySQL dan MariaDB</small></span><em>→</em></a>
+      <a href="/ftp"><span class="layanan_simbol">FT</span><span><b>Akses FTP dan SFTP</b><small>Akun transfer dan direktori</small></span><em>→</em></a>
+      <a href="/berkas"><span class="layanan_simbol">BR</span><span><b>Manajer berkas</b><small>Folder, unggah, dan unduh</small></span><em>→</em></a>
+      <a href="/cadangan"><span class="layanan_simbol">CD</span><span><b>Cadangan</b><small>Pengelolaan salinan data</small></span><em>→</em></a>
+      <a href="/tls"><span class="layanan_simbol">TLS</span><span><b>Sertifikat TLS</b><small>Pengelolaan HTTPS</small></span><em>→</em></a>
+    </div>
+  </div>
+  <aside class="dasbor_panel dasbor_administrasi">
+    <div class="dasbor_panel_kepala"><div><span class="label">PENGELOLAAN INTI</span><h2>Administrasi panel</h2></div></div>
+    <a href="/pelanggan" class="administrasi_tautan"><span class="administrasi_nomor">01</span><span><b>Pelanggan WHM</b><small>Akun hosting, paket, dan antrean</small></span><em>→</em></a>
+    <a href="/paket" class="administrasi_tautan"><span class="administrasi_nomor">02</span><span><b>Paket hosting</b><small>Kuota dan batas layanan</small></span><em>→</em></a>
+    <a href="/akun" class="administrasi_tautan"><span class="administrasi_nomor">03</span><span><b>Pengguna dan peran</b><small>Hak akses dan status akun</small></span><em>→</em></a>
+    <a href="/peladen" class="administrasi_tautan"><span class="administrasi_nomor">04</span><span><b>Pengelolaan peladen</b><small>Inventaris dan layanan infrastruktur</small></span><em>→</em></a>
+    <a href="/keamanan" class="administrasi_tautan"><span class="administrasi_nomor">05</span><span><b>Keamanan</b><small>Kontrol akses dan perlindungan</small></span><em>→</em></a>
+    <a href="/log" class="administrasi_tautan"><span class="administrasi_nomor">06</span><span><b>Catatan aktivitas</b><small>Riwayat tindakan panel</small></span><em>→</em></a>
+    <a href="/pengaturan" class="administrasi_tautan"><span class="administrasi_nomor">07</span><span><b>Pengaturan</b><small>Konfigurasi panel</small></span><em>→</em></a>
+  </aside>
+</section>
+
+<section class="dasbor_panel" style="margin-top:15px">
+  <div class="dasbor_panel_kepala"><div><span class="label">LAPISAN PLATFORM</span><h2>Sistem dan perangkat pengembangan</h2></div><a href="/kompresor.html" class="tombol_dasbor sekunder">Buka kompresor HTML →</a></div>
+  <div class="dasbor_kartu_layanan">
+    <a href="/pelanggan"><span class="layanan_simbol">WHM</span><span><b>Lapisan WHM</b><small>Administrasi pelanggan dan peladen</small></span><em>→</em></a>
+    <a href="/domain"><span class="layanan_simbol">cP</span><span><b>Lapisan cPanel</b><small>Pengelolaan layanan akun hosting</small></span><em>→</em></a>
+    <a href="/pengaturan"><span class="layanan_simbol">PB</span><span><b>PB Core</b><small>Pengaturan inti panel</small></span><em>→</em></a>
+    <a href="/kompresor.html"><span class="layanan_simbol">HTML</span><span><b>Kompresor HTML</b><small>Ringan, standar, dan padat</small></span><em>→</em></a>
+    <a href="/kompresor.html"><span class="layanan_simbol">TW</span><span><b>Templat Twig</b><small>Render tampilan dinamis ke HTML</small></span><em>→</em></a>
+    <a href="/pengaturan"><span class="layanan_simbol">API</span><span><b>Antarmuka API</b><small>Pengelolaan integrasi aplikasi</small></span><em>→</em></a>
+  </div>
+  <p style="font-size:10px;color:#8291a4;margin:12px 0 0">Lapisan API, antrean, runtime, dan adaptor infrastruktur tetap bergantung pada konfigurasi peladen dan layanan yang diaktifkan.</p>
+</section>
+
+<section class="dasbor_catatan">
+  <span class="catatan_simbol">i</span>
+  <div><b>Status integrasi infrastruktur</b><p>Panel dan basis data merupakan pusat pencatatan. Layanan DNS, surel, basis data pelanggan, FTP/SFTP, cadangan, TLS, dan daemon peladen hanya dinyatakan aktif setelah adaptor pada peladen produksi terpasang dan memberikan konfirmasi.</p></div>
+  <a href="https://github.com/planetbintang/pb_panel_kontrol/tree/io/dokumentasi" target="_blank" rel="noopener">Dokumentasi →</a>
+</section>
+{% endblock %}

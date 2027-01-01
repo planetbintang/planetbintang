@@ -1,0 +1,60 @@
+{
+  "pusat": "√",
+  "repositori": "planetbintang/pb_",
+  "cabang": "io",
+  "jumlah_bentuk": 10,
+  "bentuk": [
+    {
+      "nama": "Garis lurus tegak",
+      "kelas": "bentuk_lurus_tegak",
+      "berkas": "lapisan_pusat/garis_bentuk/_lurus_tegak.css"
+    },
+    {
+      "nama": "Garis lurus miring kiri",
+      "kelas": "bentuk_lurus_miring_kiri",
+      "berkas": "lapisan_pusat/garis_bentuk/_lurus_miring_kiri.css"
+    },
+    {
+      "nama": "Garis lurus miring kanan",
+      "kelas": "bentuk_lurus_miring_kanan",
+      "berkas": "lapisan_pusat/garis_bentuk/_lurus_miring_kanan.css"
+    },
+    {
+      "nama": "Garis lurus posisi tengah",
+      "kelas": "bentuk_lurus_tengah",
+      "berkas": "lapisan_pusat/garis_bentuk/_lurus_tengah.css"
+    },
+    {
+      "nama": "Garis lurus posisi atas",
+      "kelas": "bentuk_lurus_atas",
+      "berkas": "lapisan_pusat/garis_bentuk/_lurus_atas.css"
+    },
+    {
+      "nama": "Garis lengkung ke atas",
+      "kelas": "bentuk_lengkung_atas",
+      "berkas": "lapisan_pusat/garis_bentuk/_lengkung_atas.css"
+    },
+    {
+      "nama": "Garis lengkung miring kiri",
+      "kelas": "bentuk_lengkung_miring_kiri",
+      "berkas": "lapisan_pusat/garis_bentuk/_lengkung_miring_kiri.css"
+    },
+    {
+      "nama": "Garis lengkung miring kanan",
+      "kelas": "bentuk_lengkung_miring_kanan",
+      "berkas": "lapisan_pusat/garis_bentuk/_lengkung_miring_kanan.css"
+    },
+    {
+      "nama": "Garis lengkung posisi tengah",
+      "kelas": "bentuk_lengkung_tengah",
+      "berkas": "lapisan_pusat/garis_bentuk/_lengkung_tengah.css"
+    },
+    {
+      "nama": "Garis lengkung posisi atas",
+      "kelas": "bentuk_lengkung_atas_posisi",
+      "berkas": "lapisan_pusat/garis_bentuk/_lengkung_atas_posisi.css"
+    }
+  ],
+  "penghubung": "lapisan_pusat/garis_bentuk/PB_PUSAT_BENTUK_GARIS.css",
+  "catatan": "Sepuluh berkas CSS terpisah untuk garis lurus dan lengkung. Seluruhnya memakai palet putih biru dan dikendalikan oleh pusat √."
+}

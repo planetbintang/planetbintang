@@ -1,0 +1,15 @@
+/* Styles for Battery Saver */
+.battery-saver {
+    padding: 20px;
+    border-radius: 8px;
+    background: #f8f9fa;
+}
+
+.battery-saver-header {
+    color: #2c3e50;
+    font-size: 1.5em;
+}
+
+.battery-saver-content {
+    margin-top: 10px;
+}

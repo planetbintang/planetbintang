@@ -1,0 +1,21 @@
+# Configuration for Network Monitor
+name: Network Monitor
+category: Security
+version: 1.0.0
+
+settings:
+  debug: false
+  log_level: INFO
+  max_retries: 3
+  timeout: 30
+  
+dependencies:
+  - python3
+  - php
+  - flask
+  
+endpoints:
+  - path: /api/Network_Monitor
+    method: GET
+  - path: /php/Network_Monitor.php
+    method: GET

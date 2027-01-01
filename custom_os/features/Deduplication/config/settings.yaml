@@ -1,0 +1,21 @@
+# Configuration for Deduplication
+name: Deduplication
+category: Filesystem
+version: 1.0.0
+
+settings:
+  debug: false
+  log_level: INFO
+  max_retries: 3
+  timeout: 30
+  
+dependencies:
+  - python3
+  - php
+  - flask
+  
+endpoints:
+  - path: /api/Deduplication
+    method: GET
+  - path: /php/Deduplication.php
+    method: GET

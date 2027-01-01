@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jenis OS - Kustom UI</title>
+    <style>
+        :root {
+            --bg-primary: #2D3436;
+            --bg-secondary: #353B48;
+            --accent-blue: #0984E3;
+            --accent-green: #00B894;
+            --accent-yellow: #FDCB6E;
+            --accent-red: #E17055;
+            --text-primary: #FFFFFF;
+            --text-secondary: #B2BEC3;
+            --border-radius: 12px;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, var(--bg-primary), #1a1a2e);
+            color: var(--text-primary);
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Desktop */
+        .desktop {
+            width: 100%;
+            height: calc(100vh - 60px);
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 20px;
+            align-content: start;
+        }
+
+        .desktop-icon {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .desktop-icon:hover {
+            background: rgba(9, 132, 227, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .icon-files { background: linear-gradient(135deg, var(--accent-blue), #74b9ff); }
+        .icon-terminal { background: linear-gradient(135deg, #2d3436, #636e72); }
+        .icon-settings { background: linear-gradient(135deg, var(--accent-yellow), #ffeaa7); }
+        .icon-browser { background: linear-gradient(135deg, var(--accent-green), #55efc4); }
+        .icon-editor { background: linear-gradient(135deg, var(--accent-red), #ff7675); }
+
+        .desktop-icon span {
+            font-size: 12px;
+            text-align: center;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Taskbar */
+        .taskbar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: rgba(45, 52, 54, 0.95);
+            backdrop-filter: blur(20px);
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.3);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .start-button {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--border-radius);
+            background: linear-gradient(135deg, var(--accent-blue), #74b9ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-right: 20px;
+        }
+
+        .start-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 20px rgba(9, 132, 227, 0.4);
+        }
+
+        .taskbar-apps {
+            display: flex;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .taskbar-app {
+            padding: 8px 16px;
+            border-radius: var(--border-radius);
+            background: rgba(255, 255, 255, 0.05);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .taskbar-app:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .taskbar-app.active {
+            background: rgba(9, 132, 227, 0.3);
+            border-bottom: 2px solid var(--accent-blue);
+        }
+
+        .system-tray {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* Window */
+        .window {
+            position: absolute;
+            background: rgba(53, 59, 72, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            min-width: 400px;
+            min-height: 300px;
+            display: none;
+            animation: windowOpen 0.3s ease;
+        }
+
+        @keyframes windowOpen {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .window-header {
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+            cursor: move;
+        }
+
+        .window-title {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .window-controls {
+            display: flex;
+            gap: 8px;
+        }
+
+        .window-control {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .control-close { background: var(--accent-red); }
+        .control-minimize { background: var(--accent-yellow); }
+        .control-maximize { background: var(--accent-green); }
+
+        .window-control:hover {
+            transform: scale(1.2);
+        }
+
+        .window-content {
+            padding: 20px;
+            height: calc(100% - 40px);
+            overflow: auto;
+        }
+
+        /* Welcome Screen */
+        .welcome-text {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .welcome-text h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .welcome-text p {
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+
+        /* Boot Animation */
+        .boot-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--bg-primary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: fadeOut 1s ease 3s forwards;
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        .boot-logo {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .boot-loader {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top: 4px solid var(--accent-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Boot Screen -->
+    <div class="boot-screen" id="bootScreen">
+        <div class="boot-logo">JENIS OS</div>
+        <div class="boot-loader"></div>
+        <p style="margin-top: 20px; color: #B2BEC3;">Loading Kustom UI...</p>
+    </div>
+
+    <!-- Desktop -->
+    <div class="desktop">
+        <div class="desktop-icon" onclick="openWindow('files')">
+            <div class="icon icon-files">📁</div>
+            <span>Files</span>
+        </div>
+        <div class="desktop-icon" onclick="openWindow('terminal')">
+            <div class="icon icon-terminal">💻</div>
+            <span>Terminal</span>
+        </div>
+        <div class="desktop-icon" onclick="openWindow('browser')">
+            <div class="icon icon-browser">🌐</div>
+            <span>Browser</span>
+        </div>
+        <div class="desktop-icon" onclick="openWindow('editor')">
+            <div class="icon icon-editor">📝</div>
+            <span>Editor</span>
+        </div>
+        <div class="desktop-icon" onclick="openWindow('settings')">
+            <div class="icon icon-settings">⚙️</div>
+            <span>Settings</span>
+        </div>
+    </div>
+
+    <!-- Windows -->
+    <div class="window" id="window-files" style="top: 100px; left: 100px; width: 600px; height: 400px;">
+        <div class="window-header">
+            <span class="window-title">📁 File Manager</span>
+            <div class="window-controls">
+                <div class="window-control control-minimize"></div>
+                <div class="window-control control-maximize"></div>
+                <div class="window-control control-close" onclick="closeWindow('files')"></div>
+            </div>
+        </div>
+        <div class="window-content">
+            <p>File Manager Content</p>
+        </div>
+    </div>
+
+    <div class="window" id="window-terminal" style="top: 150px; left: 150px; width: 700px; height: 450px;">
+        <div class="window-header">
+            <span class="window-title">💻 Terminal</span>
+            <div class="window-controls">
+                <div class="window-control control-minimize"></div>
+                <div class="window-control control-maximize"></div>
+                <div class="window-control control-close" onclick="closeWindow('terminal')"></div>
+            </div>
+        </div>
+        <div class="window-content" style="background: #1e1e1e; font-family: monospace;">
+            <p style="color: #00B894;">jenis@os:~$ _</p>
+        </div>
+    </div>
+
+    <div class="window" id="window-settings" style="top: 120px; left: 200px; width: 500px; height: 500px;">
+        <div class="window-header">
+            <span class="window-title">⚙️ Settings</span>
+            <div class="window-controls">
+                <div class="window-control control-minimize"></div>
+                <div class="window-control control-maximize"></div>
+                <div class="window-control control-close" onclick="closeWindow('settings')"></div>
+            </div>
+        </div>
+        <div class="window-content">
+            <h3 style="margin-bottom: 20px;">System Settings</h3>
+            <p>Theme: Kustom Dark</p>
+            <p>Version: 1.0.0</p>
+        </div>
+    </div>
+
+    <!-- Taskbar -->
+    <div class="taskbar">
+        <div class="start-button">🚀</div>
+        <div class="taskbar-apps">
+            <div class="taskbar-app active">
+                <span>🏠</span>
+                <span>Desktop</span>
+            </div>
+        </div>
+        <div class="system-tray">
+            <span>🔊</span>
+            <span>📶</span>
+            <span>🔋</span>
+            <span id="clock">12:00</span>
+        </div>
+    </div>
+
+    <script>
+        // Clock
+        function updateClock() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            document.getElementById('clock').textContent = `${hours}:${minutes}`;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Window Management
+        function openWindow(app) {
+            const windowId = `window-${app}`;
+            const windowEl = document.getElementById(windowId);
+            if (windowEl) {
+                windowEl.style.display = 'block';
+            }
+        }
+
+        function closeWindow(app) {
+            const windowId = `window-${app}`;
+            const windowEl = document.getElementById(windowId);
+            if (windowEl) {
+                windowEl.style.display = 'none';
+            }
+        }
+
+        // Drag functionality
+        let isDragging = false;
+        let currentWindow = null;
+        let offsetX, offsetY;
+
+        document.querySelectorAll('.window-header').forEach(header => {
+            header.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                currentWindow = header.parentElement;
+                offsetX = e.clientX - currentWindow.offsetLeft;
+                offsetY = e.clientY - currentWindow.offsetTop;
+            });
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            if (isDragging && currentWindow) {
+                currentWindow.style.left = `${e.clientX - offsetX}px`;
+                currentWindow.style.top = `${e.clientY - offsetY}px`;
+            }
+        });
+
+        document.addEventListener('mouseup', () => {
+            isDragging = false;
+            currentWindow = null;
+        });
+
+        // Auto-hide boot screen
+        setTimeout(() => {
+            document.getElementById('bootScreen').style.display = 'none';
+        }, 4000);
+    </script>
+</body>
+</html>

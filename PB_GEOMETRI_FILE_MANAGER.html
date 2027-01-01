@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Katalog geometri garis, sudut, lengkung, posisi, dan komponen media PB File Manager.">
+<title>√ Geometri File Manager PB</title>
+<link rel="stylesheet" href="PB_GEOMETRI_FILE_MANAGER.css">
+<script src="PB_GEOMETRI_FILE_MANAGER.js" defer></script>
+</head>
+<body>
+<header class="kepala">
+<a class="merek" href="index.html"><span class="inti">√</span><span><b>PB FILE MANAGER</b><small>KATALOG GEOMETRI KOMPONEN</small></span></a>
+<a class="kembali" href="index.html">Kembali ke pusat √</a>
+</header>
+<main class="wadah">
+<section class="pembuka">
+<p class="alis">PUSAT POLA √ · VERSI 1.0</p>
+<h1>Geometri kotak dan komponen</h1>
+<p>Bahasa visual dari titik, garis, sudut, lengkung, dan pusat. Setiap bentuk dapat dipilih dan disalin untuk digunakan sebagai acuan antarmuka.</p>
+<div class="pusat-besar" aria-label="Pusat geometri">√</div>
+</section>
+<section class="kendali" aria-label="Penyaring komponen">
+<label for="cari">Cari bentuk atau komponen</label>
+<input id="cari" type="search" placeholder="Cari garis, sudut, gambar, video...">
+<div class="menu" role="group" aria-label="Kategori bentuk">
+<button class="menu-item aktif" data-filter="semua" type="button">Semua</button>
+<button class="menu-item" data-filter="garis" type="button">Garis</button>
+<button class="menu-item" data-filter="sudut" type="button">Sudut</button>
+<button class="menu-item" data-filter="lengkung" type="button">Lengkung</button>
+<button class="menu-item" data-filter="posisi" type="button">Posisi</button>
+<button class="menu-item" data-filter="media" type="button">Media</button>
+</div>
+</section>
+<section class="bagian">
+<div class="judul-bagian"><div><p class="alis">01 · BAHASA GARIS</p><h2>Garis lurus dan diagonal</h2></div><span class="tag">. _ + x</span></div>
+<div class="kisi" id="katalog">
+<article class="kartu" data-category="garis" data-search="garis tegak berdiri vertikal"><div class="contoh"><span class="glyph tegak">│</span></div><b>Garis tegak</b><small>Posisi berdiri lurus ke atas</small><button data-copy="│">Salin simbol</button></article>
+<article class="kartu" data-category="garis" data-search="garis mendatar horizontal"><div class="contoh"><span class="glyph mendatar">─</span></div><b>Garis mendatar</b><small>Terbaring lurus ke samping</small><button data-copy="─">Salin simbol</button></article>
+<article class="kartu" data-category="garis" data-search="diagonal miring kiri"><div class="contoh"><span class="glyph">╱</span></div><b>Miring kiri</b><small>Garis diagonal naik ke kiri</small><button data-copy="╱">Salin simbol</button></article>
+<article class="kartu" data-category="garis" data-search="diagonal miring kanan"><div class="contoh"><span class="glyph">╲</span></div><b>Miring kanan</b><small>Garis diagonal turun ke kanan</small><button data-copy="╲">Salin simbol</button></article>
+<article class="kartu" data-category="garis" data-search="titik garis bawah tambah silang"><div class="contoh"><span class="glyph">. _ + x</span></div><b>Bahasa dasar</b><small>Rangkaian simbol pembentuk</small><button data-copy="._ + x">Salin simbol</button></article>
+<article class="kartu" data-category="garis" data-search="garis silang pusat"><div class="contoh"><span class="glyph">┼</span></div><b>Persilangan pusat</b><small>Empat arah bertemu</small><button data-copy="┼">Salin simbol</button></article>
+</div>
+</section>
+<section class="bagian">
+<div class="judul-bagian"><div><p class="alis">02 · BAHASA SUDUT</p><h2>Kotak, sudut, dan bingkai</h2></div></div>
+<div class="kisi">
+<article class="kartu" data-category="sudut" data-search="sudut kiri atas"><div class="contoh"><span class="glyph">┌</span></div><b>Kiri atas</b><small>Pertemuan sisi atas dan kiri</small><button data-copy="┌">Salin simbol</button></article>
+<article class="kartu" data-category="sudut" data-search="sudut kanan atas"><div class="contoh"><span class="glyph">┐</span></div><b>Kanan atas</b><small>Pertemuan sisi atas dan kanan</small><button data-copy="┐">Salin simbol</button></article>
+<article class="kartu" data-category="sudut" data-search="sudut kiri bawah"><div class="contoh"><span class="glyph">└</span></div><b>Kiri bawah</b><small>Pertemuan sisi bawah dan kiri</small><button data-copy="└">Salin simbol</button></article>
+<article class="kartu" data-category="sudut" data-search="sudut kanan bawah"><div class="contoh"><span class="glyph">┘</span></div><b>Kanan bawah</b><small>Pertemuan sisi bawah dan kanan</small><button data-copy="┘">Salin simbol</button></article>
+<article class="kartu" data-category="lengkung" data-search="lengkung kiri atas"><div class="contoh"><span class="glyph">╭</span></div><b>Lengkung kiri atas</b><small>Bingkai sudut melengkung</small><button data-copy="╭">Salin simbol</button></article>
+<article class="kartu" data-category="lengkung" data-search="lengkung kanan atas"><div class="contoh"><span class="glyph">╮</span></div><b>Lengkung kanan atas</b><small>Bingkai sudut melengkung</small><button data-copy="╮">Salin simbol</button></article>
+<article class="kartu" data-category="lengkung" data-search="lengkung kiri bawah"><div class="contoh"><span class="glyph">╰</span></div><b>Lengkung kiri bawah</b><small>Bingkai sudut melengkung</small><button data-copy="╰">Salin simbol</button></article>
+<article class="kartu" data-category="lengkung" data-search="lengkung kanan bawah"><div class="contoh"><span class="glyph">╯</span></div><b>Lengkung kanan bawah</b><small>Bingkai sudut melengkung</small><button data-copy="╯">Salin simbol</button></article>
+</div>
+</section>
+<section class="bagian">
+<div class="judul-bagian"><div><p class="alis">03 · POSISI TITIK</p><h2>Pusat dan delapan arah sudut</h2></div></div>
+<div class="posisi-kisi">
+<div class="posisi"><span>•</span><b>Tengah atas</b></div><div class="posisi"><span>•</span><b>Kiri atas</b></div><div class="posisi"><span>•</span><b>Kanan atas</b></div>
+<div class="posisi"><span>•</span><b>Tengah kiri</b></div><div class="posisi pusat"><span>√</span><b>Pusat tengah</b></div><div class="posisi"><span>•</span><b>Tengah kanan</b></div>
+<div class="posisi"><span>•</span><b>Kiri bawah</b></div><div class="posisi"><span>•</span><b>Tengah bawah</b></div><div class="posisi"><span>•</span><b>Kanan bawah</b></div>
+</div>
+</section>
+<section class="bagian">
+<div class="judul-bagian"><div><p class="alis">04 · KOMPONEN FILE</p><h2>Isi kotak File Manager</h2></div></div>
+<div class="kisi">
+<article class="kartu" data-category="media" data-search="teks huruf dokumen"><div class="contoh"><span class="glyph">Aa</span></div><b>Teks</b><small>Huruf, paragraf, dan dokumen</small></article>
+<article class="kartu" data-category="media" data-search="angka nomor hitungan"><div class="contoh"><span class="glyph">0123</span></div><b>Angka</b><small>Nomor, ukuran, dan indeks</small></article>
+<article class="kartu" data-category="media" data-search="simbol tanda ikon"><div class="contoh"><span class="glyph">√ + x .</span></div><b>Simbol</b><small>Ikon dan penanda sistem</small></article>
+<article class="kartu" data-category="media" data-search="grafik diagram visual"><div class="contoh"><span class="glyph">▥ ◫</span></div><b>Grafik</b><small>Diagram dan visual data</small></article>
+<article class="kartu" data-category="media" data-search="gambar foto image"><div class="contoh"><span class="glyph">▧</span></div><b>Gambar</b><small>Pratinjau foto dan ilustrasi</small></article>
+<article class="kartu" data-category="media" data-search="video film pemutar"><div class="contoh"><span class="glyph">▶ ▣</span></div><b>Video dan film</b><small>Pratinjau dan informasi media</small></article>
+</div>
+</section>
+<section class="contoh-kotak bagian">
+<p class="alis">05 · CONTOH BINGKAI</p><h2>Kotak komponen terintegrasi</h2>
+<div class="bingkai-file">
+<div class="bingkai-kepala"><span>┌ √ FILE MANAGER</span><span>••• ┐</span></div>
+<div class="bingkai-isi"><div class="item-file"><span>▤</span><b>Dokumen</b><small>12 berkas</small></div><div class="item-file"><span>▧</span><b>Gambar</b><small>08 berkas</small></div><div class="item-file"><span>▶</span><b>Video dan Film</b><small>03 berkas</small></div><div class="item-file"><span>√</span><b>Pusat Komponen</b><small>Aktif</small></div></div>
+<div class="bingkai-kaki">└ <span>√ SISTEM TERHUBUNG</span><span>0.1.0 ┘</span></div>
+</div>
+<p id="pesan" role="status" aria-live="polite">Pilih tombol salin simbol pada kartu katalog.</p>
+</section>
+<section class="bagian"><div class="judul-bagian"><div><p class="alis">06 · TEKSTUR FILE MANAGER</p><h2>Inventaris pola dalam berkas terpisah</h2></div></div><p>30 pola dikelompokkan menjadi lima lembar gaya kategori, dengan kelas tersendiri untuk setiap bentuk.</p><a class="kembali" href="PB_KATALOG_TEKSTUR_FILE_MANAGER.html">Buka katalog tekstur File Manager √</a></section>
+</main>
+<footer>PB FILE MANAGER √ · BAHASA GEOMETRI · PUTIH BIRU</footer>
+</body>
+</html>

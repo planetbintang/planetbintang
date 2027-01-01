@@ -1,10 +1,10 @@
 {
   "judul": "√ Integrasi Lokal Repositori",
   "versi": "1.0.0",
-  "repositori": "planetbintang/inti.aiuone.pb",
+  "repositori": "planetbintang/peba.pb",
   "pemilik": "planetbintang",
   "pusat_kendali": "planetbintang/PB_INTI_CIPTAAN",
-  "kategori_bidang": "teknologi",
+  "kategori_bidang": "pengembangan",
   "cabang_utama": "io",
   "pengelola": {
     "pemilik": "planetbintang",
@@ -14,13 +14,11 @@
   },
   "pemetaan": {
     "metode": "Git Trees API rekursif",
-    "sha_pohon": "71dac5b3795f88c501cfc68f4bb75b16224768b8",
+    "sha_pohon": "5838e160e84dc75ff70d398dadfeb9f7dc47172d",
     "direktori": [
-      "basis_data",
-      "peladen_php",
-      "tampilan"
+      "data_repositori"
     ],
-    "berkas_terhitung": 21,
+    "berkas_terhitung": 54,
     "truncated": false,
     "status": "pemetaan_lengkap"
   },
@@ -45,9 +43,7 @@
     "Tidak menyimpan rahasia",
     "Pemilik utama planetbintang",
     "Tinjauan perubahan wajib",
-    "Direktori: basis_data",
-    "Direktori: peladen_php",
-    "Direktori: tampilan"
+    "Direktori: data_repositori"
   ],
   "kebijakan": [
     "Integrasi metadata lokal saja",

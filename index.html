@@ -2,79 +2,21 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Inti AIUone — media publik Indonesia. Berita nasional, internasional, politik, ekonomi, pendidikan dan teknologi.">
-<meta name="theme-color" content="#123b70">
-<title>INTI.AIUONE — Media Publik Indonesia</title>
-<link rel="stylesheet" href="tampilan/gaya.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Ruang pengelolaan data dan penyimpanan publikasi">
+<title>Penyimpanan Post | PlanetBintang</title>
+<link rel="stylesheet" href="tampilan_utama_pb.css">
 </head>
 <body>
-<header class="kepala">
-  <a class="merek" href="#beranda" aria-label="Inti AIUone beranda"><span class="lambang">IA</span><span><b>INTI.AIUONE</b><small>MEDIA PUBLIK INDONESIA</small></span></a>
-  <nav class="navigasi" aria-label="Navigasi utama">
-    <a href="#beranda">Beranda</a><a href="#berita">Berita</a><a href="#nasional">Nasional</a><a href="#politik">Politik</a><a href="#ekonomi">Ekonomi</a><a href="#teknologi">Teknologi</a><a href="#sumber-berita">Sumber Berita</a>
-  </nav>
-  <div class="aksi-akun"><button class="tombol tombol-terang" id="buka-dashboard" hidden>Dashboard</button><button class="tombol tombol-terang" id="keluar-akun" hidden>Keluar</button><button class="tombol tombol-terang" data-buka="masuk">Masuk</button><button class="tombol tombol-utama" data-buka="registrasi">Registrasi</button></div>
-  <button class="menu-seluler" id="menu-seluler" aria-label="Buka menu">☰</button>
-</header>
+<header class="kepala"><a class="merek" href="./"><span class="lambang">√</span><span>planetbintang</span></a><button id="tombol_menu" class="tombol_menu" type="button" aria-expanded="false">Menu</button><nav id="navigasi" class="navigasi"><a href="#beranda">Beranda</a><a href="#fitur">Fitur</a><a href="#pusat">Pusat √</a><a href="README.md">Dokumentasi</a></nav></header>
 <main id="beranda">
-  <section class="sambutan">
-    <div class="sambutan-teks"><span class="penanda">MEDIA PUBLIK DIGITAL</span><h1>Informasi jernih.<br><em>Perspektif luas.</em></h1><p>Mengikuti perkembangan Indonesia dan dunia melalui berita, analisis, dan informasi yang bertanggung jawab.</p>
-    <form class="pencarian" id="form-cari"><input id="kata-cari" type="search" placeholder="Cari berita, topik, atau kata kunci..." aria-label="Cari berita"><button aria-label="Cari">⌕</button></form>
-    </div>
-    <div class="sambutan-sisi"><div class="tanggal" id="tanggal-hari">MEDIA HARI INI</div><div class="angka-besar">01<span>/</span></div><p>Informasi untuk semua, disajikan dengan konteks dan ketelitian.</p><a href="#berita" class="tautan-panah">Jelajahi berita <b>↗</b></a></div>
-  </section>
-  <section class="bar-topik"><b>TOPIK</b><a href="#nasional">Nasional</a><a href="#internasional">Internasional</a><a href="#politik">Politik</a><a href="#ekonomi">Ekonomi</a><a href="#pendidikan">Pendidikan</a><a href="#teknologi">Teknologi</a><a href="#opini">Opini</a></section>
-  <section class="bagian" id="berita"><div class="judul-bagian"><div><span class="penanda">KABAR TERKINI</span><h2>Berita pilihan</h2></div><span class="catatan">Ruang redaksi Inti AIUone</span></div>
-    <div class="susunan-berita" id="daftar-berita"></div>
-    <p id="status-berita" class="hasil-kosong" role="status">Berita akan ditampilkan setelah redaksi menerbitkan artikel.</p>
-    <p class="hasil-kosong" id="hasil-kosong" hidden>Belum ada berita yang sesuai dengan pencarian.</p>
-  </section>
-  <section class="bagian dasbor" id="dashboard" hidden>
-    <div class="judul-bagian"><div><span class="penanda">RUANG PENULIS</span><h2>Dashboard berita</h2></div><span class="catatan" id="status-simpan">Penyimpanan otomatis aktif</span></div>
-    <div class="ringkasan-dasbor" id="ringkasan-dasbor"></div>
-    <div class="susunan-dasbor">
-      <form id="form-tulis-berita" class="form-tulis">
-        <input type="hidden" id="id-artikel">
-        <label>Judul berita<input id="judul-artikel" maxlength="220" required placeholder="Tulis judul berita"></label>
-        <label>Alamat berita<input id="alamat-artikel" maxlength="240" required placeholder="alamat-berita"></label>
-        <label>Kategori<select id="kategori-artikel" required><option value="">Pilih kategori</option></select></label>
-        <label>Ringkasan berita<textarea id="ringkasan-artikel" maxlength="1000" rows="3" required placeholder="Ringkasan singkat berita"></textarea></label>
-        <label>Isi berita<textarea id="isi-artikel" rows="12" required placeholder="Tulis isi berita secara lengkap"></textarea></label>
-        <div class="aksi-editor"><button class="tombol tombol-terang" type="button" id="simpan-draf">Simpan draf</button><button class="tombol tombol-utama" type="submit">Ajukan ke redaksi</button></div>
-        <p class="catatan-form" id="pesan-editor" role="status">Draf disimpan otomatis ke basis data setelah kolom utama terisi.</p>
-      </form>
-      <div class="daftar-tulisan"><h3>Tulisan saya</h3><div id="daftar-tulisan"><p class="hasil-kosong">Memuat tulisan…</p></div></div>
-    </div>
-  </section>
-  <section class="bagian bagian-sindikasi" id="sumber-berita">
-    <div class="judul-bagian"><div><span class="penanda">JARINGAN PENERBIT</span><h2>Berita dari berbagai sumber</h2></div><span class="catatan" id="waktu-sindikasi"><i class="titik-live"></i> LIVE · Menyambungkan sumber…</span></div>
-    <div class="pilihan-sumber" id="pilihan-sumber" aria-label="Penyaring sumber berita">
-      <button class="pilihan-aktif" data-sumber="semua">Semua sumber</button>
-      <button data-sumber="ANTARA Nasional">ANTARA</button>
-      <button data-sumber="BBC News Indonesia">BBC Indonesia</button>
-      <button data-sumber="CNN Indonesia">CNN Indonesia</button>
-      <button data-sumber="Detikcom">Detikcom</button>
-      <button data-sumber="CNBC Indonesia">CNBC Indonesia</button>
-      <button data-sumber="Republika">Republika</button>
-      <button data-sumber="CNA Indonesia">CNA</button>
-      <button data-sumber="DW Indonesia">DW</button>
-      <button data-sumber="The Conversation Indonesia">The Conversation</button>
-    </div>
-    <div class="daftar-sindikasi" id="daftar-sindikasi" aria-live="polite"><p class="hasil-kosong">Mengambil berita terbaru dari penerbit…</p></div>
-    <div class="kendali-arsip"><button id="muat-lagi-sindikasi" class="tombol tombol-terang" type="button" hidden>Muat berita berikutnya</button><span id="jumlah-arsip" class="catatan"></span></div>
-    <p class="catatan-sindikasi" id="status-sindikasi">Berita ditampilkan sebagai judul dan ringkasan dengan tautan ke penerbit aslinya.</p>
-  </section>
-  <section class="pita-kategori"><div><span class="penanda">JELAJAHI PERSPEKTIF</span><h2>Berita menurut bidang.</h2></div><div class="daftar-kategori"><a id="nasional" href="#berita"><span>01</span>Nasional <b>↗</b></a><a id="internasional" href="#berita"><span>02</span>Internasional <b>↗</b></a><a id="politik" href="#berita"><span>03</span>Politik <b>↗</b></a><a id="ekonomi" href="#berita"><span>04</span>Ekonomi <b>↗</b></a><a id="pendidikan" href="#berita"><span>05</span>Pendidikan <b>↗</b></a><a id="teknologi" href="#berita"><span>06</span>Teknologi <b>↗</b></a><a id="opini" href="#berita"><span>07</span>Opini <b>↗</b></a></div></section>
-  <section class="tentang" id="tentang"><div><span class="penanda">TENTANG KAMI</span><h2>Media publik dengan orientasi kepentingan pembaca.</h2></div><p>Inti AIUone dikembangkan sebagai wadah publikasi berita dan pengetahuan. Setiap artikel yang diterbitkan perlu memiliki penulis, waktu penerbitan, kategori, dan proses penyuntingan yang jelas.</p></section>
-  <section class="langganan"><div><span class="penanda">IKUTI PERKEMBANGAN</span><h2>Informasi penting, langsung ke pembaca.</h2></div><form id="form-langganan"><input type="email" required placeholder="Alamat surel Anda" aria-label="Alamat surel"><button class="tombol tombol-putih">Daftar informasi ↗</button></form><p id="pesan-langganan" role="status"></p></section>
-</main>
-<footer><a class="merek merek-bawah" href="#beranda"><span class="lambang">IA</span><span><b>INTI.AIUONE</b><small>MEDIA PUBLIK INDONESIA</small></span></a><p>Informasi publik. Perspektif luas. Tanggung jawab bersama.</p><span>© <span id="tahun"></span> INTI.AIUONE</span></footer>
-<div class="lapis" id="lapis" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="judul-dialog"><button class="tutup" id="tutup-dialog" aria-label="Tutup">×</button><span class="penanda">AKUN INTI.AIUONE</span><h2 id="judul-dialog">Masuk</h2><p id="keterangan-dialog">Akses akun pembaca.</p><form id="form-akun"><label>Alamat surel<input type="email" required autocomplete="email" placeholder="nama@contoh.id"></label><label>Kata sandi<input type="password" required minlength="10" autocomplete="current-password" placeholder="Minimal 8 karakter"></label><div id="kolom-nama" hidden><label>Nama lengkap<input type="text" autocomplete="name" placeholder="Nama Anda"></label></div><button class="tombol tombol-utama lebar" id="kirim-akun">Masuk</button><p class="catatan-form" id="pesan-akun" role="status">Antarmuka akun siap. Autentikasi memerlukan peladen PHP dan basis data.</p></form><button class="alih-akun" id="alih-akun">Belum memiliki akun? Registrasi</button></section></div>
-<script src="tampilan/konfigurasi.js"></script>
-<script src="tampilan/aplikasi.js"></script>
-<script defer src="https://raw.githubusercontent.com/planetbintang/pb_/io/PB_PENGHUBUNG_MODUL.js" data-repositori="inti.aiuone.pb"></script>
+<section class="sambutan"><p class="label">SISTEM PLANETBINTANG · PUSAT √</p><h1>Penyimpanan Post</h1><p class="uraian">Ruang pengelolaan data dan penyimpanan publikasi. Tampilan utama ini menjadi pintu masuk menuju dokumentasi dan terminal sistem.</p><div class="aksi"><a class="utama" href="PB_TERMINAL_UTAMA.html">Buka Terminal Utama</a><a class="sekunder" href="README.md">Baca Dokumentasi</a></div></section>
+<section id="fitur" class="bagian"><div class="judul_bagian"><p class="label">RUANG KERJA</p><h2>Fitur dan sistem</h2></div><div class="kisi"><article class="kartu"><span class="ikon">√</span><h3>Identitas Sistem</h3><p>Penyimpanan Post · planetbintang</p></article><article class="kartu"><span class="ikon">▦</span><h3>Penjelajahan Berkas</h3><p>Telusuri dokumentasi dan komponen yang tersedia.</p></article><article class="kartu"><span class="ikon">◎</span><h3>Pusat Kendali</h3><p>Pola inti √ menjadi acuan navigasi sistem.</p></article></div></section>
+<section id="pusat" class="pusat"><div><p class="label">KETERHUBUNGAN</p><h2>Pusat sistem √</h2><p>Antarmuka ini mengikuti pola bersama. Integrasi lintas repositori memerlukan konfigurasi dan izin yang sesuai.</p></div><a class="sekunder" href="https://github.com/planetbintang">Repositori PlanetBintang</a></section>
+</main><footer><span>√ PlanetBintang</span><span>Penyimpanan Post · Antarmuka utama</span></footer><script src="kendali_utama_pb.js" defer></script>
 
-<!-- √ IDENTITAS PEMILIK TERPADU -->
-<style id="pb-identitas-pemilik">#pb-identitas-pemilik{position:fixed;right:16px;top:14px;z-index:2147483000;display:flex;align-items:center;gap:9px;padding:7px 12px 7px 7px;border:1px solid #b9d4f8;border-radius:999px;background:rgba(255,255,255,.96);box-shadow:0 5px 22px rgba(16,66,140,.16);color:#123d7a;font:600 12px/1.2 system-ui,sans-serif;text-decoration:none;backdrop-filter:blur(12px)}#pb-identitas-pemilik img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #1769e0;background:#eaf3ff}#pb-identitas-pemilik span{display:flex;flex-direction:column;gap:3px}#pb-identitas-pemilik small{font-size:9px;letter-spacing:.08em;color:#52739f}#pb-identitas-pemilik strong{font-size:12px;color:#123d7a}@media(max-width:520px){#pb-identitas-pemilik{right:8px;top:8px;padding:5px}#pb-identitas-pemilik img{width:30px;height:30px}#pb-identitas-pemilik span{display:none}}</style><a id="pb-identitas-pemilik" href="https://github.com/planetbintang" target="_blank" rel="noopener noreferrer" aria-label="Profil pemilik planetbintang di GitHub"><img src="https://avatars.githubusercontent.com/u/290618517?v=4" alt="Foto profil asli akun planetbintang" referrerpolicy="no-referrer"><span><strong>PUTIHBIRU</strong><small>PEMILIK · √ PLANETBINTANG</small></span></a>
-</body></html>
+<!-- √ PUSAT IDENTITAS PT PLANETBINTANG · PT PUTIHBIRU -->
+<style id="pb-identitas-pusat-gaya">#pb-identitas-pusat{position:fixed;z-index:2147483000;top:14px;right:16px;display:flex;align-items:center;gap:10px;max-width:min(330px,calc(100vw - 24px));padding:8px 15px 8px 8px;border:1px solid #b8d4fa;border-radius:18px;background:rgba(255,255,255,.97);box-shadow:0 8px 28px rgba(20,75,150,.14);color:#123c78;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;pointer-events:none;user-select:none;backdrop-filter:blur(12px)}#pb-identitas-pusat img{display:block;width:42px;height:42px;flex:0 0 42px;border:2px solid #2674dc;border-radius:50%;object-fit:cover;background:#edf5ff}#pb-identitas-pusat .pb-identitas-teks{display:flex;min-width:0;flex-direction:column;gap:3px}#pb-identitas-pusat .pb-identitas-utama{font-size:12px;font-weight:800;letter-spacing:.045em;line-height:1.25;color:#12458a;white-space:nowrap}#pb-identitas-pusat .pb-identitas-kedua{font-size:10px;font-weight:700;letter-spacing:.035em;line-height:1.25;color:#5276a6;white-space:nowrap}@media(max-width:520px){#pb-identitas-pusat{top:8px;right:8px;gap:7px;padding:6px 9px 6px 6px;border-radius:14px}#pb-identitas-pusat img{width:34px;height:34px;flex-basis:34px}#pb-identitas-pusat .pb-identitas-utama{font-size:10px}#pb-identitas-pusat .pb-identitas-kedua{font-size:9px}}</style><div id="pb-identitas-pusat" role="img" aria-label="Identitas pusat PT PLANETBINTANG dan PT PUTIHBIRU"><img src="https://avatars.githubusercontent.com/u/290618517?v=4" alt="Lambang visual pemilik sistem" referrerpolicy="no-referrer"><span class="pb-identitas-teks"><span class="pb-identitas-utama">PT PLANETBINTANG</span><span class="pb-identitas-kedua">PT PUTIHBIRU · √ PUSAT IDENTITAS</span></span></div>
+</body>
+</html>

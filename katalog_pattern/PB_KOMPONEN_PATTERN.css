@@ -1,0 +1,75 @@
+:root {
+ color-scheme: dark;
+ --dasar: #071426;
+ --panel: #10233b;
+ --garis: #29435f;
+ --teks: #edf5ff;
+ --redup: #9bb0c9;
+ --aksen: #73e0bd;
+ --biru: #65b7ff;
+ --pola: #73e0bd;
+ --jarak: 20px;
+}
+* { box-sizing: border-box; }
+body {
+ margin: 0;
+ min-height: 100vh;
+ background: var(--dasar);
+ color: var(--teks);
+ font: 15px/1.6 system-ui, sans-serif;
+}
+a { color: inherit; }
+.kepala {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ gap: 16px;
+ padding: 18px clamp(18px, 5vw, 64px);
+ border-bottom: 1px solid var(--garis);
+}
+.merek { color: var(--aksen); font-weight: 900; text-decoration: none; }
+.status, .pengantar, .kartuPola p { color: var(--redup); }
+.wadah { width: min(1120px, calc(100% - 28px)); margin: 34px auto 70px; }
+.pengenal { padding: 12px 4px 28px; }
+.alis { color: var(--aksen); font-size: 10px; font-weight: 800; letter-spacing: .18em; }
+h1 { margin: 8px 0; font-size: clamp(32px, 6vw, 54px); line-height: 1.1; }
+h2 { margin: 0; font-size: 23px; }
+h3 { margin: 12px 0 2px; font-size: 16px; }
+.pengantar { max-width: 650px; }
+.panel { margin: 18px 0; padding: clamp(18px, 3vw, 30px); border: 1px solid var(--garis); border-radius: 18px; background: var(--panel); }
+.judulBagian { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; }
+.pencarian { display: grid; gap: 5px; color: var(--redup); font-size: 12px; }
+input, select { border: 1px solid var(--garis); border-radius: 9px; background: #091a2d; color: var(--teks); padding: 10px; font: inherit; }
+input[type="search"] { min-width: 220px; }
+input[type="color"] { display: block; width: 70px; height: 42px; padding: 3px; }
+.kisiPola { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 13px; margin-top: 22px; }
+.kartuPola { min-width: 0; padding: 13px; border: 1px solid var(--garis); border-radius: 13px; background: #091a2d; }
+.kartuPola p { margin: 0; font-size: 12px; }
+.contohPola { height: 100px; display: grid; place-items: center; overflow: hidden; border-radius: 9px; color: var(--pola); background-color: #0d2137; background-size: var(--jarak) var(--jarak); }
+.garisSejajar { background-image: repeating-linear-gradient(0deg, transparent 0 8px, var(--pola) 9px 10px); }
+.garisSilang { background-image: repeating-linear-gradient(45deg, transparent 0 8px, var(--pola) 9px 10px), repeating-linear-gradient(-45deg, transparent 0 8px, var(--biru) 9px 10px); }
+.kisiKotak { background-image: linear-gradient(var(--pola) 1px, transparent 1px), linear-gradient(90deg, var(--pola) 1px, transparent 1px); }
+.titikTeratur { background-image: radial-gradient(var(--pola) 1.5px, transparent 2px); }
+.lingkaran::before { content: ""; width: 54px; height: 54px; border: 3px solid var(--pola); border-radius: 50%; }
+.segitiga::before { content: ""; width: 0; height: 0; border-left: 34px solid transparent; border-right: 34px solid transparent; border-bottom: 62px solid var(--pola); }
+.persegi::before { content: ""; width: 48px; height: 48px; border: 3px solid var(--pola); }
+.belahKetupat::before { content: ""; width: 42px; height: 42px; border: 3px solid var(--pola); transform: rotate(45deg); }
+.gelombang { background-image: radial-gradient(ellipse at 50% 0%, transparent 55%, var(--pola) 57%, transparent 60%); }
+.simbolInti { font-size: 54px; font-weight: 900; }
+.kartuPola[hidden] { display: none; }
+.pratinjau { display: grid; gap: 12px; }
+.kanvasPola { min-height: 190px; display: grid; place-items: center; border: 1px dashed var(--garis); border-radius: 12px; background: #091a2d; color: var(--redup); }
+.kanvasPola.aktif { color: var(--pola); background-color: #091a2d; background-size: var(--jarak) var(--jarak); }
+.kanvasPola .simbol { font-size: 70px; font-weight: 900; }
+.alatPola { display: flex; align-items: end; gap: 14px; flex-wrap: wrap; }
+.alatPola label { display: grid; gap: 5px; color: var(--redup); font-size: 12px; }
+.tombol { display: inline-flex; align-items: center; justify-content: center; padding: 10px 15px; border: 1px solid var(--garis); border-radius: 9px; background: #173451; color: var(--teks); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.tombol:hover { border-color: var(--aksen); }
+.pesan { min-height: 22px; color: var(--aksen); font-size: 12px; }
+footer { padding: 22px; border-top: 1px solid var(--garis); color: var(--redup); text-align: center; font-size: 12px; }
+@media (max-width: 560px) {
+ .kepala { align-items: flex-start; flex-direction: column; }
+ .judulBagian { align-items: stretch; }
+ input[type="search"] { width: 100%; }
+ .alatPola { align-items: stretch; }
+}

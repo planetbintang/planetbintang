@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>√ File Manager Geometri PB</title>
+<style>
+:root{font-family:Inter,Arial,sans-serif;color:#12345a;background:#f3f8ff;--biru:#1769d2;--biru_muda:#e7f1ff;--garis:#b8d2f3;--putih:#fff}
+*{box-sizing:border-box}
+body{margin:0;padding:22px;background:linear-gradient(145deg,#fff,#edf5ff);min-height:100vh}
+button,input{font:inherit}
+.rangka{max-width:1500px;margin:auto;border:1px solid var(--garis);border-radius:26px;background:#fff;overflow:hidden;box-shadow:0 18px 55px #1d5da51a}
+.kepala{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;border-bottom:1px solid var(--garis)}
+.identitas{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px}
+.inti{display:grid;place-items:center;width:44px;height:44px;border:2px solid var(--biru);border-radius:50%;color:var(--biru);font-size:23px}
+.keterangan{font-size:12px;color:#6480a2;margin-top:4px}
+.tombol{border:1px solid var(--garis);background:#fff;color:#164c8d;border-radius:12px;padding:10px 14px;cursor:pointer;transition:.18s}
+.tombol:hover,.tombol.aktif{background:var(--biru);border-color:var(--biru);color:#fff}
+.alat{display:flex;gap:8px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--garis)}
+.cari{flex:1;min-width:190px;border:1px solid var(--garis);border-radius:12px;padding:11px 14px;color:#12345a}
+.ruang{display:grid;grid-template-columns:220px minmax(0,1fr) 230px;min-height:570px}
+.sisi{padding:18px;border-right:1px solid var(--garis);background:#f9fcff}
+.sisi.kanan{border-right:0;border-left:1px solid var(--garis)}
+.judul{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:#6682a4;font-weight:800;margin:3px 0 14px}
+.menu{display:grid;gap:7px}
+.menu .tombol{text-align:left}
+.pusat{padding:20px;min-width:0}
+.jalur{font-size:13px;color:#6682a4;margin-bottom:16px}
+.kisi{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px}
+.berkas{border:1px solid var(--garis);border-radius:18px;background:#fff;padding:15px;min-height:145px;text-align:left;color:#16416f;cursor:pointer;position:relative;overflow:hidden}
+.berkas:hover,.berkas.pilih{border:2px solid var(--biru);background:#f3f8ff}
+.gambar{height:65px;border-radius:12px;background:linear-gradient(135deg,#eaf3ff,#cfe3ff);display:grid;place-items:center;font-size:30px;color:var(--biru);margin-bottom:12px}
+.nama{font-size:13px;font-weight:750;overflow-wrap:anywhere}
+.ukuran{font-size:11px;color:#7890ad;margin-top:5px}
+.geometri{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.simbol{padding:12px 5px;text-align:center;border:1px solid var(--garis);border-radius:12px;color:var(--biru);font-weight:800}
+.simbol b{display:block;font-size:21px;margin-bottom:4px}
+.kaki{display:flex;justify-content:space-between;gap:12px;padding:14px 20px;border-top:1px solid var(--garis);font-size:12px;color:#6682a4;flex-wrap:wrap}
+.garis_demo{height:1px;background:var(--biru);margin:15px 0}
+@media(max-width:850px){.ruang{grid-template-columns:170px minmax(0,1fr)}.sisi.kanan{grid-column:1/-1;border:0;border-top:1px solid var(--garis)}}
+@media(max-width:560px){body{padding:8px}.kepala{align-items:flex-start;flex-direction:column}.ruang{display:flex;flex-direction:column}.sisi{border-right:0;border-bottom:1px solid var(--garis)}.kisi{grid-template-columns:repeat(2,minmax(0,1fr))}.pusat{padding:14px}}
+</style>
+</head>
+<body>
+<main class="rangka" aria-label="File Manager √">
+<header class="kepala">
+<div class="identitas"><span class="inti">√</span><div>FILE MANAGER PB<div class="keterangan">Pusat berkas · geometri simbol · putih biru</div></div></div>
+<div><button class="tombol" id="tampilan">Tampilan kisi</button> <button class="tombol" id="unggah">+ Tambah berkas</button><input id="pilih_berkas" type="file" multiple hidden></div>
+</header>
+<nav class="alat" aria-label="Perintah berkas">
+<input class="cari" id="cari" placeholder="Cari nama berkas atau folder..." aria-label="Cari berkas">
+<button class="tombol aktif" data_filter="semua">Semua</button><button class="tombol" data_filter="gambar">Gambar</button><button class="tombol" data_filter="video">Video / Film</button><button class="tombol" data_filter="dokumen">Dokumen</button>
+</nav>
+<section class="ruang">
+<aside class="sisi">
+<div class="judul">Direktori</div>
+<div class="menu"><button class="tombol aktif">√ Beranda</button><button class="tombol">▣ Semua berkas</button><button class="tombol">▤ Dokumen</button><button class="tombol">▧ Gambar</button><button class="tombol">▶ Video dan film</button><button class="tombol">☆ Favorit</button><button class="tombol">◷ Terbaru</button></div>
+<div class="garis_demo"></div><div class="judul">Penyimpanan</div><div class="keterangan">Lokal / Repositori PB</div>
+</aside>
+<section class="pusat">
+<div class="jalur">√ / Beranda / <strong>Semua berkas</strong></div>
+<div class="judul">Ruang berkas · 3500 × 1500 · 7:3</div>
+<div class="kisi" id="daftar">
+<button class="berkas" data_tipe="dokumen"><span class="gambar">▤</span><span class="nama">Dokumen_pb</span><span class="ukuran">Folder · 12 berkas</span></button>
+<button class="berkas" data_tipe="gambar"><span class="gambar">▧</span><span class="nama">Galeri_gambar_pb</span><span class="ukuran">Gambar · PNG / JPG</span></button>
+<button class="berkas" data_tipe="video"><span class="gambar">▶</span><span class="nama">Video_dan_film_pb</span><span class="ukuran">Media · MP4 / WEBM</span></button>
+<button class="berkas" data_tipe="dokumen"><span class="gambar">＋</span><span class="nama">Komponen_geometri_pb</span><span class="ukuran">Modul · Simbol dan bentuk</span></button>
+<button class="berkas" data_tipe="gambar"><span class="gambar">◉</span><span class="nama">Pratinjau_visual_pb</span><span class="ukuran">Grafik · Ilustrasi</span></button>
+<button class="berkas" data_tipe="dokumen"><span class="gambar">√</span><span class="nama">Pusat_kendali_pb</span><span class="ukuran">Sistem · Terhubung</span></button>
+</div>
+</section>
+<aside class="sisi kanan">
+<div class="judul">Bahasa geometri √</div>
+<div class="geometri">
+<div class="simbol"><b>|</b>Tegak</div><div class="simbol"><b>_</b>Mendatar</div>
+<div class="simbol"><b>/</b>Miring kiri</div><div class="simbol"><b>\\</b>Miring kanan</div>
+<div class="simbol"><b>( )</b>Lengkung</div><div class="simbol"><b>+</b>Persilangan</div>
+<div class="simbol"><b>.</b>Titik pusat</div><div class="simbol"><b>x</b>Ukuran silang</div>
+</div>
+<div class="garis_demo"></div><div class="judul">Posisi titik</div>
+<p class="keterangan">Kiri · tengah · kanan<br>Atas · pusat · bawah<br>Sudut kiri atas dan bawah<br>Sudut kanan atas dan bawah</p>
+<div class="garis_demo"></div><div class="judul">Rincian pilihan</div><p id="rincian" class="keterangan">Pilih kotak berkas untuk melihat rincian.</p>
+</aside>
+</section>
+<footer class="kaki"><span>√ PT PLANETBINTANG · PT PUTIHBIRU</span><span>Simbol . _ + x · Sistem geometri File Manager</span><span id="jumlah">6 komponen contoh</span></footer>
+</main>
+<script>
+const daftar=document.getElementById('daftar');
+const rincian=document.getElementById('rincian');
+const cari=document.getElementById('cari');
+let jenis='semua';
+document.querySelectorAll('[data_filter]').forEach(t=>t.addEventListener('click',()=>{
+jenis=t.dataset_filter;
+document.querySelectorAll('[data_filter]').forEach(x=>x.classList.toggle('aktif',x===t));
+saring();
+}));
+function saring(){
+const q=cari.value.toLowerCase();
+daftar.querySelectorAll('.berkas').forEach(k=>{
+k.hidden=!((jenis==='semua'||k.dataset_tipe===jenis)&&k.innerText.toLowerCase().includes(q));
+});
+}
+cari.addEventListener('input',saring);
+daftar.querySelectorAll('.berkas').forEach(k=>k.addEventListener('click',()=>{
+daftar.querySelectorAll('.berkas').forEach(x=>x.classList.remove('pilih'));
+k.classList.add('pilih');
+rincian.textContent=k.querySelector('.nama').textContent+' · '+k.querySelector('.ukuran').textContent;
+}));
+document.getElementById('tampilan').addEventListener('click',()=>{
+daftar.style.gridTemplateColumns=daftar.style.gridTemplateColumns?'':'1fr';
+});
+document.getElementById('unggah').addEventListener('click',()=>document.getElementById('pilih_berkas').click());
+document.getElementById('pilih_berkas').addEventListener('change',e=>{
+[...e.target.files].forEach(f=>{
+const k=document.createElement('button');k.className='berkas';k.dataset_tipe=f.type.startsWith('image/')?'gambar':f.type.startsWith('video/')?'video':'dokumen';
+const ikon=k.dataset_tipe==='gambar'?'▧':k.dataset_tipe==='video'?'▶':'▤';
+k.innerHTML='<span class="gambar">'+ikon+'</span><span class="nama"></span><span class="ukuran"></span>';
+k.querySelector('.nama').textContent=f.name;k.querySelector('.ukuran').textContent=Math.ceil(f.size/1024)+' KB · Lokal';
+k.addEventListener('click',()=>{rincian.textContent=f.name+' · '+f.type+' · '+f.size+' byte';});
+daftar.append(k);
+});
+document.getElementById('jumlah').textContent=daftar.children.length+' komponen';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+services:
+  pb_basis_data:
+    image: postgres:17-alpine
+    container_name: pb_basis_data
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: pb_pusat
+      POSTGRES_USER: pb_pemilik
+      POSTGRES_PASSWORD: ${PB_DB_PASSWORD:?Atur PB_DB_PASSWORD pada .env privat}
+    volumes:
+      - pb_data:/var/lib/postgresql/data
+      - ./struktur_basis_data.sql:/docker-entrypoint-initdb.d/01_pb.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pb_pemilik -d pb_pusat"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - pb_internal
+    security_opt:
+      - no-new-privileges:true
+
+  pb_api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pb_api
+    restart: unless-stopped
+    depends_on:
+      pb_basis_data:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PB_PORT: 8080
+      PB_TRUST_PROXY: "false"
+      PB_DATABASE_URL: postgresql://pb_pemilik:${PB_DB_PASSWORD}@pb_basis_data:5432/pb_pusat
+      PB_DATABASE_SSL: "false"
+      PB_GITHUB_CLIENT_ID: ${PB_GITHUB_CLIENT_ID:?Atur Client ID OAuth}
+      PB_GITHUB_CLIENT_SECRET: ${PB_GITHUB_CLIENT_SECRET:?Atur Client Secret OAuth}
+      PB_GITHUB_CALLBACK_URL: ${PB_GITHUB_CALLBACK_URL:?Atur URL callback HTTPS}
+      PB_WEB_ORIGIN: ${PB_WEB_ORIGIN:?Atur asal situs HTTPS}
+      PB_SESSION_HOURS: ${PB_SESSION_HOURS:-12}
+    ports:
+      - "127.0.0.1:${PB_PORT:-8080}:8080"
+    networks:
+      - pb_internal
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,noexec,nosuid
+
+volumes:
+  pb_data:
+
+networks:
+  pb_internal:
+    driver: bridge

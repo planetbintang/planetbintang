@@ -1,0 +1,63 @@
+
+/* √ TAMPILAN FILEMANAJER PB · SISTEM VISUAL PUTIH BIRU */
+:root{
+ color-scheme:light;
+ --pb_biru:#1764c5;
+ --pb_biru_tua:#103d78;
+ --pb_teks:#17365f;
+ --pb_redup:#637b9a;
+ --pb_garis:#dce7f5;
+ --pb_latar:#f4f8ff;
+ --pb_radius:14px;
+ font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:14px;scroll-behavior:smooth}
+body{margin:0;background:#f5f8fd;color:var(--pb_teks);font-size:14px;line-height:1.65;-webkit-font-smoothing:antialiased}
+header{padding:clamp(18px,3vw,30px)!important;background:linear-gradient(115deg,#103d78,#1764c5)!important;box-shadow:0 5px 20px #123b631c}
+header main{max-width:1240px!important;padding:0!important}
+header h1{font-size:clamp(24px,3vw,34px);line-height:1.2;margin:6px 0}
+header p{font-size:13px;line-height:1.6;color:#e2efff;margin:8px 0 0}
+body>main{max-width:1240px!important;padding:clamp(12px,2vw,24px)!important}
+.panel{margin:14px 0!important;padding:clamp(14px,2vw,21px)!important;border:1px solid var(--pb_garis)!important;border-radius:var(--pb_radius)!important;background:#fff!important;box-shadow:0 6px 22px rgba(20,65,120,.055)!important}
+.panel h2{font-size:clamp(17px,2vw,21px);line-height:1.35;color:var(--pb_biru_tua);margin:0 0 10px}
+.panel h3{font-size:15px;line-height:1.4}
+.panel p,.muted{font-size:12px;line-height:1.65;color:var(--pb_redup)}
+.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+.bar input{flex:1 1 210px;min-width:0;min-height:41px;padding:9px 12px;border:1px solid #c8d9ed;border-radius:9px;background:#fff;color:var(--pb_teks);font-size:13px}
+.bar input:focus{outline:3px solid #e2efff;border-color:#7eafe8}
+.bar button{min-height:40px;padding:9px 14px;border:1px solid var(--pb_biru);border-radius:9px;background:var(--pb_biru);color:#fff;font-size:12px;font-weight:800;cursor:pointer}
+.bar button:hover{background:var(--pb_biru_tua)}
+.bar a{display:inline-flex;align-items:center;padding:8px 11px;border:1px solid var(--pb_garis);border-radius:8px;background:#f7faff;color:var(--pb_biru);font-size:11px;font-weight:750}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.repo{min-width:0;padding:14px!important;border:1px solid var(--pb_garis)!important;border-radius:12px!important;background:#fbfdff!important;box-shadow:0 3px 12px rgba(20,65,120,.035)}
+.repo h3{font-size:14px;line-height:1.45;overflow-wrap:anywhere;color:var(--pb_biru_tua)}
+.repo p{font-size:12px;line-height:1.65}
+#keluaran,#hasilDirektori,#pb_hasil_struktur{
+ display:block;max-height:390px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;
+ padding:14px;border:1px solid #d7e5f5;border-radius:11px;
+ background:#f6f9ff!important;color:#25496f!important;
+ font:12px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace!important;
+}
+#status,#statusDirektori,#pb_status_struktur{font-size:11px;line-height:1.6;color:#5d7695}
+#pb_pengendali_direktori{border-left:4px solid #1764c5!important}
+#pb_pengendali_direktori .bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#pb_pengendali_direktori .bar button{width:100%}
+#pb_pengendali_direktori .bar input{width:100%}
+#filemanager-direktori{border-left:4px solid #1764c5!important}
+code{font-size:.92em;border-radius:5px;padding:2px 5px;background:#eaf3ff;color:#174b8c}
+a{color:var(--pb_biru);text-underline-offset:3px}
+a:hover{color:var(--pb_biru_tua)}
+footer{padding:22px 14px!important;font-size:11px;line-height:1.6;background:#edf3fb;color:#5d7695}
+@media(max-width:650px){
+ html{font-size:13px}
+ body>main{padding:9px!important}
+ .panel{margin:9px 0!important;padding:12px!important}
+ .bar{display:grid;grid-template-columns:1fr}
+ .bar input{width:100%;min-width:0}
+ .bar button{width:100%}
+ #pb_pengendali_direktori .bar{grid-template-columns:1fr}
+ .grid{grid-template-columns:1fr}
+ #keluaran,#hasilDirektori,#pb_hasil_struktur{font-size:11px!important;max-height:320px;padding:11px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

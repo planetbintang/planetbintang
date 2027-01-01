@@ -1,0 +1,3 @@
+# Salin sebagai /etc/sudoers.d/pb_panel_sftp melalui visudo.
+# Pastikan berkas helper dan seluruh direktori induknya dimiliki root dan tidak dapat ditulis web.
+www-data ALL=(root) NOPASSWD: /usr/bin/php /opt/planetbintang/pb_panel_kontrol/aplikasi/Konsol/pengelola_sftp_terbatas.php
