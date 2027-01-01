@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0759bd">
+<title>Ruang Kendaraan | PlanetBintang</title>
+<style>
+:root{--biru:#0759bd;--biru2:#0b83ed;--putih:#fff;--latar:#edf5ff;--teks:#163454;--garis:#cbdff7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--latar);color:var(--teks);font-family:Arial,sans-serif}
+header{background:linear-gradient(120deg,#06469b,#1689ed);color:white;padding:22px clamp(16px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.merek{font-size:21px;font-weight:800;letter-spacing:.4px}
+header p{margin:6px 0 0;color:#e5f2ff}
+nav{display:flex;gap:9px;flex-wrap:wrap}
+nav a,.tombol{border:1px solid #b8d8ff;border-radius:10px;padding:10px 14px;color:#0759bd;background:white;text-decoration:none;font-weight:700;cursor:pointer}
+nav a{color:white;background:#ffffff18;border-color:#ffffff55}
+main{max-width:1400px;margin:auto;padding:24px clamp(14px,3vw,36px)}
+.pengenal{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+h1{font-size:clamp(24px,4vw,36px);margin:0;color:#064b9e}
+.pengenal p{margin:7px 0 0;color:#52708f}
+.alat{display:flex;gap:9px;flex-wrap:wrap}
+.tombol.utama{background:var(--biru);color:white;border-color:var(--biru)}
+.tata{display:grid;grid-template-columns:minmax(260px,350px) minmax(0,1fr);gap:18px;align-items:start}
+.panel,.area_konten,.kartu{background:white;border:1px solid var(--garis);border-radius:16px;box-shadow:0 8px 28px #12559b0d}
+.panel{padding:18px;position:sticky;top:12px}
+.panel h2,.area_konten h2{font-size:18px;margin:0 0 14px;color:#0759bd}
+label{display:block;font-weight:700;font-size:13px;margin:13px 0 6px}
+input,textarea,select{width:100%;border:1px solid #bfd5ee;border-radius:9px;padding:10px;font:inherit;color:#163454;background:#fbfdff}
+textarea{min-height:110px;resize:vertical;font-family:ui-monospace,monospace;font-size:12px;line-height:1.5}
+.baris{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.baris .tombol{flex:1}
+.petunjuk{font-size:12px;color:#607b99;line-height:1.6;margin-top:12px}
+.area_konten{padding:18px;min-height:480px}
+.kepala_area{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.kepala_area p{font-size:13px;color:#607b99;margin:0}
+.kumpulan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:15px;margin-top:16px}
+.kartu{overflow:hidden;min-width:0}
+.kartu header{padding:12px 14px;background:#f4f9ff;color:#0759bd;border-bottom:1px solid var(--garis)}
+.kartu header strong{font-size:14px}
+.kartu .isi{padding:12px}
+.pratinjau{width:100%;height:240px;border:1px solid #d5e5f7;border-radius:9px;background:white}
+.kartu .aksi{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:10px}
+.kecil{padding:7px 10px;font-size:12px}
+.kosong{padding:50px 18px;text-align:center;color:#67809c;border:1px dashed #a9c8ec;border-radius:12px;margin-top:16px}
+footer{text-align:center;color:#69819b;font-size:12px;padding:26px}
+@media(max-width:820px){.tata{grid-template-columns:1fr}.panel{position:static}.pratinjau{height:220px}}
+</style>
+</head>
+<body>
+<header>
+ <div><div class="merek">√ PLANETBINTANG · KENDARAAN</div><p>Ruang konten, media, dan rancangan digital</p></div>
+ <nav aria-label="Navigasi utama"><a href="#beranda">Beranda</a><a href="#ruang">Blok Konten</a><a href="#penyunting">Penyunting</a></nav>
+</header>
+<main id="beranda">
+ <section class="pengenal"><div><h1>Ruang Kendaraan</h1><p>Buat tampilan HTML, CSS, JavaScript, gambar, video, animasi, dan film dalam blok terpisah.</p></div>
+ <div class="alat"><button class="tombol utama" id="buatBlok">＋ Tambah Blok</button><button class="tombol" id="aturUlang">Atur Ulang</button></div></section>
+ <div class="tata">
+  <aside class="panel" id="penyunting">
+   <h2>Penyunting Blok</h2>
+   <label for="namaBlok">Nama blok</label><input id="namaBlok" value="Konten Baru" maxlength="70">
+   <label for="jenisBlok">Jenis konten</label><select id="jenisBlok"><option value="html">HTML dan desain</option><option value="gambar">Gambar</option><option value="video">Video</option><option value="animasi">Animasi HTML</option><option value="film">Film atau video panjang</option></select>
+   <label for="sumberMedia">Alamat media (opsional)</label><input id="sumberMedia" type="url" placeholder="https://alamat-media...">
+   <label for="kodeHtml">Kode HTML</label><textarea id="kodeHtml" spellcheck="false" placeholder="Tulis struktur HTML di sini..."><section style="font-family:Arial;padding:24px;text-align:center;color:#0759bd"><h2>Selamat Datang</h2><p>Isi blok ini dengan karya Anda.</p></section></textarea>
+   <label for="kodeCss">Kode CSS</label><textarea id="kodeCss" spellcheck="false" placeholder="Tulis CSS tambahan di sini...">body{margin:0;background:#f3f8ff}</textarea>
+   <label for="kodeJs">Kode JavaScript</label><textarea id="kodeJs" spellcheck="false" placeholder="Tulis JavaScript di sini...">// Tambahkan interaksi konten Anda di sini</textarea>
+   <div class="baris"><button class="tombol utama" id="terapkan">Terapkan ke Blok</button><button class="tombol" id="bersihkan">Bersihkan</button></div>
+   <label for="berkasHtml">Muat berkas HTML</label><input id="berkasHtml" type="file" accept=".html,.htm,text/html">
+   <p class="petunjuk">Berkas HTML lokal dibaca di perangkat ini. Pratinjau berjalan di bingkai terpisah. Hanya muat kode yang Anda percaya.</p>
+  </aside>
+  <section class="area_konten" id="ruang">
+   <div class="kepala_area"><div><h2>Blok Konten</h2><p>Setiap blok memiliki pratinjau mandiri dan dapat disunting.</p></div><span id="jumlahBlok">0 blok</span></div>
+   <div class="kumpulan" id="kumpulan"></div>
+   <div class="kosong" id="kosong">Belum ada blok. Tekan “Tambah Blok” untuk mulai membuat konten.</div>
+  </section>
+ </div>
+</main>
+<footer>√ Sistem Ruang Kendaraan · PlanetBintang · Aksen putih dan biru</footer>
+<script>
+const ambil=id=>document.getElementById(id);
+let blok=[],terpilih=null,nomor=0;
+function dokumenBlok(b){
+ let isi=b.html||'';
+ if(b.url){
+  if(b.jenis==='gambar')isi='<img src="'+amanUrl(b.url)+'" alt="'+teksAman(b.nama)+'" style="max-width:100%;height:auto;display:block;margin:auto">';
+  if(b.jenis==='video'||b.jenis==='film')isi='<video src="'+amanUrl(b.url)+'" controls playsinline style="width:100%;max-height:480px;background:#071b35"></video>';
+ }
+ return '<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:Arial,sans-serif;color:#163454;padding:12px;overflow-wrap:anywhere}img,video{max-width:100%}'+(b.css||'')+'</style></head><body>'+isi+'<script>'+ (b.js||'').replace(/<\/script/gi,'<\\/script')+'<\/script></body></html>';
+}
+function amanUrl(u){try{let x=new URL(u);return ['http:','https:'].includes(x.protocol)?x.href:'#'}catch{return '#'}}
+function teksAman(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function perbarui(){
+ ambil('kumpulan').innerHTML='';
+ ambil('kosong').hidden=blok.length>0;
+ ambil('jumlahBlok').textContent=blok.length+' blok';
+ blok.forEach(b=>{
+  let kartu=document.createElement('article');kartu.className='kartu';
+  let kepala=document.createElement('header'),judul=document.createElement('strong');judul.textContent=b.nama+' · '+b.jenis;kepala.append(judul);
+  let isi=document.createElement('div');isi.className='isi';
+  let bingkai=document.createElement('iframe');bingkai.className='pratinjau';bingkai.title='Pratinjau '+b.nama;bingkai.setAttribute('sandbox','allow-scripts');bingkai.srcdoc=dokumenBlok(b);
+  let aksi=document.createElement('div');aksi.className='aksi';
+  let sunting=document.createElement('button');sunting.className='tombol kecil';sunting.textContent='Sunting';sunting.onclick=()=>muatPenyunting(b.id);
+  let hapus=document.createElement('button');hapus.className='tombol kecil';hapus.textContent='Hapus';hapus.onclick=()=>{blok=blok.filter(x=>x.id!==b.id);if(terpilih===b.id)terpilih=null;perbarui()};
+  aksi.append(sunting, hapus);isi.append(bingkai,aksi);kartu.append(kepala,isi);ambil('kumpulan').append(kartu);
+ });
+}
+function muatPenyunting(id){
+ let b=blok.find(x=>x.id===id);if(!b)return;terpilih=id;
+ ambil('namaBlok').value=b.nama;ambil('jenisBlok').value=b.jenis;ambil('sumberMedia').value=b.url;
+ ambil('kodeHtml').value=b.html;ambil('kodeCss').value=b.css;ambil('kodeJs').value=b.js;
+ ambil('penyunting').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function simpan(){
+ let b={id:terpilih||++nomor,nama:ambil('namaBlok').value.trim()||'Konten Baru',jenis:ambil('jenisBlok').value,url:ambil('sumberMedia').value.trim(),html:ambil('kodeHtml').value,css:ambil('kodeCss').value,js:ambil('kodeJs').value};
+ if(terpilih){let i=blok.findIndex(x=>x.id===terpilih);if(i>=0)blok[i]=b;else blok.push(b)}else{blok.push(b);terpilih=b.id}
+ perbarui();
+}
+ambil('buatBlok').onclick=()=>{terpilih=null;ambil('namaBlok').value='Blok '+(blok.length+1);ambil('jenisBlok').value='html';ambil('sumberMedia').value='';ambil('kodeHtml').value='<section style="padding:24px;text-align:center"><h2>Konten Baru</h2><p>Tulis konten Anda.</p></section>';ambil('kodeCss').value='';ambil('kodeJs').value='';ambil('namaBlok').focus()};
+ambil('terapkan').onclick=simpan;
+ambil('bersihkan').onclick=()=>{ambil('kodeHtml').value='';ambil('kodeCss').value='';ambil('kodeJs').value='';ambil('sumberMedia').value=''};
+ambil('aturUlang').onclick=()=>{if(confirm('Hapus seluruh blok pada tampilan ini?')){blok=[];terpilih=null;perbarui()}};
+ambil('berkasHtml').addEventListener('change',async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{ambil('kodeHtml').value=await f.text();ambil('namaBlok').value=f.name.replace(/\.html?$/i,'');ambil('jenisBlok').value='html';terpilih=null}
+ catch(err){alert('Berkas tidak dapat dibaca.')}
+});
+ambil('buatBlok').click();
+</script>
+</body>
+</html>
