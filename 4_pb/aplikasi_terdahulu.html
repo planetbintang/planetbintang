@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Biner RAG · Kamus Indonesia dan Inggris</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #eee;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            padding: 30px 0;
+            border-bottom: 2px solid #0f3460;
+            margin-bottom: 30px;
+        }
+        h1 {
+            color: #e94560;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #aaa;
+            font-size: 1.1em;
+        }
+        .bagian_pencarian {
+            background: rgba(255,255,255,0.05);
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        .kotak_pencarian {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        input[type="text"] {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid #0f3460;
+            border-radius: 5px;
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            font-size: 16px;
+        }
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #e94560;
+        }
+        button {
+            padding: 15px 30px;
+            background: #e94560;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #ff6b6b;
+        }
+        .tampilan_biner {
+            background: rgba(0,0,0,0.3);
+            padding: 20px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin-top: 20px;
+        }
+        .kode_biner {
+            color: #00ff88;
+            font-size: 1.2em;
+            letter-spacing: 3px;
+        }
+        .bagian_hasil {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .kartu_kata {
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #e94560;
+            transition: transform 0.3s;
+        }
+        .kartu_kata:hover {
+            transform: translateY(-5px);
+        }
+        .judul_kata {
+            color: #e94560;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+        .terjemahan_kata {
+            color: #00ff88;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+        .bentuk_biner {
+            color: #666;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+        }
+        .butir_statistik {
+            text-align: center;
+        }
+        .angka_statistik {
+            color: #e94560;
+            font-size: 2em;
+            font-weight: bold;
+        }
+        .label_statistik {
+            color: #aaa;
+            margin-top: 5px;
+        }
+        .pohon_direktori {
+            background: rgba(0,0,0,0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .butir_direktori {
+            color: #00ff88;
+            padding: 5px 0;
+        }
+        .butir_direktori::before {
+            content: "📁 ";
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔢 Sistem RAG Biner</h1>
+            <p class="subtitle">Kamus Digital Indonesia-Inggris dengan Representasi Biner 4-Digit</p>
+        </header>
+
+        <div class="stats">
+            <div class="butir_statistik">
+                <div class="angka_statistik" id="jumlah_kata">0</div>
+                <div class="label_statistik">Total Kata</div>
+            </div>
+            <div class="butir_statistik">
+                <div class="angka_statistik" id="jumlah_direktori">0</div>
+                <div class="label_statistik">Direktori bahasa</div>
+            </div>
+            <div class="butir_statistik">
+                <div class="angka_statistik">10</div>
+                <div class="label_statistik">Angka biner (0-9)</div>
+            </div>
+            <div class="butir_statistik">
+                <div class="angka_statistik">4</div>
+                <div class="label_statistik">Bit per angka</div>
+            </div>
+        </div>
+
+        <div class="bagian_pencarian">
+            <h2 style="margin-bottom: 20px; color: #e94560;">🔍 Pencarian Kata</h2>
+            <div class="kotak_pencarian">
+                <input type="text" id="masukan_pencarian" placeholder="Masukkan kata dalam Bahasa Indonesia atau Inggris...">
+                <button onclick="cariKata()">Cari</button>
+            </div>
+            <div class="tampilan_biner" id="tampilan_biner" style="display: none;">
+                <div style="color: #aaa; margin-bottom: 10px;">Bentuk biner:</div>
+                <div class="kode_biner" id="kode_biner"></div>
+            </div>
+        </div>
+
+        <div class="bagian_hasil" id="bagian_hasil"></div>
+
+        <div class="pohon_direktori" id="pohon_direktori">
+            <h3 style="color: #e94560; margin-bottom: 15px;">📂 Struktur direktori sistem</h3>
+            <div id="daftar_direktori"></div>
+        </div>
+    </div>
+
+    <script>
+        // Sistem pengubahan angka menjadi biner empat bit
+        function angkaKeBinerEmpatBit(angkaMasuk) {
+            if (angkaMasuk < 0 || angkaMasuk > 9) return "0000";
+            const bentukBiner = angkaMasuk.toString(2).padStart(4, '0');
+            return bentukBiner;
+        }
+
+        // Ubah teks menjadi bentuk biner
+        function teksKeBiner(teksMasuk) {
+            let teksBiner = "";
+            for (let i = 0; i < teksMasuk.length; i++) {
+                const kodeKarakter = teksMasuk.charCodeAt(i);
+                const angka = kodeKarakter % 10;
+                teksBiner += angkaKeBinerEmpatBit(angka) + " ";
+            }
+            return teksBiner.trim();
+        }
+
+        // Kumpulan kata yang dapat dikembangkan
+        const kamus = [
+            { identitas: 1, kata_indonesia: "rumah", kata_inggris: "house", kategori: "kata_benda" },
+            { identitas: 2, kata_indonesia: "makan", kata_inggris: "eat", kategori: "kata_kerja" },
+            { identitas: 3, kata_indonesia: "air", kata_inggris: "water", kategori: "kata_benda" },
+            { identitas: 4, kata_indonesia: "api", kata_inggris: "fire", kategori: "kata_benda" },
+            { identitas: 5, kata_indonesia: "tanah", kata_inggris: "earth/land", kategori: "kata_benda" },
+            { identitas: 6, kata_indonesia: "langit", kata_inggris: "sky", kategori: "kata_benda" },
+            { identitas: 7, kata_indonesia: "matahari", kata_inggris: "sun", kategori: "kata_benda" },
+            { identitas: 8, kata_indonesia: "bulan", kata_inggris: "moon", kategori: "kata_benda" },
+            { identitas: 9, kata_indonesia: "bintang", kata_inggris: "star", kategori: "kata_benda" },
+            { identitas: 10, kata_indonesia: "pohon", kata_inggris: "tree", kategori: "kata_benda" },
+            { identitas: 11, kata_indonesia: "bunga", kata_inggris: "flower", kategori: "kata_benda" },
+            { identitas: 12, kata_indonesia: "burung", kata_inggris: "bird", kategori: "kata_benda" },
+            { identitas: 13, kata_indonesia: "ikan", kata_inggris: "fish", kategori: "kata_benda" },
+            { identitas: 14, kata_indonesia: "kucing", kata_inggris: "cat", kategori: "kata_benda" },
+            { identitas: 15, kata_indonesia: "anjing", kata_inggris: "dog", kategori: "kata_benda" },
+            { identitas: 16, kata_indonesia: "manusia", kata_inggris: "human", kategori: "kata_benda" },
+            { identitas: 17, kata_indonesia: "anak", kata_inggris: "child", kategori: "kata_benda" },
+            { identitas: 18, kata_indonesia: "ibu", kata_inggris: "mother", kategori: "kata_benda" },
+            { identitas: 19, kata_indonesia: "ayah", kata_inggris: "father", kategori: "kata_benda" },
+            { identitas: 20, kata_indonesia: "keluarga", kata_inggris: "family", kategori: "kata_benda" },
+            { identitas: 21, kata_indonesia: "cinta", kata_inggris: "love", kategori: "kata_benda/kata_kerja" },
+            { identitas: 22, kata_indonesia: "bahagia", kata_inggris: "happy", kategori: "kata_sifat" },
+            { identitas: 23, kata_indonesia: "sedih", kata_inggris: "sad", kategori: "kata_sifat" },
+            { identitas: 24, kata_indonesia: "besar", kata_inggris: "big", kategori: "kata_sifat" },
+            { identitas: 25, kata_indonesia: "kecil", kata_inggris: "small", kategori: "kata_sifat" },
+            { identitas: 26, kata_indonesia: "panas", kata_inggris: "hot", kategori: "kata_sifat" },
+            { identitas: 27, kata_indonesia: "dingin", kata_inggris: "cold", kategori: "kata_sifat" },
+            { identitas: 28, kata_indonesia: "cepat", kata_inggris: "fast", kategori: "kata_sifat/kata_keterangan" },
+            { identitas: 29, kata_indonesia: "lambat", kata_inggris: "slow", kategori: "kata_sifat/kata_keterangan" },
+            { identitas: 30, kata_indonesia: "baru", kata_inggris: "new", kategori: "kata_sifat" },
+            { identitas: 31, kata_indonesia: "lama", kata_inggris: "old/long time", kategori: "kata_sifat" },
+            { identitas: 32, kata_indonesia: "baik", kata_inggris: "good", kategori: "kata_sifat" },
+            { identitas: 33, kata_indonesia: "buruk", kata_inggris: "bad", kategori: "kata_sifat" },
+            { identitas: 34, kata_indonesia: "indah", kata_inggris: "beautiful", kategori: "kata_sifat" },
+            { identitas: 35, kata_indonesia: "jelek", kata_inggris: "ugly", kategori: "kata_sifat" },
+            { identitas: 36, kata_indonesia: "kuat", kata_inggris: "strong", kategori: "kata_sifat" },
+            { identitas: 37, kata_indonesia: "lemah", kata_inggris: "weak", kategori: "kata_sifat" },
+            { identitas: 38, kata_indonesia: "kaya", kata_inggris: "rich", kategori: "kata_sifat" },
+            { identitas: 39, kata_indonesia: "miskin", kata_inggris: "poor", kategori: "kata_sifat" },
+            { identitas: 40, kata_indonesia: "pintar", kata_inggris: "smart", kategori: "kata_sifat" },
+            { identitas: 41, kata_indonesia: "bodoh", kata_inggris: "stupid", kategori: "kata_sifat" },
+            { identitas: 42, kata_indonesia: "bersih", kata_inggris: "clean", kategori: "kata_sifat" },
+            { identitas: 43, kata_indonesia: "kotor", kata_inggris: "dirty", kategori: "kata_sifat" },
+            { identitas: 44, kata_indonesia: "sehat", kata_inggris: "healthy", kategori: "kata_sifat" },
+            { identitas: 45, kata_indonesia: "sakit", kata_inggris: "sick/ill", kategori: "kata_sifat" },
+            { identitas: 46, kata_indonesia: "hidup", kata_inggris: "live/life", kategori: "verb/noun" },
+            { identitas: 47, kata_indonesia: "mati", kata_inggris: "die/death", kategori: "verb/noun" },
+            { identitas: 48, kata_indonesia: "tumbuh", kata_inggris: "grow", kategori: "kata_kerja" },
+            { identitas: 49, kata_indonesia: "berjalan", kata_inggris: "walk", kategori: "kata_kerja" },
+            { identitas: 50, kata_indonesia: "berlari", kata_inggris: "run", kategori: "kata_kerja" }
+        ];
+
+        // Buat nama direktori berdasarkan sistem biner
+        function buatNamaDirektori() {
+            const bahasa = ['indonesia', 'inggris'];
+            const direktori = [];
+            
+            // Buat direktori untuk setiap kombinasi biner empat bit
+            for (let i = 0; i <= 9; i++) {
+                const bentukBiner = angkaKeBinerEmpatBit(i);
+                bahasa.forEach(bahasaAktif => {
+                    direktori.push({
+                        nama: `/${bahasaAktif}/biner_${bentukBiner}_angka${i}`,
+                        bentuk_biner: bentukBiner,
+                        angka: i,
+                        bahasa: bahasaAktif
+                    });
+                });
+            }
+            
+            // Tambahkan direktori untuk kategori kata
+            const kategori = ['kata_benda', 'kata_kerja', 'kata_sifat', 'kata_keterangan', 'simbol'];
+            kategori.forEach(kategoriAktif => {
+                direktori.push({
+                    nama: `/kategori/${kategoriAktif}`,
+                    bentuk_biner: "KAT",
+                    angka: kategoriAktif,
+                    bahasa: 'sistem'
+                });
+            });
+            
+            return direktori;
+        }
+
+        // Fungsi pencarian kata
+        function cariKata() {
+            const kataDicari = document.getElementById('masukan_pencarian').value.toLowerCase().trim();
+            const bagianHasil = document.getElementById('bagian_hasil');
+            const tampilanBiner = document.getElementById('tampilan_biner');
+            const kodeBiner = document.getElementById('kode_biner');
+            
+            bagianHasil.innerHTML = '';
+            
+            if (!kataDicari) {
+                // Tampilkan semua kata jika tidak ada pencarian
+                tampilkanKata(kamus.slice(0, 20));
+                return;
+            }
+            
+            const hasilPencarian = kamus.filter(entriKata => 
+                entriKata.kata_indonesia.toLowerCase().includes(kataDicari) || 
+                entriKata.kata_inggris.toLowerCase().includes(kataDicari)
+            );
+            
+            if (hasilPencarian.length === 0) {
+                bagianHasil.innerHTML = '<p style="color: #aaa; grid-column: 1/-1; text-align: center;">Kata tidak ditemukan</p>';
+                tampilanBiner.style.display = 'none';
+                return;
+            }
+            
+            // Tampilkan representasi biner untuk hasil pertama
+            const kataPertama = hasilPencarian[0];
+            const bentukBiner = teksKeBiner(kataPertama.kata_indonesia);
+            kodeBiner.textContent = bentukBiner;
+            tampilanBiner.style.display = 'block';
+            
+            tampilkanKata(hasilPencarian);
+        }
+
+        // Tampilkan kata-kata dalam kartu
+        function tampilkanKata(daftarKata) {
+            const bagianHasil = document.getElementById('bagian_hasil');
+            
+            daftarKata.forEach(entriKata => {
+                const bentukBiner = teksKeBiner(entriKata.kata_indonesia);
+                const kartu = document.createElement('div');
+                kartu.className = 'kartu_kata';
+                kartu.innerHTML = `
+                    <div class="judul_kata">${entriKata.kata_indonesia}</div>
+                    <div class="terjemahan_kata">🇬🇧 ${entriKata.kata_inggris}</div>
+                    <div class="bentuk_biner">🔢 ${bentukBiner.substring(0, 50)}${bentukBiner.length > 50 ? '...' : ''}</div>
+                    <div style="color: #666; font-size: 0.8em; margin-top: 10px;">Kategori: ${entriKata.kategori}</div>
+                `;
+                bagianHasil.appendChild(kartu);
+            });
+        }
+
+        // Tampilkan struktur direktori
+        function tampilkanDirektori() {
+            const direktori = buatNamaDirektori();
+            const daftarDirektori = document.getElementById('daftar_direktori');
+            
+            direktori.forEach(butirDirektori => {
+                const div = document.createElement('div');
+                div.className = 'butir_direktori';
+                div.textContent = butirDirektori.nama;
+                daftarDirektori.appendChild(div);
+            });
+            
+            document.getElementById('jumlah_direktori').textContent = direktori.length;
+        }
+
+        // Persiapan awal
+        function siapkanSistem() {
+            document.getElementById('jumlah_kata').textContent = kamus.length;
+            tampilkanDirektori();
+            tampilkanKata(kamus.slice(0, 20));
+            
+            // Event listener untuk tombol Enter
+            document.getElementById('masukan_pencarian').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    cariKata();
+                }
+            });
+        }
+
+        // Jalankan saat halaman dimuat
+        window.onload = siapkanSistem;
+    </script>
+<script defer src="https://planetbintang.github.io/.L/assets/planetbintang-system.js"></script>
+</body>
+</html>
