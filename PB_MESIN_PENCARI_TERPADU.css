@@ -107,3 +107,25 @@
  .pb_cari_item{transition:border-color .15s ease,box-shadow .15s ease}
  .pb_cari_item:hover{border-color:#8db7e8;box-shadow:0 3px 12px #123b6310}
 }
+
+
+/* √ PENYERAGAMAN KOMPONEN PENCARIAN PB */
+.pb_mesin_pencari{margin:14px;padding:clamp(13px,1.8vw,20px);border-radius:15px;box-shadow:0 7px 22px rgba(20,65,120,.06)}
+.pb_cari_kepala strong{font-size:13px;line-height:1.4}
+.pb_cari_kepala span{font-size:11px;line-height:1.5}
+.pb_cari_form{gap:8px}
+.pb_cari_masukan{min-height:42px;padding:10px 13px;font-size:13px;border-radius:9px}
+.pb_cari_tombol{min-height:40px;padding:9px 13px;font-size:12px;border-radius:9px}
+.pb_cari_status{font-size:11px;line-height:1.6}
+.pb_cari_hasil{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:9px;max-height:380px}
+.pb_cari_item{gap:6px;padding:12px;border-radius:11px;box-shadow:0 3px 12px rgba(20,65,120,.035)}
+.pb_cari_item strong{font-size:12px;line-height:1.5}
+.pb_cari_item small,.pb_cari_item a,.pb_cari_tautan{font-size:11px;line-height:1.5}
+.pb_cari_kosong{font-size:12px}
+@media(max-width:600px){
+ .pb_mesin_pencari{margin:9px;padding:11px}
+ .pb_cari_form{grid-template-columns:1fr 1fr}
+ .pb_cari_masukan{grid-column:1/-1}
+ .pb_cari_tombol{font-size:11px;padding:8px}
+ .pb_cari_hasil{grid-template-columns:1fr}
+}
