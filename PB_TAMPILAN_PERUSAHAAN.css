@@ -193,3 +193,102 @@ h2{font-size:clamp(26px,3.2vw,42px);line-height:1.16;letter-spacing:-.035em;colo
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+/* √ SISTEM HIRARKI TIPOGRAFI PROFESIONAL LANDING PERUSAHAAN */
+:root{
+ --teks-dasar:15px;
+ --teks-kecil:12px;
+ --teks-label:11px;
+ --teks-menu:12px;
+ --teks-submenu:12px;
+ --teks-kartu:13px;
+ --teks-judul-kartu:17px;
+ --teks-judul-bagian:clamp(28px,3.1vw,42px);
+}
+body{
+ font-size:var(--teks-dasar);
+ line-height:1.7;
+ letter-spacing:.002em;
+ -webkit-font-smoothing:antialiased;
+}
+button,input,select,textarea{font:inherit}
+.identitas b{font-size:clamp(19px,1.65vw,23px);letter-spacing:.005em}
+.identitas small{font-size:10px;letter-spacing:.105em;line-height:1.5}
+.pemicu-menu{font-size:var(--teks-menu);font-weight:750;letter-spacing:0;padding:11px 9px}
+.pemicu-menu span{font-size:10px}
+.tombol-menu{font-size:13px}
+.panel-menu{padding:18px;gap:8px}
+.kelompok-submenu{padding:10px}
+.kelompok-submenu h3{font-size:12px;line-height:1.5;letter-spacing:.025em}
+.daftar-submenu a,.panel-menu a{font-size:var(--teks-submenu);line-height:1.55;padding:8px 9px}
+.banner{min-height:530px}
+.label-atas{font-size:11px;letter-spacing:.16em;line-height:1.5}
+h1{font-size:clamp(40px,5.1vw,68px);line-height:1.08;letter-spacing:-.045em}
+.ringkasan{font-size:clamp(15px,1.25vw,17px);line-height:1.8}
+.tombol{font-size:13px;letter-spacing:.005em}
+.indikator{font-size:11px;line-height:1.6}
+.node small{font-size:9px;letter-spacing:.075em}
+.pita{font-size:10px;letter-spacing:.11em;line-height:1.6}
+.judul-bagian{margin-bottom:36px}
+h2{font-size:var(--teks-judul-bagian);line-height:1.2;letter-spacing:-.03em}
+.judul-bagian>p:last-child,.sorotan p{font-size:15px;line-height:1.8}
+.kartu{padding:24px;min-height:245px}
+.kartu h3{font-size:var(--teks-judul-kartu);line-height:1.4}
+.kartu p{font-size:var(--teks-kartu);line-height:1.75}
+.kartu a{font-size:12px;line-height:1.5}
+.sorotan p{font-size:15px}
+.perusahaan-grid b{font-size:14px;line-height:1.5}
+.perusahaan-grid p{font-size:13px;line-height:1.75}
+.kaki-atas p{font-size:13px;line-height:1.65}
+.pemicu-kaki{font-size:12px;line-height:1.5;letter-spacing:.02em}
+.tautan-kaki a,.panel-menu a{font-size:12px;line-height:1.55}
+.kaki-bawah{font-size:11px;line-height:1.6}
+@media(max-width:1100px){
+ .pemicu-menu{font-size:11px;padding:10px 7px}
+ .navigasi-kaki{gap:20px 14px}
+}
+@media(max-width:760px){
+ .identitas b{font-size:19px}
+ .identitas small{font-size:9px}
+ .pemicu-menu{font-size:13px;padding:13px 12px}
+ .panel-menu{padding:10px;gap:7px}
+ .panel-menu a,.daftar-submenu a{font-size:12px;padding:8px}
+ .kelompok-submenu h3{font-size:12px}
+ .banner{min-height:0}
+ h1{font-size:clamp(38px,7.5vw,54px);line-height:1.08}
+ .ringkasan{font-size:15px;line-height:1.8}
+ .indikator{font-size:11px}
+ .pita{font-size:10px}
+ .judul-bagian>p:last-child,.sorotan p{font-size:14px}
+ .kartu h3{font-size:17px}
+ .kartu p,.perusahaan-grid p{font-size:13px}
+ .pemicu-kaki{font-size:12px}
+ .tautan-kaki a{font-size:11px}
+}
+@media(max-width:520px){
+ .identitas small{font-size:8px;letter-spacing:.06em}
+ .tombol-menu{font-size:12px}
+ h1{font-size:clamp(36px,9vw,46px)}
+ .ringkasan{font-size:14px}
+ .label-atas{font-size:10px}
+ .tombol{font-size:13px}
+ .indikator{font-size:10px}
+ .pita{font-size:9px}
+ h2{font-size:clamp(27px,7vw,34px)}
+ .judul-bagian>p:last-child,.sorotan p{font-size:14px}
+ .kartu h3{font-size:17px}
+ .kartu p,.perusahaan-grid p{font-size:13px}
+ .perusahaan-grid b{font-size:14px}
+ .pemicu-kaki{font-size:11px}
+ .tautan-kaki a{font-size:11px}
+ .kaki-bawah{font-size:10px}
+}
+@media(max-width:360px){
+ body{font-size:14px}
+ .identitas b{font-size:17px}
+ .identitas small{font-size:7px}
+ h1{font-size:35px}
+ .ringkasan{font-size:14px}
+ .panel-menu a,.daftar-submenu a{font-size:11px}
+}
+
