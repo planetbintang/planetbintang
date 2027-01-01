@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#126fc0">
+<title>Coupe Sport Futuristis | PlanetBintang</title>
+<style>
+:root{--biru:#126fc0;--biru2:#1689ed;--putih:#fff;--latar:#edf5ff;--teks:#142f50}
+*{box-sizing:border-box}
+body{margin:0;background:var(--latar);font-family:Arial,sans-serif;color:var(--teks)}
+header{padding:18px 5%;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid #d8e7f8}
+.logo{font-weight:900;letter-spacing:1px;color:var(--biru)}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:var(--teks);text-decoration:none;font-size:13px;font-weight:700}
+main{max-width:1180px;margin:auto;padding:30px 20px}
+.hero{background:linear-gradient(125deg,#062c59,var(--biru));color:#fff;border-radius:25px;padding:clamp(25px,5vw,58px);overflow:hidden;position:relative;min-height:470px;display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:20px}
+.label{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#b9dcff;font-weight:700}
+h1{font-size:clamp(38px,6vw,72px);line-height:.98;margin:18px 0}
+.ring{width:min(100%,520px);aspect-ratio:1.55;display:flex;align-items:center;justify-content:center}
+.car{width:100%;filter:drop-shadow(0 24px 18px #00172b88);animation:mengambang 4s ease-in-out infinite}
+@keyframes mengambang{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.keterangan{color:#d8eaff;line-height:1.7;max-width:420px}
+.tombol{display:inline-block;background:#fff;color:var(--biru);padding:13px 20px;border-radius:10px;text-decoration:none;font-weight:800;margin-top:15px}
+.rincian{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.kotak{background:#fff;border:1px solid #d5e5f7;border-radius:15px;padding:20px}
+.kotak strong{display:block;color:var(--biru);font-size:20px;margin-bottom:7px}
+.kotak span{font-size:12px;color:#647d98}
+.bagian{margin-top:30px}
+.bagian h2{font-size:25px;color:#0a4d96}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.panel{background:#fff;border:1px solid #d5e5f7;border-radius:16px;padding:22px;line-height:1.7}
+.panel h3{margin-top:0;color:var(--biru)}
+footer{text-align:center;padding:25px;color:#64809e;font-size:12px}
+@media(max-width:760px){header{align-items:flex-start;flex-direction:column}.hero{grid-template-columns:1fr;min-height:auto}.ring{margin:auto}.rincian{grid-template-columns:1fr}.dua{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">√ PLANETBINTANG</div>
+<nav aria-label="Navigasi"><a href="#beranda">Beranda</a><a href="#spesifikasi">Spesifikasi</a><a href="#desain">Desain</a></nav>
+</header>
+<main id="beranda">
+<section class="hero">
+<div>
+<div class="label">Konsep kendaraan masa depan · 03</div>
+<h1>VORTEX GT</h1>
+<p class="keterangan">Coupe · Performa tinggi. Perpaduan rancangan modern, karakter kuat, dan pengalaman berkendara yang dirancang untuk masa depan.</p>
+<a class="tombol" href="#spesifikasi">Jelajahi rancangan</a>
+</div>
+<div class="ring" aria-label="Ilustrasi mobil modern">
+<svg class="car" viewBox="0 0 760 360" role="img" aria-label="Ilustrasi kendaraan modern berwarna biru">
+<defs>
+<linearGradient id="bodi" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8fcff"/><stop offset=".42" stop-color="#8dcaff"/><stop offset="1" stop-color="#126fc0"/></linearGradient>
+<linearGradient id="kaca" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#163a60"/><stop offset="1" stop-color="#78b8ed"/></linearGradient>
+</defs>
+<ellipse cx="380" cy="294" rx="300" ry="24" fill="#00152b" opacity=".35"/>
+<path d="M80 235 Q100 194 170 181 L245 113 Q273 84 337 82 L492 91 Q535 96 574 142 L649 183 Q688 197 696 235 L680 270 L94 270Z" fill="url(#bodi)" stroke="#dceeff" stroke-width="5"/>
+<path d="M265 119 Q286 96 335 96 L480 104 Q516 109 546 151 L223 151Z" fill="url(#kaca)" stroke="#c5e5ff" stroke-width="4"/>
+<path d="M382 99 L382 151 M548 154 L573 178" stroke="#c5e5ff" stroke-width="5" opacity=".8"/>
+<path d="M104 226 L170 211 L190 232 L110 244Z" fill="#dff5ff"/>
+<path d="M610 207 L670 226 L675 241 L610 235Z" fill="#8fe0ff"/>
+<path d="M205 246 L580 246" stroke="#fff" stroke-width="4" opacity=".65"/>
+<circle cx="220" cy="263" r="48" fill="#10243c"/><circle cx="220" cy="263" r="25" fill="#9fc8e9"/><circle cx="220" cy="263" r="11" fill="#244d76"/>
+<circle cx="570" cy="263" r="48" fill="#10243c"/><circle cx="570" cy="263" r="25" fill="#9fc8e9"/><circle cx="570" cy="263" r="11" fill="#244d76"/>
+<path d="M300 190 L470 190" stroke="#fff" stroke-width="3" opacity=".45"/>
+</svg>
+</div>
+</section>
+<section class="rincian" id="spesifikasi">
+<div class="kotak"><strong>Siluet rendah aerodinamis</strong><span>Karakter utama rancangan</span></div>
+<div class="kotak"><strong>Mode berkendara sport</strong><span>Keunggulan konsep</span></div>
+<div class="kotak"><strong>√ PB DESIGN</strong><span>Konsep desain PlanetBintang</span></div>
+</section>
+<section class="bagian" id="desain">
+<h2>Karakter desain</h2>
+<div class="dua">
+<article class="panel"><h3>Eksterior modern</h3><p>Proporsi bodi tegas, garis aerodinamis, pencahayaan futuristis, dan detail visual yang menyatukan estetika dengan fungsi.</p></article>
+<article class="panel"><h3>Ruang berkendara</h3><p>Konsep kabin berorientasi pengemudi dengan tata letak intuitif, kenyamanan penumpang, serta antarmuka digital yang mudah digunakan.</p></article>
+</div>
+</section>
+</main>
+<footer>√ PlanetBintang · Katalog Desain Kendaraan · Konsep visual</footer>
+</body>
+</html>
