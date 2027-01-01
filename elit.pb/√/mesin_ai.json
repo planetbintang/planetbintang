@@ -1,0 +1,27 @@
+{
+  "nama_sistem": "Mesin AI PlanetBintang",
+  "versi": "1.0",
+  "bahasa": "id-ID",
+  "fungsi": [
+    "penginputan_otomatis",
+    "pelaksanaan_tugas_terjadwal",
+    "pemeriksaan_integritas",
+    "sinkronisasi_konfigurasi_repositori"
+  ],
+  "cakupan": "repositori_ini",
+  "mode": "terkendali",
+  "aturan": {
+    "pertahankan_berkas_lama": true,
+    "hapus_berkas": false,
+    "timpa_berkas_tanpa_pemeriksaan": false,
+    "buat_github_actions": false,
+    "perubahan_eksternal_perlu_persetujuan": true,
+    "validasi_sebelum_tulis": true,
+    "catat_setiap_perubahan": true
+  },
+  "akses": {
+    "rahasia_dan_token": "gunakan_penyimpanan_rahasia_lingkungan",
+    "jangan_simpan_kredensial_dalam_repositori": true
+  },
+  "status": "konfigurasi_inti"
+}
