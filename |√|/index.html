@@ -49,6 +49,45 @@ body{min-height:100vh;overflow:hidden;background:radial-gradient(ellipse at 50% 
 @media(max-width:520px){.identitas{min-height:70vh}.jalur{width:92vw}.nama{margin-top:28px}.kaki{font-size:9px}}
 @media(max-height:520px){body{overflow:auto}.identitas{min-height:unset;padding:32px 0}.emblem{width:125px}.nama{margin-top:20px}.garis{margin-top:14px}.keterangan{margin-top:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Tata letak identitas atas dan pratinjau perangkat */
+body{overflow-x:hidden;overflow-y:auto}
+.halaman{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;padding:22px clamp(12px,3vw,36px) 64px}
+.ruang{position:fixed}
+.identitas{width:min(100%,760px);min-height:0;flex:0 0 auto;padding:4px 0 10px}
+.emblem{width:clamp(86px,13vw,126px)}
+.logo{font-size:clamp(30px,5vw,46px)}
+.cincin:nth-child(4),.cincin:nth-child(5),.cincin:nth-child(6),.cincin:nth-child(7){opacity:.75}
+.nama{margin-top:14px;font-size:clamp(18px,3vw,27px)}
+.perusahaan{margin-top:5px;font-size:clamp(12px,2vw,16px)}
+.negara{margin-top:4px;font-size:11px}
+.garis{margin-top:12px;width:64px;height:3px}
+.keterangan{margin-top:9px;font-size:9px}
+.tujuh{margin-top:9px;gap:6px}
+.titik{width:5px;height:5px}
+.koleksi_layar{width:min(100%,1320px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;gap:clamp(8px,1.5vw,18px);margin:8px auto 0}
+.kad_layar{min-width:0;min-height:190px;padding:13px 9px 12px;border:1px solid #c9e2ff;border-radius:18px;background:linear-gradient(155deg,#ffffffed,#edf6ffed);box-shadow:0 12px 30px #0755c912,inset 0 1px #fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px}
+.nama_layar{margin:0;color:#174b91;font-size:clamp(10px,1.1vw,13px);font-weight:800;letter-spacing:.08em;text-align:center}
+.bingkai{position:relative;display:flex;align-items:center;justify-content:center;padding:5px;background:linear-gradient(145deg,#9bcfff,#0755c9 65%,#073b91);box-shadow:0 7px 14px #073b9130}
+.layar_logo{width:100%;height:100%;display:grid;place-items:center;border-radius:inherit;background:radial-gradient(circle at 35% 25%,#fff,#eaf5ff 56%,#d5eaff);color:#0755c9;font-weight:900;font-family:Arial,sans-serif;text-shadow:0 3px 0 #b8d9ff,0 6px 14px #0755c933}
+.ponsel{width:52px;height:96px;border:3px solid #073b91;border-radius:12px;padding:5px 3px}
+.ponsel .layar_logo{font-size:27px;border-radius:6px}
+.tablet{width:104px;height:76px;border:3px solid #073b91;border-radius:10px;padding:5px}
+.tablet .layar_logo{font-size:31px;border-radius:4px}
+.desktop{width:118px;height:76px;border-radius:7px 7px 3px 3px;padding:5px 5px 8px}
+.desktop:after{content:"";position:absolute;width:24px;height:7px;bottom:-9px;left:calc(50% - 12px);background:#0755c9;border-radius:0 0 3px 3px}
+.desktop .layar_logo{font-size:34px;border-radius:3px}
+.pc{width:118px;height:76px;border-radius:6px;padding:5px}
+.pc .layar_logo{font-size:34px;border-radius:3px}
+.jam_panel{justify-content:center;background:linear-gradient(145deg,#0755c9,#073b91);border-color:#0755c9;color:#fff}
+.jam_panel .nama_layar{color:#fff}
+.jam{font-variant-numeric:tabular-nums;font-size:clamp(18px,2.2vw,27px);font-weight:900;letter-spacing:.04em;color:#fff;text-shadow:0 3px 12px #001e5966}
+.tanggal_jam{font-size:10px;color:#d9ebff;text-align:center;line-height:1.5}
+.label_jam{font-size:9px;color:#b9dcff;letter-spacing:.16em}
+@media(max-width:900px){.koleksi_layar{grid-template-columns:repeat(3,minmax(0,1fr))}.jam_panel{grid-column:auto}}
+@media(max-width:560px){.halaman{padding:14px 10px 54px;gap:8px}.koleksi_layar{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.kad_layar{min-height:165px;border-radius:14px;padding:11px 6px}.nama{margin-top:10px}.identitas{padding-bottom:5px}.pc,.desktop{width:108px;height:69px}.tablet{width:96px;height:69px}}
+@media(max-width:350px){.koleksi_layar{grid-template-columns:1fr 1fr}.kad_layar{min-height:150px}}
+
 </style>
 </head>
 <body>
@@ -71,10 +110,45 @@ body{min-height:100vh;overflow:hidden;background:radial-gradient(ellipse at 50% 
 <span class="titik"></span><span class="titik"></span><span class="titik"></span><span class="titik"></span><span class="titik"></span><span class="titik"></span><span class="titik"></span>
 </div>
 </section>
+<section class="koleksi_layar" aria-label="Pratinjau logo pada perangkat dan jam">
+<article class="kad_layar">
+<h2 class="nama_layar">PONSEL</h2>
+<div class="bingkai ponsel"><div class="layar_logo" role="img" aria-label="Logo centang pada layar ponsel">√</div></div>
+</article>
+<article class="kad_layar">
+<h2 class="nama_layar">TABLET</h2>
+<div class="bingkai tablet"><div class="layar_logo" role="img" aria-label="Logo centang pada layar tablet">√</div></div>
+</article>
+<article class="kad_layar">
+<h2 class="nama_layar">DESKTOP</h2>
+<div class="bingkai desktop"><div class="layar_logo" role="img" aria-label="Logo centang pada layar desktop">√</div></div>
+</article>
+<article class="kad_layar">
+<h2 class="nama_layar">PC</h2>
+<div class="bingkai pc"><div class="layar_logo" role="img" aria-label="Logo centang pada layar PC">√</div></div>
+</article>
+<article class="kad_layar jam_panel">
+<h2 class="nama_layar">JAM DIGITAL</h2>
+<div class="jam" id="jam_digital">00:00:00</div>
+<div class="tanggal_jam" id="tanggal_digital">Memuat tanggal</div>
+<div class="label_jam">WAKTU SETEMPAT</div>
+</article>
+</section>
 </main>
 <footer class="kaki">© PT PLANETBINTANG · PT PUTIHBIRU · INDONESIA</footer>
 <script>
 (()=>{
+
+const jam=document.getElementById('jam_digital');
+const tanggal=document.getElementById('tanggal_digital');
+const perbaruiJam=()=>{
+const kini=new Date();
+if(jam)jam.textContent=new Intl.DateTimeFormat('id-ID',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(kini);
+if(tanggal)tanggal.textContent=new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'2-digit',month:'long',year:'numeric'}).format(kini);
+};
+perbaruiJam();
+window.setInterval(perbaruiJam,1000);
+
 const halaman=document.getElementById('halaman');
 const identitas=document.getElementById('identitas');
 const gerakDibatasi=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
