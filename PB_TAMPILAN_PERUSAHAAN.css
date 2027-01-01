@@ -509,3 +509,56 @@ button,input,select,textarea{font:inherit}
 @media(prefers-reduced-motion:reduce){
  .kelompok-kaki,.pemicu-kaki::after{transition:none}
 }
+
+
+/* √ FOOTER HANYA MENAMPILKAN MENU UTAMA */
+.navigasi-kaki{
+ grid-template-columns:repeat(5,minmax(0,1fr));
+ align-items:stretch;
+ gap:10px;
+}
+.kelompok-kaki{
+ min-width:0;
+ padding:0;
+ overflow:hidden;
+ border:1px solid #dce8f7;
+ border-radius:10px;
+ background:#fff;
+ box-shadow:0 3px 12px rgba(25,75,135,.045);
+}
+.pemicu-kaki{
+ display:flex;
+ width:100%;
+ min-height:46px;
+ align-items:center;
+ justify-content:space-between;
+ padding:11px 13px;
+ border:0;
+ border-bottom:0;
+ background:#fff;
+ color:#17477f;
+ font-size:12px;
+ font-weight:850;
+ text-align:left;
+ cursor:pointer;
+}
+.pemicu-kaki:hover{background:#eaf3ff;color:#1764c5}
+.kelompok-kaki .tautan-kaki,
+.kelompok-kaki .tautan-kaki[hidden]{
+ display:none!important;
+}
+.pemicu-kaki::after{content:none}
+@media(max-width:1050px){
+ .navigasi-kaki{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .navigasi-kaki{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+ .pemicu-kaki{min-height:44px;padding:10px;font-size:11px}
+}
+@media(max-width:520px){
+ .navigasi-kaki{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .pemicu-kaki{min-height:42px;padding:9px;font-size:11px}
+}
+@media(max-width:350px){
+ .navigasi-kaki{grid-template-columns:minmax(0,1fr)}
+}
