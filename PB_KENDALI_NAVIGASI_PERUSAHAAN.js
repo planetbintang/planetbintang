@@ -92,7 +92,7 @@ function bangunMenuAtas(){
 function bangunMenuKaki(){
  document.querySelectorAll(".kelompok-kaki[data-menu]").forEach(wadah=>{
   const nama=wadah.dataset.menu;const daftar=DATA_MENU[nama]||[];const tombol=document.createElement("button");
-  tombol.className="pemicu-kaki";tombol.type="button";tombol.textContent="√ "+nama;
+  tombol.className="pemicu-kaki";tombol.type="button";tombol.textContent="|√ "+nama;
   tombol.setAttribute("aria-expanded","true");
   const panel=document.createElement("div");panel.className="tautan-kaki";
   daftar.forEach(item=>panel.append(bangunBagianHierarki(item,nama,"kelompok-kaki-item")));
