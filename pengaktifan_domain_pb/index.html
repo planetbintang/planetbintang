@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Dokumentasi pengaktifan domain PlanetBintang, DNS, perutean, TLS, SSH, sertifikat, dan integrasi protokol HTTPS melalui kendali PB.">
+<title>PENGAKTIFAN DOMAIN DAN KEAMANAN JARINGAN PB · PLANETBINTANG</title>
+<link rel="stylesheet" href="../tampilan_dokumentasi.css">
+<style>
+.kartu{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.kartu article{border:1px solid #c5dfef;padding:16px;background:#fff}.status{display:inline-block;padding:4px 8px;border:1px solid #c5dfef;font-size:12px;font-weight:700;color:#075fc4}.peringatan{border-left:4px solid #d28a19;background:#fff8e9;padding:14px}.alur{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.alur div{padding:14px;border:1px solid #c5dfef;background:#f5faff}.kode{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header class="kepala"><div class="bungkus"><div class="merek">√PB · PLANETBINTANG</div><a class="kembali" href="../index.html">← KEMBALI KE DOKUMENTASI INDUK</a></div></header>
+<main class="bungkus utama">
+<p class="pengenal">DOKUMENTASI INFRASTRUKTUR · PUSAT KENDALI PB</p>
+<h1>PENGAKTIFAN DOMAIN DAN KEAMANAN JARINGAN PB</h1>
+<p class="pengantar">Dokumen induk untuk pengelolaan domain planetbintang.io dan planetbintang.com melalui kebijakan, pencatatan, validasi, dan integrasi sistem PB. PB menjadi bidang kendali konfigurasi; pelaksanaan DNS, perutean jaringan, dan terminasi TLS berjalan pada server otoritatif yang dikelola PB.</p>
+<div class="peringatan"><b>Status pelaksanaan:</b> <span class="status">DOKUMENTASI DAN KEBIJAKAN DITETAPKAN</span> <span class="status">DNS DAN SERVER BELUM DIVERIFIKASI</span><p>Penambahan dokumen ini tidak mengubah delegasi nameserver, catatan DNS publik, kepemilikan domain, alamat IP server, atau sertifikat aktif. Data produksi harus diisi dan diverifikasi sebelum status domain dinyatakan aktif.</p></div>
+<section class="panel"><h2>1. Ruang lingkup domain</h2>
+<div class="kartu">
+<article><b>planetbintang.io</b><p>Domain utama situs dan layanan PB.</p><p><span class="status">TARGET UTAMA</span></p></article>
+<article><b>planetbintang.com</b><p>Portal √PB dari direktori /√PB/ repositori planetbintang/planetbintang.io, disajikan melalui reverse proxy PB agar alamat .com tetap tampil.</p><p><span class="status">TARGET PORTAL √PB</span></p></article>
+</div>
+<p>Nama domain harus sudah terdaftar secara sah dan dapat dikendalikan oleh pemiliknya. PB tidak dapat membuat hak kepemilikan nama domain tingkat atas atau mengubah delegasi registri tanpa akses ke pihak registri/registrar yang berwenang.</p></section>
+<section class="panel"><h2>1B. Kepemilikan dan pembuktian registran</h2><p>Dokumen kepemilikan domain memisahkan registran hukum, kendali registrar, kendali DNS, kendali server, dan kendali repositori. Status registran kedua domain belum diverifikasi karena belum tersedia bukti registrasi dan konfirmasi registrar. <a href="./dokumen_kepemilikan_domain_pb.html">Buka dokumen induk kepemilikan domain PB</a>.</p><p>Inventaris bukti, prosedur pengesahan, dan peta integrasi seluruh repositori tersedia pada berkas YAML dan Markdown pendamping di direktori ini.</p></section>
+<section class="panel"><h2>1A. Pemetaan nama domain dan sumber tampilan</h2>
+<div class="kartu"><article><b>planetbintang.io</b><p>Repositori <b>planetbintang/planetbintang.io</b>, cabang <b>io</b>, akar situs dan sistem utama.</p></article><article><b>planetbintang.com</b><p>Konten bersumber dari <b>planetbintang/planetbintang.io/√PB/</b>. Akar domain .com harus diteruskan oleh gerbang reverse proxy PB ke direktori tersebut.</p></article></div>
+<p><b>Batas teknis:</b> DNS tidak membawa informasi jalur direktori. DNS hanya menyelesaikan nama host. Karena itu, pemetaan planetbintang.com ke /√PB/ tidak dapat diselesaikan dengan catatan A, AAAA, atau CNAME saja. Diperlukan reverse proxy yang mempertahankan alamat planetbintang.com, atau arsitektur hosting terpisah yang memang melayani konten tersebut.</p>
+<p>GitHub Pages menggunakan satu nama domain kustom per situs publikasi melalui berkas CNAME; berkas tersebut hanya memuat satu domain. Oleh sebab itu, jangan menempatkan dua domain akar ke dalam satu CNAME. Konfigurasi Pages untuk planetbintang.io dan gerbang .com harus dikelola sebagai dua jalur layanan berbeda.</p>
+<p>Berkas portal dan templat gerbang disediakan pada direktori <b>√PB/</b>. Templat belum dipasang pada server produksi dan tidak mengaktifkan DNS atau sertifikat secara otomatis.</p></section>
+<section class="panel"><h2>2. Arsitektur kendali PB tanpa panel vendor domain</h2>
+<div class="alur"><div><b>Dokumen PB</b><p>Kebijakan, inventaris, persetujuan, dan riwayat perubahan.</p></div><div><b>Pengendali PB</b><p>API internal, validasi konfigurasi, antrean perubahan, dan audit.</p></div><div><b>DNS otoritatif</b><p>Peladen DNS primer dan sekunder yang dikelola sendiri.</p></div><div><b>Gerbang jaringan</b><p>Alamat IP, firewall, port, penyeimbang beban, dan perutean.</p></div><div><b>Gerbang HTTPS</b><p>Peladen web dan terminasi TLS dengan pembaruan sertifikat otomatis.</p></div><div><b>Layanan PB</b><p>Situs, API, aplikasi, pemantauan, dan pencatatan.</p></div></div>
+<p>PB dapat menghindari panel pengelolaan DNS milik vendor dengan menjalankan DNS otoritatif sendiri. Delegasi nameserver pada registri tetap harus diarahkan ke nameserver PB melalui jalur registrar yang sah. Untuk ketahanan, sediakan minimal dua nameserver pada jaringan atau lokasi kegagalan yang berbeda.</p></section>
+<section class="panel"><h2>3. Inventaris DNS yang harus disahkan</h2>
+<table class="tabel"><thead><tr><th>Jenis</th><th>Nama</th><th>Nilai produksi</th><th>Fungsi</th></tr></thead><tbody>
+<tr><td>SOA</td><td>Zona masing-masing domain</td><td>Diisi dari DNS primer PB</td><td>Otoritas dan serial zona.</td></tr>
+<tr><td>NS</td><td>Akar domain</td><td>ns1 dan ns2 pada infrastruktur PB</td><td>Delegasi nameserver.</td></tr>
+<tr><td>A / AAAA</td><td>@ dan www</td><td>Alamat IPv4 / IPv6 server PB yang telah diuji</td><td>Alamat layanan web.</td></tr>
+<tr><td>CNAME</td><td>Subdomain layanan</td><td>Nama target internal yang disetujui</td><td>Alias layanan.</td></tr>
+<tr><td>CAA</td><td>@</td><td>CA yang diizinkan sesuai penerbit sertifikat</td><td>Membatasi penerbit sertifikat.</td></tr>
+<tr><td>TXT</td><td>_acme-challenge</td><td>Token validasi sementara</td><td>Validasi kepemilikan domain untuk ACME DNS-01.</td></tr>
+<tr><td>MX / SPF / DKIM / DMARC</td><td>Zona surat</td><td>Hanya bila layanan surel PB disiapkan</td><td>Pengiriman dan autentikasi surel.</td></tr>
+</tbody></table>
+<p>Jangan menyalin nilai contoh menjadi data produksi. TTL, serial, alamat IP, target CNAME, MX, dan token validasi wajib berasal dari infrastruktur yang benar-benar dikendalikan PB.</p></section>
+<section class="panel"><h2>4. Alur pengaktifan domain</h2>
+<ol class="rincian">
+<li><b>Verifikasi kepemilikan:</b> pastikan akses administratif dan status perpanjangan kedua domain.</li>
+<li><b>Siapkan jaringan PB:</b> tetapkan alamat IPv4/IPv6 statis, firewall, port 53 TCP/UDP, 80 TCP, dan 443 TCP sesuai kebutuhan layanan.</li>
+<li><b>Bangun DNS otoritatif:</b> siapkan primer dan sekunder, transfer zona yang aman, DNSSEC, pemantauan, cadangan, dan prosedur pemulihan.</li>
+<li><b>Delegasikan nameserver:</b> ubah delegasi pada registri melalui jalur resmi; tanpa langkah ini DNS PB tidak menjadi otoritatif di internet.</li>
+<li><b>Pasang catatan zona:</b> terbitkan SOA, NS, A/AAAA, CAA, serta catatan layanan yang disetujui.</li>
+<li><b>Uji resolusi:</b> periksa jawaban dari beberapa resolver publik, konsistensi serial, DNSSEC, dan propagasi.</li>
+<li><b>Aktifkan gerbang web:</b> konfigurasi virtual host untuk kedua nama domain, pengalihan HTTP ke HTTPS, dan header keamanan.</li>
+<li><b>Terbitkan TLS:</b> gunakan ACME dengan validasi HTTP-01 atau DNS-01. DNS-01 dapat diotomatisasi melalui API DNS PB.</li>
+<li><b>Uji layanan:</b> periksa rantai sertifikat, nama SAN, masa berlaku, TLS, pengalihan, konten, dan endpoint kesehatan.</li>
+<li><b>Aktifkan pemantauan:</b> pantau kedaluwarsa domain, DNS, sertifikat, ketersediaan HTTPS, dan perubahan konfigurasi.</li>
+</ol></section>
+<section class="panel"><h2>5. Sertifikat CERT, SSL, dan TLS</h2>
+<p>Istilah SSL sering dipakai secara umum, tetapi konfigurasi produksi harus menggunakan TLS modern. Sertifikat server publik harus memiliki nama domain yang cocok, rantai kepercayaan CA yang dikenal peramban, masa berlaku yang sah, dan kunci privat yang terlindungi.</p>
+<ul class="rincian"><li>PB mengelola permintaan, tantangan ACME, pemasangan, pemantauan, dan pembaruan sertifikat.</li><li>Gunakan CA publik tepercaya melalui ACME untuk HTTPS publik. Penerbitan dapat otomatis dan tidak memerlukan pembelian sertifikat komersial.</li><li>Sertifikat privat/self-signed hanya sesuai untuk pengujian atau klien yang memasang akar kepercayaan PB secara eksplisit; tidak otomatis dipercaya peramban publik.</li><li>Simpan kunci privat di penyimpanan rahasia server, batasi izin berkas, dan jangan pernah memasukkannya ke repositori Git.</li><li>Gunakan TLS 1.2 atau TLS 1.3, utamakan TLS 1.3, serta nonaktifkan protokol dan sandi usang.</li><li>Aktifkan HSTS hanya setelah HTTPS stabil dan seluruh subdomain yang tercakup siap HTTPS.</li></ul></section>
+<section class="panel"><h2>6. SSH sebagai jalur administrasi terpisah</h2>
+<p>SSH bukan sertifikat HTTPS dan tidak menggantikan TLS. SSH digunakan untuk administrasi DNS, gerbang web, dan server PB.</p>
+<ul class="rincian"><li>Gunakan autentikasi kunci publik, bukan kata sandi untuk akses administrator jarak jauh.</li><li>Batasi akun, alamat sumber, dan hak istimewa; nonaktifkan login root langsung bila memungkinkan.</li><li>Kelola rotasi, pencabutan, dan inventaris kunci SSH secara terpisah dari sertifikat TLS.</li><li>Jangan menyimpan kunci privat SSH di repositori, halaman web, atau berkas konfigurasi publik.</li><li>Catat sesi administratif dan tinjau perubahan DNS serta firewall.</li></ul></section>
+<section class="panel"><h2>7. Pengintegrasian seluruh repositori PlanetBintang</h2>
+<p>Repositori aplikasi tidak boleh masing-masing mengubah DNS publik. PB menjadi sumber kebijakan tunggal. Setiap repositori yang memerlukan domain mendaftarkan nama host, layanan, pemilik, lingkungan, port internal, pemeriksaan kesehatan, dan kebutuhan TLS melalui berkas deklarasi yang ditinjau.</p>
+<ol class="rincian"><li>Inventarisasi repositori yang benar-benar dimiliki dan dapat diakses.</li><li>Petakan setiap aplikasi ke subdomain atau jalur domain yang disetujui.</li><li>Validasi bahwa nama host tidak duplikat dan target layanan tersedia.</li><li>Bangun konfigurasi DNS dan gerbang web dari deklarasi yang telah disetujui.</li><li>Uji perubahan di lingkungan uji sebelum penerapan produksi.</li><li>Catat commit sumber, persetujuan, hasil uji, dan versi konfigurasi.</li><li>Jangan menyebarkan rahasia, kunci, atau akses administrasi ke repositori aplikasi.</li></ol>
+<p>Dokumen ini menetapkan standar integrasi lintas repositori; belum berarti seluruh repositori telah diubah atau seluruh layanan telah terhubung. Penerapan massal memerlukan inventaris repositori, pemetaan host, dan akses tulis yang sesuai.</p></section>
+<section class="panel"><h2>7A. Hasil pemeriksaan awal sistem lintas repositori</h2><p>Rincian identitas, jumlah, visibilitas, dan status pemeriksaan repositori disimpan pada register internal terbatas. Nama repositori, tautan langsung, serta daftar yang disusun menurut huruf atau angka tidak ditampilkan dalam dokumentasi publik.</p><p>Hasil pemeriksaan teknis hanya digunakan setelah diverifikasi dan tidak menjadi bukti bahwa seluruh layanan telah terhubung atau aktif di produksi.</p></section>
+<section class="panel"><h2>8. Protokol HTTPS eksternal dan protokol PB</h2>
+<table class="tabel"><thead><tr><th>Protokol</th><th>Peran</th><th>Ketentuan</th></tr></thead><tbody>
+<tr><td>HTTPS</td><td>Akses web publik</td><td>TLS tepercaya, port 443, pengalihan HTTP ke HTTPS.</td></tr>
+<tr><td>HTTP</td><td>Tantangan ACME atau pengalihan</td><td>Port 80 hanya untuk kebutuhan validasi/pengalihan; tidak untuk sesi sensitif.</td></tr>
+<tr><td>DNS</td><td>Resolusi nama</td><td>DNS otoritatif PB, redundansi, DNSSEC.</td></tr>
+<tr><td>SSH</td><td>Administrasi server</td><td>Kunci publik, pembatasan akses, audit.</td></tr>
+<tr><td>PB://</td><td>Skema identitas/rute internal PB</td><td>Memerlukan resolver dan handler PB; bukan pengganti HTTPS atau skema yang otomatis dikenali peramban umum.</td></tr>
+</tbody></table></section>
+<section class="panel"><h2>9. Status aktivasi dan bukti wajib</h2>
+<table class="tabel"><thead><tr><th>Komponen</th><th>Status saat dokumen dibuat</th><th>Bukti untuk dinyatakan aktif</th></tr></thead><tbody>
+<tr><td>Dokumentasi kebijakan PB</td><td>Ditambahkan</td><td>Commit dokumen di cabang io.</td></tr>
+<tr><td>Kepemilikan domain</td><td>Belum diverifikasi</td><td>Data registrasi dan akses administratif.</td></tr>
+<tr><td>Delegasi NS PB</td><td>Belum diverifikasi</td><td>Hasil kueri NS dan pemeriksaan delegasi.</td></tr>
+<tr><td>DNS A/AAAA</td><td>Belum diverifikasi</td><td>Hasil kueri dari resolver eksternal.</td></tr>
+<tr><td>DNSSEC</td><td>Belum diverifikasi</td><td>Validasi rantai DS/DNSKEY.</td></tr>
+<tr><td>Server dan firewall PB</td><td>Belum diverifikasi</td><td>Uji konektivitas dan pemeriksaan layanan.</td></tr>
+<tr><td>TLS HTTPS kedua domain</td><td>Belum diverifikasi</td><td>Rantai sertifikat, SAN, TLS, dan masa berlaku.</td></tr>
+<tr><td>SSH administrasi</td><td>Belum diverifikasi</td><td>Uji autentikasi dan audit server.</td></tr>
+<tr><td>Integrasi seluruh repositori</td><td>Belum diterapkan</td><td>Inventaris, deklarasi host, uji, dan bukti penerapan.</td></tr>
+</tbody></table></section>
+<section class="panel"><h2>10. Standar pengamanan dan larangan</h2>
+<ul class="rincian"><li>Dilarang menyimpan kata sandi, token DNS, kunci privat TLS, atau kunci SSH di repositori publik.</li><li>Dilarang menyatakan domain aktif hanya karena berkas konfigurasi telah dibuat.</li><li>Dilarang mengganti nameserver atau alamat IP produksi tanpa persetujuan pemilik dan rencana pemulihan.</li><li>Dilarang memakai sertifikat self-signed sebagai sertifikat HTTPS publik yang diklaim tepercaya.</li><li>Setiap perubahan DNS harus memiliki catatan, validasi, dan mekanisme pemulihan.</li><li>Pengaturan produksi hanya boleh dijalankan pada server dan akun yang berada di bawah kendali sah PlanetBintang.</li></ul></section>
+<section class="panel"><h2>Dokumen dan berkas kendali</h2>
+<ul><li><a href="./kebijakan_domain_pb.yaml">Kebijakan domain PB</a></li><li><a href="./inventaris_domain_pb.yaml">Inventaris domain PB</a></li><li><a href="./daftar_periksa_aktivasi_domain.md">Daftar periksa aktivasi domain</a></li></ul>
+</section>
+<section class="panel"><h2>9. Kepemilikan dan bukti hak kendali</h2><p>Dokumen kepemilikan, pembagian kewenangan registrant, pemegang akun registrar, pengendali teknis PB, dan register bukti disediakan pada <a href="../kepemilikan_domain_pb/">dokumen kepemilikan domain PB</a>. Status registrant kedua domain belum diverifikasi; jangan menyatakan domain dimiliki secara legal oleh pihak tertentu tanpa bukti registrar atau registri.</p><p>Inventaris integrasi internal mencatat sumber yang dapat diakses, tetapi audit seluruh isi kode dan layanan belum selesai. Daftar privat dan hasil audit rinci disimpan terbatas.</p></section>
+<section class="panel"><h2>11. PENGATURAN DAN KONFIGURASI KEAMANAN MENYELURUH</h2>
+<p>Standar keamanan operasional PB mencakup perlindungan registrar, DNSSEC, pembatasan penerbit sertifikat, TLS, header keamanan, firewall, SSH, reverse proxy, pengelolaan rahasia, pemantauan, pencadangan, dan pemulihan insiden. Berkas berikut menjadi rujukan konfigurasi dan pelaksanaan:</p>
+<ul>
+<li><a href="./konfigurasi_keamanan_domain_pb.yaml">Konfigurasi keamanan domain PB (YAML)</a> — kebijakan terstruktur untuk registrar, DNS, DNSSEC, TLS, peladen, SSH, integrasi repositori, pemantauan, dan gerbang aktivasi.</li>
+<li><a href="./prosedur_pengaktifan_aman_domain_pb.md">Prosedur pengaktifan domain secara aman</a> — urutan kerja dari verifikasi registran sampai aktivasi, pengujian, dan pemulihan.</li>
+<li><a href="./standar_pemeriksaan_keamanan_domain_pb.md">Standar pemeriksaan keamanan domain PB</a> — jadwal pemeriksaan, tingkat temuan, bukti audit, dan kriteria penerimaan.</li>
+</ul>
+<p><b>Ketentuan penting:</b> nilai IP, nameserver, tujuan layanan asal, identitas sertifikat, dan kredensial produksi hanya boleh diisi setelah diverifikasi. Kunci privat dan token harus disimpan pada pengelola rahasia di luar Git. HSTS preload dan DNSSEC hanya diaktifkan setelah pengujian dan prosedur pemulihan siap.</p>
+</section>
+
+<section class="panel"><h2>12. BUKTI AKTIVASI NYATA DAN CUPLIKAN LAYAR</h2>
+<p>Cuplikan hanya dapat disebut bukti aktif apabila diambil langsung dari domain publik yang berhasil diakses, memperlihatkan alamat domain dan HTTPS, serta didukung pemeriksaan DNS, TLS, dan uji fungsi. Tidak digunakan gambar rekaan atau tangkapan layar yang mengubah status.</p>
+<ul>
+<li><a href="./bukti_aktivasi_dan_cuplikan_domain_pb.md">Standar bukti aktivasi dan cuplikan domain PB</a> — tata cara tangkapan layar asli, pencatatan pemeriksaan, hash, dan syarat publikasi.</li>
+<li><a href="./register_status_operasional_domain_pb.yaml">Register status operasional domain PB</a> — status bukti tiap domain dan gerbang pengesahan.</li>
+</ul>
+<p><b>Status bukti saat ini:</b> belum tersedia cuplikan layar nyata yang dapat diverifikasi dari sesi pemeriksaan ini. Akses langsung ke kedua domain tidak berhasil diperoleh melalui alat pemeriksaan yang tersedia. Karena itu, halaman ini tidak menampilkan gambar ilustratif sebagai bukti aktif.</p>
+</section>
+<section class="panel"><h2>13. SISTEM PENGELOLAAN DOMAIN DAN FUNGSI ADMINISTRASI</h2>
+<p>Pengelolaan domain harus terhubung ke backend dan penyedia registrar/DNS yang sah. Fitur yang didokumentasikan mencakup inventaris, zona DNS, sertifikat, pemetaan layanan, persetujuan perubahan, peran pengguna, audit, pemantauan, dan pemulihan.</p>
+<p><a href="./pengelolaan_domain_pb.md">Buka dokumentasi sistem pengelolaan domain PB</a>.</p>
+<p><b>Status implementasi:</b> fungsi dan alur manajemen telah didokumentasikan. Antarmuka produksi, backend API, dan koneksi registrar/DNS belum diverifikasi; dokumen ini tidak mengklaim operasi pengelolaan langsung telah aktif.</p>
+</section>
+
+<section class="panel"><h2>14. PENGAMBILAN CUPLIKAN DOMAIN SECARA OTOMATIS</h2>
+<p>Sistem cuplikan otomatis memeriksa <b>planetbintang.io</b> dan <b>planetbintang.com</b> setiap enam jam melalui GitHub Actions. Pengambilan juga dapat dijalankan secara manual. Gambar hanya disimpan apabila halaman berhasil dimuat dengan HTTPS, sertifikat TLS tervalidasi, host akhir sesuai, dan respons HTTP 2xx.</p>
+<div class="kartu">
+<article><b>planetbintang.io</b><img src="./cuplikan_otomatis/planetbintang_io.png" alt="Cuplikan otomatis planetbintang.io" loading="lazy" style="width:100%;height:auto;border:1px solid #c5dfef" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><p hidden>Cuplikan belum tersedia. Gambar akan tampil setelah pemeriksaan otomatis berhasil.</p></article>
+<article><b>planetbintang.com</b><img src="./cuplikan_otomatis/planetbintang_com.png" alt="Cuplikan otomatis planetbintang.com" loading="lazy" style="width:100%;height:auto;border:1px solid #c5dfef" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><p hidden>Cuplikan belum tersedia. Gambar akan tampil setelah pemeriksaan otomatis berhasil.</p></article>
+</div>
+<p><a href="./cuplikan_otomatis/status_cuplikan_otomatis.yaml">Lihat status dan hasil pemeriksaan otomatis</a> · <a href="https://github.com/planetbintang/planetbintang.io/actions/workflows/cuplikan_otomatis_domain_pb.yml">Jalankan atau lihat alur cuplikan otomatis</a>.</p>
+<p><b>Catatan:</b> gambar yang gagal memenuhi pemeriksaan tidak akan diterbitkan. Status domain tidak otomatis dinyatakan aktif hanya karena gambar tersedia; DNS, fungsi aplikasi, dan pengelolaan tetap harus diverifikasi secara terpisah.</p>
+</section>
+
+<section class="panel"><h2>15. PEMERIKSAAN REGISTRAN DENGAN REGEX DAN INTEGRITAS BINER</h2>
+<p>Pemeriksa otomatis memvalidasi format nama domain menggunakan REGEX, membaca data registrasi publik melalui RDAP, memeriksa NS/A/AAAA/DS melalui DNS-over-HTTPS, menguji HTTPS dan TLS, serta menghitung SHA-256 dari berkas kendali.</p>
+<ul><li><a href="./panduan_pengesahan_registran.md">Panduan pengesahan registran PB</a></li><li><a href="./pemeriksa_pengesahan_registran.mjs">Skrip pemeriksaan registran dan integritas</a></li><li><a href="../.github/workflows/pengesahan_registran_pb.yml">Alur pemeriksaan otomatis</a></li></ul>
+<p>Alur berjalan setiap enam jam, pada perubahan direktori pengaktifan domain, atau melalui pemicu manual. Laporan YAML dan Markdown disimpan sebagai artefak GitHub Actions.</p>
+<p><b>Batas pengesahan:</b> pemeriksaan otomatis tidak dapat membaca akun registrar privat, membuktikan kecocokan dokumen legal, atau menggantikan persetujuan pemegang hak. Kedua status kepemilikan tetap BELUM DIVERIFIKASI sampai bukti tersebut diperiksa oleh pihak berwenang.</p></section>
+<section class="panel"><h2>PANDUAN PENGATURAN MANUAL SELURUH INFRASTRUKTUR PB</h2>
+<p>Seluruh prosedur manual dihimpun dalam satu panduan operasional: pengaturan registrar resmi, persiapan peladen dan jaringan, pemasangan DNS otoritatif PB, delegasi NS dan DNSSEC, gerbang web, pemetaan portal √PB, penerbitan TLS, pengamanan SSH, kendali integritas, pengujian publik, pencatatan bukti, dan pemulihan.</p>
+<p><a href="./panduan_pengaturan_manual_domain_pb.md">Buka panduan pengaturan manual domain dan infrastruktur PlanetBintang</a>.</p>
+<p><b>Ketentuan:</b> panduan dan kode kendali dibuat di repositori PB. Tindakan yang memerlukan kewenangan registrar harus dilakukan secara manual oleh pemegang hak melalui akun resmi. Status AKTIF hanya diberikan setelah seluruh pemeriksaan dan bukti nyata lulus.</p>
+</section>
+<section class="panel"><h2>16. SISTEM INTEGRITAS DAN AKTIVASI MANDIRI PLANETBINTANG</h2>
+<p>Bidang kendali ini dibuat di dalam repositori PB dan tidak menggunakan panel reseller sebagai pusat pengelolaan. PB mengendalikan konfigurasi, pemeriksaan REGEX, integritas SHA-256, pembuatan zona DNS, validasi zona, riwayat audit, serta prosedur aktivasi layanan.</p>
+<div class="kartu"><article><b>PENGENDALI INTEGRITAS PB</b><p>Memeriksa variabel konfigurasi, format nama host, alamat IPv4 publik, persetujuan, dan integritas berkas.</p></article><article><b>DNS OTORITATIF PB</b><p>Zona domain dikelola pada peladen BIND9 milik atau di bawah kendali administratif PB.</p></article><article><b>GERBANG AKTIVASI PB</b><p>Zona divalidasi sebelum dimuat ulang. Perubahan produksi ditolak bila data wajib atau persetujuan tidak tersedia.</p></article></div>
+<p><a href="./panduan_integritas_mandiri_pb.md">Buka panduan integritas dan aktivasi mandiri</a> · <a href="./konfigurasi_kendali_mandiri_pb.yaml">Buka konfigurasi kendali mandiri</a> · <a href="./pengendali_integritas_mandiri_pb.mjs">Buka pengendali integritas</a></p>
+<p><b>Status:</b> kode kendali mandiri telah ditambahkan. Penerapan DNS lokal menunggu alamat IP publik, dua nameserver, persetujuan perubahan, dan peladen PB yang telah dipersiapkan. Delegasi registrar, DNSSEC, TLS, serta kepemilikan hukum tetap memerlukan pengesahan masing-masing. Tidak ada klaim aktivasi produksi sebelum bukti nyata lulus.</p></section>
+</main>
+<footer class="kaki"><div class="bungkus">PLANETBINTANG · √PB · DOKUMENTASI PENGAKTIFAN DOMAIN · CABANG io</div></footer>
+</body></html>

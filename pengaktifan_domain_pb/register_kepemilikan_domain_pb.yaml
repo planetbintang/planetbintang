@@ -1,0 +1,93 @@
+versi: "1"
+identitas_sistem: "PLANETBINTANG PUTIHBIRU"
+penanda: ["PB", "√PB"]
+pusat_kendali: "PB"
+status_pengesahan_entitas: "belum_diverifikasi"
+entitas_yang_dituju:
+  nama_tampilan: "PERUSAHAAN BISNIS PLANETBINTANG PUTIHBIRU"
+  nama_hukum: ""
+  jenis_entitas: ""
+  nomor_registrasi: ""
+  negara_yurisdiksi: ""
+  alamat_terdaftar: ""
+  status: "identitas_rancangan_internal_bukan_bukti_badan_hukum"
+aturan:
+  - "Pemegang hak adalah registran sah yang tercatat pada registrar/registry dan didukung bukti."
+  - "Jangan mengisi nama registran, nomor transaksi, tanggal registrasi, atau bukti pembayaran tanpa sumber."
+  - "Kendali GitHub, DNS, hosting, dan sistem PB bukan bukti kepemilikan registrasi domain."
+  - "Bukti identitas, faktur, token, kata sandi, dan kunci privat disimpan di penyimpanan privat; jangan masukkan ke repositori publik."
+domain:
+  planetbintang.io:
+    tujuan_pengelolaan: "PB"
+    peran: "domain_situs_utama"
+    repositori: "planetbintang/planetbintang.io"
+    cabang: "io"
+    sumber_tampilan: "/"
+    registran:
+      nama: ""
+      jenis_entitas: ""
+      negara: ""
+      status_bukti: "belum_diperiksa"
+    registrar:
+      nama: ""
+      akun_pengendali: ""
+      status_akses: "belum_diperiksa"
+      autentikasi_multifaktor: "belum_diperiksa"
+      kunci_transfer: "belum_diperiksa"
+    registrasi:
+      tanggal_mulai: ""
+      tanggal_kedaluwarsa: ""
+      nomor_transaksi: ""
+      bukti_pendaftaran: ""
+      bukti_pembayaran: ""
+      status: "belum_diverifikasi"
+    kendali:
+      dns: "belum_diverifikasi"
+      server: "belum_diverifikasi"
+      github_pages: "belum_diverifikasi"
+      tls_https: "belum_diverifikasi"
+    status_kepemilikan: "belum_terverifikasi"
+  planetbintang.com:
+    tujuan_pengelolaan: "PB"
+    peran: "portal_sistem_sqrt_pb"
+    repositori: "planetbintang/planetbintang.io"
+    cabang: "io"
+    sumber_tampilan: "/√PB/"
+    metode_penyajian: "reverse_proxy_pb"
+    registran:
+      nama: ""
+      jenis_entitas: ""
+      negara: ""
+      status_bukti: "belum_diperiksa"
+    registrar:
+      nama: ""
+      akun_pengendali: ""
+      status_akses: "belum_diperiksa"
+      autentikasi_multifaktor: "belum_diperiksa"
+      kunci_transfer: "belum_diperiksa"
+    registrasi:
+      tanggal_mulai: ""
+      tanggal_kedaluwarsa: ""
+      nomor_transaksi: ""
+      bukti_pendaftaran: ""
+      bukti_pembayaran: ""
+      status: "belum_diverifikasi"
+    kendali:
+      dns: "belum_diverifikasi"
+      reverse_proxy: "belum_dipasang"
+      server: "belum_diverifikasi"
+      tls_https: "belum_diverifikasi"
+    status_kepemilikan: "belum_terverifikasi"
+bukti_yang_diperlukan:
+  - "Konfirmasi registran dari akun registrar atau surat resmi registrar"
+  - "Bukti transaksi registrasi dan pembaruan"
+  - "Data registran yang cocok dengan dokumen identitas hukum"
+  - "Bukti penguasaan akun registrar dan pemulihan akun"
+  - "Riwayat delegasi nameserver dan DNSSEC"
+  - "Dokumen perubahan registran atau transfer jika ada"
+  - "Catatan audit, waktu pemeriksaan, pemeriksa, sumber, dan hash berkas"
+penyimpanan_bukti:
+  repositori_publik: "hanya metadata status dan hash"
+  penyimpanan_privat: "dokumen legal, faktur, bukti registrar, dan catatan akses"
+  rahasia_di_git: false
+status_akhir: "aset_domain_ditetapkan_untuk_dikelola_pb; kepemilikan_hukum_menunggu_bukti_registrasi"

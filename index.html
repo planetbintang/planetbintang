@@ -2,21 +2,99 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<meta name="description" content="Ruang pengelolaan data dan penyimpanan publikasi">
-<title>Penyimpanan Post | PlanetBintang</title>
-<link rel="stylesheet" href="tampilan_utama_pb.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="PB INTI PATTEREN File Manager mandiri">
+<title>PB INTI √ PATTEREN</title>
+<link rel="stylesheet" href="/pb_inti.css">
 </head>
 <body>
-<header class="kepala"><a class="merek" href="./"><span class="lambang">√</span><span>planetbintang</span></a><button id="tombol_menu" class="tombol_menu" type="button" aria-expanded="false">Menu</button><nav id="navigasi" class="navigasi"><a href="#beranda">Beranda</a><a href="#fitur">Fitur</a><a href="#pusat">Pusat √</a><a href="README.md">Dokumentasi</a></nav></header>
-<main id="beranda">
-<section class="sambutan"><p class="label">SISTEM PLANETBINTANG · PUSAT √</p><h1>Penyimpanan Post</h1><p class="uraian">Ruang pengelolaan data dan penyimpanan publikasi. Tampilan utama ini menjadi pintu masuk menuju dokumentasi dan terminal sistem.</p><div class="aksi"><a class="utama" href="PB_TERMINAL_UTAMA.html">Buka Terminal Utama</a><a class="sekunder" href="README.md">Baca Dokumentasi</a></div></section>
-<section id="fitur" class="bagian"><div class="judul_bagian"><p class="label">RUANG KERJA</p><h2>Fitur dan sistem</h2></div><div class="kisi"><article class="kartu"><span class="ikon">√</span><h3>Identitas Sistem</h3><p>Penyimpanan Post · planetbintang</p></article><article class="kartu"><span class="ikon">▦</span><h3>Penjelajahan Berkas</h3><p>Telusuri dokumentasi dan komponen yang tersedia.</p></article><article class="kartu"><span class="ikon">◎</span><h3>Pusat Kendali</h3><p>Pola inti √ menjadi acuan navigasi sistem.</p></article></div></section>
-<section id="pusat" class="pusat"><div><p class="label">KETERHUBUNGAN</p><h2>Pusat sistem √</h2><p>Antarmuka ini mengikuti pola bersama. Integrasi lintas repositori memerlukan konfigurasi dan izin yang sesuai.</p></div><a class="sekunder" href="https://github.com/planetbintang">Repositori PlanetBintang</a></section>
-</main><footer><span>√ PlanetBintang</span><span>Penyimpanan Post · Antarmuka utama</span></footer><script src="kendali_utama_pb.js" defer></script>
+<header class="kepala">
+<a class="merek" href="#"><span class="lambang">√</span><span><b>PB INTI</b><small>PATTEREN · FILE MANAGER MANDIRI</small></span></a>
+<a href="PB_LANDING_PERUSAHAAN.html" style="margin-left:auto;margin-right:14px;padding:9px 13px;border:1px solid #b9d2f2;border-radius:10px;color:#155fc4;background:#fff;text-decoration:none;font-size:12px;font-weight:800">√ Pusat Perusahaan</a><div class="status"><i></i><span id="statusText">Penyimpanan lokal</span></div>
+</header>
+<main class="wadah">
+<section id="setupPanel" class="panel masuk" hidden>
+<div class="simbolBesar">√</div><p class="alis">AKTIVASI PEMILIK PERTAMA</p><h1>Siapkan kunci akses</h1>
+<p class="redup">Identitas pemilik telah ditetapkan. Buat kata sandi pribadi untuk perangkat ini.</p>
+<form id="setupForm">
+<label for="setupId">Identitas pemilik</label><input id="setupId" value="PBPEMILIK" readonly>
+<label for="setupPass">Kata sandi baru</label><input id="setupPass" type="password" minlength="8" autocomplete="new-password" required>
+<label for="setupPass2">Ulangi kata sandi</label><input id="setupPass2" type="password" minlength="8" autocomplete="new-password" required>
+<button class="tombol utama lebar" type="submit">Aktifkan sistem √</button><p id="setupPesan" class="pesan" role="alert"></p>
+</form><p class="catatan">Kunci disimpan sebagai turunan kriptografis pada penyimpanan browser. Simpan kata sandi Anda.</p>
+</section>
+<section id="loginPanel" class="panel masuk" hidden>
+<div class="simbolBesar">√</div><p class="alis">PUSAT KENDALI PLANETBINTANG</p><h1>Masuk ke sistem</h1>
+<p class="redup">Akses lokal untuk pemilik perangkat.</p>
+<form id="loginForm">
+<label for="identitas">Identitas masuk</label><input id="identitas" value="PBPEMILIK" autocomplete="username" required>
+<label for="kataSandi">Kata sandi</label><input id="kataSandi" type="password" autocomplete="current-password" required>
+<button class="tombol utama lebar" type="submit">Masuk √</button><p id="loginPesan" class="pesan" role="alert"></p>
+</form>
+</section>
+<section id="appPanel" hidden>
+<div class="sambutan"><div><p class="alis">RUANG KERJA LOKAL</p><h1>File Manager √</h1><p class="redup">Folder dan berkas tersimpan di perangkat ini.</p></div><button id="keluarBtn" class="tombol tipis">Keluar</button></div>
+<nav class="menu" aria-label="Menu utama">
+<button class="menuItem aktif" data-tab="terminal">Terminal √</button><button class="menuItem" data-tab="berkas">Berkas</button><button class="menuItem" data-tab="pola">Pola √</button><button class="menuItem" data-tab="github">GitHub</button><button class="menuItem" data-tab="sistem">Sistem</button>
+</nav>
+<section id="terminalTab" class="panel area terminalArea">
+<div class="barisJudul"><div><h2>Terminal utama √</h2><p class="redup">Pusat terminal eksternal PB INTI.</p></div><a class="tombol" href="https://83302ad2-49a7-4760-8230-615d7ef5922c--4173.eastus.adcproxy.io" target="_blank" rel="noopener noreferrer">Buka terpisah ↗</a></div>
+<div class="terminalBingkai"><iframe id="terminalUtama" title="Terminal utama PB INTI" src="https://83302ad2-49a7-4760-8230-615d7ef5922c--4173.eastus.adcproxy.io" loading="eager" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads"></iframe></div>
+<p class="catatan">Jika terminal tidak tampil karena kebijakan keamanan situs tujuan atau alamat sementara tidak aktif, gunakan tombol Buka terpisah.</p>
+</section>
+<section id="berkasTab" class="panel area">
+<div class="barisJudul"><div><h2>Pengelola berkas</h2><p class="redup">Buat folder, simpan, dan atur berkas lokal.</p></div><span id="jumlahBerkas" class="tag">0 item</span></div>
+<div class="alatAtas"><input id="cariBerkas" type="search" placeholder="Cari nama folder atau berkas…"><button id="folderBaru" class="tombol">Folder baru</button><button id="berkasBaru" class="tombol">Berkas baru</button><label class="tombol pilihFile" for="unggahFile">Unggah berkas</label><input id="unggahFile" type="file" multiple hidden></div>
+<div class="jejak" id="jejak"></div>
+<div id="daftarBerkas" class="daftar"><p class="redup">Membuka penyimpanan…</p></div>
+<div class="pilihan" id="pilihanPanel" hidden>
+<strong id="pilihanNama"></strong><div class="aksiPilihan">
+<button id="bukaBerkas" class="tombol">Buka / sunting</button><button id="unduhBerkas" class="tombol">Unduh</button><button id="ubahNama" class="tombol">Ubah nama</button><button id="pindahBerkas" class="tombol">Pindah</button><button id="hapusBerkas" class="tombol bahaya">Hapus</button>
+</div></div>
+<div id="editorPanel" class="editor" hidden><div class="barisJudul"><h3 id="editorJudul">Editor teks</h3><button id="tutupEditor" class="tombol tipis">Tutup</button></div><textarea id="editorIsi" spellcheck="false"></textarea><button id="simpanIsi" class="tombol utama">Simpan perubahan</button><span id="editorPesan" class="pesan"></span></div>
+</section>
+<section id="polaTab" class="panel area" hidden>
+<h2>Katalog pola √</h2><p class="redup">Acuan visual garis, bentuk, kisi, dan simbol.</p>
+<div class="katalog">
+<article class="contoh"><div class="garis garisSatu"></div><b>Garis sejajar</b><small>Susunan berulang</small></article>
+<article class="contoh"><div class="garis garisDua"></div><b>Garis silang</b><small>Persilangan pola</small></article>
+<article class="contoh"><div class="bentuk lingkaran"></div><b>Lingkaran</b><small>Bentuk melingkar</small></article>
+<article class="contoh"><div class="bentuk segitiga"></div><b>Segitiga</b><small>Bentuk bersudut</small></article>
+<article class="contoh"><div class="bentuk kotak"></div><b>Persegi</b><small>Bidang seimbang</small></article>
+<article class="contoh"><div class="bentuk belah"></div><b>Belah ketupat</b><small>Bidang diagonal</small></article>
+<article class="contoh"><div class="polaKisi"></div><b>Kisi</b><small>Susunan kotak</small></article>
+<article class="contoh"><div class="simbolContoh">√ + × ○</div><b>Simbol inti</b><small>Bahasa pola PB</small></article>
+</div></section>
+<section id="githubTab" class="panel area" hidden>
+<h2>Pusat GitHub √</h2>
+<p class="redup">Repositori sumber PB INTI PATTEREN. Tautan berikut membuka GitHub resmi pada tab baru.</p>
+<div class="infoGrid">
+<div class="info"><small>Repositori</small><b>planetbintang/PB_INTI_CIPTAAN</b></div>
+<div class="info"><small>Cabang aktif</small><b>io</b></div>
+<div class="info"><small>Status akses</small><b>Repositori privat</b></div>
+<div class="info"><small>Integrasi API</small><b>Belum dihubungkan</b></div>
+</div>
+<div class="aksiPilihan">
+<a class="tombol utama" href="https://github.com/planetbintang/PB_INTI_CIPTAAN" target="_blank" rel="noopener noreferrer">Buka repositori ↗</a>
+<a class="tombol" href="https://github.com/planetbintang/PB_INTI_CIPTAAN/tree/io" target="_blank" rel="noopener noreferrer">Lihat berkas cabang io ↗</a>
+</div>
+<p class="catatan">Panel ini menyediakan akses ke repositori. Pengelolaan berkas GitHub langsung dari situs memerlukan autentikasi OAuth dan layanan peladen aman; token akses tidak boleh ditanam di halaman web. Repositori ini tetap menjadi tempat kode sumber, bukan penyimpanan berkas pengguna tanpa batas.</p>
+</section>
+<section id="sistemTab" class="panel area" hidden>
+<h2>Pengaturan sistem</h2><p class="redup">Pengelolaan cadangan dan penyimpanan mandiri.</p>
+<div class="infoGrid"><div class="info"><small>Identitas</small><b>PBPEMILIK</b></div><div class="info"><small>Penyimpanan</small><b>IndexedDB lokal</b></div><div class="info"><small>Koneksi luar</small><b>Tidak digunakan</b></div><div class="info"><small>Mode kerja</small><b>Mandiri / luring setelah dibuka</b></div></div>
+<div class="alatAtas"><button id="eksporCadangan" class="tombol utama">Ekspor cadangan</button><label class="tombol pilihFile" for="imporCadangan">Pulihkan cadangan</label><input id="imporCadangan" type="file" accept=".json,application/json" hidden></div>
+<p id="cadanganPesan" class="pesan"></p><p class="catatan">Data tersimpan pada profil browser dan perangkat ini. Hapus data browser atau mengganti perangkat dapat menghilangkan data. Ekspor cadangan secara berkala.</p>
+</section>
+</section>
+</main>
+<footer>PB INTI √ · PATTEREN · SISTEM BERDIRI SENDIRI · <a href="PB_LANDING_PERUSAHAAN.html" style="color:#65b7ff;text-decoration:none">Pusat Perusahaan planetbintang √</a></footer>
+<script src="/pb_inti.js" defer></script>
+
+<!-- √ IDENTITAS PEMILIK TERPADU -->
+
 
 <!-- √ PUSAT IDENTITAS PT PLANETBINTANG · PT PUTIHBIRU -->
 <style id="pb-identitas-pusat-gaya">#pb-identitas-pusat{position:fixed;z-index:2147483000;top:14px;right:16px;display:flex;align-items:center;gap:10px;max-width:min(330px,calc(100vw - 24px));padding:8px 15px 8px 8px;border:1px solid #b8d4fa;border-radius:18px;background:rgba(255,255,255,.97);box-shadow:0 8px 28px rgba(20,75,150,.14);color:#123c78;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;pointer-events:none;user-select:none;backdrop-filter:blur(12px)}#pb-identitas-pusat img{display:block;width:42px;height:42px;flex:0 0 42px;border:2px solid #2674dc;border-radius:50%;object-fit:cover;background:#edf5ff}#pb-identitas-pusat .pb-identitas-teks{display:flex;min-width:0;flex-direction:column;gap:3px}#pb-identitas-pusat .pb-identitas-utama{font-size:12px;font-weight:800;letter-spacing:.045em;line-height:1.25;color:#12458a;white-space:nowrap}#pb-identitas-pusat .pb-identitas-kedua{font-size:10px;font-weight:700;letter-spacing:.035em;line-height:1.25;color:#5276a6;white-space:nowrap}@media(max-width:520px){#pb-identitas-pusat{top:8px;right:8px;gap:7px;padding:6px 9px 6px 6px;border-radius:14px}#pb-identitas-pusat img{width:34px;height:34px;flex-basis:34px}#pb-identitas-pusat .pb-identitas-utama{font-size:10px}#pb-identitas-pusat .pb-identitas-kedua{font-size:9px}}</style><div id="pb-identitas-pusat" role="img" aria-label="Identitas pusat PT PLANETBINTANG dan PT PUTIHBIRU"><img src="https://avatars.githubusercontent.com/u/290618517?v=4" alt="Lambang visual pemilik sistem" referrerpolicy="no-referrer"><span class="pb-identitas-teks"><span class="pb-identitas-utama">PT PLANETBINTANG</span><span class="pb-identitas-kedua">PT PUTIHBIRU · √ PUSAT IDENTITAS</span></span></div>
-</body>
-</html>
+</body></html>

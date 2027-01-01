@@ -1,0 +1,61 @@
+versi: "1"
+sistem: "PLANETBINTANG"
+kendali: "mandiri_pb"
+cabang: "io"
+arsitektur:
+  bidang_kendali: "pengendali_integritas_pb"
+  bidang_data: "peladen_dns_otoritatif_pb"
+  peladen_dns: "BIND9_dikelola_oleh_administrator_PB"
+  gerbang_web: "Nginx_atau_peladen_web_yang_dikelola_PB"
+  penerbitan_tls: "ACME_dengan_penyimpanan_kunci_di_peladen_PB"
+  audit: "rantai_hash_SHA256_lokal"
+  panel_reseller: false
+  ketergantungan_panel_vendor_dns: false
+  kendali_registrasi:
+    metode: "akses_administratif_resmi_pemegang_domain"
+    otomatisasi_tanpa_otorisasi: false
+domain:
+  planetbintang.io:
+    zona: "planetbintang.io"
+    layanan: "situs_utama_PB"
+    alamat_ipv4: "${PB_DOMAIN_IO_IPV4}"
+  planetbintang.com:
+    zona: "planetbintang.com"
+    layanan: "gerbang_√PB"
+    alamat_ipv4: "${PB_DOMAIN_COM_IPV4}"
+nameserver:
+  primer: "${PB_NS1}"
+  sekunder: "${PB_NS2}"
+  alamat_primer: "${PB_DNS_PRIMARY_IP}"
+  alamat_sekunder: "${PB_DNS_SECONDARY_IP}"
+persyaratan:
+  jumlah_nameserver_minimum: 2
+  jaringan_nameserver_berbeda: true
+  alamat_ipv4_harus_publik: true
+  dnssec:
+    wajib_sebelum_status_aktif: true
+    pengesahan_ds_dnskey: "manual_dan_tercatat"
+  tls:
+    wajib: true
+    versi_minimum: "TLSv1.2"
+  akses:
+    token_dilarang_di_repositori: true
+    akses_administratif_dibatasi: true
+  persetujuan:
+    identitas_perubahan: "${PB_APPROVAL_ID}"
+    wajib_sebelum_penerapan: true
+aktivasi:
+  bawaan: "pemeriksaan_saja"
+  penerapan_dns_lokal:
+    aktif_jika: "PB_APPLY_DNS=1"
+    direktori_zona: "${PB_DNS_ZONE_DIR}"
+    perintah_validasi: "named-checkzone"
+    perintah_muatan_ulang: "rndc reload"
+  gerbang_registrar:
+    status: "menunggu_akses_resmi"
+    catatan: "Delegasi NS dan DS pada registri tidak dapat diubah hanya dengan menulis berkas zona lokal."
+larangan:
+  - "Jangan mengisi alamat IP atau nameserver dengan nilai tebakan."
+  - "Jangan menerapkan zona sebelum persetujuan dan pemeriksaan lulus."
+  - "Jangan menyatakan domain aktif hanya karena zona lokal berhasil dimuat."
+  - "Jangan menyimpan kredensial atau kunci privat di Git."

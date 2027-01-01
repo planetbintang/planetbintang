@@ -1,0 +1,28 @@
+versi: "1"
+cakupan: "Inventaris publik dan ringkasan integrasi domain"
+jumlah_repositori_dapat_diakses: 87
+jumlah_publik: 7
+jumlah_privat: 80
+perlindungan: "Nama repositori privat dan rincian internal disimpan pada register terbatas."
+status_audit_seluruh_repositori: "inventaris_awal; audit_isi_menyeluruh_belum_selesai"
+temuan_terverifikasi:
+  - repositori: "planetbintang/planetbintang.io"
+    peran: "pusat_tampilan_domain_dan_dokumentasi"
+    status: "pusat_kendali_dokumentasi"
+  - repositori: "planetbintang/PERUSAHAANBISNIS"
+    peran: "rancangan_proses_domain_inti_manual"
+    status: "sumber_rancangan_perlu_bukti_registrasi"
+  - repositori: "planetbintang/ptl"
+    peran: "antarmuka_pengelolaan_dns_dan_rute_domain"
+    status: "perlu_audit_api_dan_otorisasi"
+  - repositori: "planetbintang/jenis"
+    peran: "skema_panel_hosting_domain_dns_dan_sertifikat"
+    status: "perlu_perbaikan_penyimpanan_kunci"
+  - repositori: "planetbintang/pencarianutama"
+    peran: "konfigurasi_dns_contoh"
+    status: "tidak_dapat_dipakai_untuk_dns_publik; zona_local_dan_ip_privat"
+kebijakan:
+  - "Semua repositori wajib mendaftarkan layanan, hostname, jalur, pemilik teknis, dependensi, dan pemeriksaan kesehatan."
+  - "Hanya pusat kendali PB yang menerbitkan perubahan DNS publik setelah persetujuan."
+  - "Jangan menampilkan nama repositori privat, rahasia, atau konfigurasi internal pada dokumentasi publik."
+  - "Jangan menandai repositori telah terintegrasi sebelum audit kode dan uji layanan selesai."

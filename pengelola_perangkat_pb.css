@@ -1,0 +1,42 @@
+/* Tampilan pengelola perangkat PlanetBintang */
+#pengelola_perangkat_pb{margin:24px 14px 34px;color:#073c82}
+.pb_perangkat_kepala{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:16px;padding:0 4px}
+.pb_perangkat_kepala h2{margin:0;font-size:clamp(22px,2vw,30px);color:#06499f}
+.pb_perangkat_kepala p{margin:5px 0 0;color:#52769a;font-size:13px}
+.pb_perangkat_status{padding:8px 13px;border:1px solid #a9d7ff;border-radius:30px;background:#fff;font-size:12px;font-weight:700}
+.pb_perangkat_kisi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pb_perangkat_kartu{min-width:0;border:1px solid #a9d7ff;border-radius:16px;background:linear-gradient(145deg,#fff,#f1f8ff 65%,#e3f1ff);box-shadow:0 5px 15px rgba(0,74,158,.11);overflow:hidden}
+.pb_perangkat_kartu header{display:flex;align-items:center;gap:12px;padding:15px 17px;background:linear-gradient(105deg,#0758c6,#0789ed 45%,#dcefff);color:#fff}
+.pb_perangkat_simbol{width:38px;height:38px;display:grid;place-items:center;border:1px solid #ffffff80;border-radius:10px;background:#ffffff24;font-size:22px}
+.pb_perangkat_kartu h3{margin:0;font-size:17px}
+.pb_perangkat_kartu header p{margin:3px 0 0;color:#e7f5ff;font-size:11px}
+.pb_perangkat_isi{padding:16px}
+.pb_perangkat_baris{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #dfedfb;font-size:13px}
+.pb_perangkat_baris:last-child{border-bottom:0}
+.pb_perangkat_baris strong{color:#06499f}
+.pb_perangkat_tombol,.pb_perangkat_pilihan,.pb_perangkat_masukan{min-height:36px;border:1px solid #9bcfff;border-radius:9px;padding:7px 10px;background:#fff;color:#07438f;font:inherit;font-size:12px}
+.pb_perangkat_tombol{font-weight:750;cursor:pointer}
+.pb_perangkat_tombol.utama{background:linear-gradient(120deg,#0ba9f6,#075ac7);color:#fff;border-color:#0878e8}
+.pb_perangkat_tombol:focus-visible,.pb_perangkat_pilihan:focus-visible,.pb_perangkat_masukan:focus-visible{outline:3px solid #77c5ff;outline-offset:2px}
+.pb_perangkat_aksi{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pb_perangkat_pratinjau{padding:18px;border:1px dashed #8fc7fa;border-radius:12px;background:#fff;text-align:center;margin-bottom:12px}
+.pb_perangkat_pratinjau strong{display:block;font-size:27px;color:#0755b4}
+.pb_perangkat_pratinjau span{font-size:12px;color:#56789b}
+.pb_perangkat_ikon{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:10px 0}
+.pb_perangkat_ikon button{aspect-ratio:1;border:1px solid #acd8ff;border-radius:10px;background:linear-gradient(#fff,#e4f3ff);color:#0756b4;font-size:23px;cursor:pointer}
+.pb_perangkat_ikon button[aria-pressed=true]{outline:3px solid #168cf0;background:#d4edff}
+.pb_perangkat_meter{height:9px;border-radius:20px;background:#e1effd;overflow:hidden;flex:1}
+.pb_perangkat_meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,#0878e8,#12baff);border-radius:inherit}
+.pb_perangkat_grafik{display:grid;grid-template-columns:repeat(12,1fr);align-items:end;gap:5px;height:76px;padding:8px;border:1px solid #d2e8fc;border-radius:10px;background:#fff}
+.pb_perangkat_grafik i{display:block;min-height:5px;border-radius:4px 4px 0 0;background:linear-gradient(#16baff,#0866ce)}
+.pb_perangkat_sakelar{width:42px;height:24px;border:0;border-radius:20px;background:#b7c8da;padding:3px;cursor:pointer}
+.pb_perangkat_sakelar:after{content:"";display:block;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .16s}
+.pb_perangkat_sakelar[aria-checked=true]{background:#0879e8}
+.pb_perangkat_sakelar[aria-checked=true]:after{transform:translateX(18px)}
+.pb_perangkat_catatan{font-size:11px;line-height:1.6;color:#6482a2;margin:10px 0 0}
+.pb_perangkat_daftar{display:grid;gap:7px;margin:10px 0}
+.pb_perangkat_daftar div{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:8px 10px;border-radius:8px;background:#fff;border:1px solid #e0effc}
+.pb_perangkat_warna{width:35px;height:28px;border:1px solid #9bcfff;border-radius:7px;padding:2px;background:#fff}
+.pb_perangkat_kartu[hidden]{display:none}
+@media(max-width:900px){.pb_perangkat_kisi{grid-template-columns:1fr}.pb_perangkat_kepala{align-items:start;flex-direction:column}}
+@media(max-width:560px){#pengelola_perangkat_pb{margin:18px 4px}.pb_perangkat_ikon{grid-template-columns:repeat(4,minmax(0,1fr))}.pb_perangkat_baris{align-items:flex-start;flex-direction:column}}

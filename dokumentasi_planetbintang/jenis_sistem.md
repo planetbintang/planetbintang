@@ -1,5 +1,5 @@
-# Jenis Sistem — datapost
+# Jenis Sistem — PERUSAHAANBISNIS
 
-Klasifikasi: **Sistem pengiriman data**. Sistem mendukung penerimaan, validasi, dan pengiriman data antarlayanan.
+Klasifikasi: **Sistem perusahaan dan bisnis**. Sistem mendukung informasi perusahaan, layanan bisnis, produk, dan tata kelola.
 
-Lapisan yang diperiksa: antarmuka, logika, layanan, data, keamanan, dan pemantauan. Fitur hanya dianggap aktif setelah implementasi ditemukan dan diuji. Integrasi PB memakai alamat kanonis, cabang rilis, kontrak data, serta izin yang sah.
+Petakan antarmuka, logika, layanan, data, keamanan, dan pemantauan. Fitur hanya dinyatakan aktif jika implementasi ditemukan dan diuji. Integrasi PB menggunakan alamat kanonis, cabang rilis, kontrak data, dan izin yang sah.

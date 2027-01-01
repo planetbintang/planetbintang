@@ -1,0 +1,63 @@
+.pb_hero{display:grid;place-items:center;text-align:center;gap:4px;height:100%;min-height:100px;color:#0875e8}.pb_hero .bintang{font-size:52px;line-height:1;text-shadow:0 3px 8px #8bcaff}.pb_hero h1{font-size:27px;margin:0;font-weight:900;letter-spacing:-1px}.pb_hero p{margin:0;color:#092c72;font-weight:750;font-size:13px}.pb_cari_baris{display:flex;gap:5px;margin-top:9px}.pb_cari_baris input{flex:1;min-width:0;border:1px solid #86c6ff;border-radius:7px;padding:8px;font-size:12px}.pb_foto{height:64px;border-radius:7px;background:linear-gradient(145deg,#0b86cf,#d9f2ff 45%,#40a6e8);display:grid;place-items:center;color:white;font-size:25px;box-shadow:inset 0 0 20px #fff8}.pb_potret{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.pb_potret .pb_foto:nth-child(2){background:linear-gradient(145deg,#ff9d53,#f9e7b3,#3479c4)}.pb_potret .pb_foto:nth-child(3){background:linear-gradient(145deg,#8fd9ff,#7cc36d,#fff)}.pb_potret .pb_foto:nth-child(4){background:linear-gradient(145deg,#f3b0d3,#4db58c,#fff)}.pb_potret .pb_foto:nth-child(5){background:linear-gradient(145deg,#183d80,#a3d7ff,#e9f6ff)}.pb_potret .pb_foto:nth-child(6){background:linear-gradient(145deg,#0c6a9e,#d5f4ff,#2b8eaf)}.pb_tabel_status{display:grid;grid-template-columns:1fr auto;gap:7px;font-size:12px}.pb_tabel_status b{color:#073b8c}.pb_meter{height:11px;border-radius:10px;background:#d9edff;overflow:hidden;margin:10px 0}.pb_meter span{display:block;height:100%;width:72%;border-radius:10px;background:linear-gradient(90deg,#0788f1,#1ac3ff)}.pb_daftar_app{display:grid;gap:6px}.pb_app{display:flex;gap:9px;align-items:center;padding:6px;border-bottom:1px solid #d7eaff;font-size:12px;font-weight:750}.pb_app b{font-size:18px;color:#0784ef}.pb_proses{height:10px;border-radius:9px;background:#d9eaff;overflow:hidden}.pb_proses span{display:block;width:65%;height:100%;background:linear-gradient(90deg,#0788ef,#16c3ff)}.pb_info_baris{font-size:11px;margin:5px 0}.pb_bantuan{display:flex;gap:12px;align-items:center}.pb_tanda_tanya{font-size:45px;color:#0787ed;font-weight:900}.pb_tautan{color:#0754aa;text-decoration:none;font-weight:800}
+
+/* Penyempurnaan visual ruang utama: bingkai geometris, tekstur halus, dan panel menu sejajar. */
+#planetbintang_desktop{
+  background:
+    linear-gradient(rgba(255,255,255,.94),rgba(255,255,255,.94)),
+    repeating-linear-gradient(0deg,transparent 0 47px,rgba(8,119,225,.045) 48px,transparent 49px 96px),
+    repeating-linear-gradient(90deg,transparent 0 47px,rgba(8,119,225,.045) 48px,transparent 49px 96px),
+    linear-gradient(135deg,#fafdff 0%,#e8f5ff 52%,#d9edff 100%)!important;
+}
+#planetbintang_desktop:before{
+  inset:0!important;transform:none!important;opacity:.55!important;
+  background:
+    linear-gradient(90deg,transparent 0 5px,rgba(7,111,219,.12) 5px 7px,transparent 7px),
+    linear-gradient(0deg,transparent 0 5px,rgba(7,111,219,.08) 5px 6px,transparent 6px),
+    radial-gradient(circle at 72% 34%,rgba(255,255,255,.9),transparent 34%)!important;
+}
+#planetbintang_desktop:after{
+  inset:auto 0 0 auto!important;width:32vw!important;height:32vw!important;
+  transform:none!important;opacity:.18!important;border:1px solid #1688ed;
+  background:repeating-linear-gradient(135deg,transparent 0 12px,rgba(8,119,225,.12) 13px 14px,transparent 15px 28px)!important;
+}
+#planetbintang_desktop .pb_nav{
+  border:2px solid #0b75df!important;border-radius:2px!important;
+  background:linear-gradient(145deg,#fff 0%,#f6fbff 58%,#e4f2ff 100%)!important;
+  box-shadow:inset 0 1px 0 #fff,0 4px 12px rgba(0,76,160,.13)!important;
+  color:#0752a9!important;letter-spacing:.035em!important;
+}
+#planetbintang_desktop .pb_nav:hover,
+#planetbintang_desktop .pb_nav[aria-expanded="true"]{
+  border-color:#075fca!important;background:linear-gradient(145deg,#eaf6ff,#cfe8ff)!important;
+  box-shadow:inset 0 1px 0 #fff,0 6px 16px rgba(0,91,190,.2)!important;
+}
+#planetbintang_desktop .pb_nav[data-buka="berkas"]{
+  border:2px solid #075fca!important;border-radius:2px!important;
+  background:linear-gradient(145deg,#168ff0,#0867d0 62%,#0649a9)!important;
+  color:#fff!important;
+}
+#planetbintang_desktop .pb_slide_pusat{
+  left:228px!important;width:min(310px,calc(100vw - 260px))!important;
+  min-height:78px!important;border:2px solid #0875e5!important;border-radius:2px!important;
+  background:linear-gradient(145deg,#fff,#e6f3ff 70%,#d5eaff)!important;
+  color:#0752a9!important;box-shadow:0 12px 28px rgba(0,66,145,.19),inset 0 1px 0 #fff!important;
+}
+#planetbintang_desktop .pb_slide_ikon{
+  border:1px solid #9bcfff!important;border-radius:2px!important;
+  background:linear-gradient(145deg,#fff,#d9efff)!important;color:#0875e5!important;
+}
+#planetbintang_desktop .pb_slide_teks strong{color:#06499f!important;letter-spacing:.045em}
+#planetbintang_desktop .pb_slide_teks small{color:#4779a8!important}
+#planetbintang_desktop .pb_slide_panah{color:#0875e5!important}
+#planetbintang_desktop .pb_modal_kotak{
+  border:2px solid #0875e5!important;border-radius:3px!important;
+  box-shadow:0 24px 70px rgba(0,42,108,.28),inset 0 1px 0 #fff!important;
+}
+#planetbintang_desktop .pb_modal_kepala{
+  background:linear-gradient(100deg,#0753b5,#087fe5 62%,#d9efff)!important;
+}
+#planetbintang_desktop .pb_jendela{border-radius:3px!important}
+@media(max-width:650px){
+  #planetbintang_desktop .pb_slide_pusat{left:126px!important;width:calc(100vw - 145px)!important;min-height:66px!important;padding:9px!important}
+  #planetbintang_desktop .pb_nav{font-size:9px!important}
+}

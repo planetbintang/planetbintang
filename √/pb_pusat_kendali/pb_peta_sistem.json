@@ -1,0 +1,155 @@
+{
+  "nama_sistem": "planetbintang",
+  "simbol_pusat": "√",
+  "versi_pola": "1.2.0",
+  "repositori_pusat": "planetbintang/PB_INTI_CIPTAAN",
+  "cabang_pusat": "io",
+  "bahasa": "id",
+  "awalan_perintah": "pb_",
+  "tema": {
+    "latar": "#FFFFFF",
+    "utama": "#155EEF",
+    "aksen": "#DCEBFF",
+    "teks": "#102A43"
+  },
+  "kebijakan": {
+    "pertahankan_berkas_lama": true,
+    "hapus_otomatis": false,
+    "ubah_nama_otomatis": false,
+    "gunakan_github_actions": false,
+    "gunakan_workflows": false,
+    "gunakan_copilot": false,
+    "wajib_tinjau_perubahan": true,
+    "wajib_catat_integrasi": true,
+    "rahasia_di_kode": false
+  },
+  "modul": [
+    {
+      "nama": "pb_pusat_kendali",
+      "fungsi": "katalog dan kebijakan pusat"
+    },
+    {
+      "nama": "pb_terminal",
+      "fungsi": "perintah operasi lokal"
+    },
+    {
+      "nama": "pb_manajemen",
+      "fungsi": "repositori, folder, berkas dan cabang"
+    },
+    {
+      "nama": "pb_integrasi",
+      "fungsi": "pemetaan dan hubungan repositori"
+    },
+    {
+      "nama": "pb_keamanan",
+      "fungsi": "autentikasi dan hak akses"
+    },
+    {
+      "nama": "pb_filemanager",
+      "fungsi": "pengelolaan direktori"
+    },
+    {
+      "nama": "pb_penerbitan",
+      "fungsi": "pemeriksaan GitHub Pages"
+    },
+    {
+      "nama": "pb_katalog",
+      "fungsi": "dokumentasi dan inventaris"
+    }
+  ],
+  "status_penerapan": "pemetaan_dan_integrasi_lokal_60_repositori",
+  "batasan": "Manifest ini tidak memberikan akses otomatis ke semua repositori.",
+  "tahapan": [
+    "pendaftaran",
+    "pemetaan",
+    "pemeriksaan",
+    "integrasi",
+    "pencatatan",
+    "sinkronisasi",
+    "validasi",
+    "pemantauan",
+    "pemulihan",
+    "pelaporan"
+  ],
+  "kriteria_integrasi": [
+    "akses resmi tersedia",
+    "pemilik teridentifikasi",
+    "cabang utama tercatat",
+    "struktur direktori dipetakan",
+    "berkas lama dipertahankan",
+    "rahasia tidak tersimpan di kode",
+    "perubahan ditinjau",
+    "hasil diverifikasi"
+  ],
+  "kebijakan_operasional": {
+    "mode_awal": "baca_dan_periksa",
+    "perubahan_lintas_repositori": "bertahap_dengan_tinjauan",
+    "cadangan_sebelum_perubahan": true,
+    "catat_sha_sebelum_mengubah": true,
+    "verifikasi_setelah_commit": true,
+    "gunakan_cabang_kerja": true,
+    "hindari_force_push": true,
+    "hindari_penghapusan_massal": true,
+    "rahasia_melalui_pengelola_rahasia": true,
+    "pages_hanya_aset_statis": true,
+    "server_memerlukan_host_terpisah": true,
+    "sinkronisasi_latar_belakang": false
+  },
+  "berkas_inventaris": "√/pb_pusat_kendali/pb_katalog_repositori.json",
+  "inventaris_terakhir": {
+    "jumlah": 100,
+    "publik": 50,
+    "privat": 50,
+    "cabang_utama": [
+      "digital",
+      "i",
+      "io",
+      "main"
+    ],
+    "status": "tercatat_dan_diverifikasi",
+    "batasan": "Daftar repositori yang terlihat melalui koneksi GitHub saat pemindaian; repositori di luar cakupan izin tidak terwakili."
+  },
+  "pemetaan_struktur": {
+    "indeks": "√/pb_pusat_kendali/pb_indeks_peta_repositori.json",
+    "direktori_peta": "√/pb_pusat_kendali/pb_peta_repositori/",
+    "total_inventaris": 100,
+    "berhasil_dipetakan": 93,
+    "menunggu": 0,
+    "status": "pemetaan_100_repositori_dengan_7_peta_sebagian",
+    "mode": "baca_saja",
+    "catatan": "40 peta terdahulu dipertahankan. Dari 60 repositori lanjutan, 53 memiliki pohon direktori lengkap dan 7 hasil Git Trees API terpotong; seluruh 60 memiliki manifest lokal √. Tujuh peta parsial memerlukan pemindaian lanjutan.",
+    "pemetaan_sebagian": 7,
+    "manifest_lokal": "√/pb_integrasi_lokal.json"
+  },
+  "tata_kelola": {
+    "pemilik_utama": "planetbintang",
+    "jenis_pemilik": "akun_individu",
+    "organisasi_induk": {
+      "nama": "pusat_kepemilikan_sistem",
+      "fungsi": "tata_kelola_dan_kepemilikan",
+      "status": "konsep_struktur_belum_dibuat_sebagai_organisasi_github"
+    },
+    "organisasi_bidang": [
+      "teknologi",
+      "media",
+      "pendidikan",
+      "bisnis",
+      "infrastruktur",
+      "pengembangan"
+    ],
+    "pengelola": [
+      "pemilik",
+      "administrator",
+      "pengelola_tim",
+      "pemelihara_repositori"
+    ],
+    "atribut_wajib_repositori": [
+      "kategori",
+      "identitas",
+      "direktori",
+      "pengelola",
+      "status_integrasi"
+    ],
+    "pusat_kendali": "√/pb_pusat_kendali"
+  }
+}

@@ -1,10 +1,10 @@
 {
   "judul": "√ Integrasi Lokal Repositori",
   "versi": "1.0.0",
-  "repositori": "planetbintang/peba.pb",
+  "repositori": "planetbintang/PERUSAHAANBISNIS.pb",
   "pemilik": "planetbintang",
   "pusat_kendali": "planetbintang/PB_INTI_CIPTAAN",
-  "kategori_bidang": "pengembangan",
+  "kategori_bidang": "bisnis",
   "cabang_utama": "io",
   "pengelola": {
     "pemilik": "planetbintang",
@@ -14,11 +14,16 @@
   },
   "pemetaan": {
     "metode": "Git Trees API rekursif",
-    "sha_pohon": "5838e160e84dc75ff70d398dadfeb9f7dc47172d",
+    "sha_pohon": "f7dd472aff68ad50a52b7a82073cb2d9b5136c55",
     "direktori": [
-      "data_repositori"
+      "dokumen_kepemilikan_domain_pb",
+      "dokumentasi_planetbintang",
+      "√",
+      "√/pb",
+      "√/planetbintang",
+      "√/putihbiru"
     ],
-    "berkas_terhitung": 54,
+    "berkas_terhitung": 108,
     "truncated": false,
     "status": "pemetaan_lengkap"
   },
@@ -43,7 +48,12 @@
     "Tidak menyimpan rahasia",
     "Pemilik utama planetbintang",
     "Tinjauan perubahan wajib",
-    "Direktori: data_repositori"
+    "Direktori: dokumen_kepemilikan_domain_pb",
+    "Direktori: dokumentasi_planetbintang",
+    "Direktori: √",
+    "Direktori: √/pb",
+    "Direktori: √/planetbintang",
+    "Direktori: √/putihbiru"
   ],
   "kebijakan": [
     "Integrasi metadata lokal saja",

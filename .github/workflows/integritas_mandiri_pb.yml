@@ -1,0 +1,44 @@
+name: Integritas Mandiri PlanetBintang
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - io
+    paths:
+      - "pengaktifan_domain_pb/**"
+      - ".github/workflows/integritas_mandiri_pb.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: integritas-mandiri-pb
+  cancel-in-progress: true
+
+jobs:
+  pemeriksaan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Ambil repositori
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: io
+      - name: Siapkan Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+      - name: Jalankan pemeriksaan integritas PB
+        run: node pengaktifan_domain_pb/pengendali_integritas_mandiri_pb.mjs
+      - name: Simpan laporan
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: hasil-integritas-mandiri-pb
+          path: |
+            hasil_pengesahan_pb/laporan_integritas_mandiri_pb.md
+            hasil_pengesahan_pb/laporan_integritas_mandiri_pb.log
+            hasil_pengesahan_pb/riwayat_integritas_mandiri_pb.log
+          if-no-files-found: warn
+          retention-days: 90

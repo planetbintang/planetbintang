@@ -1,0 +1,145 @@
+versi: "2"
+pemilik_sistem: "PLANETBINTANG"
+pusat_kendali: "PB"
+bahasa: "id-ID"
+repositori_utama: "planetbintang/planetbintang.io"
+cabang: "io"
+pemetaan_domain:
+  planetbintang.io:
+    repositori: "planetbintang/planetbintang.io"
+    sumber_tampilan: "/"
+    peran: "situs_utama"
+    metode: "github_pages"
+  planetbintang.com:
+    repositori: "planetbintang/planetbintang.io"
+    sumber_tampilan: "/√PB/"
+    peran: "portal_sistem_sqrt_pb"
+    metode: "reverse_proxy_pb"
+    asal_konten: "https://planetbintang.io/√PB/"
+prinsip:
+  pengelolaan_dns: "DNS otoritatif dikelola pada infrastruktur PB bila server dan delegasi tersedia"
+  pengelolaan_tls: "Otomatisasi ACME dengan CA publik tepercaya"
+  administrasi_server: "SSH menggunakan kunci publik dan audit"
+  akses_web: "HTTPS wajib untuk layanan publik"
+  pengelolaan_repositori: "Repositori mendaftarkan kebutuhan host; hanya pusat PB yang menerbitkan perubahan DNS dan gerbang web"
+  perlindungan_kode: "Pertahankan kode dan fitur lama; perubahan domain hanya pada berkas yang relevan"
+  privasi_repositori: "Nama dan isi repositori privat tidak boleh dipublikasikan dalam inventaris publik"
+komponen:
+  pengendali_pb:
+    fungsi: ["inventaris", "validasi", "persetujuan", "audit", "penerbitan konfigurasi"]
+    status: "perlu_diterapkan"
+  dns_otoritatif:
+    primer: ""
+    sekunder: ""
+    port: [53]
+    protokol: ["UDP", "TCP"]
+    dnssec: "wajib_dievaluasi_dan_diaktifkan"
+    status: "belum_diverifikasi"
+  gerbang_web:
+    alamat_ipv4: ""
+    alamat_ipv6: ""
+    port_http: 80
+    port_https: 443
+    pengalihan_https: true
+    status: "belum_diverifikasi"
+  reverse_proxy_domain_com:
+    asal: "https://planetbintang.io/√PB/"
+    nama_host: ["planetbintang.com", "www.planetbintang.com"]
+    mempertahankan_host_publik: true
+    templat: "√PB/gerbang_perutean_eksternal.conf"
+    status: "templat_dibuat_belum_dipasang"
+  sertifikat_tls:
+    penerbitan: "ACME"
+    validasi: ["DNS-01", "HTTP-01"]
+    versi_minimum: "TLS 1.2"
+    versi_utama: "TLS 1.3"
+    simpan_kunci_di_git: false
+    simpan_kunci_di_basis_data_umum: false
+    pembaruan_otomatis: true
+    status: "belum_diverifikasi"
+  ssh:
+    autentikasi_kunci: true
+    login_root_langsung: false
+    pembatasan_sumber: true
+    audit: true
+    status: "belum_diverifikasi"
+syarat_aktivasi:
+  - "Kepemilikan dan kendali registrasi domain diverifikasi"
+  - "Delegasi nameserver atau catatan DNS resmi telah ditetapkan"
+  - "Catatan DNS konsisten dan tervalidasi dari resolver eksternal"
+  - "Server dan gerbang web tersedia serta dikelola PB"
+  - "Gerbang planetbintang.com meneruskan akar domain ke direktori √PB"
+  - "Sertifikat TLS tepercaya cocok untuk seluruh nama host"
+  - "Pengalihan HTTP ke HTTPS lulus pengujian"
+  - "Pemantauan, pencadangan, dan pemulihan tersedia"
+  - "Perubahan tercatat dan disetujui"
+larangan:
+  - "Jangan menyimpan rahasia atau kunci privat di repositori"
+  - "Jangan menganggap file konfigurasi sebagai bukti domain aktif"
+  - "Jangan menerapkan alamat IP atau nameserver yang belum diverifikasi"
+  - "Jangan mempromosikan alamat 192.168.0.0/16 atau domain .local menjadi DNS publik"
+
+kepemilikan_domain:
+  sumber_kebenaran: "bukti registrasi pada registrar dan registri"
+  status_kedua_domain: "belum_diverifikasi"
+  pemisahan_kewenangan:
+    registrant: "pemegang hak legal yang tercatat"
+    pemegang_akun_registrar: "pemegang akses administrasi registrasi"
+    pengendali_teknis_pb: "pengelola DNS, server, reverse proxy, dan TLS"
+    pemilik_layanan: "pengelola aplikasi dan hostname"
+  bukti_wajib:
+    - "faktur atau bukti pembayaran"
+    - "status akun registrar dan domain"
+    - "data registrant yang cocok"
+    - "tanggal kedaluwarsa"
+    - "status transfer lock dan MFA"
+    - "hasil RDAP atau WHOIS"
+integrasi_repositori:
+  jumlah_terdeteksi: 87
+  publik: 7
+  privat: 80
+  audit_seluruh_isi: "belum_selesai"
+  daftar_privat: "disimpan pada register internal terbatas"
+  aturan: "Tidak ada repositori aplikasi yang boleh mengubah DNS publik tanpa persetujuan pusat kendali PB."
+
+pengamanan_lanjutan:
+  konfigurasi_induk: "./konfigurasi_keamanan_domain_pb.yaml"
+  prosedur_operasional: "./prosedur_pengaktifan_aman_domain_pb.md"
+  standar_audit: "./standar_pemeriksaan_keamanan_domain_pb.md"
+  registrar:
+    autentikasi_multifaktor: "wajib"
+    penguncian_transfer: "wajib"
+    akun_individual: true
+  dns:
+    nameserver_minimum: 2
+    transfer_zona_dibatasi: true
+    dnssec: "aktifkan_setelah_validasi_DS_DNSKEY"
+    caa: "batasi_ke_CA_yang_disetujui"
+  peladen:
+    firewall: "tolak_secara_bawaan"
+    pembaruan_keamanan: "terjadwal"
+    pemisahan_layanan_publik_dan_administrasi: true
+  akses_administrasi:
+    ssh_kunci_publik: true
+    login_root_langsung: false
+    pembatasan_sumber: true
+    pencatatan: true
+  web:
+    tls_minimum: "1.2"
+    tls_dianjurkan: "1.3"
+    pembaruan_acme_otomatis: true
+    hsts: "setelah_https_stabil"
+    csp: "report_only_lalu_penegakan"
+    perlindungan_csrf: true
+    pembatasan_laju: true
+  rahasia:
+    penyimpanan: "pengelola_rahasia_terenkripsi"
+    dilarang_di_git: true
+    dilarang_di_frontend: true
+    dilarang_di_log: true
+  operasi:
+    pemantauan: true
+    pencadangan_terenkripsi: true
+    uji_pemulihan: true
+    pemindaian_kerentanan: true
+  status_penerapan: "standar_ditetapkan_penerapan_produksi_belum_diverifikasi"

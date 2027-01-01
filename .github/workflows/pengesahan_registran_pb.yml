@@ -1,0 +1,45 @@
+name: Pemeriksaan Pengesahan Registran PB
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"
+  push:
+    branches:
+      - io
+    paths:
+      - "pengaktifan_domain_pb/**"
+      - ".github/workflows/pengesahan_registran_pb.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pengesahan-registran-pb
+  cancel-in-progress: true
+
+jobs:
+  pemeriksaan:
+    name: Regex, DNS, RDAP, TLS, dan SHA-256
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Ambil sumber cabang io
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: io
+      - name: Siapkan runtime Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+      - name: Jalankan pemeriksaan registran dan integritas
+        run: node pengaktifan_domain_pb/pemeriksa_pengesahan_registran.mjs
+      - name: Simpan laporan pemeriksaan
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: laporan-pengesahan-registran-pb
+          path: |
+            hasil_pengesahan_pb/laporan_pengesahan_registran.yaml
+            hasil_pengesahan_pb/ringkasan_pengesahan_registran.md
+          if-no-files-found: error
+          retention-days: 90

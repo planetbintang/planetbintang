@@ -1,0 +1,117 @@
+{
+  "awalan": "pb_",
+  "pusat": "√",
+  "perintah": [
+    {
+      "nama": "pb_bantuan",
+      "fungsi": "bantuan"
+    },
+    {
+      "nama": "pb_status",
+      "fungsi": "status repositori"
+    },
+    {
+      "nama": "pb_repositori_info",
+      "fungsi": "identitas repositori"
+    },
+    {
+      "nama": "pb_repositori_daftar",
+      "fungsi": "daftar remote"
+    },
+    {
+      "nama": "pb_cabang_daftar",
+      "fungsi": "daftar cabang"
+    },
+    {
+      "nama": "pb_riwayat",
+      "fungsi": "riwayat komit"
+    },
+    {
+      "nama": "pb_perubahan",
+      "fungsi": "ringkasan perubahan"
+    },
+    {
+      "nama": "pb_periksa",
+      "fungsi": "pemeriksaan integritas"
+    },
+    {
+      "nama": "pb_sinkronisasi_info",
+      "fungsi": "petunjuk sinkronisasi"
+    },
+    {
+      "nama": "pb_laporan",
+      "fungsi": "laporan repositori"
+    },
+    {
+      "nama": "pb_cadangan_info",
+      "fungsi": "pemeriksaan dan informasi tanpa perubahan otomatis"
+    },
+    {
+      "nama": "pb_sha_periksa",
+      "fungsi": "pemeriksaan dan informasi tanpa perubahan otomatis"
+    },
+    {
+      "nama": "pb_remote_periksa",
+      "fungsi": "pemeriksaan dan informasi tanpa perubahan otomatis"
+    },
+    {
+      "nama": "pb_ruang_kerja",
+      "fungsi": "pemeriksaan dan informasi tanpa perubahan otomatis"
+    },
+    {
+      "nama": "pb_cabang_aktif",
+      "fungsi": "pemeriksaan dan informasi tanpa perubahan otomatis"
+    },
+    {
+      "nama": "pb_komit_terakhir",
+      "fungsi": "pemeriksaan dan informasi tanpa perubahan otomatis"
+    },
+    {
+      "nama": "pb_diff_periksa",
+      "fungsi": "pemeriksaan dan informasi tanpa perubahan otomatis"
+    },
+    {
+      "nama": "pb_izin_periksa",
+      "fungsi": "pemeriksaan dan informasi tanpa perubahan otomatis"
+    },
+    {
+      "nama": "pb_manifest_baca",
+      "fungsi": "pemeriksaan dan informasi tanpa perubahan otomatis"
+    },
+    {
+      "nama": "pb_katalog_baca",
+      "fungsi": "pemeriksaan dan informasi tanpa perubahan otomatis"
+    },
+    {
+      "nama": "pb_integrasi_status",
+      "fungsi": "pemeriksaan dan informasi tanpa perubahan otomatis"
+    },
+    {
+      "nama": "pb_pages_info",
+      "fungsi": "pemeriksaan dan informasi tanpa perubahan otomatis"
+    },
+    {
+      "nama": "pb_rahasia_periksa",
+      "fungsi": "pemeriksaan dan informasi tanpa perubahan otomatis"
+    },
+    {
+      "nama": "pb_pemulihan_info",
+      "fungsi": "pemeriksaan dan informasi tanpa perubahan otomatis"
+    }
+  ],
+  "jenis": "perintah lokal baca dan periksa",
+  "perubahan_otomatis": false,
+  "hapus_otomatis": false,
+  "butuh_konfirmasi_untuk_tindakan_tulis": true,
+  "catatan": "Perintah ini tidak menggantikan autentikasi GitHub.",
+  "kelompok": [
+    "bantuan",
+    "inventaris",
+    "pemeriksaan",
+    "audit",
+    "pelaporan"
+  ],
+  "mode_awal": "baca_saja",
+  "memerlukan_tinjauan_sebelum_perubahan": true,
+  "tidak_menghapus_data": true
+}

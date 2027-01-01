@@ -1,0 +1,67 @@
+versi: "1"
+sumber_pemeriksaan: "Koneksi GitHub PlanetBintang yang tersedia pada saat audit"
+ringkasan:
+  repositori_dapat_diakses: 87
+  repositori_publik: 7
+  repositori_privat: 80
+  catatan: "Inventaris ini menunjukkan repositori yang terlihat oleh koneksi, bukan audit penuh seluruh isi berkas."
+repositori_publik:
+  - "planetbintang/pemilik"
+  - "planetbintang/100.100.100.9"
+  - "planetbintang/PUTIHBIRU"
+  - "planetbintang/.run"
+  - "planetbintang/view"
+  - "planetbintang/www"
+  - "planetbintang/planetbintang.io"
+repositori_privat:
+  jumlah: 80
+  nama: "tidak_dicantumkan_dalam_repositori_publik"
+  status: "dapat_diakses_oleh_koneksi; rincian internal tidak dipublikasikan"
+temuan_pencarian_kode:
+  cakupan_kata_kunci:
+    - "domain"
+    - "DNS"
+    - "nameserver"
+    - "registrar"
+    - "ownership"
+    - "SSL"
+    - "TLS"
+    - "ACME"
+    - "hosting"
+    - "server"
+    - "reverse proxy"
+    - "planetbintang.io"
+    - "planetbintang.com"
+    - "pemilik"
+    - "identitas"
+  repositori_dengan_kecocokan_terkait:
+    jumlah: 4
+    identitas: "nama privat tidak dipublikasikan"
+    kategori:
+      - "mesin inti domain PB"
+      - "konfigurasi DNS dan peluncur aplikasi"
+      - "antarmuka pengelolaan DNS"
+      - "situs dan dokumentasi domain"
+  temuan_teknis:
+    - "Berkas inti domain menggunakan ekstensi AE, EA, NZ, AEEA, IEJE, REIC, REICJS, REICSS, REICG, dan REICDB."
+    - "Beberapa berkas inti menyebut integrasi INTI, BACKEND, FRONTEND, DATABASE, dan RUNTIME."
+    - "Zona DNS contoh menggunakan nama .local dan alamat privat 192.168.1.x; tidak layak sebagai zona DNS publik."
+    - "Antarmuka pengelolaan DNS ditemukan, tetapi kode UI tidak membuktikan layanan DNS otoritatif aktif."
+    - "Skema basis data hosting menyimpan teks sertifikat dan kunci privat; pola kunci privat di basis data umum tidak diadopsi."
+  batas_audit:
+    repositori_dengan_pohon_besar: "API mengembalikan 77.928 entri dan menandai respons terpotong."
+    berkas_terkait_domain: "6.064 jalur pada bagian pohon yang dikembalikan cocok dengan kata domain, DNS, host, sertifikat, atau server; angka ini bukan jumlah total berkas repositori."
+    isi_semua_berkas: "belum dibaca satu per satu"
+    status: "pencarian dan inventaris awal; audit penuh masih diperlukan"
+arsitektur_kendali_pb:
+  pusat_registrasi: "PB"
+  hak_registrasi: "registran sah sesuai data registrar/registry"
+  pusat_dns: "PB bila server otoritatif dan delegasi telah disahkan"
+  pusat_tls: "otomasi ACME dengan CA publik tepercaya"
+  pusat_penerapan: "repositori planetbintang/planetbintang.io cabang io"
+  penerbitan_perubahan: "persetujuan, pemeriksaan, audit, dan prosedur pemulihan"
+larangan:
+  - "Jangan memublikasikan nama repositori privat, isi rahasia, kredensial, atau data registran pribadi."
+  - "Jangan menggunakan konfigurasi jaringan privat atau domain .local untuk DNS publik."
+  - "Jangan menganggap rancangan, file sistem, atau halaman UI sebagai bukti kepemilikan domain."
+  - "Jangan menandai domain aktif tanpa bukti registrasi, DNS, server, TLS, dan pengujian."

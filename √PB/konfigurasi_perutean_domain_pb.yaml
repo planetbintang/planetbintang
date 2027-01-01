@@ -1,0 +1,31 @@
+versi: "1"
+pusat_kendali: "PB"
+repositori_sumber: "planetbintang/planetbintang.io"
+cabang_sumber: "io"
+pemetaan_domain:
+  planetbintang.io:
+    peran: "situs_utama"
+    sumber_konten: "/"
+    jenis_penerapan: "github_pages"
+    nama_host: ["planetbintang.io", "www.planetbintang.io"]
+    status_konten: "disiapkan"
+    status_dns: "belum_diverifikasi"
+    status_domain_github_pages: "belum_dikonfigurasi"
+  planetbintang.com:
+    peran: "portal_sistem_sqrt_pb"
+    sumber_konten: "/%E2%88%9APB/"
+    jenis_penerapan: "reverse_proxy_pb"
+    nama_host: ["planetbintang.com", "www.planetbintang.com"]
+    asal_konten: "https://planetbintang.io/%E2%88%9APB/"
+    perilaku_akar: "tampilkan_konten_sqrt_pb_tanpa_mengubah_alamat_domain"
+    status_konten: "disiapkan"
+    status_dns: "belum_diverifikasi"
+    status_gerbang: "konfigurasi_template_disediakan_belum_dipasang"
+ketentuan:
+  - "DNS hanya memetakan nama host ke alamat layanan; DNS tidak dapat menunjuk ke jalur direktori."
+  - "planetbintang.com memerlukan gerbang reverse proxy atau layanan tepi yang dikelola PB agar akar domain menampilkan isi direktori √PB."
+  - "Jangan memasang dua nama domain akar dalam satu berkas CNAME GitHub Pages; satu CNAME hanya memuat satu nama domain."
+  - "Verifikasi kepemilikan domain dan konfigurasi Pages sebelum menerbitkan CNAME."
+  - "Jangan mengisi alamat IP, nameserver, token DNS, atau rahasia tanpa data produksi yang disahkan."
+  - "Gunakan sertifikat publik tepercaya melalui ACME untuk setiap nama host yang dilayani."
+  - "Seluruh perubahan DNS dan gerbang harus memiliki rekaman audit dan prosedur pemulihan."

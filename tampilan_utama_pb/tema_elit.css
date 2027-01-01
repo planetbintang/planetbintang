@@ -1,0 +1,186 @@
+/* TEMA PUBLIK MODERN DAN ELEGAN PLANETBINTANG
+   Lapisan visual tambahan: mempertahankan struktur, fungsi, dan skrip yang sudah ada. */
+:root{
+  color-scheme:light;
+  --pb-biru-utama:#1268bd;
+  --pb-biru-dalam:#0b376d;
+  --pb-biru-aksen:#3b91d8;
+  --pb-biru-pucat:#eaf4fc;
+  --pb-garis:#d4e2ef;
+  --pb-teks:#173b5e;
+  --pb-redup:#637b91;
+  --pb-bayangan:0 12px 32px rgba(24,66,105,.10);
+}
+html{scroll-behavior:smooth}
+body{font-family:Inter,"Segoe UI",Arial,sans-serif}
+#planetbintang_desktop{
+  background:
+    radial-gradient(ellipse at 72% 15%,rgba(255,255,255,.98),transparent 38%),
+    radial-gradient(ellipse at 5% 90%,rgba(178,215,245,.38),transparent 36%),
+    linear-gradient(135deg,#f8fbff 0%,#edf5fc 52%,#e4eff9 100%)!important;
+}
+#planetbintang_desktop:before{
+  opacity:.48!important;
+  background-image:
+    linear-gradient(rgba(29,92,145,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(29,92,145,.035) 1px,transparent 1px)!important;
+  background-size:32px 32px!important;
+}
+#planetbintang_desktop .pb_merek_global{
+  border:1px solid #c7d9e9!important;
+  background:rgba(255,255,255,.88)!important;
+  box-shadow:0 8px 22px rgba(22,62,99,.09)!important;
+  backdrop-filter:blur(14px);
+}
+#planetbintang_desktop .pb_logo_global{
+  border:1px solid #9dbbd6!important;
+  background:linear-gradient(145deg,#fff,#e5f0f9)!important;
+  color:#145b9b!important;
+}
+#planetbintang_desktop .pb_merek_global strong{
+  color:#123e69!important;
+  letter-spacing:.025em!important;
+}
+#planetbintang_desktop .pb_akun_global button{
+  border:1px solid #c5d7e8!important;
+  background:rgba(255,255,255,.9)!important;
+  color:#174b79!important;
+  box-shadow:0 4px 12px rgba(22,62,99,.07)!important;
+}
+#planetbintang_desktop .pb_akun_global button:last-child{
+  border-color:#155b9e!important;
+  background:linear-gradient(135deg,#176eb7,#104c87)!important;
+}
+#planetbintang_desktop .pb_navigasi{gap:8px!important}
+#planetbintang_desktop .pb_nav{
+  border:1px solid #c9d9e8!important;
+  border-left:3px solid #3988c8!important;
+  background:rgba(255,255,255,.88)!important;
+  color:#214b70!important;
+  box-shadow:0 5px 15px rgba(23,64,100,.07)!important;
+  backdrop-filter:blur(12px);
+  font-size:12px!important;
+  letter-spacing:.015em!important;
+}
+#planetbintang_desktop .pb_nav:hover,
+#planetbintang_desktop .pb_nav[aria-expanded="true"]{
+  border-color:#7faed2!important;
+  border-left-color:#145f9e!important;
+  background:#eaf4fc!important;
+  box-shadow:0 8px 20px rgba(23,64,100,.11)!important;
+}
+#planetbintang_desktop .pb_nav_ikon,
+#planetbintang_desktop .pb_folder_tanda{color:#286fa8!important}
+#planetbintang_desktop .pb_cari_tengah form{
+  height:52px!important;
+  border:1px solid #b9cfe2!important;
+  border-radius:10px!important;
+  background:rgba(255,255,255,.94)!important;
+  box-shadow:0 12px 30px rgba(23,64,100,.11)!important;
+}
+#planetbintang_desktop .pb_cari_tengah input{
+  color:#173b5e!important;
+  font-size:14px!important;
+}
+#planetbintang_desktop .pb_cari_tengah input::placeholder{color:#8297aa}
+#planetbintang_desktop .pb_cari_tengah button{
+  width:54px!important;
+  background:#145b98!important;
+  color:#fff!important;
+  font-size:21px!important;
+}
+#planetbintang_desktop .pb_desktop_pusat{gap:16px!important}
+#planetbintang_desktop .pb_tanda_pusat{color:#234e75!important}
+#planetbintang_desktop .pb_tanda_pusat b{
+  border:1px solid #b8cfe2!important;
+  background:#fff!important;
+  color:#145b98!important;
+}
+#planetbintang_desktop .pb_tanda_pusat small{
+  color:#6a8197!important;
+  letter-spacing:.15em!important;
+}
+#planetbintang_desktop .pb_kisi_pusat{gap:12px 16px!important}
+#planetbintang_desktop .pb_ikon_desktop{
+  border:1px solid #c6d8e8!important;
+  border-radius:10px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(239,246,252,.94))!important;
+  color:#1d639b!important;
+  box-shadow:0 7px 18px rgba(25,67,104,.08),inset 0 1px 0 #fff!important;
+}
+#planetbintang_desktop .pb_ikon_desktop:hover{
+  border-color:#7faed2!important;
+  background:#fff!important;
+  box-shadow:0 12px 23px rgba(25,67,104,.14)!important;
+}
+#planetbintang_desktop .pb_ikon_desktop small{
+  color:#365d7e!important;
+  font-weight:800!important;
+}
+#planetbintang_desktop .pb_dok_bawah{gap:12px!important}
+#planetbintang_desktop .pb_dok_bawah button{
+  border:1px solid #c6d8e8!important;
+  border-radius:10px!important;
+  background:rgba(255,255,255,.94)!important;
+  color:#1c659f!important;
+  box-shadow:0 7px 16px rgba(25,67,104,.09)!important;
+}
+#planetbintang_desktop .pb_dok_bawah button:hover{
+  background:#eaf4fc!important;
+  border-color:#8db6d6!important;
+}
+#planetbintang_desktop .pb_peluncur_samping{
+  border:1px solid #c4d7e8!important;
+  border-radius:12px!important;
+  background:rgba(255,255,255,.96)!important;
+  box-shadow:var(--pb-bayangan)!important;
+  backdrop-filter:blur(16px);
+}
+#planetbintang_desktop .pb_peluncur_kepala{color:#214b70!important}
+#planetbintang_desktop .pb_peluncur_kisi button{
+  border:1px solid #c6d8e8!important;
+  border-radius:8px!important;
+  background:#f5f9fd!important;
+  color:#1b639a!important;
+}
+#planetbintang_desktop .pb_tombol_peluncur{
+  border:1px solid #b9cfe2!important;
+  border-radius:10px!important;
+  background:#fff!important;
+  color:#145b98!important;
+  box-shadow:0 8px 20px rgba(25,67,104,.11)!important;
+}
+#planetbintang_desktop .pb_slide_pusat{
+  border:1px solid #c4d7e8!important;
+  border-radius:12px!important;
+  box-shadow:var(--pb-bayangan)!important;
+}
+#planetbintang_desktop .pb_modal_layar .pb_modal_kotak,
+#planetbintang_desktop .pb_modal_layar .pb_modal_isi{
+  border-color:#c8d9e8!important;
+  border-radius:14px!important;
+  box-shadow:0 24px 70px rgba(16,48,78,.2)!important;
+}
+#planetbintang_desktop button:focus-visible,
+#planetbintang_desktop a:focus-visible,
+#planetbintang_desktop input:focus-visible{
+  outline:3px solid rgba(34,119,183,.55)!important;
+  outline-offset:3px!important;
+}
+@media(max-width:900px){
+  #planetbintang_desktop .pb_desktop_pusat{width:min(510px,54vw)!important}
+}
+@media(max-width:650px){
+  #planetbintang_desktop .pb_navigasi{width:116px!important}
+  #planetbintang_desktop .pb_nav{
+    border-left-width:2px!important;
+    font-size:8px!important;
+  }
+  #planetbintang_desktop .pb_cari_tengah form{height:38px!important}
+  #planetbintang_desktop .pb_ikon_desktop{border-radius:7px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #planetbintang_desktop *,
+  #planetbintang_desktop *::before,
+  #planetbintang_desktop *::after{transition:none!important;animation:none!important}
+}

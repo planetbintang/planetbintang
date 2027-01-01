@@ -1,0 +1,1315 @@
+{
+  "judul": "√ Indeks Pemetaan Struktur Repositori",
+  "versi": "1.1.0",
+  "pusat": "planetbintang/PB_INTI_CIPTAAN",
+  "cabang": "io",
+  "cakupan_inventaris": 100,
+  "repositori_dengan_peta": 100,
+  "repositori_menunggu": 0,
+  "berkas_peta": [
+    "√/pb_pusat_kendali/pb_peta_repositori/pb_peta_001.json",
+    "√/pb_pusat_kendali/pb_peta_repositori/pb_peta_002.json",
+    "√/pb_pusat_kendali/pb_peta_repositori/pb_peta_003.json",
+    "√/pb_pusat_kendali/pb_peta_repositori/pb_peta_004.json",
+    "√/pb_pusat_kendali/pb_peta_repositori/pb_peta_005.json",
+    "√/pb_pusat_kendali/pb_peta_repositori/pb_peta_006.json",
+    "√/pb_pusat_kendali/pb_peta_repositori/pb_peta_007.json",
+    "√/pb_pusat_kendali/pb_peta_repositori/pb_peta_008.json",
+    "√/pb_pusat_kendali/pb_peta_repositori/pb_peta_009.json",
+    "√/pb_pusat_kendali/pb_peta_repositori/pb_peta_010.json",
+    "√/pb_pusat_kendali/pb_peta_repositori/pb_peta_011.json",
+    "√/pb_pusat_kendali/pb_peta_repositori/pb_peta_012.json",
+    "√/pb_pusat_kendali/pb_peta_repositori/pb_peta_013.json"
+  ],
+  "repositori": [
+    {
+      "repositori": "planetbintang/pencarianutama.pb",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "teknologi",
+      "manifest_lokal": null
+    },
+    {
+      "repositori": "planetbintang/hubcodepanel.pb",
+      "cabang": "main",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "teknologi",
+      "manifest_lokal": null
+    },
+    {
+      "repositori": "planetbintang/launcerutama.pb",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "teknologi",
+      "manifest_lokal": null
+    },
+    {
+      "repositori": "planetbintang/elit.pb",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": null
+    },
+    {
+      "repositori": "planetbintang/REBER.pb",
+      "cabang": "main",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "media",
+      "manifest_lokal": null
+    },
+    {
+      "repositori": "planetbintang/payment.pb",
+      "cabang": "main",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "bisnis",
+      "manifest_lokal": null
+    },
+    {
+      "repositori": "planetbintang/rep.pb",
+      "cabang": "main",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "teknologi",
+      "manifest_lokal": null
+    },
+    {
+      "repositori": "planetbintang/proyek.pb",
+      "cabang": "main",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": null
+    },
+    {
+      "repositori": "planetbintang/meapp.pb",
+      "cabang": "main",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "teknologi",
+      "manifest_lokal": null
+    },
+    {
+      "repositori": "planetbintang/sayaapp.pb",
+      "cabang": "main",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "teknologi",
+      "manifest_lokal": null
+    },
+    {
+      "repositori": "planetbintang/aplikasikode.pb",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "teknologi",
+      "manifest_lokal": null
+    },
+    {
+      "repositori": "planetbintang/menu.pb",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": null
+    },
+    {
+      "repositori": "planetbintang/0_pb",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "infrastruktur",
+      "manifest_lokal": null
+    },
+    {
+      "repositori": "planetbintang/1_pb",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "infrastruktur",
+      "manifest_lokal": null
+    },
+    {
+      "repositori": "planetbintang/2_pb",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "infrastruktur",
+      "manifest_lokal": null
+    },
+    {
+      "repositori": "planetbintang/3_pb",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "infrastruktur",
+      "manifest_lokal": null
+    },
+    {
+      "repositori": "planetbintang/4_pb",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "infrastruktur",
+      "manifest_lokal": null
+    },
+    {
+      "repositori": "planetbintang/5_pb",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "infrastruktur",
+      "manifest_lokal": null
+    },
+    {
+      "repositori": "planetbintang/6_pb",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "infrastruktur",
+      "manifest_lokal": null
+    },
+    {
+      "repositori": "planetbintang/7_pb",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "infrastruktur",
+      "manifest_lokal": null
+    },
+    {
+      "repositori": "planetbintang/8_pb",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "infrastruktur",
+      "manifest_lokal": null
+    },
+    {
+      "repositori": "planetbintang/9_pb",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "infrastruktur",
+      "manifest_lokal": null
+    },
+    {
+      "repositori": "planetbintang/lisensimediadigital.pb",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "teknologi",
+      "manifest_lokal": null
+    },
+    {
+      "repositori": "planetbintang/southeastapp.pb",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "teknologi",
+      "manifest_lokal": null
+    },
+    {
+      "repositori": "planetbintang/ptl.pb",
+      "cabang": "digital",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "media",
+      "manifest_lokal": null
+    },
+    {
+      "repositori": "planetbintang/PROFILE.pb",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "media",
+      "manifest_lokal": null
+    },
+    {
+      "repositori": "planetbintang/modeperbaikan.pb",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "teknologi",
+      "manifest_lokal": null
+    },
+    {
+      "repositori": "planetbintang/.southeastapp.digital.pb",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "teknologi",
+      "manifest_lokal": null
+    },
+    {
+      "repositori": "planetbintang/docs.pb",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pendidikan",
+      "manifest_lokal": null
+    },
+    {
+      "repositori": "planetbintang/cd.pb",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": null
+    },
+    {
+      "repositori": "planetbintang/bank.pb",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "bisnis",
+      "manifest_lokal": null
+    },
+    {
+      "repositori": "planetbintang/aiueon.pb",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "teknologi",
+      "manifest_lokal": null
+    },
+    {
+      "repositori": "planetbintang/file.online.pb",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "infrastruktur",
+      "manifest_lokal": null
+    },
+    {
+      "repositori": "planetbintang/jenis.pb",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": null
+    },
+    {
+      "repositori": "planetbintang/penyimpananpost.pb",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "infrastruktur",
+      "manifest_lokal": null
+    },
+    {
+      "repositori": "planetbintang/...",
+      "cabang": "i",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": null
+    },
+    {
+      "repositori": "planetbintang/dashboard.pb",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": null
+    },
+    {
+      "repositori": "planetbintang/publik.pb",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "media",
+      "manifest_lokal": null
+    },
+    {
+      "repositori": "planetbintang/pemilik.pb",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": null
+    },
+    {
+      "repositori": "planetbintang/ptlstudio.pb",
+      "cabang": "main",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "media",
+      "manifest_lokal": null
+    },
+    {
+      "repositori": "planetbintang/.sumberkode.pb",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "teknologi",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/index.html.app.pb",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan_sebagian",
+      "kategori_bidang": "teknologi",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/browser.pb",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "teknologi",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/al.l.pb",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan_sebagian",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/planetbintang.putihbiru.pb",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan_sebagian",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/100.100.100.10",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/aireber.pb",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "teknologi",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/appmanusim",
+      "cabang": "main",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "teknologi",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/PUTIHBIRU",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/view.pb",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/A_pb",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/B_pb",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/C_pb",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/D_pb",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/E_pb",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/G_pb",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/F_pb",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/H_pb",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/I_pb",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/j_pb",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/K_pb",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/l_pb",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan_sebagian",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/m_pb",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/N_pb",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/O_pb",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/P_pb",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/Q_pb",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/R_pb",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/S_pb",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/T_pb",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/u_pb",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/V_pb",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/W_pb",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/X_pb",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/Y_pb",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/Z_pb",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/sy.pb",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/isi.pb",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/ol.pb",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/www.pb",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/webaplikasi.pb",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan_sebagian",
+      "kategori_bidang": "teknologi",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/airefer.pb",
+      "cabang": "main",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "teknologi",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/aplikasimode.pb",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "teknologi",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/planetbintang.io",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "teknologi",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/.github",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/PERUSAHAANBISNIS.pb",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "bisnis",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/transparansi-android-google-samsung",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/com.planetbintang.pb",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan_sebagian",
+      "kategori_bidang": "teknologi",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/PB_INTI_CIPTAAN",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "teknologi",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/putihbiru.planetbintang.pb",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/planetbintang.pb",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/peba.putihbiru.pb",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan_sebagian",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/INI_DAN_AT",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/_",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/_.",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/inti.aiuone.pb",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "teknologi",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/pencipta_pendiri_pemilik_pengendali",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/pb_panel_kontrol.pb",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "teknologi",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/VALUASI_RILIS_PERUSAHAAN",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "bisnis",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/peba.pb",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status_pemetaan": "terpetakan",
+      "kategori_bidang": "pengembangan",
+      "manifest_lokal": "√/pb_integrasi_lokal.json"
+    }
+  ],
+  "kebijakan": "Peta hanya membaca struktur Git tree. Tidak mengubah isi repositori sumber.",
+  "ringkasan_pemetaan": {
+    "pemetaan_lengkap": 93,
+    "pemetaan_sebagian": 7,
+    "pemetaan_menunggu": 0,
+    "manifest_lokal_baru": 60
+  },
+  "manifest_lokal_60": [
+    {
+      "repositori": "planetbintang/.sumberkode.pb",
+      "kategori_bidang": "teknologi",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/index.html.app.pb",
+      "kategori_bidang": "teknologi",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status": "manifest_lokal_dipasang_pemetaan_sebagian",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/browser.pb",
+      "kategori_bidang": "teknologi",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/al.l.pb",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status": "manifest_lokal_dipasang_pemetaan_sebagian",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/planetbintang.putihbiru.pb",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status": "manifest_lokal_dipasang_pemetaan_sebagian",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/100.100.100.10",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/aireber.pb",
+      "kategori_bidang": "teknologi",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/appmanusim",
+      "kategori_bidang": "teknologi",
+      "cabang": "main",
+      "visibilitas": "private",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/PUTIHBIRU",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/view.pb",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/A_pb",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/B_pb",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/C_pb",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/D_pb",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/E_pb",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/G_pb",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/F_pb",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/H_pb",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/I_pb",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/j_pb",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/K_pb",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/l_pb",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status": "manifest_lokal_dipasang_pemetaan_sebagian",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/m_pb",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/N_pb",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/O_pb",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/P_pb",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/Q_pb",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/R_pb",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/S_pb",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/T_pb",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/u_pb",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/V_pb",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/W_pb",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/X_pb",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/Y_pb",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/Z_pb",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/sy.pb",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/isi.pb",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/ol.pb",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/www.pb",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/webaplikasi.pb",
+      "kategori_bidang": "teknologi",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status": "manifest_lokal_dipasang_pemetaan_sebagian",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/airefer.pb",
+      "kategori_bidang": "teknologi",
+      "cabang": "main",
+      "visibilitas": "private",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/aplikasimode.pb",
+      "kategori_bidang": "teknologi",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/planetbintang.io",
+      "kategori_bidang": "teknologi",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/.github",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/PERUSAHAANBISNIS.pb",
+      "kategori_bidang": "bisnis",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/transparansi-android-google-samsung",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/com.planetbintang.pb",
+      "kategori_bidang": "teknologi",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status": "manifest_lokal_dipasang_pemetaan_sebagian",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/PB_INTI_CIPTAAN",
+      "kategori_bidang": "teknologi",
+      "cabang": "io",
+      "visibilitas": "private",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/putihbiru.planetbintang.pb",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/planetbintang.pb",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/peba.putihbiru.pb",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status": "manifest_lokal_dipasang_pemetaan_sebagian",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/INI_DAN_AT",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/_",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/_.",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/inti.aiuone.pb",
+      "kategori_bidang": "teknologi",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/pencipta_pendiri_pemilik_pengendali",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/pb_panel_kontrol.pb",
+      "kategori_bidang": "teknologi",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/VALUASI_RILIS_PERUSAHAAN",
+      "kategori_bidang": "bisnis",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    },
+    {
+      "repositori": "planetbintang/peba.pb",
+      "kategori_bidang": "pengembangan",
+      "cabang": "io",
+      "visibilitas": "public",
+      "status": "manifest_lokal_dipasang_pemetaan_lengkap",
+      "berkas": "√/pb_integrasi_lokal.json"
+    }
+  ]
+}

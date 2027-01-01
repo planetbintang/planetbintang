@@ -1,22 +1,16 @@
-# Integrasi dan Kode Sistem — datapost
+# Integrasi dan Kode Sistem — PERUSAHAANBISNIS
 
-Kode berikut aktif pada peramban untuk mendaftarkan sistem ke wadah PB.
+Kode berikut aktif di peramban untuk mendaftarkan sistem ke wadah PlanetBintang.
 
 ```javascript
 (function () {
   "use strict";
   const pb = window.PB = window.PB || {};
   pb.sistem = pb.sistem || {};
-  pb.sistem["datapost"] = {
-    nama: "datapost", jenis: "Sistem pengiriman data",
-    repositori: "https://github.com/planetbintang/datapost", status: "terdaftar",
-    waktu: new Date().toISOString()
-  };
-  window.dispatchEvent(new CustomEvent("pb:sistem:terdaftar", {detail: pb.sistem["datapost"]}));
+  pb.sistem["PERUSAHAANBISNIS"] = {nama:"PERUSAHAANBISNIS",jenis:"Sistem perusahaan dan bisnis",repositori:"https://github.com/planetbintang/PERUSAHAANBISNIS",status:"terdaftar",waktu:new Date().toISOString()};
+  window.dispatchEvent(new CustomEvent("pb:sistem:terdaftar", {detail:pb.sistem["PERUSAHAANBISNIS"]}));
 })();
-window.addEventListener("pb:sistem:terdaftar", e => {
-  if (e.detail?.nama) console.info("PB:", e.detail.nama);
-});
+window.addEventListener("pb:sistem:terdaftar", e => {if(e.detail?.nama) console.info("PB:",e.detail.nama);});
 ```
 
-Kode adalah jembatan peristiwa peramban, bukan API backend. Rahasia disimpan di server. Verifikasi asal, izin, cabang, dan validasi sebelum produksi.
+Kode ini hanya jembatan peristiwa peramban, bukan backend. Rahasia harus disimpan di server. Verifikasi izin, asal, cabang, dan validasi sebelum produksi.

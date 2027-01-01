@@ -1,0 +1,53 @@
+name = "pb-inti-mandiri"
+compatibility_date = "2026-12-30"
+pages_build_output_dir = "."
+# Konfigurasi aset statis PB INTI.
+# Tidak ada binding R2.
+# Tidak ada token GitHub.
+# Tidak ada variabel rahasia eksternal.
+# Tidak ada integrasi API pihak ketiga.
+# Tidak ada basis data jarak jauh.
+# Tidak ada layanan sinkronisasi.
+# Data berkas disimpan pada IndexedDB browser.
+# Autentikasi adalah kunci antarmuka lokal.
+# Kata sandi dibuat pemilik saat aktivasi pertama.
+# Identitas pemilik yang digunakan adalah PBPEMILIK.
+# Jangan menambahkan kata sandi ke repositori.
+# Jangan menyimpan token akses di berkas konfigurasi.
+# Halaman utama adalah index.html.
+# Gaya antarmuka berada di pb_inti.css.
+# Logika aplikasi berada di pb_inti.js.
+# Worker statis hanya meneruskan permintaan aset.
+# Worker tidak menjalankan API akun atau penyimpanan.
+# Folder dan berkas disimpan pada perangkat pengguna.
+# Kapasitas mengikuti kuota browser dan perangkat.
+# Ekspor cadangan tersedia pada menu Sistem.
+# Pemulihan cadangan tersedia pada menu Sistem.
+# Tidak ada klaim kapasitas tanpa batas.
+# Tidak ada penghapusan struktur repositori yang lama.
+# Tidak menggunakan GitHub Actions.
+# Tidak menggunakan GitHub Workflow.
+# Tidak menggunakan Copilot.
+# Tidak memerlukan plugin.
+# Tidak memerlukan API eksternal.
+# Repositori hanya menyimpan kode sumber aplikasi.
+# Penerbitan situs statis tetap memerlukan penyedia hosting.
+# Penggunaan lokal dapat dilakukan dari server statis setempat.
+# Gunakan browser modern dengan dukungan IndexedDB.
+# Gunakan konteks aman untuk Web Crypto.
+# Pastikan cadangan tersimpan di lokasi terpisah.
+# Pemilik bertanggung jawab menjaga perangkat.
+# Sistem ini bukan pengganti penyimpanan terenkripsi.
+# Jangan menyimpan data rahasia berisiko tinggi.
+# Penggunaan luring tersedia setelah aset termuat.
+# Penghapusan data browser dapat menghapus penyimpanan lokal.
+# Perangkat baru tidak otomatis menerima data lama.
+# Impor cadangan diperlukan untuk pemindahan perangkat.
+# Nama file menggunakan pemisah garis bawah bila memungkinkan.
+# Bahasa antarmuka menggunakan Bahasa Indonesia.
+# Pusat sistem: PB INTI √ PATTEREN √.
+
+# Pengaturan ini sengaja tidak menghubungkan layanan penyimpanan luar.
+# Gunakan berkas cadangan untuk memindahkan data secara manual.
+# Perangkat pemilik menjadi lokasi utama penyimpanan aplikasi.
+# Perubahan konfigurasi harus ditinjau sebelum penerbitan.

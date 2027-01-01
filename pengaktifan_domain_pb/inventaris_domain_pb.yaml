@@ -1,0 +1,34 @@
+versi: "3"
+domain:
+  planetbintang.io:
+    peran: "utama"
+    repositori: "planetbintang/planetbintang.io"
+    cabang: "io"
+    sumber_tampilan: "/"
+    registrasi: "belum_diverifikasi"
+    registrant: "belum_dibuktikan"
+    registrar: "belum_diverifikasi"
+    dns: "belum_diverifikasi"
+    tls: "belum_diverifikasi"
+  planetbintang.com:
+    peran: "portal_sistem_sqrt_pb"
+    repositori: "planetbintang/planetbintang.io"
+    cabang: "io"
+    sumber_tampilan: "/√PB/"
+    metode: "reverse_proxy_pb"
+    registrasi: "belum_diverifikasi"
+    registrant: "belum_dibuktikan"
+    registrar: "belum_diverifikasi"
+    dns: "belum_diverifikasi"
+    tls: "belum_diverifikasi"
+jumlah_repositori_dapat_diakses: 87
+jumlah_publik: 7
+jumlah_privat: 80
+register_kepemilikan: "../kepemilikan_domain_pb/register_kepemilikan_domain.yaml"
+register_integrasi_publik: "./daftar_integrasi_repositori_pb.yaml"
+register_internal_seluruh_repositori: "Repositori privat PERUSAHAANBISNIS; tidak dipublikasikan."
+catatan:
+  - "Data registrant, registrar, tanggal pendaftaran, kedaluwarsa, IP, dan nameserver tidak diisi tanpa bukti."
+  - "Audit isi seluruh repositori belum selesai."
+  - "Nama repositori privat tidak ditampilkan pada berkas publik."
+  - "DNS tidak memetakan jalur direktori; planetbintang.com memerlukan reverse proxy."

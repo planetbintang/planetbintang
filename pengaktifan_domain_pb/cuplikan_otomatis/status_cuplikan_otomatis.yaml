@@ -1,0 +1,35 @@
+sistem: PLANETBINTANG
+jenis: hasil_cuplikan_otomatis
+pembaruan_utc: "2027-01-01T06:57:11.997Z"
+catatan: "Hanya gambar yang lulus pemeriksaan HTTPS, sertifikat, host, dan HTTP 2xx yang disimpan."
+domain:
+  planetbintang.io:
+    berhasil: false
+    waktu_pemeriksaan_utc: "2027-01-01T06:57:11.312Z"
+    status_http: null
+    url_akhir: ""
+    cuplikan: ""
+    hash_sha256: ""
+    tls_valid: false
+    tls_subjek: ""
+    tls_penerbit: ""
+    tls_berlaku_sampai: ""
+    dns_ipv4: []
+    dns_ipv6: []
+    nameserver: []
+    keterangan: "Pengambilan gagal: page.goto: net::ERR_NAME_NOT_RESOLVED at https://planetbintang.io/\nCall log:\n  - navigating to \"https://planetbintang.io/\", waiting until \"domcontentloaded\"\n"
+  planetbintang.com:
+    berhasil: false
+    waktu_pemeriksaan_utc: "2027-01-01T06:57:11.734Z"
+    status_http: null
+    url_akhir: ""
+    cuplikan: ""
+    hash_sha256: ""
+    tls_valid: false
+    tls_subjek: ""
+    tls_penerbit: ""
+    tls_berlaku_sampai: ""
+    dns_ipv4: []
+    dns_ipv6: []
+    nameserver: []
+    keterangan: "Pengambilan gagal: page.goto: net::ERR_NAME_NOT_RESOLVED at https://planetbintang.com/\nCall log:\n  - navigating to \"https://planetbintang.com/\", waiting until \"domcontentloaded\"\n"

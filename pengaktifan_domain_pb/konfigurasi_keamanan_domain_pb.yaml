@@ -1,0 +1,192 @@
+versi: "1"
+bahasa: "id-ID"
+sistem: "PLANETBINTANG"
+pusat_kendali: "PB"
+lingkup:
+  domain:
+    - "planetbintang.io"
+    - "planetbintang.com"
+  repositori: "planetbintang/planetbintang.io"
+  cabang: "io"
+  aturan: "Berkas ini adalah standar konfigurasi. Penerapan pada registrar, DNS, peladen, dan gerbang jaringan memerlukan akses resmi serta pengujian."
+status_penerapan: "standar_ditetapkan_penerapan_produksi_belum_diverifikasi"
+prinsip_keamanan:
+  hak_akses_minimum: true
+  pemisahan_tugas: true
+  persetujuan_perubahan_produksi: true
+  pencatatan_audit: true
+  cadangan_dan_pemulihan_teruji: true
+  rahasia_dilarang_di_git: true
+  rahasia_dilarang_di_frontend: true
+  rahasia_dilarang_di_log: true
+registrar:
+  autentikasi_multifaktor: "wajib"
+  penguncian_transfer_domain: "wajib"
+  penguncian_registri: "aktifkan_jika_didukung"
+  pemberitahuan_perubahan_kontak_dns_dan_transfer: "wajib"
+  akun_bersama: false
+  akun_darurat:
+    penyimpanan: "pengelola_rahasia_terenkripsi"
+    akses: "terbatas_dan_dicatat"
+    uji_pemulihan: "berkala"
+dns:
+  otoritatif:
+    jumlah_minimum: 2
+    pemisahan_kegagalan: "jaringan_atau_lokasi_berbeda"
+    transfer_zona: "dibatasi_ke_server_sekunder_yang_diizinkan"
+    pembaruan_dinamis: "nonaktif_kecuali_dibutuhkan_dan_diautentikasi"
+  dnssec:
+    kebijakan: "wajib_dievaluasi_dan_diaktifkan_setelah_validasi"
+    algoritma: "gunakan_algoritma_didukung_dan_direkomendasikan_penyedia_dns"
+    rotasi_kunci: "terjadwal_dan_diuji"
+    validasi_ds_dnskey: "wajib"
+  catatan:
+    CAA:
+      kebijakan: "batasi_penerbitan_hanya_ke_CA_yang_dipilih"
+      nilai: "isi_setelah_CA_diputuskan"
+    A_AAAA:
+      nilai: "alamat_ip_publik_terverifikasi"
+    TXT_ACME:
+      nilai: "token_sementara_dari_penerbit_ACME"
+    MX_SPF_DKIM_DMARC:
+      kebijakan: "buat_hanya_jika_layanan_surel_dikelola"
+  larangan:
+    - "Jangan memakai alamat privat sebagai tujuan DNS publik."
+    - "Jangan menerbitkan token validasi permanen."
+    - "Jangan mengubah delegasi tanpa persetujuan dan rencana pemulihan."
+web_dan_tls:
+  protokol:
+    https_wajib: true
+    tls_minimum: "1.2"
+    tls_dianjurkan: "1.3"
+    http: "hanya_pengalihan_atau_validasi_acme"
+  sertifikat:
+    penerbitan: "ACME_dengan_CA_publik_tepercaya"
+    nama_host_wajib: ["planetbintang.io", "www.planetbintang.io", "planetbintang.com", "www.planetbintang.com"]
+    pembaruan_otomatis: true
+    pemeriksaan_kedaluwarsa: "minimal_30_15_dan_7_hari_sebelum_kedaluwarsa"
+    kunci_privat:
+      lokasi: "penyimpanan_rahasia_server"
+      izin: "hanya_proses_sertifikat_dan_administrator_berwenang"
+      masuk_git: false
+      masuk_basis_data_umum: false
+  header_keamanan:
+    strict_transport_security:
+      aktifkan_setelah_https_stabil: true
+      include_subdomains: "hanya_jika_seluruh_subdomain_siaga_https"
+      preload: "hanya_setelah_audit_dan_pendaftaran_sengaja"
+    content_security_policy:
+      kebijakan: "mulai_dengan_Report_Only_lalu_ketatkan_berdasarkan_laporan"
+      hindari_unsafe_inline: true
+      hindari_unsafe_eval: true
+    x_content_type_options: "nosniff"
+    referrer_policy: "strict-origin-when-cross-origin"
+    frame_ancestors: "self_atau_asal_yang_diperlukan"
+    permissions_policy: "nonaktifkan_fitur_perangkat_yang_tidak_digunakan"
+  sesi:
+    cookie_secure: true
+    cookie_httponly: true
+    cookie_samesite: "Lax_atau_Strict_sesuai_alur"
+    token_csrf: "wajib_untuk_perubahan_keadaan"
+  batas_lalu_lintas:
+    pembatasan_laju: "aktifkan_untuk_masuk_login_API_dan_endpoint_mahal"
+    perlindungan_ddos: "gunakan_penyedia_jaringan_atau_lapisan_perlindungan_yang_tersedia"
+    ukuran_permohonan: "tetapkan_batas_sesuai_kebutuhan_aplikasi"
+peladen:
+  sistem:
+    pembaruan_keamanan: "terjadwal_dan_diuji"
+    layanan_tidak_digunakan: "dinonaktifkan"
+    sinkronisasi_waktu: "NTP_aktif"
+    firewall: "tolak_secara_bawaan_izinkan_hanya_yang_diperlukan"
+  port_masuk:
+    "53": "hanya_jika_menjalankan_DNS_otoritatif_TCP_dan_UDP"
+    "80": "pengalihan_HTTPS_atau_validasi_ACME"
+    "443": "HTTPS"
+    "22": "SSH_dibatasi_ke_IP_administrator_dan_VPN"
+  ssh:
+    autentikasi_kata_sandi: false
+    autentikasi_kunci: true
+    login_root_langsung: false
+    MFA_atau_VPN: "wajib_untuk_akses_administratif_sesuai_kemampuan"
+    pembatasan_sumber: true
+    pencatatan_sesi: true
+    rotasi_dan_pencabutan_kunci: "wajib"
+  reverse_proxy:
+    domain_com:
+      nama_host: ["planetbintang.com", "www.planetbintang.com"]
+      sumber_logis: "/√PB/"
+      tujuan_asal: "isi_hanya_setelah_layanan_asal_diverifikasi"
+      sembunyikan_header_server: true
+      teruskan_header_host_asli: true
+      batasi_header_dan_ukuran_permohonan: true
+      cegah_akses_langsung_ke_layanan_asal: true
+integrasi_repositori:
+  kendali_dns_terpusat: true
+  deklarasi_host_wajib:
+    - "nama_host"
+    - "pemilik_layanan"
+    - "repositori"
+    - "lingkungan"
+    - "tujuan_layanan"
+    - "pemeriksaan_kesehatan"
+    - "kebutuhan_tls"
+  validasi_sebelum_terbit:
+    - "nama_host_tidak_duplikat"
+    - "pemilik_dan_persetujuan_valid"
+    - "tujuan_layanan_terjangkau"
+    - "tidak_ada_rahasia_dalam_perubahan"
+    - "uji_keamanan_lulus"
+  rahasia:
+    sumber: "pengelola_rahasia_terenkripsi"
+    token_dns: "hak_minimum_dan_cakupan_zona_terbatas"
+    token_github: "hak_minimum_dan_rotasi"
+    dilarang_dalam: ["repositori", "HTML", "JavaScript_peramban", "log", "tangkapan_layar"]
+pemantauan:
+  pemeriksaan:
+    - "kedaluwarsa_domain"
+    - "perubahan_registrar_dan_nameserver"
+    - "resolusi_DNS_dan_validasi_DNSSEC"
+    - "ketersediaan_HTTP_HTTPS"
+    - "masa_berlaku_dan_kecocokan_SAN_sertifikat"
+    - "galat_5xx_dan_lonjakan_lalu_lintas"
+    - "percobaan_masuk_dan_perubahan_hak_akses"
+    - "integritas_berkas_dan_perubahan_konfigurasi"
+  peringatan: "kirim_ke_penanggung_jawab_dan_jalur_darurat"
+  log:
+    terpusat: true
+    lindungi_dari_perubahan: true
+    rahasia_dan_data_pribadi: "redaksi_sebelum_pencatatan"
+  pencadangan:
+    konfigurasi_dns: true
+    konfigurasi_gerbang: true
+    data_aplikasi: true
+    enkripsi: true
+    salinan_terpisah: true
+    uji_pemulihan: "berkala_dan_dicatat"
+pemulihan_insiden:
+  urutan:
+    - "identifikasi_dan_batasi_dampak"
+    - "cabut_token_atau_kunci_yang_dicurigai"
+    - "pulihkan_konfigurasi_dari_cadangan_terverifikasi"
+    - "validasi_DNS_TLS_dan_layanan"
+    - "periksa_log_dan_tentukan_cakupan"
+    - "dokumentasikan_penyebab_dan_tindakan_pencegahan"
+  perubahan_dns_darurat: "gunakan_rencana_pemulihan_dengan_persetujuan"
+gerbang_aktivasi:
+  - "bukti_registran_dan_kendali_registrar_valid"
+  - "MFA_dan_transfer_lock_aktif"
+  - "delegasi_NS_dan_DNSSEC_lulus"
+  - "alamat_IP_publik_dan_firewall_diuji"
+  - "HTTPS_dan_seluruh_SAN_lulus"
+  - "pembaruan_ACME_diuji"
+  - "reverse_proxy_dan_pemisahan_asal_diuji"
+  - "pemindaian_kerentanan_tanpa_temuan_kritis_terbuka"
+  - "cadangan_dan_pemulihan_diuji"
+  - "pemantauan_dan_pemberitahuan_aktif"
+  - "persetujuan_pemilik_dan_catatan_perubahan_lengkap"
+larangan_produksi:
+  - "Jangan mengisi nilai IP, nameserver, atau sertifikat dengan nilai tebakan."
+  - "Jangan menyimpan rahasia atau kunci privat pada Git."
+  - "Jangan mengaktifkan HSTS preload sebelum pemeriksaan seluruh subdomain."
+  - "Jangan mengaktifkan DNSSEC tanpa menguji DS, DNSKEY, dan prosedur rotasi."
+  - "Jangan menyatakan aktif sebelum seluruh gerbang aktivasi lulus."

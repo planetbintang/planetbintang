@@ -1,11 +1,11 @@
-# Kegunaan — datapost
+# Kegunaan — PERUSAHAANBISNIS
 
-Repositori digunakan untuk penerimaan, validasi, dan pengiriman data antarlayanan.
+Repositori digunakan untuk informasi perusahaan, layanan bisnis, produk, dan tata kelola.
 
 - Menyediakan sumber kode dan konfigurasi.
-- Menjadi acuan teknis pengelola.
-- Mendukung pengujian dan audit dependensi.
+- Menjadi rujukan teknis pengelola.
+- Mendukung pengujian dan pemeriksaan dependensi.
 - Memudahkan pelacakan perubahan.
 - Menjadi titik integrasi setelah koneksi diverifikasi.
 
-Periksa cabang, baca petunjuk, validasi prasyarat, jalankan titik masuk, periksa hasil, dan catat perubahan. Dokumen tidak membuat layanan backend.
+Periksa cabang, baca petunjuk, validasi prasyarat, jalankan titik masuk, periksa hasil, dan catat perubahan. Jangan menaruh data sensitif di dokumentasi publik.
