@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Pusat Kamus Digital - RAG Biner</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        h1 { color: #333; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .folder {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-decoration: none;
+            color: #333;
+            transition: transform 0.2s;
+        }
+        .folder:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .lang-section {
+            margin: 30px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+        }
+        .indo { border-left: 5px solid #ff6b6b; }
+        .inggris { border-left: 5px solid #4ecdc4; }
+    </style>
+</head>
+<body>
+    <h1>📚 Pusat Kamus Digital Indonesia-Inggris</h1>
+    <p>Sistem RAG Biner dengan representasi angka 0-9 untuk setiap kata</p>
+    
+    <div class="lang-section indo">
+        <h2>🇮🇩 Bahasa Indonesia</h2>
+        <div class="grid">
+            <a href="indonesia/a/" class="folder">📁 A (01)</a>
+            <a href="indonesia/b/" class="folder">📁 B (02)</a>
+            <a href="indonesia/c/" class="folder">📁 C (03)</a>
+            <a href="indonesia/d/" class="folder">📁 D (04)</a>
+            <a href="indonesia/e/" class="folder">📁 E (05)</a>
+            <a href="indonesia/m/" class="folder">📁 M (13) - Contoh</a>
+            <a href="../index.html" class="folder">🏠 Kembali ke Utama</a>
+        </div>
+    </div>
+    
+    <div class="lang-section eng">
+        <h2>🇬🇧 English Language</h2>
+        <div class="grid">
+            <a href="inggris/a/" class="folder">📁 A (01)</a>
+            <a href="inggris/b/" class="folder">📁 B (02)</a>
+            <a href="inggris/c/" class="folder">📁 C (03)</a>
+            <a href="inggris/d/" class="folder">📁 D (04)</a>
+            <a href="inggris/e/" class="folder">📁 E (05) - Example</a>
+            <a href="../index.html" class="folder">🏠 Back to Center</a>
+        </div>
+    </div>
+    
+    <div style="margin-top: 30px; padding: 20px; background: #1a1a2e; color: #00ff88; border-radius: 10px;">
+        <h3>🔢 Sistem Biner Core:</h3>
+        <p>Setiap huruf dikonversi ke angka (A=01, B=02, ... Z=26)</p>
+        <p>Angka 0-9 direpresentasikan dalam biner 4-bit:</p>
+        <code>0=0000, 1=0001, 2=0010, 3=0011, 4=0100, 5=0101, 6=0110, 7=0111, 8=1000, 9=1001</code>
+        <p><strong>Inti: 3</strong></p>
+    </div>
+</body>
+</html>

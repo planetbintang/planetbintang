@@ -1,0 +1,22 @@
+# Berkas hasil kompilasi dan pembangunan
+*.pyc
+__pycache__/
+*.o
+*.obj
+dist/
+build/
+# Ketergantungan
+.venv/
+venv/
+node_modules/
+# Catatan dan berkas sementara
+*.log
+*.tmp
+*.swp
+# Lingkungan
+.env
+.env.local
+.env.*
+# Penyunting
+.vscode/
+.idea/
