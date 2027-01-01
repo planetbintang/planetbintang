@@ -562,3 +562,42 @@ button,input,select,textarea{font:inherit}
 @media(max-width:350px){
  .navigasi-kaki{grid-template-columns:minmax(0,1fr)}
 }
+
+
+/* √ KENDALI BUKA DAN CIUTKAN MENU BERTINGKAT */
+.panel-menu:not([hidden]){display:grid!important}
+.kelompok-kaki .tautan-kaki:not([hidden]){display:grid!important}
+.panel-subsubmenu:not([hidden]){display:block!important}
+.pemicu-menu,.pemicu-kaki,.pemicu-submenu{
+ display:flex;align-items:center;justify-content:space-between;gap:8px;
+ width:100%;text-align:left;cursor:pointer;
+}
+.pemicu-menu::after,.pemicu-kaki::after,.pemicu-submenu::after{
+ content:"+";flex:none;color:#4384ce;font-size:15px;font-weight:900;
+}
+.pemicu-menu[aria-expanded="true"]::after,
+.pemicu-kaki[aria-expanded="true"]::after,
+.pemicu-submenu[aria-expanded="true"]::after{content:"−"}
+.pemicu-submenu{
+ min-height:34px;padding:7px 8px;border:1px solid #e0eafa;border-radius:7px;
+ background:#f7faff;color:#24558d;font-size:11px;font-weight:800;
+}
+.pemicu-submenu:hover,.pemicu-submenu[aria-expanded="true"]{background:#eaf3ff;color:#1764c5}
+.panel-subsubmenu{padding:8px 5px 4px}
+.tautan-induk-submenu{
+ display:block;margin-bottom:6px;padding:6px 8px;border-radius:6px;
+ background:#eaf3ff;color:#1757a2;font-size:10px;font-weight:800;
+}
+.daftar-subsubmenu{display:grid;grid-template-columns:1fr;gap:2px;padding-left:8px;border-left:2px solid #c9def8}
+.daftar-subsubmenu a{display:block;padding:5px 7px;border-radius:5px;color:#587394;font-size:10px;line-height:1.45}
+.daftar-subsubmenu a:hover{background:#eaf3ff;color:#1764c5}
+.kelompok-kaki .tautan-kaki:not([hidden]){grid-template-columns:1fr;gap:8px;padding-top:10px}
+.kelompok-kaki-item{min-width:0;padding:8px;border:1px solid #e2ebf7;border-radius:9px;background:#fbfdff}
+.kelompok-kaki-item .pemicu-submenu{font-size:10px;min-height:32px;padding:6px}
+.kelompok-kaki-item .daftar-subsubmenu a{font-size:9px}
+@media(max-width:760px){
+ .panel-menu:not([hidden]){grid-template-columns:1fr!important}
+ .navigasi-kaki{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pemicu-submenu{font-size:11px}
+}
+@media(max-width:380px){.navigasi-kaki{grid-template-columns:1fr}}
