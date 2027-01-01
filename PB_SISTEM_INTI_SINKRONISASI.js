@@ -32,8 +32,7 @@ if(kanal)kanal.addEventListener("message",e=>{if(e.data&&e.data.jenis==="PB_DATA
 document.addEventListener("PB_DATA_BERUBAH",perbaruiPanel);
 function avvio(){bangunPanel();const d=ambil();if(d.events.length)simpan(d,false);if(tujuan())sinkronkan("gabung").catch(gagal)}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",avvio);else avvio();
-window.PB_SINKRONISASI={ambil:ambil,simpan:simpan,gabung:function(events){return simpan({events:gabung(ambil().events,events)},true)},sinkronkan:sinkronkan,ekspor:ekspor,impor:impor,status:function(){return status},statistik:hitungStatistik,tujuan:alamatTujuan,statusLengkap:statusSinkronisasi,simpanEndpoint:simpanEndpoint,gabungCadangan:gabungCadangan,cadangan:buatCadangan,periode:hitungPeriode,periksa:periksaKoneksi,batasi:batasiRiwayat,catat:catatSistem};
-})();
+;
 function hitungStatistik(){const d=ambil().events;const jumlah=d.reduce((s,e)=>s+e.jumlah,0);const waktu=d.map(e=>e.waktu);return {jumlah_catatan:d.length,total:jumlah,masukan:d.filter(e=>e.arah==="masuk").reduce((s,e)=>s+e.jumlah,0),keluaran:d.filter(e=>e.arah==="keluar").reduce((s,e)=>s+e.jumlah,0),awal:waktu.length?Math.min(...waktu):null,akhir:waktu.length?Math.max(...waktu):null}}
 function alamatTujuan(){return tujuan()}
 function statusSinkronisasi(){return {status:status,endpoint:tujuan(),statistik:hitungStatistik()}}
@@ -44,3 +43,10 @@ function hitungPeriode(awal,akhir){return ambil().events.filter(e=>e.waktu>=awal
 function periksaKoneksi(){return {penyimpanan:typeof localStorage!=="undefined",kanal:!!kanal,endpoint:!!tujuan(),waktu:new Date().toISOString()}}
 function batasiRiwayat(){const d=ambil();if(d.events.length>BATAS)simpan({events:d.events.slice(-BATAS)},false);return ambil().events.length}
 function catatSistem(jenis,jumlah,arah,keterangan){const d=ambil();d.events.push({id:"pb-"+Date.now()+"-"+Math.random().toString(36).slice(2),waktu:Date.now(),jenis:jenis,jumlah:jumlah,arah:arah,keterangan:keterangan,menu:"PB_SISTEM_INTI"});return simpan(d,true)}
+function hitungKuartal(waktu){return Math.floor(new Date(waktu||Date.now()).getMonth()/3)+1}
+function hitungSemester(waktu){return new Date(waktu||Date.now()).getMonth()<6?1:2}
+function jumlahPerMenu(menu){return ambil().events.filter(e=>e.menu===menu).reduce((s,e)=>s+e.jumlah,0)}
+function jumlahPerJenis(jenis){return ambil().events.filter(e=>e.jenis===jenis).reduce((s,e)=>s+e.jumlah,0)}
+
+window.PB_SINKRONISASI={ambil:ambil,simpan:simpan,gabung:function(events){return simpan({events:gabung(ambil().events,events)},true)},sinkronkan:sinkronkan,ekspor:ekspor,impor:impor,status:function(){return status},statistik:hitungStatistik,tujuan:alamatTujuan,statusLengkap:statusSinkronisasi,simpanEndpoint:simpanEndpoint,gabungCadangan:gabungCadangan,cadangan:buatCadangan,periode:hitungPeriode,periksa:periksaKoneksi,batasi:batasiRiwayat,catat:catatSistem,kuartal:hitungKuartal,semester:hitungSemester,jumlahPerMenu:jumlahPerMenu,jumlahPerJenis:jumlahPerJenis};
+})();
