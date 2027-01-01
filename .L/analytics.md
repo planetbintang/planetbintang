@@ -1,15 +1,14 @@
-# Analytics
+# Analytics — Planetbintang EDR
 
-Analyze email volume, delivery rate, bounces, and connection trends.
+Analitik deteksi, tren ancaman, endpoint terlindungi, dan ringkasan operasional.
 
-- Page: `./analytics.html`
-- Navigation: relative `./` links to all 12 Email Server Management Center modules.
-- Features: search, add, edit, delete, JSON import/export, restore sample data, and browser localStorage persistence.
+## Fitur
+- Navigasi relatif `./` ke seluruh sembilan menu EDR.
+- Data bersama menggunakan `localStorage` (`pb-edr-v1`) agar perubahan antarmenu terlihat di browser yang sama.
+- Fungsi halaman mencakup pengelolaan, pencarian, perubahan status, ringkasan, dan ekspor sesuai menu.
 
-## Integration boundary
+## Integrasi dan batasan
+Frontend statis ini adalah simulasi. Perintah scan/isolate/release/block dan penerapan policy hanya mengubah data lokal; tidak mengendalikan endpoint sungguhan. Telemetri real-time, agent, autentikasi, otorisasi, dan enforcement memerlukan backend/API EDR yang aman. Jangan masukkan data rahasia.
 
-This is a static GitHub Pages front-end prototype. Records are demo data stored in the visitor's browser. Real SMTP, DNS, firewall, host, mail queue, and security actions require a secured backend/API. Do not expose credentials in client-side code.
-
-Repository: `planetbintang/pencarianutama`  
-Branch: `io`  
-Directory: `.L/`
+## Menjalankan
+Buka [Analytics](./analytics.html) melalui GitHub Pages atau server statis. CSS dan JavaScript tertanam di file HTML.

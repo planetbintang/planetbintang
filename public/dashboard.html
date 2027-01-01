@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Directory Manager - Public</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>📁 Directory Management System</h1>
+            <p>Sistem manajemen direktori '.' dan '/'</p>
+        </header>
+        
+        <main>
+            <section class="directory-list">
+                <h2>Konten Direktori /public/</h2>
+                <div id="directory-container">
+                    <!-- Directory items will be loaded here -->
+                </div>
+            </section>
+            
+            <section class="info-panel">
+                <h2>Informasi Sistem</h2>
+                <ul>
+                    <li><strong>Base Dir:</strong> . (current directory)</li>
+                    <li><strong>Public Dir:</strong> /public/</li>
+                    <li><strong>Total Files:</strong> <span id="file-count">0</span></li>
+                </ul>
+            </section>
+        </main>
+        
+        <footer>
+            <p>&copy; 2024 Directory Management System</p>
+        </footer>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f8fc"><title>Email Analytics Dashboard</title>
+<style>
+:root{--ink:#102b49;--muted:#6b7c90;--blue:#2879b9;--line:#dce5ee;--paper:#fff;--bg:#f3f7fb;--green:#22a45a;--orange:#f28b22;--red:#d9534f;--shadow:0 8px 22px #16324d13}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#f7faff,#edf3f8);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1440px;margin:auto;padding:28px clamp(14px,3vw,42px) 52px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}.brand small{color:var(--muted);letter-spacing:.12em;text-transform:uppercase;font-weight:700;font-size:11px}.brand h1{font-size:clamp(26px,3vw,38px);letter-spacing:-.04em;margin:3px 0 0}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:white;color:var(--ink);border-radius:10px;padding:10px 14px;font-weight:650}.btn.primary{background:var(--blue);color:white;border-color:var(--blue)}.btn:hover,.tab:hover{filter:brightness(.97);transform:translateY(-1px)}
+.nav{display:flex;align-items:center;gap:3px;padding:5px;background:#f8fbfe;border:1px solid #d5e0e9;border-radius:13px;overflow:auto;margin-bottom:20px;box-shadow:0 2px 7px #203d5810}.tab{white-space:nowrap;border:0;background:transparent;color:#26394c;padding:11px 17px;border-radius:9px;font-weight:600}.tab.active{background:#dcecf9;color:#17669f}.period{margin-left:auto;min-width:150px;padding:10px;border:1px solid #bdccd9;border-radius:9px;background:white;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.card{background:var(--paper);border:1px solid #e1e8ef;border-radius:14px;padding:20px;box-shadow:var(--shadow);min-width:0}.kpi{text-align:center;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center}.kpi .label{font-weight:650;color:#25374a}.kpi strong{font-size:clamp(30px,3vw,43px);letter-spacing:-.045em;margin:8px 0 2px}.delta{font-size:12px;color:var(--green);font-weight:700}.spark{height:38px;width:94px;margin-top:10px}.section-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.card h2{font-size:18px;margin:0 0 14px;letter-spacing:-.02em}.chart-wrap{height:270px;position:relative}.chart-wrap canvas{width:100%;height:100%}.legend{display:flex;justify-content:center;gap:18px;color:var(--muted);font-size:12px;margin-top:5px}.legend i{display:inline-block;width:17px;height:3px;background:var(--blue);vertical-align:middle;margin-right:5px}.mapbox{height:270px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;align-content:center}.region{border-radius:12px;background:linear-gradient(130deg,#eaf5fc,#d9ecf8);padding:17px;display:flex;justify-content:space-between;align-items:center}.region b{display:block}.region small{color:var(--muted)}.region strong{color:#176da8;font-size:20px}.view{display:none}.view.active{display:block}.panel{margin-top:18px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:620px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #edf1f5;font-size:13px}th{color:var(--muted);font-weight:700;background:#f8fafc}.pill{border-radius:99px;padding:4px 9px;font-size:11px;font-weight:700;background:#e8f6ee;color:#18834a}.pill.warn{background:#fff3e5;color:#b66b12}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.toolbar input,.toolbar select,.field input,.field select{border:1px solid var(--line);border-radius:9px;padding:10px;background:#fff;color:var(--ink)}.toolbar input{min-width:210px}.metric-list{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.metric{padding:16px;border:1px solid var(--line);border-radius:11px}.metric span{color:var(--muted);font-size:12px}.metric strong{display:block;font-size:27px;margin-top:5px}.barlist{display:grid;gap:14px}.barrow{display:grid;grid-template-columns:130px 1fr 65px;gap:12px;align-items:center;font-size:13px}.track{height:10px;background:#edf2f6;border-radius:99px;overflow:hidden}.track i{display:block;height:100%;background:linear-gradient(90deg,#2c7fbd,#55b3d0);border-radius:99px}.empty{padding:26px;text-align:center;color:var(--muted)}.foot{color:var(--muted);font-size:12px;margin-top:18px;text-align:center}.modal{display:none;position:fixed;inset:0;background:#10243b80;z-index:5;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.dialog{background:white;border-radius:15px;padding:22px;width:min(480px,100%);box-shadow:0 20px 60px #0003}.dialog h2{margin-top:0}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:13px;font-weight:650}.field input,.field select{width:100%}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.section-grid{grid-template-columns:1fr}.period{margin-left:0}.nav{flex-wrap:nowrap}.mapbox{height:auto}}
+@media(max-width:560px){.shell{padding:18px 12px 35px}.top{align-items:flex-start;flex-direction:column}.grid{gap:10px}.card{padding:15px}.kpi{min-height:155px}.kpi strong{font-size:30px}.tab{padding:10px 12px}.metric-list{grid-template-columns:1fr}.mapbox{grid-template-columns:1fr}.barrow{grid-template-columns:95px 1fr 48px}}
+</style></head>
+<body><main class="shell">
+<header class="top"><div class="brand"><small>Planetbintang / Analytics</small><h1>Email Analytics Dashboard</h1></div><div class="actions"><button class="btn" id="resetBtn">Reset demo</button><button class="btn primary" id="exportBtn">↓ Export CSV</button></div></header>
+<nav class="nav" aria-label="Email analytics menu">
+<button class="tab active" data-view="overview">Overview</button><button class="tab" data-view="delivery">Delivery</button><button class="tab" data-view="opens">Opens</button><button class="tab" data-view="clicks">Clicks</button><button class="tab" data-view="bounces">Bounces</button><button class="tab" data-view="unsubscribes">Unsubscribes</button><button class="tab" data-view="geography">Geography</button>
+<select class="period" id="period" aria-label="Rentang waktu"><option value="30">Last 30 Days</option><option value="7">Last 7 Days</option><option value="90">Last 90 Days</option><option value="365">Last 12 Months</option></select>
+</nav>
+<section class="view active" id="view-overview">
+<div class="grid" id="kpis"></div>
+<div class="section-grid"><article class="card"><h2>Campaign Comparison</h2><div class="chart-wrap"><canvas id="campaignChart" aria-label="Grafik perbandingan kampanye"></canvas></div><div class="legend"><span><i></i>Emails sent</span><span><i style="background:#20a45a"></i>Open rate</span></div></article>
+<article class="card"><h2>Geographic Distribution</h2><div class="mapbox" id="geoOverview"></div><div class="foot">Volume email berdasarkan wilayah · Low → High</div></article></div>
+<article class="card panel"><div class="toolbar"><h2 style="margin:0 auto 0 0">Recent Campaigns</h2><button class="btn primary" id="addBtn">+ Add campaign</button></div><div class="table-wrap"><table><thead><tr><th>Campaign</th><th>Sent</th><th>Delivered</th><th>Open rate</th><th>CTR</th><th>Status</th></tr></thead><tbody id="campaignRows"></tbody></table></div></article>
+</section>
+<section class="view" id="view-delivery"><article class="card"><h2>Delivery Performance</h2><div class="metric-list" id="deliveryMetrics"></div><h2 style="margin-top:24px">Delivery by campaign</h2><div class="barlist" id="deliveryBars"></div></article></section>
+<section class="view" id="view-opens"><article class="card"><h2>Open Analytics</h2><div class="metric-list" id="openMetrics"></div><h2 style="margin-top:24px">Open rate by campaign</h2><div class="barlist" id="openBars"></div></article></section>
+<section class="view" id="view-clicks"><article class="card"><h2>Click Analytics</h2><div class="metric-list" id="clickMetrics"></div><h2 style="margin-top:24px">Click-through rate by campaign</h2><div class="barlist" id="clickBars"></div></article></section>
+<section class="view" id="view-bounces"><article class="card"><h2>Bounce Analysis</h2><div class="metric-list" id="bounceMetrics"></div><div class="table-wrap" style="margin-top:20px"><table><thead><tr><th>Campaign</th><th>Sent</th><th>Bounced</th><th>Bounce rate</th><th>Health</th></tr></thead><tbody id="bounceRows"></tbody></table></div></article></section>
+<section class="view" id="view-unsubscribes"><article class="card"><h2>Unsubscribe Analytics</h2><div class="metric-list" id="unsubMetrics"></div><h2 style="margin-top:24px">Unsubscribe rate by campaign</h2><div class="barlist" id="unsubBars"></div></article></section>
+<section class="view" id="view-geography"><article class="card"><h2>Geographic Distribution</h2><p style="color:var(--muted);margin-top:-8px">Volume email terkirim menurut wilayah penerima.</p><div class="barlist" id="geoBars"></div></article></section>
+<p class="foot">Demo analytics · Data contoh tersimpan lokal di browser ini. Hubungkan API ESP/backend untuk metrik produksi.</p>
+</main>
+<div class="modal" id="modal"><form class="dialog" id="campaignForm"><h2>Add campaign</h2><div class="field"><label for="cname">Campaign name</label><input id="cname" required maxlength="70" placeholder="e.g. Product Update"></div><div class="field"><label for="csent">Emails sent</label><input id="csent" type="number" min="1" max="100000000" required value="5000"></div><div class="field"><label for="copen">Open rate (%)</label><input id="copen" type="number" min="0" max="100" step=".1" required value="25"></div><div class="field"><label for="cctr">CTR (%)</label><input id="cctr" type="number" min="0" max="100" step=".1" required value="5"></div><div class="actions"><button type="button" class="btn" id="cancelBtn">Cancel</button><button class="btn primary" type="submit">Save campaign</button></div></form></div>
+<script>
+(()=>{
+const KEY='pb-email-analytics-v1';
+const seed=[
+{name:'Newsletter Q2',sent:24862,delivery:98.7,open:24.2,ctr:5.1,bounce:1.3,unsub:.18,region:'North America'},
+{name:'Product Launch',sent:18240,delivery:98.1,open:27.8,ctr:6.4,bounce:1.9,unsub:.22,region:'Europe'},
+{name:'Spring Sale',sent:21500,delivery:98.5,open:23.6,ctr:5.7,bounce:1.5,unsub:.16,region:'Asia Pacific'},
+{name:'Holiday Special',sent:17400,delivery:97.9,open:21.9,ctr:4.8,bounce:2.1,unsub:.25,region:'Latin America'},
+{name:'Holiday Reminder',sent:26900,delivery:99.0,open:26.3,ctr:5.9,bounce:1.0,unsub:.14,region:'North America'},
+{name:'Customer Update',sent:15960,delivery:98.2,open:24.1,ctr:4.6,bounce:1.8,unsub:.20,region:'Asia Pacific'}
+];
+let campaigns=load(),period=30;
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));return Array.isArray(v)&&v.length?v:seed.map(x=>({...x}));}catch{return seed.map(x=>({...x}));}}
+function save(){localStorage.setItem(KEY,JSON.stringify(campaigns));}
+const sum=k=>campaigns.reduce((a,c)=>a+c[k],0);
+const weighted=k=>campaigns.reduce((a,c)=>a+c.sent*c[k],0)/Math.max(1,sum('sent'));
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const pct=n=>n.toFixed(1)+'%';
+function delivered(c){return Math.round(c.sent*c.delivery/100)}
+function card(label,value,icon,delta){return '<article class="card kpi"><span class="label">'+label+'</span><strong>'+value+'</strong><span class="delta">'+delta+'</span><svg class="spark" viewBox="0 0 100 40" aria-hidden="true">'+icon+'</svg></article>'}
+const icons=['<path d="M8 30L28 10l18 12L73 4 91 12" fill="none" stroke="#2387a0" stroke-width="3"/><g fill="white" stroke="#2387a0" stroke-width="3"><circle cx="8" cy="30" r="4"/><circle cx="28" cy="10" r="4"/><circle cx="46" cy="22" r="4"/><circle cx="73" cy="4" r="4"/></g>','<rect x="8" y="13" width="78" height="14" rx="7" fill="#e8f2eb"/><rect x="8" y="13" width="74" height="14" rx="7" fill="#22a45a"/>','<circle cx="50" cy="20" r="16" fill="none" stroke="#f28b22" stroke-width="6"/>','<rect x="12" y="8" width="13" height="27" fill="#2879b9"/><rect x="34" y="16" width="13" height="19" fill="#2879b9"/><rect x="56" y="23" width="13" height="12" fill="#2879b9"/>'];
+function metric(label,value,note){return '<div class="metric"><span>'+label+'</span><strong>'+value+'</strong><span>'+note+'</span></div>'}
+function bars(id,items,key,suffix){const max=Math.max(1,...items.map(c=>c[key]));document.getElementById(id).innerHTML=items.map(c=>'<div class="barrow"><span>'+esc(c.name)+'</span><div class="track"><i style="width:'+Math.max(1,c[key]/max*100)+'%"></i></div><b>'+c[key].toFixed(1)+suffix+'</b></div>').join('');}
+function esc(s){return String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function render(){
+const sent=sum('sent'),del=sum('sent')*weighted('delivery')/100,bounced=sent-del,opens=sent*weighted('open')/100,clicks=sent*weighted('ctr')/100;
+document.getElementById('kpis').innerHTML=[
+card('Total Emails Sent',fmt(sent),icons[0],'Across '+campaigns.length+' campaigns'),
+card('Delivery Rate',pct(weighted('delivery')),icons[1],'↑ Successful delivery'),
+card('Open Rate',pct(weighted('open')),icons[2],'Unique opens (estimated)'),
+card('CTR',pct(weighted('ctr')),icons[3],'Click-through rate')
+].join('');
+document.getElementById('campaignRows').innerHTML=campaigns.map(c=>'<tr><td><b>'+esc(c.name)+'</b></td><td>'+fmt(c.sent)+'</td><td>'+fmt(delivered(c))+'</td><td>'+pct(c.open)+'</td><td>'+pct(c.ctr)+'</td><td><span class="pill">Completed</span></td></tr>').join('');
+document.getElementById('deliveryMetrics').innerHTML=metric('Delivered',fmt(del),'Successful delivery')+metric('Bounced',fmt(sent-del),'Hard + soft bounce estimate')+metric('Delivery rate',pct(weighted('delivery')),'Weighted average');
+document.getElementById('openMetrics').innerHTML=metric('Estimated opens',fmt(opens),'Based on open rate')+metric('Open rate',pct(weighted('open')),'Weighted average')+metric('Sent volume',fmt(sent),'Across all campaigns');
+document.getElementById('clickMetrics').innerHTML=metric('Estimated clicks',fmt(clicks),'Based on CTR')+metric('CTR',pct(weighted('ctr')),'Weighted average')+metric('Click-to-open',pct(weighted('ctr')/Math.max(.01,weighted('open'))*100),'Estimated');
+document.getElementById('bounceMetrics').innerHTML=metric('Bounced',fmt(bounced),'Estimated from bounce rate')+metric('Bounce rate',pct(weighted('bounce')),'Weighted average')+metric('Delivered',fmt(del),'Estimated');
+document.getElementById('unsubMetrics').innerHTML=metric('Unsubscribes',fmt(sent*weighted('unsub')/100),'Estimated total')+metric('Unsubscribe rate',pct(weighted('unsub')),'Weighted average')+metric('Campaigns',campaigns.length,'Included in report');
+bars('deliveryBars',campaigns.map(c=>({...c,rate:c.delivery})),'rate','%');bars('openBars',campaigns,'open','%');bars('clickBars',campaigns,'ctr','%');bars('unsubBars',campaigns,'unsub','%');
+document.getElementById('bounceRows').innerHTML=campaigns.map(c=>'<tr><td>'+esc(c.name)+'</td><td>'+fmt(c.sent)+'</td><td>'+fmt(c.sent*c.bounce/100)+'</td><td>'+pct(c.bounce)+'</td><td><span class="pill '+(c.bounce>2?'warn':'')+'">'+(c.bounce>2?'Review':'Healthy')+'</span></td></tr>').join('');
+const regions=['North America','Europe','Asia Pacific','Latin America','Middle East & Africa'];
+const totals=regions.map(r=>({name:r,value:campaigns.filter(c=>c.region===r).reduce((a,c)=>a+c.sent,0)}));
+const max=Math.max(1,...totals.map(x=>x.value));
+document.getElementById('geoOverview').innerHTML=totals.slice(0,4).map(x=>'<div class="region"><div><b>'+x.name+'</b><small>Emails sent</small></div><strong>'+fmt(x.value)+'</strong></div>').join('');
+document.getElementById('geoBars').innerHTML=totals.map(x=>'<div class="barrow"><span>'+x.name+'</span><div class="track"><i style="width:'+x.value/max*100+'%"></i></div><b>'+fmt(x.value)+'</b></div>').join('');
+drawChart();
+}
+function drawChart(){
+const canvas=document.getElementById('campaignChart'),box=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+canvas.width=Math.max(1,box.width*dpr);canvas.height=Math.max(1,box.height*dpr);
+const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);const w=box.width,h=box.height,p={l:38,r:14,t:12,b:44},cw=w-p.l-p.r,ch=h-p.t-p.b;
+ctx.clearRect(0,0,w,h);ctx.font='11px system-ui';ctx.strokeStyle='#e6edf3';ctx.fillStyle='#718096';ctx.lineWidth=1;
+for(let i=0;i<4;i++){let y=p.t+ch*i/3;ctx.beginPath();ctx.moveTo(p.l,y);ctx.lineTo(w-p.r,y);ctx.stroke();ctx.fillText(String(100-i*25),4,y+4);}
+let max=Math.max(1,...campaigns.map(c=>c.sent)),step=cw/campaigns.length;
+campaigns.forEach((c,i)=>{let bh=c.sent/max*ch*.78,x=p.l+i*step+step*.25,y=p.t+ch-bh;ctx.fillStyle='#2879b9';ctx.fillRect(x,y,step*.5,bh);ctx.save();ctx.translate(x+step*.25,h-10);ctx.rotate(-.42);ctx.fillStyle='#42556a';ctx.textAlign='right';ctx.fillText(c.name.slice(0,16),0,0);ctx.restore();});
+ctx.beginPath();campaigns.forEach((c,i)=>{let x=p.l+i*step+step/2,y=p.t+ch-(c.open/35)*ch;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)});ctx.strokeStyle='#20a45a';ctx.lineWidth=3;ctx.stroke();
+}
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='view-'+btn.dataset.view));if(btn.dataset.view==='overview')drawChart();}));
+document.getElementById('period').addEventListener('change',e=>{period=Number(e.target.value);document.querySelector('.brand small').textContent='Planetbintang / Analytics · Last '+(period===365?'12 Months':period+' Days');});
+document.getElementById('exportBtn').addEventListener('click',()=>{const rows=[['Campaign','Sent','Delivered','Delivery Rate','Open Rate','CTR','Bounce Rate','Unsubscribe Rate','Region'],...campaigns.map(c=>[c.name,c.sent,delivered(c),c.delivery,c.open,c.ctr,c.bounce,c.unsub,c.region])];const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='email-analytics-report.csv';a.click();URL.revokeObjectURL(a.href);});
+const modal=document.getElementById('modal');document.getElementById('addBtn').addEventListener('click',()=>modal.classList.add('open'));document.getElementById('cancelBtn').addEventListener('click',()=>modal.classList.remove('open'));
+document.getElementById('campaignForm').addEventListener('submit',e=>{e.preventDefault();const sent=Number(document.getElementById('csent').value),open=Number(document.getElementById('copen').value),ctr=Number(document.getElementById('cctr').value);campaigns.push({name:document.getElementById('cname').value.trim(),sent,delivery:98.3,open,ctr,bounce:1.7,unsub:.2,region:'Asia Pacific'});save();render();e.target.reset();modal.classList.remove('open');});
+document.getElementById('resetBtn').addEventListener('click',()=>{if(confirm('Reset all demo campaign data to the original sample?')){campaigns=seed.map(x=>({...x}));save();render();}});
+window.addEventListener('resize',()=>{if(document.getElementById('view-overview').classList.contains('active'))drawChart();});
+render();
+})();
+</script></body></html>

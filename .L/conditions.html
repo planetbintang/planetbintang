@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#155da5"><title>Conditions — Workflow Automation</title>
+<style>
+:root{--blue:#1769aa;--blue2:#2f8be0;--ink:#172b43;--muted:#6d7c8e;--line:#dce5ee;--bg:#f2f7fb;--green:#20a464;--red:#d9534f;--amber:#d89120}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#eef6fc,#e6f3fc);font:14px/1.5 Inter,system-ui,Segoe UI,Arial,sans-serif;color:var(--ink)}
+header{max-width:1280px;margin:auto;padding:26px 22px 8px}h1{font-size:clamp(25px,4vw,38px);text-align:center;margin:0 0 18px;font-weight:800;letter-spacing:-1px}
+nav{display:flex;gap:8px;overflow:auto;padding:4px 0 14px;scrollbar-width:thin}.nav-link{white-space:nowrap;text-decoration:none;color:#26394d;padding:9px 12px;border-bottom:3px solid transparent}.nav-link:hover,.nav-link.active{color:var(--blue);border-color:var(--blue);font-weight:700}
+main{max-width:1160px;margin:20px auto 50px;padding:0 18px}.panel{background:#fff;border:1px solid #e1e8ef;border-radius:16px;box-shadow:0 14px 35px #274b6818;overflow:hidden}
+.panel-head{background:linear-gradient(110deg,#14538d,#2c83cf);color:white;padding:13px 20px;font-weight:750;display:flex;justify-content:space-between;align-items:center}
+.content{padding:20px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr);gap:20px}.canvas{min-height:300px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(#fbfdff,#f4f8fb);padding:18px;display:flex;align-items:center;justify-content:center;overflow:auto}
+.flowline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}.node{background:#2d82d3;color:#fff;border-radius:9px;padding:12px 14px;min-width:105px;text-align:center;box-shadow:0 5px 12px #2466a333;font-size:12px}.node.condition{background:#fff;color:#183a5b;border:2px solid #72a7d2;transform:rotate(45deg);width:96px;height:96px;display:grid;place-content:center}.node.condition span{transform:rotate(-45deg)}.arrow{font-size:20px;color:#69839b}
+.form-grid{display:grid;gap:10px}.field{display:grid;gap:5px;font-weight:650;font-size:12px}.field input,.field select,.field textarea{width:100%;border:1px solid #cbd6e1;border-radius:7px;padding:10px;background:#fff;color:#1c3045;font:inherit;font-weight:400}.field textarea{min-height:72px;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 18px}.btn{border:0;border-radius:8px;padding:10px 16px;background:#e5f1fc;color:#174c7d;font-weight:750;cursor:pointer}.btn.primary{background:#287fd0;color:#fff}.btn.success{background:#2ca66a;color:#fff}.btn.dark{background:#e6e9ed;color:#263443}.btn.danger{background:#fff0ef;color:#b43b37}.btn:hover{filter:brightness(.96);transform:translateY(-1px)}
+.section{padding:0 20px 18px}.section h2{font-size:15px;margin:0 0 10px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:500px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #edf1f5;font-size:12px}th{color:#617386}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:#2aa86b}.dot.paused{background:#df982b}.dot.error{background:#d9534f}.empty{color:var(--muted);text-align:center;padding:22px}.status{font-size:12px;color:var(--muted);padding:0 20px 16px}.toast{position:fixed;right:18px;bottom:18px;background:#173b5b;color:#fff;padding:12px 16px;border-radius:10px;box-shadow:0 8px 25px #0002;display:none;z-index:9}
+@media(max-width:760px){.content{grid-template-columns:1fr}.canvas{min-height:220px}.flowline{gap:5px}.node{min-width:82px;padding:9px 8px}.node.condition{width:78px;height:78px}.arrow{font-size:16px}}
+</style></head>
+<body>
+<header><h1>Workflow Automation</h1><nav><a class="nav-link " href="./triggers.html">Triggers</a><a class="nav-link " href="./actions.html">Actions</a><a class="nav-link active" href="./conditions.html">Conditions</a><a class="nav-link " href="./timers.html">Timers</a><a class="nav-link " href="./templates.html">Templates</a><a class="nav-link " href="./active-flows.html">Active Flows</a><a class="nav-link " href="./history.html">History</a><a class="nav-link " href="./debug.html">Debug</a><a class="nav-link " href="./variables.html">Variables</a><a class="nav-link " href="./schedules.html">Schedules</a><a class="nav-link " href="./approvals.html">Approvals</a><a class="nav-link " href="./notifications.html">Notifications</a></nav></header>
+<main><section class="panel"><div class="panel-head"><span>Conditions · Workflow Builder</span><span>● <span id="health">Ready</span></span></div>
+<div class="content"><div><div class="canvas" aria-label="Visual workflow preview"><div class="flowline" id="flowPreview"><div class="node">Trigger<br><small id="previewTrigger">Form Submitted</small></div><span class="arrow">→</span><div class="node condition"><span>Condition<br><small id="previewCondition">Amount &gt; 1000</small></span></div><span class="arrow">→</span><div class="node">Action<br><small id="previewAction">Send Email</small></div><span class="arrow">→</span><div class="node">Action<br><small>Create Task</small></div></div></div>
+<div class="section" style="padding:18px 0 0"><h2>Workflow tersimpan</h2><div class="table-wrap"><table><thead><tr><th>Nama</th><th>Status</th><th>Runs hari ini</th><th>Terakhir</th><th>Aksi</th></tr></thead><tbody id="workflowRows"></tbody></table></div></div></div>
+<aside class="form-grid">
+<label class="field">Workflow Name<input id="workflowName" placeholder="Contoh: Lead follow-up"></label>
+<label class="field">Trigger Type<select id="trigger"><option>Form Submit</option><option>API Call</option><option>Schedule</option><option>Webhook</option></select></label>
+<label class="field">Condition Field<select id="conditionField"><option>Amount</option><option>Status</option><option>Email</option><option>Priority</option><option>Created At</option></select></label>
+<label class="field">Operator<select id="operator"><option>&gt;</option><option>&gt;=</option><option>=</option><option>!=</option><option>&lt;</option><option>contains</option></select></label>
+<label class="field">Value<input id="conditionValue" value="1000" placeholder="Nilai kondisi"></label>
+<label class="field">Action<select id="action"><option>Send Email</option><option>Create Task</option><option>Update Record</option><option>Call API</option></select></label>
+<label class="field">Delay Timer<input id="delay" type="number" min="0" value="0"><select id="delayUnit"><option>seconds</option><option>minutes</option><option>hours</option><option>days</option></select></label>
+<label class="field">Catatan / konfigurasi<textarea id="notes" placeholder="Opsional: penerima email, endpoint API, atau detail tugas"></textarea></label>
+</aside></div>
+<div class="actions"><button class="btn" id="addStep">＋ Add Step</button><button class="btn primary" id="test">▶ Test Workflow</button><button class="btn success" id="publish">Publish</button><button class="btn dark" id="save">Save Draft</button><button class="btn danger" id="reset">Reset Form</button></div>
+<div class="status" id="statusText">Data disimpan di browser ini (localStorage). Integrasi eksternal/API memerlukan endpoint dan kredensial milik aplikasi.</div>
+</section>
+<section class="panel" style="margin-top:18px"><div class="panel-head"><span>Conditions · Panel Kontrol</span><span>Local workspace</span></div><div class="section" style="padding-top:18px"><h2>Aturan percabangan berdasarkan field, operator, dan nilai.</h2><p style="color:#68798b;margin:0">Gunakan editor di atas untuk menyusun workflow. Menu lain dapat dibuka dari navigasi; seluruh halaman berbagi penyimpanan lokal browser.</p></div></section></main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(()=>{'use strict';
+const KEY='planetbintang.workflowAutomation.v1';
+const $=id=>document.getElementById(id);
+const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{"flows":[],"history":[]}')}catch(e){return {flows:[],history:[]}}};
+const write=data=>localStorage.setItem(KEY,JSON.stringify(data));
+const toast=msg=>{const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.__wfToast);window.__wfToast=setTimeout(()=>t.style.display='none',2600)};
+const val=id=>$(id).value.trim();
+const form=()=>({name:val('workflowName'),trigger:val('trigger'),field:val('conditionField'),operator:val('operator'),value:val('conditionValue'),action:val('action'),delay:Number(val('delay')||0),delayUnit:val('delayUnit'),notes:val('notes')});
+function preview(){const f=form();$('previewTrigger').textContent=f.trigger;$('previewCondition').textContent=f.field+' '+f.operator+' '+(f.value||'…');$('previewAction').textContent=f.action}
+function render(){const data=read();$('workflowRows').innerHTML=data.flows.length?data.flows.map((f,i)=>'<tr><td>'+escapeHtml(f.name)+'</td><td><span class="dot '+(f.status==='Paused'?'paused':'')+'"></span>'+f.status+'</td><td>'+f.runs+'</td><td>'+escapeHtml(f.lastRun||'—')+'</td><td><button class="btn" data-edit="'+i+'">Edit</button> <button class="btn" data-toggle="'+i+'">'+(f.status==='Active'?'Pause':'Activate')+'</button> <button class="btn danger" data-delete="'+i+'">Delete</button></td></tr>').join(''):'<tr><td colspan="5" class="empty">Belum ada workflow. Simpan draft pertama Anda.</td></tr>'}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function save(status){const f=form();if(!f.name){toast('Isi Workflow Name terlebih dahulu');$('workflowName').focus();return}
+const d=read();const idx=d.flows.findIndex(x=>x.name.toLowerCase()===f.name.toLowerCase());const item={...f,status,runs:idx>=0?d.flows[idx].runs:0,lastRun:idx>=0?d.flows[idx].lastRun:null,updatedAt:new Date().toISOString()};
+if(idx>=0)d.flows[idx]=item;else d.flows.unshift(item);write(d);render();toast(status==='Active'?'Workflow dipublikasikan':'Draft tersimpan')}
+function log(result,f){const d=read();d.history.unshift({at:new Date().toISOString(),name:f.name||'(tanpa nama)',result});d.history=d.history.slice(0,100);write(d)}
+$('save').addEventListener('click',()=>save('Draft'));
+$('publish').addEventListener('click',()=>save('Active'));
+$('test').addEventListener('click',()=>{const f=form();if(!f.name){toast('Beri nama workflow sebelum pengujian');return}const ok=!!f.trigger&&!!f.action;log(ok?'Test passed':'Test failed',f);$('health').textContent=ok?'Test passed':'Check config';$('statusText').textContent='Simulasi selesai: '+(ok?'konfigurasi dasar valid.':'periksa konfigurasi.');toast(ok?'Test berhasil (simulasi lokal)':'Test gagal')});
+$('addStep').addEventListener('click',()=>{const p=$('flowPreview');const n=document.createElement('div');n.className='node';n.textContent='Step '+(p.querySelectorAll('.node').length+1);p.append(Object.assign(document.createElement('span'),{className:'arrow',textContent:'→'}),n);toast('Step visual ditambahkan')});
+$('reset').addEventListener('click',()=>{['workflowName','conditionValue','notes'].forEach(id=>$(id).value='');$('delay').value='0';$('trigger').selectedIndex=0;$('conditionField').selectedIndex=0;$('operator').selectedIndex=0;$('action').selectedIndex=0;preview();toast('Form direset')});
+document.addEventListener('input',preview);document.addEventListener('change',preview);
+$('workflowRows').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=read(),i=Number(b.dataset.edit??b.dataset.toggle??b.dataset.delete),f=d.flows[i];if(!f)return;
+if(b.dataset.edit!==undefined){Object.keys(f).forEach(k=>{const el=$(({name:'workflowName',trigger:'trigger',field:'conditionField',operator:'operator',value:'conditionValue',action:'action',delay:'delay',delayUnit:'delayUnit',notes:'notes'})[k]);if(el)el.value=f[k]??''});preview();window.scrollTo({top:0,behavior:'smooth'});toast('Workflow dimuat ke editor')}
+if(b.dataset.toggle!==undefined){f.status=f.status==='Active'?'Paused':'Active';write(d);render();toast('Status diperbarui')}
+if(b.dataset.delete!==undefined&&confirm('Hapus workflow '+f.name+'?')){d.flows.splice(i,1);write(d);render();toast('Workflow dihapus')}
+});
+render();preview();
+})();
+</script></body></html>

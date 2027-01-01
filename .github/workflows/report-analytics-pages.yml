@@ -1,0 +1,39 @@
+name: Publish Planetbintang EDR to GitHub Pages
+
+on:
+  push:
+    branches: [io]
+    paths:
+      - ".L/**"
+      - ".github/workflows/report-analytics-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout branch io
+        uses: actions/checkout@v4
+        with:
+          ref: io
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload .L site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .L
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

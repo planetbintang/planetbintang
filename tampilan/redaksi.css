@@ -1,0 +1,10 @@
+[hidden]{display:none!important}
+body{background:#f7f9fc}
+main.bagian>h1{font:800 clamp(34px,5vw,52px) Manrope,sans-serif;color:#173d69;letter-spacing:-.05em}
+#form-berita{background:#fff;border:1px solid #dce5ee;border-radius:8px;padding:28px;box-shadow:0 12px 35px #173d690b}
+#form-berita label{display:grid;gap:8px;color:#425873;font-size:12px;font-weight:700}
+#form-berita input,#form-berita textarea,#form-berita select{width:100%;box-sizing:border-box;border:1px solid #d5e0eb;border-radius:5px;padding:12px;background:#fff;color:#203b5a;font:14px 'DM Sans',sans-serif}
+#form-berita textarea{resize:vertical;line-height:1.7}
+#form-berita input:focus,#form-berita textarea:focus,#form-berita select:focus{outline:2px solid #9fc3e8;border-color:#3975b2}
+#pesan-redaksi,#status-redaksi{color:#506178;font-size:13px;line-height:1.7}
+@media(max-width:600px){#form-berita{padding:18px}}

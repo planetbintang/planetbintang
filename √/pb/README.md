@@ -1,3 +1,3 @@
-# Direktori PB
+# pb
 
-Direktori identitas dan struktur inti PB pada repositori PlanetBintang.
+Direktori pb di dalam struktur √ repositori PlanetBintang.
