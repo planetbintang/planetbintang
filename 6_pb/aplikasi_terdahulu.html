@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG Biner - Kamus Digital Indonesia-Inggris</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+        
+        .wadah {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 0;
+            border-bottom: 2px solid #00d9ff;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 3em;
+            color: #00d9ff;
+            text-shadow: 0 0 20px rgba(0, 217, 255, 0.5);
+            margin-bottom: 10px;
+        }
+        
+        .subjudul {
+            font-size: 1.2em;
+            color: #a0a0a0;
+        }
+        
+        .inti_biner {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(0, 217, 255, 0.1);
+            border-radius: 10px;
+            border: 1px solid #00d9ff;
+        }
+        
+        .angka_biner {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2em;
+            font-weight: bold;
+            background: #00d9ff;
+            color: #1a1a2e;
+            border-radius: 50%;
+            box-shadow: 0 0 15px rgba(0, 217, 255, 0.7);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .bagian_pencarian {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(0, 217, 255, 0.3);
+        }
+        
+        .kotak_pencarian {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        #masukanKata {
+            flex: 1;
+            padding: 15px 25px;
+            font-size: 1.2em;
+            border: 2px solid #00d9ff;
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            color: #fff;
+            outline: none;
+            transition: all 0.3s;
+        }
+        
+        #masukanKata:focus {
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.5);
+        }
+        
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.2em;
+            background: #00d9ff;
+            color: #1a1a2e;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background: #00b8d9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 217, 255, 0.5);
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .kartu_statistik {
+            background: rgba(0, 217, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #00d9ff;
+        }
+        
+        .angka_statistik {
+            font-size: 2.5em;
+            color: #00d9ff;
+            font-weight: bold;
+        }
+        
+        .label_statistik {
+            color: #a0a0a0;
+            margin-top: 10px;
+        }
+        
+        .bagian_hasil {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 217, 255, 0.3);
+        }
+        
+        .butir_hasil {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #00d9ff;
+            transition: all 0.3s;
+        }
+        
+        .butir_hasil:hover {
+            transform: translateX(10px);
+            background: rgba(0, 217, 255, 0.1);
+        }
+        
+        .kata_biner {
+            font-family: 'Courier New', monospace;
+            color: #00d9ff;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+        
+        .kata_utama {
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .terjemahan_kata {
+            color: #a0a0a0;
+            font-size: 1.2em;
+        }
+        
+        .kategori_kata {
+            display: inline-block;
+            padding: 5px 15px;
+            background: #00d9ff;
+            color: #1a1a2e;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        
+        .pohon_direktori {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+        
+        .pohon_direktori h3 {
+            color: #00d9ff;
+            margin-bottom: 15px;
+        }
+        
+        .tree-item {
+            padding: 5px 0;
+            color: #a0a0a0;
+        }
+        
+        .tree-item span {
+            color: #00d9ff;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 40px;
+            border-top: 2px solid #00d9ff;
+            color: #a0a0a0;
+        }
+    </style>
+</head>
+<body>
+    <div class="wadah">
+        <header>
+            <h1>🔢 KAMUS RAG BINER</h1>
+            <p class="subjudul">Sistem pencarian kata Indonesia–Inggris berbasis bilangan biner enam digit</p>
+        </header>
+        
+        <div class="inti_biner">
+            <div class="angka_biner" id="digit1">0</div>
+            <div class="angka_biner" id="digit2">0</div>
+            <div class="angka_biner" id="digit3">0</div>
+            <div class="angka_biner" id="digit4">0</div>
+            <div class="angka_biner" id="digit5">0</div>
+            <div class="angka_biner" id="digit6">0</div>
+        </div>
+        
+        <div class="stats">
+            <div class="kartu_statistik">
+                <div class="angka_statistik" id="jumlahSeluruhKata">0</div>
+                <div class="label_statistik">Jumlah Seluruh Kata</div>
+            </div>
+            <div class="kartu_statistik">
+                <div class="angka_statistik" id="jumlahKataIndonesia">0</div>
+                <div class="label_statistik">Kata Indonesia</div>
+            </div>
+            <div class="kartu_statistik">
+                <div class="angka_statistik" id="jumlahKataInggris">0</div>
+                <div class="label_statistik">Kata Inggris</div>
+            </div>
+            <div class="kartu_statistik">
+                <div class="angka_statistik" id="jumlahSeluruhDirektori">0</div>
+                <div class="label_statistik">Jumlah Seluruh Direktori</div>
+            </div>
+        </div>
+        
+        <div class="bagian_pencarian">
+            <h2 style="margin-bottom: 20px; color: #00d9ff;">🔍 Pencarian Kata</h2>
+            <div class="kotak_pencarian">
+                <input type="text" id="masukanKata" placeholder="Masukkan kata dalam bahasa Indonesia atau bahasa Inggris...">
+                <button class="btn" onclick="cariKata()">CARI</button>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button class="btn" style="background: transparent; border: 2px solid #00d9ff; color: #00d9ff;" onclick="muatKataAcak()">🎲 Kata Secara Acak</button>
+                <button class="btn" style="background: transparent; border: 2px solid #00d9ff; color: #00d9ff;" onclick="tampilkanSemuaKata()">📋 Seluruh Kata</button>
+            </div>
+        </div>
+        
+        <div class="bagian_hasil">
+            <h2 style="margin-bottom: 20px; color: #00d9ff;">📊 Hasil Penelusuran</h2>
+            <div id="hasilPencarian"></div>
+        </div>
+        
+        <div class="pohon_direktori">
+            <h3>📁 Struktur Direktori Biner</h3>
+            <div id="pohonDirektori"></div>
+        </div>
+        
+        <footer>
+            <p>RAG Biner Kamus © 2024 | Sistem Pencarian Kata Otomatis Berbasis 6 Digit Biner</p>
+            <p>Setiap kata terhubung dengan kode biner unik untuk pencarian yang cepat dan akurat</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Database kata dengan sistem biner 6 digit
+        const daftarKata = [
+            // Kata Dasar Indonesia
+            { id: "000001", word: "abadi", translation: "eternal", category: "kata_sifat", language: "id" },
+            { id: "000002", word: "abad", translation: "century", category: "kata_benda", language: "id" },
+            { id: "000003", word: "abah", translation: "father", category: "kata_benda", language: "id" },
+            { id: "000004", word: "abai", translation: "neglect", category: "kata_kerja", language: "id" },
+            { id: "000005", word: "abang", translation: "older brother", category: "kata_benda", language: "id" },
+            { id: "000006", word: "abar", translation: "weak", category: "kata_sifat", language: "id" },
+            { id: "000007", word: "batas", translation: "limit", category: "kata_benda", language: "id" },
+            { id: "000008", word: "baca", translation: "read", category: "kata_kerja", language: "id" },
+            { id: "000009", word: "badan", translation: "body", category: "kata_benda", language: "id" },
+            { id: "000010", word: "bagus", translation: "good", category: "kata_sifat", language: "id" },
+            { id: "000011", word: "bahasa", translation: "language", category: "kata_benda", language: "id" },
+            { id: "000012", word: "bahagia", translation: "happy", category: "kata_sifat", language: "id" },
+            { id: "000013", word: "baik", translation: "good/kind", category: "kata_sifat", language: "id" },
+            { id: "000014", word: "baju", translation: "shirt/clothes", category: "kata_benda", language: "id" },
+            { id: "000015", word: "baka", translation: "eternal", category: "kata_sifat", language: "id" },
+            { id: "000016", word: "bakar", translation: "burn", category: "kata_kerja", language: "id" },
+            { id: "000017", word: "bakat", translation: "talent", category: "kata_benda", language: "id" },
+            { id: "000018", word: "bakso", translation: "meatball", category: "kata_benda", language: "id" },
+            { id: "000019", word: "balap", translation: "race", category: "kata_kerja", language: "id" },
+            { id: "000020", word: "balik", translation: "return", category: "kata_kerja", language: "id" },
+            { id: "000021", word: "bulan", translation: "moon/month", category: "kata_benda", language: "id" },
+            { id: "000022", word: "bunga", translation: "flower", category: "kata_benda", language: "id" },
+            { id: "000023", word: "burung", translation: "bird", category: "kata_benda", language: "id" },
+            { id: "000024", word: "buah", translation: "fruit", category: "kata_benda", language: "id" },
+            { id: "000025", word: "buat", translation: "make", category: "kata_kerja", language: "id" },
+            { id: "000026", word: "buku", translation: "book", category: "kata_benda", language: "id" },
+            { id: "000027", word: "bumi", translation: "earth", category: "kata_benda", language: "id" },
+            { id: "000028", word: "cinta", translation: "love", category: "kata_benda_kata_kerja", language: "id" },
+            { id: "000029", word: "cahaya", translation: "light", category: "kata_benda", language: "id" },
+            { id: "000030", word: "cantik", translation: "beautiful", category: "kata_sifat", language: "id" },
+            { id: "000031", word: "cepat", translation: "fast", category: "kata_sifat", language: "id" },
+            { id: "000032", word: "cerdas", translation: "smart", category: "kata_sifat", language: "id" },
+            { id: "000033", word: "dalam", translation: "deep/inside", category: "adj/prep", language: "id" },
+            { id: "000034", word: "dan", translation: "and", category: "kata_hubung", language: "id" },
+            { id: "000035", word: "dari", translation: "from", category: "kata_depan", language: "id" },
+            { id: "000036", word: "datang", translation: "come", category: "kata_kerja", language: "id" },
+            { id: "000037", word: "dengan", translation: "with", category: "kata_depan", language: "id" },
+            { id: "000038", word: "dia", translation: "he/she", category: "kata_ganti", language: "id" },
+            { id: "000039", word: "diri", translation: "self", category: "kata_benda", language: "id" },
+            { id: "000040", word: "dunia", translation: "world", category: "kata_benda", language: "id" },
+            { id: "000041", word: "enam", translation: "six", category: "kata_bilangan", language: "id" },
+            { id: "000042", word: "empat", translation: "four", category: "kata_bilangan", language: "id" },
+            { id: "000043", word: "esai", translation: "essay", category: "kata_benda", language: "id" },
+            { id: "000044", word: "fajar", translation: "dawn", category: "kata_benda", language: "id" },
+            { id: "000045", word: "gajah", translation: "elephant", category: "kata_benda", language: "id" },
+            { id: "000046", word: "galaksi", translation: "galaxy", category: "kata_benda", language: "id" },
+            { id: "000047", word: "gambar", translation: "picture", category: "kata_benda", language: "id" },
+            { id: "000048", word: "ganjil", translation: "odd", category: "kata_sifat", language: "id" },
+            { id: "000049", word: "garis", translation: "line", category: "kata_benda", language: "id" },
+            { id: "000050", word: "gelap", translation: "dark", category: "kata_sifat", language: "id" },
+            
+            // English Words
+            { id: "100001", word: "apple", translation: "apel", category: "kata_benda", language: "en" },
+            { id: "100002", word: "beauty", translation: "kecantikan", category: "kata_benda", language: "en" },
+            { id: "100003", word: "book", translation: "buku", category: "kata_benda", language: "en" },
+            { id: "100004", word: "bright", translation: "terang", category: "kata_sifat", language: "en" },
+            { id: "100005", word: "build", translation: "membangun", category: "kata_kerja", language: "en" },
+            { id: "100006", word: "cat", translation: "kucing", category: "kata_benda", language: "en" },
+            { id: "100007", word: "city", translation: "kota", category: "kata_benda", language: "en" },
+            { id: "100008", word: "cloud", translation: "awan", category: "kata_benda", language: "en" },
+            { id: "100009", word: "color", translation: "warna", category: "kata_benda", language: "en" },
+            { id: "100010", word: "come", translation: "datang", category: "kata_kerja", language: "en" },
+            { id: "100011", word: "computer", translation: "komputer", category: "kata_benda", language: "en" },
+            { id: "100012", word: "create", translation: "menciptakan", category: "kata_kerja", language: "en" },
+            { id: "100013", word: "dark", translation: "gelap", category: "kata_sifat", language: "en" },
+            { id: "100014", word: "data", translation: "data", category: "kata_benda", language: "en" },
+            { id: "100015", word: "day", translation: "hari", category: "kata_benda", language: "en" },
+            { id: "100016", word: "digital", translation: "digital", category: "kata_sifat", language: "en" },
+            { id: "100017", word: "dog", translation: "anjing", category: "kata_benda", language: "en" },
+            { id: "100018", word: "dream", translation: "mimpi", category: "kata_benda_kata_kerja", language: "en" },
+            { id: "100019", word: "drive", translation: "mengemudi", category: "kata_kerja", language: "en" },
+            { id: "100020", word: "earth", translation: "bumi", category: "kata_benda", language: "en" },
+            { id: "100021", word: "eight", translation: "delapan", category: "kata_bilangan", language: "en" },
+            { id: "100022", word: "electric", translation: "listrik", category: "kata_sifat", language: "en" },
+            { id: "100023", word: "energy", translation: "energi", category: "kata_benda", language: "en" },
+            { id: "100024", word: "engine", translation: "mesin", category: "kata_benda", language: "en" },
+            { id: "100025", word: "evening", translation: "sore/malam", category: "kata_benda", language: "en" },
+            { id: "100026", word: "eye", translation: "mata", category: "kata_benda", language: "en" },
+            { id: "100027", word: "face", translation: "wajah", category: "kata_benda", language: "en" },
+            { id: "100028", word: "fact", translation: "fakta", category: "kata_benda", language: "en" },
+            { id: "100029", word: "family", translation: "keluarga", category: "kata_benda", language: "en" },
+            { id: "100030", word: "fast", translation: "cepat", category: "kata_sifat", language: "en" },
+            { id: "100031", word: "field", translation: "ladang", category: "kata_benda", language: "en" },
+            { id: "100032", word: "find", translation: "menemukan", category: "kata_kerja", language: "en" },
+            { id: "100033", word: "fire", translation: "api", category: "kata_benda", language: "en" },
+            { id: "100034", word: "first", translation: "pertama", category: "kata_sifat", language: "en" },
+            { id: "100035", word: "five", translation: "lima", category: "kata_bilangan", language: "en" },
+            { id: "100036", word: "flower", translation: "bunga", category: "kata_benda", language: "en" },
+            { id: "100037", word: "food", translation: "makanan", category: "kata_benda", language: "en" },
+            { id: "100038", word: "foot", translation: "kaki", category: "kata_benda", language: "en" },
+            { id: "100039", word: "force", translation: "kekuatan", category: "kata_benda", language: "en" },
+            { id: "100040", word: "form", translation: "bentuk", category: "kata_benda", language: "en" },
+            { id: "100041", word: "four", translation: "empat", category: "kata_bilangan", language: "en" },
+            { id: "100042", word: "free", translation: "bebas", category: "kata_sifat", language: "en" },
+            { id: "100043", word: "friend", translation: "teman", category: "kata_benda", language: "en" },
+            { id: "100044", word: "from", translation: "dari", category: "kata_depan", language: "en" },
+            { id: "100045", word: "full", translation: "penuh", category: "kata_sifat", language: "en" },
+            { id: "100046", word: "game", translation: "permainan", category: "kata_benda", language: "en" },
+            { id: "100047", word: "garden", translation: "taman", category: "kata_benda", language: "en" },
+            { id: "100048", word: "get", translation: "mendapatkan", category: "kata_kerja", language: "en" },
+            { id: "100049", word: "girl", translation: "gadis", category: "kata_benda", language: "en" },
+            { id: "100050", word: "give", translation: "memberi", category: "kata_kerja", language: "en" },
+            
+            // Additional Indonesian
+            { id: "000051", word: "hati", translation: "heart", category: "kata_benda", language: "id" },
+            { id: "000052", word: "hidup", translation: "life/live", category: "kata_benda_kata_kerja", language: "id" },
+            { id: "000053", word: "hilang", translation: "lost", category: "kata_sifat", language: "id" },
+            { id: "000054", word: "hujan", translation: "rain", category: "kata_benda", language: "id" },
+            { id: "000055", word: "hutan", translation: "forest", category: "kata_benda", language: "id" },
+            { id: "000056", word: "ibu", translation: "mother", category: "kata_benda", language: "id" },
+            { id: "000057", word: "ikat", translation: "tie", category: "kata_kerja", language: "id" },
+            { id: "000058", word: "ikan", translation: "fish", category: "kata_benda", language: "id" },
+            { id: "000059", word: "iklan", translation: "advertisement", category: "kata_benda", language: "id" },
+            { id: "000060", word: "ilmu", translation: "science", category: "kata_benda", language: "id" },
+            { id: "000061", word: "ingat", translation: "remember", category: "kata_kerja", language: "id" },
+            { id: "000062", word: "ingin", translation: "want", category: "kata_kerja", language: "id" },
+            { id: "000063", word: "ini", translation: "this", category: "kata_ganti", language: "id" },
+            { id: "000064", word: "inti", translation: "core", category: "kata_benda", language: "id" },
+            { id: "000065", word: "istri", translation: "wife", category: "kata_benda", language: "id" },
+            { id: "000066", word: "jalan", translation: "walk/road", category: "verb/noun", language: "id" },
+            { id: "000067", word: "jam", translation: "clock/hour", category: "kata_benda", language: "id" },
+            { id: "000068", word: "jangan", translation: "don't", category: "aux", language: "id" },
+            { id: "000069", word: "jarak", translation: "distance", category: "kata_benda", language: "id" },
+            { id: "000070", word: "jatuh", translation: "fall", category: "kata_kerja", language: "id" },
+            { id: "000071", word: "jelas", translation: "clear", category: "kata_sifat", language: "id" },
+            { id: "000072", word: "jemari", translation: "fingers", category: "kata_benda", language: "id" },
+            { id: "000073", word: "jenis", translation: "type", category: "kata_benda", language: "id" },
+            { id: "000074", word: "jeruk", translation: "orange", category: "kata_benda", language: "id" },
+            { id: "000075", word: "jiwa", translation: "soul", category: "kata_benda", language: "id" },
+            { id: "000076", word: "jual", translation: "sell", category: "kata_kerja", language: "id" },
+            { id: "000077", word: "juang", translation: "fight", category: "kata_kerja", language: "id" },
+            { id: "000078", word: "jumat", translation: "friday", category: "kata_benda", language: "id" },
+            { id: "000079", word: "jumlah", translation: "amount", category: "kata_benda", language: "id" },
+            { id: "000080", word: "junior", translation: "junior", category: "kata_sifat", language: "id" },
+            { id: "000081", word: "kabupaten", translation: "regency", category: "kata_benda", language: "id" },
+            { id: "000082", word: "kaca", translation: "glass", category: "kata_benda", language: "id" },
+            { id: "000083", word: "kadal", translation: "lizard", category: "kata_benda", language: "id" },
+            { id: "000084", word: "kader", translation: "cadre", category: "kata_benda", language: "id" },
+            { id: "000085", word: "kaget", translation: "surprised", category: "kata_sifat", language: "id" },
+            { id: "000086", word: "kain", translation: "cloth", category: "kata_benda", language: "id" },
+            { id: "000087", word: "kakak", translation: "older sibling", category: "kata_benda", language: "id" },
+            { id: "000088", word: "kaki", translation: "leg/foot", category: "kata_benda", language: "id" },
+            { id: "000089", word: "kalau", translation: "if", category: "kata_hubung", language: "id" },
+            { id: "000090", word: "kali", translation: "river/time", category: "kata_benda", language: "id" },
+            { id: "000091", word: "kamar", translation: "room", category: "kata_benda", language: "id" },
+            { id: "000092", word: "kami", translation: "we", category: "kata_ganti", language: "id" },
+            { id: "000093", word: "kampar", translation: " Kampar (region)", category: "kata_benda", language: "id" },
+            { id: "000094", word: "kampung", translation: "village", category: "kata_benda", language: "id" },
+            { id: "000095", word: "kanan", translation: "right", category: "kata_sifat", language: "id" },
+            { id: "000096", word: "kandang", translation: "cage", category: "kata_benda", language: "id" },
+            { id: "000097", word: "kapan", translation: "when", category: "adv", language: "id" },
+            { id: "000098", word: "kapal", translation: "ship", category: "kata_benda", language: "id" },
+            { id: "000099", word: "kertas", translation: "paper", category: "kata_benda", language: "id" },
+            { id: "000100", word: "kecil", translation: "small", category: "kata_sifat", language: "id" },
+            
+            // More English
+            { id: "100051", word: "go", translation: "pergi", category: "kata_kerja", language: "en" },
+            { id: "100052", word: "good", translation: "baik", category: "kata_sifat", language: "en" },
+            { id: "100053", word: "government", translation: "pemerintah", category: "kata_benda", language: "en" },
+            { id: "100054", word: "great", translation: "besar/hebat", category: "kata_sifat", language: "en" },
+            { id: "100055", word: "green", translation: "hijau", category: "kata_sifat", language: "en" },
+            { id: "100056", word: "ground", translation: "tanah", category: "kata_benda", language: "en" },
+            { id: "100057", word: "group", translation: "kelompok", category: "kata_benda", language: "en" },
+            { id: "100058", word: "grow", translation: "tumbuh", category: "kata_kerja", language: "en" },
+            { id: "100059", word: "hand", translation: "tangan", category: "kata_benda", language: "en" },
+            { id: "100060", word: "happen", translation: "terjadi", category: "kata_kerja", language: "en" },
+            { id: "100061", word: "happy", translation: "senang", category: "kata_sifat", language: "en" },
+            { id: "100062", word: "hard", translation: "keras", category: "kata_sifat", language: "en" },
+            { id: "100063", word: "have", translation: "memiliki", category: "kata_kerja", language: "en" },
+            { id: "100064", word: "head", translation: "kepala", category: "kata_benda", language: "en" },
+            { id: "100065", word: "health", translation: "kesehatan", category: "kata_benda", language: "en" },
+            { id: "100066", word: "hear", translation: "mendengar", category: "kata_kerja", language: "en" },
+            { id: "100067", word: "heart", translation: "jantung/hati", category: "kata_benda", language: "en" },
+            { id: "100068", word: "help", translation: "bantu", category: "verb/noun", language: "en" },
+            { id: "100069", word: "here", translation: "di sini", category: "adv", language: "en" },
+            { id: "100070", word: "high", translation: "tinggi", category: "kata_sifat", language: "en" },
+            { id: "100071", word: "history", translation: "sejarah", category: "kata_benda", language: "en" },
+            { id: "100072", word: "hold", translation: "pegang", category: "kata_kerja", language: "en" },
+            { id: "100073", word: "home", translation: "rumah", category: "kata_benda", language: "en" },
+            { id: "100074", word: "hope", translation: "harap", category: "verb/noun", language: "en" },
+            { id: "100075", word: "horse", translation: "kuda", category: "kata_benda", language: "en" },
+            { id: "100076", word: "hospital", translation: "rumah sakit", category: "kata_benda", language: "en" },
+            { id: "100077", word: "hot", translation: "panas", category: "kata_sifat", language: "en" },
+            { id: "100078", word: "hour", translation: "jam", category: "kata_benda", language: "en" },
+            { id: "100079", word: "house", translation: "rumah", category: "kata_benda", language: "en" },
+            { id: "100080", word: "how", translation: "bagaimana", category: "adv", language: "en" },
+            { id: "100081", word: "human", translation: "manusia", category: "kata_benda", language: "en" },
+            { id: "100082", word: "hundred", translation: "ratus", category: "kata_bilangan", language: "en" },
+            { id: "100083", word: "idea", translation: "ide", category: "kata_benda", language: "en" },
+            { id: "100084", word: "if", translation: "jika", category: "kata_hubung", language: "en" },
+            { id: "100085", word: "important", translation: "penting", category: "kata_sifat", language: "en" },
+            { id: "100086", word: "improve", translation: "meningkatkan", category: "kata_kerja", language: "en" },
+            { id: "100087", word: "in", translation: "di dalam", category: "kata_depan", language: "en" },
+            { id: "100088", word: "include", translation: "termasuk", category: "kata_kerja", language: "en" },
+            { id: "100089", word: "increase", translation: "meningkat", category: "kata_kerja", language: "en" },
+            { id: "100090", word: "information", translation: "informasi", category: "kata_benda", language: "en" },
+            { id: "100091", word: "inside", translation: "di dalam", category: "kata_depan", language: "en" },
+            { id: "100092", word: "interest", translation: "minat", category: "kata_benda", language: "en" },
+            { id: "100093", word: "international", translation: "internasional", category: "kata_sifat", language: "en" },
+            { id: "100094", word: "internet", translation: "internet", category: "kata_benda", language: "en" },
+            { id: "100095", word: "into", translation: "ke dalam", category: "kata_depan", language: "en" },
+            { id: "100096", word: "introduce", translation: "memperkenalkan", category: "kata_kerja", language: "en" },
+            { id: "100097", word: "invent", translation: "menemukan", category: "kata_kerja", language: "en" },
+            { id: "100098", word: "island", translation: "pulau", category: "kata_benda", language: "en" },
+            { id: "100099", word: "issue", translation: "masalah", category: "kata_benda", language: "en" },
+            { id: "100100", word: "it", translation: "itu", category: "kata_ganti", language: "en" }
+        ];
+
+        // Generate binary code for a word
+        function buatKodeBiner(word) {
+            let hash = 0;
+            for (let i = 0; i < word.length; i++) {
+                hash = ((hash << 5) - hash) + word.charCodeAt(i);
+                hash = hash & hash;
+            }
+            return Math.abs(hash).toString().padStart(6, '0').slice(0, 6);
+        }
+
+        // Initialize stats
+        function aturStatistik() {
+            document.getElementById('jumlahSeluruhKata').textContent = daftarKata.length;
+            document.getElementById('jumlahKataIndonesia').textContent = daftarKata.filter(w => w.language === 'id').length;
+            document.getElementById('jumlahKataInggris').textContent = daftarKata.filter(w => w.language === 'en').length;
+            document.getElementById('jumlahSeluruhDirektori').textContent = Math.ceil(daftarKata.length / 100);
+        }
+
+        // Display hasilPencarian
+        function tampilkanHasil(words) {
+            const hasilPencarianDiv = document.getElementById('hasilPencarian');
+            if (words.length === 0) {
+                hasilPencarianDiv.innerHTML = '<p style="color: #a0a0a0; text-align: center; padding: 40px;">Tidak ada kata yang ditemukan. Coba kata lain.</p>';
+                return;
+            }
+            
+            hasilPencarianDiv.innerHTML = words.map(word => `
+                <div class="butir_hasil">
+                    <div class="kata_biner">BINER: ${word.id}</div>
+                    <div class="kata_utama">${word.word} ${word.language === 'id' ? '🇮🇩' : '🇺🇸'}</div>
+                    <div class="terjemahan_kata">${word.translation}</div>
+                    <span class="kategori_kata">${word.category}</span>
+                </div>
+            `).join('');
+        }
+
+        // Search function
+        function cariKata() {
+            const kataKunci = document.getElementById('masukanKata').value.toLowerCase().trim();
+            if (!query) {
+                tampilkanHasil([]);
+                perbaruiTampilanBiner("000000");
+                return;
+            }
+            
+            const hasilPencarian = daftarKata.filter(word => 
+                word.word.toLowerCase().includes(query) || 
+                word.translation.toLowerCase().includes(query)
+            );
+            
+            tampilkanHasil(hasilPencarian);
+            
+            if (hasilPencarian.length > 0) {
+                perbaruiTampilanBiner(hasilPencarian[0].id);
+            } else {
+                perbaruiTampilanBiner(buatKodeBiner(query));
+            }
+        }
+
+        // Update binary display
+        function perbaruiTampilanBiner(code) {
+            for (let i = 0; i < 6; i++) {
+                document.getElementById(`digit${i+1}`).textContent = code[i] || '0';
+            }
+        }
+
+        // Load random word
+        function muatKataAcak() {
+            const indeksAcak = Math.floor(Math.random() * daftarKata.length);
+            const word = dictionary[indeksAcak];
+            document.getElementById('masukanKata').value = word.word;
+            tampilkanHasil([word]);
+            perbaruiTampilanBiner(word.id);
+        }
+
+        // Show all words
+        function tampilkanSemuaKata() {
+            tampilkanHasil(dictionary.slice(0, 50));
+            perbaruiTampilanBiner("000000");
+        }
+
+        // Generate folder tree
+        function buatPohonDirektori() {
+            const direktori = {};
+            daftarKata.forEach(word => {
+                const awalan = word.id.substring(0, 2);
+                if (!folders[awalan]) {
+                    folders[awalan] = [];
+                }
+                folders[awalan].push(word);
+            });
+            
+            let treeHTML = '';
+            Object.keys(folders).sort().forEach(awalan => {
+                treeHTML += `<div class="tree-item">📁 /${awalan}xxx/ <span>(${folders[awalan].length} kata)</span></div>`;
+                folders[awalan].slice(0, 3).forEach(word => {
+                    treeHTML += `<div class="tree-item" style="padding-left: 20px;">├── ${word.id}.html - ${word.word}</div>`;
+                });
+                if (folders[awalan].length > 3) {
+                    treeHTML += `<div class="tree-item" style="padding-left: 20px; color: #666;">└── ... dan ${folders[awalan].length - 3} lainnya</div>`;
+                }
+            });
+            
+            document.getElementById('pohonDirektori').innerHTML = treeHTML;
+        }
+
+        // Event listeners
+        document.getElementById('masukanKata').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                cariKata();
+            }
+        });
+
+        // Animate binary digits on load
+        function animasikanBiner() {
+            setInterval(() => {
+                const kodeAcak = Array(6).fill(0).map(() => Math.floor(Math.random() * 10)).join('');
+                perbaruiTampilanBiner(kodeAcak);
+                setTimeout(() => {
+                    perbaruiTampilanBiner("000000");
+                }, 500);
+            }, 5000);
+        }
+
+        // Initialize
+        window.onload = function() {
+            aturStatistik();
+            buatPohonDirektori();
+            animasikanBiner();
+            perbaruiTampilanBiner("666666");
+        };
+    </script>
+<script defer src="https://planetbintang.github.io/.L/assets/planetbintang-system.js"></script>
+</body>
+</html>
