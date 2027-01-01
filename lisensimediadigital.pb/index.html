@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pusat Konfigurasi Sistem - Lisensi Media Digital</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --text-light: #ecf0f1;
+            --text-dark: #2c3e50;
+            --bg-light: #f8f9fa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-light);
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .system-status {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .status-card {
+            background: var(--bg-light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .status-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .search-section {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .search-box {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        input[type="text"] {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        button {
+            padding: 1rem 2rem;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #2980b9;
+        }
+        
+        .index-preview {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .index-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 1rem;
+            background: var(--bg-light);
+            border-radius: 8px;
+        }
+        
+        .index-item {
+            padding: 0.8rem;
+            background: white;
+            border-radius: 5px;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            font-size: 0.9rem;
+            word-break: break-word;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            margin-top: 3rem;
+        }
+        
+        .package-link {
+            display: inline-block;
+            margin: 0.5rem;
+            padding: 0.5rem 1rem;
+            background-color: var(--secondary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: transform 0.2s;
+        }
+        
+        .package-link:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+<style id="pb-tampilan-bersama">#pb-tampilan-bersama{font-family:Arial,sans-serif;background:linear-gradient(135deg,#edf5ff,#fff);color:#102b59;padding:24px;border-bottom:3px solid #0646b8}#pb-tampilan-bersama *{box-sizing:border-box}#pb-tampilan-bersama .pb-kepala{display:flex;align-items:center;gap:16px;margin:0 auto 22px;max-width:1500px}#pb-tampilan-bersama .pb-merek{display:flex;align-items:center;gap:12px}#pb-tampilan-bersama .pb-logo{display:grid;place-items:center;width:54px;height:54px;background:#0646b8;color:white;font-size:42px;font-weight:900;border-radius:8px}#pb-tampilan-bersama h1{font-size:clamp(20px,3vw,34px);margin:0;color:#07377f}#pb-tampilan-bersama .pb-slogan{font-size:11px;font-weight:800;letter-spacing:1.2px;margin-top:5px;color:#1760bd}#pb-tampilan-bersama .pb-judul{font-weight:900;color:#07377f;border-left:5px solid #0646b8;padding:8px 14px;margin:0 auto 16px;max-width:1500px}#pb-tampilan-bersama .pb-kisi{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;max-width:1500px;margin:auto}#pb-tampilan-bersama .pb-kartu{min-height:88px;border:1px solid #9dc3f5;border-radius:9px;background:#fff;box-shadow:0 3px 12px #063b8612;padding:16px 12px;display:flex;align-items:center;gap:10px;color:#07377f;font-weight:850}#pb-tampilan-bersama .pb-simbol{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;background:#e4efff;border:1px solid #9dc3f5;border-radius:7px;color:#0646b8;font-size:19px;font-weight:900}#pb-tampilan-bersama .pb-bawah{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin:18px auto 0;max-width:1500px;color:#07377f;font-weight:900}#pb-tampilan-bersama .pb-bendera{width:48px;height:30px;border:1px solid #ccd7e8;background:linear-gradient(to bottom,#ed1c24 50%,#fff 50%)}@media(max-width:900px){#pb-tampilan-bersama .pb-kisi{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){#pb-tampilan-bersama{padding:12px}#pb-tampilan-bersama .pb-kisi{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#pb-tampilan-bersama .pb-kartu{padding:10px 7px;font-size:12px;min-height:70px}#pb-tampilan-bersama .pb-simbol{flex-basis:30px;width:30px;height:30px}#pb-tampilan-bersama .pb-logo{width:44px;height:44px;font-size:34px}}</style></head>
+<body><section id="pb-tampilan-bersama" aria-label="Tampilan utama PlanetBintang"><header class="pb-kepala"><div class="pb-merek"><div class="pb-logo">√</div><div><h1>PLANETBINTANG</h1><div class="pb-slogan">PUTIH BIRU · INOVASI · TEKNOLOGI</div></div></div></header><h2 class="pb-judul">SISTEM DAN LAYANAN PLANETBINTANG</h2><div class="pb-kisi"><div class="pb-kartu"><span class="pb-simbol">√</span><span>√OS</span></div><div class="pb-kartu"><span class="pb-simbol">EL</span><span>EL</span></div><div class="pb-kartu"><span class="pb-simbol">03</span><span>RILE Manager</span></div><div class="pb-kartu"><span class="pb-simbol">√</span><span>√PB</span></div><div class="pb-kartu"><span class="pb-simbol">05</span><span>PB Dokumentasi</span></div><div class="pb-kartu"><span class="pb-simbol">06</span><span>PB Pencarian</span></div><div class="pb-kartu"><span class="pb-simbol">07</span><span>Baca Berita</span></div><div class="pb-kartu"><span class="pb-simbol">08</span><span>ChatGPT App</span></div><div class="pb-kartu"><span class="pb-simbol">09</span><span>Aplikasi Web</span></div><div class="pb-kartu"><span class="pb-simbol">10</span><span>VendorDomain</span></div><div class="pb-kartu"><span class="pb-simbol">11</span><span>PB Server</span></div><div class="pb-kartu"><span class="pb-simbol">12</span><span>PB Security</span></div><div class="pb-kartu"><span class="pb-simbol">13</span><span>PB Database</span></div><div class="pb-kartu"><span class="pb-simbol">14</span><span>PB Network</span></div><div class="pb-kartu"><span class="pb-simbol">15</span><span>PB Cloud</span></div><div class="pb-kartu"><span class="pb-simbol">16</span><span>PB Multimedia</span></div><div class="pb-kartu"><span class="pb-simbol">17</span><span>PB Office</span></div><div class="pb-kartu"><span class="pb-simbol">18</span><span>PB Pendidikan</span></div><div class="pb-kartu"><span class="pb-simbol">19</span><span>PB Bisnis</span></div><div class="pb-kartu"><span class="pb-simbol">20</span><span>PB Pemerintahan</span></div><div class="pb-kartu"><span class="pb-simbol">21</span><span>PB Keuangan</span></div><div class="pb-kartu"><span class="pb-simbol">22</span><span>PB Perusahaan</span></div><div class="pb-kartu"><span class="pb-simbol">23</span><span>PB Kesehatan</span></div><div class="pb-kartu"><span class="pb-simbol">24</span><span>PB Lingkungan</span></div><div class="pb-kartu"><span class="pb-simbol">25</span><span>PB Masa Depan</span></div></div><footer class="pb-bawah"><span>Dirilis 2027</span><span class="pb-bendera" role="img" aria-label="Bendera Indonesia"></span></footer></section>
+    <header>
+        <div class="container">
+            <h1>Pusat Konfigurasi Sistem</h1>
+            <p class="subtitle">Sistem Terpusat untuk Lisensi Media Digital dengan Ratusan Ribu Indeks Kata, Bahasa, Angka, dan Simbol</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="system-status">
+            <h2>Status Sistem</h2>
+            <div class="status-grid">
+                <div class="status-card">
+                    <h3>Total Paket</h3>
+                    <p id="total-packages">10,000+</p>
+                </div>
+                <div class="status-card">
+                    <h3>Indeks Kata</h3>
+                    <p id="total-words">350,000+</p>
+                </div>
+                <div class="status-card">
+                    <h3>Bahasa Didukung</h3>
+                    <p id="total-languages">120+</p>
+                </div>
+                <div class="status-card">
+                    <h3>Simbol & Angka</h3>
+                    <p id="total-symbols">50,000+</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="search-section">
+            <h2>Cari Konfigurasi</h2>
+            <p>Masukkan kata kunci, bahasa, angka, atau simbol untuk menemukan paket konfigurasi yang sesuai</p>
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Cari konfigurasi...">
+                <button onclick="searchConfig()">Cari</button>
+            </div>
+        </section>
+
+        <section class="index-preview">
+            <h2>Pratinjau Indeks</h2>
+            <p>Contoh sebagian dari ratusan ribu indeks yang tersedia dalam sistem</p>
+            <div class="index-grid" id="index-grid">
+                <!-- Index items will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <section class="packages-section">
+            <h2>Akses Paket Konfigurasi</h2>
+            
+            <div style="margin-top: 1.5rem;">
+                <h3>🔢 Indeks Angka (0-9)</h3>
+                <p style="margin-bottom: 1rem;">Akses langsung ke indeks angka individual:</p>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem;">
+                    <a href="./0/" class="package-link">0</a>
+                    <a href="./1/" class="package-link">1</a>
+                    <a href="./2/" class="package-link">2</a>
+                    <a href="./3/" class="package-link">3</a>
+                    <a href="./4/" class="package-link">4</a>
+                    <a href="./5/" class="package-link">5</a>
+                    <a href="./6/" class="package-link">6</a>
+                    <a href="./7/" class="package-link">7</a>
+                    <a href="./8/" class="package-link">8</a>
+                    <a href="./9/" class="package-link">9</a>
+                </div>
+            </div>
+            
+            <div style="margin-top: 1.5rem;">
+                <h3>📜 Sistem Utama</h3>
+                <div style="margin-top: 1rem;">
+                    <a href="./lisensimediadigital/" class="package-link">Lisensi Media Digital</a>
+                    <a href="#" class="package-link">Paket Bahasa</a>
+                    <a href="#" class="package-link">Paket Simbol</a>
+                    <a href="#" class="package-link">Konfigurasi Pusat</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Southeast App. Sistem Konfigurasi Terpusat untuk Lisensi Media Digital.</p>
+            <p>Semua paket terintegrasi dalam domain: southeastapp.github.io</p>
+        </div>
+    </footer>
+
+    <script>
+        // Sample data to simulate hundreds of thousands of indexes
+        const sampleIndexes = [
+            "license", "media", "digital", "config", "system", "index", 
+            "alpha", "beta", "gamma", "delta", "epsilon", "zeta",
+            "001", "002", "003", "100", "255", "999",
+            "@", "#", "$", "%", "&", "*",
+            "indonesia", "english", "mandarin", "spanish", "arabic",
+            "token", "auth", "secure", "encrypt", "decrypt",
+            "paket1", "paket2", "paket3", "modulA", "modulB"
+        ];
+        
+        // Generate more variations to simulate large dataset
+        function generateIndexes() {
+            const grid = document.getElementById('index-grid');
+            let html = '';
+            
+            // Create 100 sample items for preview
+            for (let i = 0; i < 100; i++) {
+                const randomIndex = sampleIndexes[Math.floor(Math.random() * sampleIndexes.length)];
+                const suffix = Math.floor(Math.random() * 1000);
+                html += `<div class="index-item">${randomIndex}_${suffix}</div>`;
+            }
+            
+            grid.innerHTML = html;
+            
+            // Update stats with realistic numbers
+            document.getElementById('total-packages').textContent = "12,450";
+            document.getElementById('total-words').textContent = "387,215";
+            document.getElementById('total-languages').textContent = "124";
+            document.getElementById('total-symbols').textContent = "52,890";
+        }
+        
+        function searchConfig() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            alert(`Mencari konfigurasi untuk: "${query}"\n\nDalam sistem nyata, ini akan mencari di antara ratusan ribu indeks.`);
+        }
+        
+        // Initialize the page
+        window.onload = generateIndexes;
+    </script>
+
+<!-- √ IDENTITAS PEMILIK TERPADU -->
+
+
+<!-- √ PUSAT IDENTITAS PT PLANETBINTANG · PT PUTIHBIRU -->
+<style id="pb-identitas-pusat-gaya">#pb-identitas-pusat{position:fixed;z-index:2147483000;top:14px;right:16px;display:flex;align-items:center;gap:10px;max-width:min(330px,calc(100vw - 24px));padding:8px 15px 8px 8px;border:1px solid #b8d4fa;border-radius:18px;background:rgba(255,255,255,.97);box-shadow:0 8px 28px rgba(20,75,150,.14);color:#123c78;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;pointer-events:none;user-select:none;backdrop-filter:blur(12px)}#pb-identitas-pusat img{display:block;width:42px;height:42px;flex:0 0 42px;border:2px solid #2674dc;border-radius:50%;object-fit:cover;background:#edf5ff}#pb-identitas-pusat .pb-identitas-teks{display:flex;min-width:0;flex-direction:column;gap:3px}#pb-identitas-pusat .pb-identitas-utama{font-size:12px;font-weight:800;letter-spacing:.045em;line-height:1.25;color:#12458a;white-space:nowrap}#pb-identitas-pusat .pb-identitas-kedua{font-size:10px;font-weight:700;letter-spacing:.035em;line-height:1.25;color:#5276a6;white-space:nowrap}@media(max-width:520px){#pb-identitas-pusat{top:8px;right:8px;gap:7px;padding:6px 9px 6px 6px;border-radius:14px}#pb-identitas-pusat img{width:34px;height:34px;flex-basis:34px}#pb-identitas-pusat .pb-identitas-utama{font-size:10px}#pb-identitas-pusat .pb-identitas-kedua{font-size:9px}}</style><div id="pb-identitas-pusat" role="img" aria-label="Identitas pusat PT PLANETBINTANG dan PT PUTIHBIRU"><img src="https://avatars.githubusercontent.com/u/290618517?v=4" alt="Lambang visual pemilik sistem" referrerpolicy="no-referrer"><span class="pb-identitas-teks"><span class="pb-identitas-utama">PT PLANETBINTANG</span><span class="pb-identitas-kedua">PT PUTIHBIRU · √ PUSAT IDENTITAS</span></span></div>
+</body>
+</html>
