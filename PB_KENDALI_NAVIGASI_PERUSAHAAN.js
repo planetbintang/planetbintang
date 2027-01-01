@@ -47,7 +47,8 @@ PBLAYAR:["Layar Utama","Tampilan Sistem","Resolusi","Tema Visual","Tampilan Pera
 PBMEDIA:["Portal Media","Berita","Artikel","Galeri Foto","Video","Audio","Publikasi","Arsip Media"],
 PBKEUANGAN:["Pusat Keuangan","Informasi Keuangan","Anggaran dan Perencanaan","Akuntansi","Laporan Keuangan","Pembayaran","Transaksi","Pengelolaan Aset","Pajak dan Kepatuhan","Dokumentasi Keuangan"],
 PBKESEHATAN:["Pusat Kesehatan","Informasi Kesehatan","Kesehatan Digital","Kebugaran dan Kesejahteraan","Edukasi Kesehatan","Layanan Kesehatan","Keselamatan dan Pencegahan","Dokumentasi Kesehatan"],
-PBKEAMANAN:["Pusat Keamanan","Keamanan Sistem","Keamanan Data","Privasi dan Perlindungan","Autentikasi dan Akses","Pemantauan Keamanan","Penanganan Insiden","Panduan Keamanan","Dokumentasi Keamanan"]
+PBKEAMANAN:["Pusat Keamanan","Keamanan Sistem","Keamanan Data","Privasi dan Perlindungan","Autentikasi dan Akses","Pemantauan Keamanan","Penanganan Insiden","Panduan Keamanan","Dokumentasi Keamanan"],
+PBBANK:["Pusat Perbankan","Informasi Perbankan","Layanan Bank","Rekening dan Administrasi","Pembayaran dan Transfer","Kartu dan Transaksi","Keamanan Perbankan","Edukasi Keuangan","Dokumentasi Perbankan","Pusat Bantuan"]
 };
 const SUBMENU_MENU={
 PBSISTEMOPERASI:{
