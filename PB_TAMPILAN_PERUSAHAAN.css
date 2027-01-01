@@ -39,6 +39,10 @@ a:focus-visible,button:focus-visible{outline:3px solid #77b5ff;outline-offset:3p
 .pemicu-menu span{font-size:9px;color:#6c8bb5}
 .panel-menu{position:absolute;top:calc(100% + 8px);left:0;display:none;width:min(690px,88vw);max-height:min(65vh,560px);overflow:auto;padding:16px;background:#fff;border:1px solid var(--garis);border-radius:14px;box-shadow:0 18px 55px #123f821c;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
 .kelompok-menu.terbuka .panel-menu{display:grid}
+.kelompok-submenu{min-width:0;padding:8px;border:1px solid #e5eef9;border-radius:10px;background:#fbfdff}
+.kelompok-submenu h3{margin:0 0 6px;padding:0 0 7px;border-bottom:1px solid #e1ebf8;color:#174b8c;font-size:10px;line-height:1.4;letter-spacing:.04em}
+.daftar-submenu{display:grid;grid-template-columns:1fr;gap:2px}
+.daftar-submenu a{padding:6px 7px;font-size:10px}
 .panel-menu a,.tautan-kaki a{display:block;padding:9px 10px;border-radius:7px;color:#426187;font-size:11px;line-height:1.4}
 .panel-menu a:hover,.tautan-kaki a:hover{background:var(--biru-terang);color:var(--biru)}
 .banner{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(280px,.88fr);align-items:center;gap:clamp(24px,5vw,72px);width:100%;min-height:510px;padding:clamp(48px,7vw,92px) max(22px,calc((100% - var(--lebar))/2));overflow:hidden;background:linear-gradient(115deg,#f4f9ff 0%,#fff 54%,#eaf3ff 100%)}
