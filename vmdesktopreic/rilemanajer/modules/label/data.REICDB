@@ -1,0 +1,14 @@
+{
+  "id": "label",
+  "title": "Label",
+  "description": "Label warna",
+  "actions": [
+    "open",
+    "create",
+    "edit",
+    "save",
+    "export"
+  ],
+  "storage": "browser-local",
+  "requiresBackend": false
+}

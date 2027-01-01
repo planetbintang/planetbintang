@@ -1,0 +1,1 @@
+(()=>{window.PB_RM_MODULES=window.PB_RM_MODULES||{};window.PB_RM_MODULES["view-edit"]={id:"view-edit",title:"View / edit",description:"Pratinjau browser dan editor teks",active:true,run(action){return window.PB_RILEMANAJER?.run("view-edit",action)||{id:"view-edit",action,available:true}}};})();

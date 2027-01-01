@@ -1,0 +1,14 @@
+{
+  "id": "select-all",
+  "title": "Select all",
+  "description": "Pemilihan seluruh item",
+  "actions": [
+    "open",
+    "create",
+    "edit",
+    "save",
+    "export"
+  ],
+  "storage": "browser-local",
+  "requiresBackend": false
+}

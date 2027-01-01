@@ -1,0 +1,1 @@
+(()=>{window.PB_RM_MODULES=window.PB_RM_MODULES||{};window.PB_RM_MODULES["details"]={id:"details",title:"Details",description:"Metadata dan ukuran",active:true,run(action){return window.PB_RILEMANAJER?.run("details",action)||{id:"details",action,available:true}}};})();

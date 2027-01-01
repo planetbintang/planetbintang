@@ -1,0 +1,1 @@
+(()=>{window.PB_RM_MODULES=window.PB_RM_MODULES||{};window.PB_RM_MODULES["more"]={id:"more",title:"More",description:"Utilitas tambahan",active:true,run(action){return window.PB_RILEMANAJER?.run("more",action)||{id:"more",action,available:true}}};})();

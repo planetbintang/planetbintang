@@ -1,0 +1,1 @@
+(()=>{window.PB_RM_MODULES=window.PB_RM_MODULES||{};window.PB_RM_MODULES["favorites"]={id:"favorites",title:"Add to favorites",description:"Daftar favorit",active:true,run(action){return window.PB_RILEMANAJER?.run("favorites",action)||{id:"favorites",action,available:true}}};})();

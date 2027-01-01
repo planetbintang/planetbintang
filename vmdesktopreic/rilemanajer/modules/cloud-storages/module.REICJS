@@ -1,0 +1,1 @@
+(()=>{window.PB_RM_MODULES=window.PB_RM_MODULES||{};window.PB_RM_MODULES["cloud-storages"]={id:"cloud-storages",title:"Cloud storages",description:"Koneksi penyimpanan cloud",active:true,run(action){return window.PB_RILEMANAJER?.run("cloud-storages",action)||{id:"cloud-storages",action,available:true}}};})();

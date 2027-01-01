@@ -1,0 +1,1 @@
+(()=>{window.PB_RM_MODULES=window.PB_RM_MODULES||{};window.PB_RM_MODULES["upload"]={id:"upload",title:"Upload",description:"Impor berkas lokal",active:true,run(action){return window.PB_RILEMANAJER?.run("upload",action)||{id:"upload",action,available:true}}};})();

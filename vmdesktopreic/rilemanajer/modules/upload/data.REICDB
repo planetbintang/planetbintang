@@ -1,0 +1,14 @@
+{
+  "id": "upload",
+  "title": "Upload",
+  "description": "Impor berkas lokal",
+  "actions": [
+    "open",
+    "create",
+    "edit",
+    "save",
+    "export"
+  ],
+  "storage": "browser-local",
+  "requiresBackend": false
+}

@@ -1,0 +1,14 @@
+{
+  "id": "cloud-storages",
+  "title": "Cloud storages",
+  "description": "Koneksi penyimpanan cloud",
+  "actions": [
+    "open",
+    "create",
+    "edit",
+    "save",
+    "export"
+  ],
+  "storage": "browser-local",
+  "requiresBackend": false
+}

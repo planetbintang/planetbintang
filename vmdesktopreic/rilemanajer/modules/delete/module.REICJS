@@ -1,0 +1,1 @@
+(()=>{window.PB_RM_MODULES=window.PB_RM_MODULES||{};window.PB_RM_MODULES["delete"]={id:"delete",title:"Delete",description:"Sampah dan pemulihan",active:true,run(action){return window.PB_RILEMANAJER?.run("delete",action)||{id:"delete",action,available:true}}};})();

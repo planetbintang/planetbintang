@@ -1,0 +1,14 @@
+{
+  "id": "more",
+  "title": "More",
+  "description": "Utilitas tambahan",
+  "actions": [
+    "open",
+    "create",
+    "edit",
+    "save",
+    "export"
+  ],
+  "storage": "browser-local",
+  "requiresBackend": false
+}

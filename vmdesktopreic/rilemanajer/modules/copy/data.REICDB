@@ -1,0 +1,14 @@
+{
+  "id": "copy",
+  "title": "Copy",
+  "description": "Salin berkas",
+  "actions": [
+    "open",
+    "create",
+    "edit",
+    "save",
+    "export"
+  ],
+  "storage": "browser-local",
+  "requiresBackend": false
+}

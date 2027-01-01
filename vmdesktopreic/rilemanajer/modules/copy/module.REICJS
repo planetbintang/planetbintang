@@ -1,0 +1,1 @@
+(()=>{window.PB_RM_MODULES=window.PB_RM_MODULES||{};window.PB_RM_MODULES["copy"]={id:"copy",title:"Copy",description:"Salin berkas",active:true,run(action){return window.PB_RILEMANAJER?.run("copy",action)||{id:"copy",action,available:true}}};})();

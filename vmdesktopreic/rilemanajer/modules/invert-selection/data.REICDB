@@ -1,0 +1,14 @@
+{
+  "id": "invert-selection",
+  "title": "Invert selection",
+  "description": "Pembalikan pilihan",
+  "actions": [
+    "open",
+    "create",
+    "edit",
+    "save",
+    "export"
+  ],
+  "storage": "browser-local",
+  "requiresBackend": false
+}

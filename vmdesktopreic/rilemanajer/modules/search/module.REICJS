@@ -1,0 +1,1 @@
+(()=>{window.PB_RM_MODULES=window.PB_RM_MODULES||{};window.PB_RM_MODULES["search"]={id:"search",title:"Search",description:"Pencarian berkas",active:true,run(action){return window.PB_RILEMANAJER?.run("search",action)||{id:"search",action,available:true}}};})();

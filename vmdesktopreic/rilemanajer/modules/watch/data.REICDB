@@ -1,0 +1,14 @@
+{
+  "id": "watch",
+  "title": "Watch for modifications",
+  "description": "Pemantauan perubahan",
+  "actions": [
+    "open",
+    "create",
+    "edit",
+    "save",
+    "export"
+  ],
+  "storage": "browser-local",
+  "requiresBackend": false
+}

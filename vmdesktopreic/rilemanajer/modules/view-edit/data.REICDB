@@ -1,0 +1,14 @@
+{
+  "id": "view-edit",
+  "title": "View / edit",
+  "description": "Pratinjau browser dan editor teks",
+  "actions": [
+    "open",
+    "create",
+    "edit",
+    "save",
+    "export"
+  ],
+  "storage": "browser-local",
+  "requiresBackend": false
+}

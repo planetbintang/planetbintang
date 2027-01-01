@@ -1,0 +1,1 @@
+(()=>{window.PB_RM_MODULES=window.PB_RM_MODULES||{};window.PB_RM_MODULES["rename"]={id:"rename",title:"Rename",description:"Penggantian nama",active:true,run(action){return window.PB_RILEMANAJER?.run("rename",action)||{id:"rename",action,available:true}}};})();

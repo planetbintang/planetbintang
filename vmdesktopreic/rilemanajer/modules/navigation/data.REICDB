@@ -1,0 +1,14 @@
+{
+  "id": "navigation",
+  "title": "Folder navigation",
+  "description": "Navigasi direktori",
+  "actions": [
+    "open",
+    "create",
+    "edit",
+    "save",
+    "export"
+  ],
+  "storage": "browser-local",
+  "requiresBackend": false
+}

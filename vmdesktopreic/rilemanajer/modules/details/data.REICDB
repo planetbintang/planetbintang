@@ -1,0 +1,14 @@
+{
+  "id": "details",
+  "title": "Details",
+  "description": "Metadata dan ukuran",
+  "actions": [
+    "open",
+    "create",
+    "edit",
+    "save",
+    "export"
+  ],
+  "storage": "browser-local",
+  "requiresBackend": false
+}

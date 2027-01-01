@@ -1,0 +1,14 @@
+{
+  "id": "delete",
+  "title": "Delete",
+  "description": "Sampah dan pemulihan",
+  "actions": [
+    "open",
+    "create",
+    "edit",
+    "save",
+    "export"
+  ],
+  "storage": "browser-local",
+  "requiresBackend": false
+}

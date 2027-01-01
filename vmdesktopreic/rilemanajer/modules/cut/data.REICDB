@@ -1,0 +1,14 @@
+{
+  "id": "cut",
+  "title": "Cut",
+  "description": "Pindahkan berkas",
+  "actions": [
+    "open",
+    "create",
+    "edit",
+    "save",
+    "export"
+  ],
+  "storage": "browser-local",
+  "requiresBackend": false
+}

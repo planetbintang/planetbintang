@@ -1,0 +1,1 @@
+(()=>{window.PB_RM_MODULES=window.PB_RM_MODULES||{};window.PB_RM_MODULES["share"]={id:"share",title:"Share",description:"Berbagi tautan dan descriptor",active:true,run(action){return window.PB_RILEMANAJER?.run("share",action)||{id:"share",action,available:true}}};})();

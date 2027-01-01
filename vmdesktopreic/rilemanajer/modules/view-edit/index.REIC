@@ -1,0 +1,11 @@
+{
+  "schema": "REIC-MODULE/1.0",
+  "id": "view-edit",
+  "title": "View / edit",
+  "description": "Pratinjau browser dan editor teks",
+  "entry": "module.REICJS",
+  "style": "style.REICSS",
+  "database": "data.REICDB",
+  "graphic": "icon.REICG",
+  "status": "active"
+}

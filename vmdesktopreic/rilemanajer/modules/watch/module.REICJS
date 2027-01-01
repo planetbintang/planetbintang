@@ -1,0 +1,1 @@
+(()=>{window.PB_RM_MODULES=window.PB_RM_MODULES||{};window.PB_RM_MODULES["watch"]={id:"watch",title:"Watch for modifications",description:"Pemantauan perubahan",active:true,run(action){return window.PB_RILEMANAJER?.run("watch",action)||{id:"watch",action,available:true}}};})();

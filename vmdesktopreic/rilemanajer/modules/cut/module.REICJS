@@ -1,0 +1,1 @@
+(()=>{window.PB_RM_MODULES=window.PB_RM_MODULES||{};window.PB_RM_MODULES["cut"]={id:"cut",title:"Cut",description:"Pindahkan berkas",active:true,run(action){return window.PB_RILEMANAJER?.run("cut",action)||{id:"cut",action,available:true}}};})();

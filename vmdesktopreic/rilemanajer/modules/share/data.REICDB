@@ -1,0 +1,14 @@
+{
+  "id": "share",
+  "title": "Share",
+  "description": "Berbagi tautan dan descriptor",
+  "actions": [
+    "open",
+    "create",
+    "edit",
+    "save",
+    "export"
+  ],
+  "storage": "browser-local",
+  "requiresBackend": false
+}

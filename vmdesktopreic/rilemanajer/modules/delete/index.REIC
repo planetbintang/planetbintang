@@ -1,0 +1,11 @@
+{
+  "schema": "REIC-MODULE/1.0",
+  "id": "delete",
+  "title": "Delete",
+  "description": "Sampah dan pemulihan",
+  "entry": "module.REICJS",
+  "style": "style.REICSS",
+  "database": "data.REICDB",
+  "graphic": "icon.REICG",
+  "status": "active"
+}

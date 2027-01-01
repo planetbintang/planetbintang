@@ -1,0 +1,1 @@
+(()=>{window.PB_RM_MODULES=window.PB_RM_MODULES||{};window.PB_RM_MODULES["select-all"]={id:"select-all",title:"Select all",description:"Pemilihan seluruh item",active:true,run(action){return window.PB_RILEMANAJER?.run("select-all",action)||{id:"select-all",action,available:true}}};})();

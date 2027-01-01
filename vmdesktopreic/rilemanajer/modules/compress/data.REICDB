@@ -1,0 +1,14 @@
+{
+  "id": "compress",
+  "title": "Compress",
+  "description": "Arsip portabel",
+  "actions": [
+    "open",
+    "create",
+    "edit",
+    "save",
+    "export"
+  ],
+  "storage": "browser-local",
+  "requiresBackend": false
+}

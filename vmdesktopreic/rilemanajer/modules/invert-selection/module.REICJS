@@ -1,0 +1,1 @@
+(()=>{window.PB_RM_MODULES=window.PB_RM_MODULES||{};window.PB_RM_MODULES["invert-selection"]={id:"invert-selection",title:"Invert selection",description:"Pembalikan pilihan",active:true,run(action){return window.PB_RILEMANAJER?.run("invert-selection",action)||{id:"invert-selection",action,available:true}}};})();

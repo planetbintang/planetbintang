@@ -1,0 +1,14 @@
+{
+  "id": "new",
+  "title": "New",
+  "description": "Pembuatan folder dan dokumen",
+  "actions": [
+    "open",
+    "create",
+    "edit",
+    "save",
+    "export"
+  ],
+  "storage": "browser-local",
+  "requiresBackend": false
+}

@@ -1,0 +1,14 @@
+{
+  "id": "rename",
+  "title": "Rename",
+  "description": "Penggantian nama",
+  "actions": [
+    "open",
+    "create",
+    "edit",
+    "save",
+    "export"
+  ],
+  "storage": "browser-local",
+  "requiresBackend": false
+}

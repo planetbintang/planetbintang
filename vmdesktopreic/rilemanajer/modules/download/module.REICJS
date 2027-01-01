@@ -1,0 +1,1 @@
+(()=>{window.PB_RM_MODULES=window.PB_RM_MODULES||{};window.PB_RM_MODULES["download"]={id:"download",title:"Download",description:"Unduh dan ekspor berkas",active:true,run(action){return window.PB_RILEMANAJER?.run("download",action)||{id:"download",action,available:true}}};})();

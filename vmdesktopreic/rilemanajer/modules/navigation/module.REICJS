@@ -1,0 +1,1 @@
+(()=>{window.PB_RM_MODULES=window.PB_RM_MODULES||{};window.PB_RM_MODULES["navigation"]={id:"navigation",title:"Folder navigation",description:"Navigasi direktori",active:true,run(action){return window.PB_RILEMANAJER?.run("navigation",action)||{id:"navigation",action,available:true}}};})();

@@ -1,0 +1,14 @@
+{
+  "id": "download",
+  "title": "Download",
+  "description": "Unduh dan ekspor berkas",
+  "actions": [
+    "open",
+    "create",
+    "edit",
+    "save",
+    "export"
+  ],
+  "storage": "browser-local",
+  "requiresBackend": false
+}

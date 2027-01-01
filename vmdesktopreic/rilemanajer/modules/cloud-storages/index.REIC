@@ -1,0 +1,11 @@
+{
+  "schema": "REIC-MODULE/1.0",
+  "id": "cloud-storages",
+  "title": "Cloud storages",
+  "description": "Koneksi penyimpanan cloud",
+  "entry": "module.REICJS",
+  "style": "style.REICSS",
+  "database": "data.REICDB",
+  "graphic": "icon.REICG",
+  "status": "active"
+}

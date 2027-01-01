@@ -1,0 +1,1 @@
+(()=>{window.PB_RM_MODULES=window.PB_RM_MODULES||{};window.PB_RM_MODULES["label"]={id:"label",title:"Label",description:"Label warna",active:true,run(action){return window.PB_RILEMANAJER?.run("label",action)||{id:"label",action,available:true}}};})();

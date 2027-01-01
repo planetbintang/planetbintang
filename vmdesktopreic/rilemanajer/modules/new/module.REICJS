@@ -1,0 +1,1 @@
+(()=>{window.PB_RM_MODULES=window.PB_RM_MODULES||{};window.PB_RM_MODULES["new"]={id:"new",title:"New",description:"Pembuatan folder dan dokumen",active:true,run(action){return window.PB_RILEMANAJER?.run("new",action)||{id:"new",action,available:true}}};})();

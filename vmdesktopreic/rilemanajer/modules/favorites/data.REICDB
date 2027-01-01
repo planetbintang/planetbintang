@@ -1,0 +1,14 @@
+{
+  "id": "favorites",
+  "title": "Add to favorites",
+  "description": "Daftar favorit",
+  "actions": [
+    "open",
+    "create",
+    "edit",
+    "save",
+    "export"
+  ],
+  "storage": "browser-local",
+  "requiresBackend": false
+}
