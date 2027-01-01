@@ -1,0 +1,109 @@
+.pb_mesin_pencari{
+ margin:12px 14px 16px;
+ padding:14px;
+ border:1px solid #cbdcf0;
+ border-radius:12px;
+ background:linear-gradient(135deg,#f2f7ff,#ffffff);
+ color:#17365f;
+ box-shadow:0 4px 18px #123b630c;
+}
+.pb_cari_kepala{
+ display:flex;
+ flex-wrap:wrap;
+ align-items:center;
+ justify-content:space-between;
+ gap:7px;
+ margin-bottom:10px;
+ color:#103d78;
+}
+.pb_cari_kepala strong{font-size:12px;font-weight:900;letter-spacing:.04em}
+.pb_cari_kepala span{font-size:10px;color:#647e9e}
+.pb_cari_form{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) auto auto;
+ gap:7px;
+}
+.pb_cari_masukan{
+ width:100%;
+ min-width:0;
+ padding:10px 11px;
+ border:1px solid #b9cde5;
+ border-radius:8px;
+ background:#fff;
+ color:#17365f;
+ font:inherit;
+}
+.pb_cari_tombol{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ padding:9px 12px;
+ border:1px solid #1764c5;
+ border-radius:8px;
+ background:#1764c5;
+ color:#fff;
+ font-size:11px;
+ font-weight:800;
+ cursor:pointer;
+ text-decoration:none;
+}
+.pb_cari_tombol:hover{background:#103d78}
+.pb_cari_semua{background:#fff;color:#1764c5}
+.pb_cari_semua:hover{background:#eaf3ff;color:#103d78}
+.pb_cari_status{
+ margin:9px 0;
+ color:#59718e;
+ font-size:10px;
+ line-height:1.5;
+}
+.pb_cari_hasil{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+ gap:7px;
+ max-height:330px;
+ overflow:auto;
+}
+.pb_cari_item{
+ display:grid;
+ gap:5px;
+ min-width:0;
+ padding:9px;
+ border:1px solid #dce7f5;
+ border-radius:8px;
+ background:#fff;
+}
+.pb_cari_item strong{
+ overflow-wrap:anywhere;
+ color:#173f79;
+ font-size:11px;
+}
+.pb_cari_item small{color:#7187a3;font-size:9px}
+.pb_cari_item a{
+ width:max-content;
+ max-width:100%;
+ color:#1764c5;
+ font-size:10px;
+ font-weight:800;
+}
+.pb_cari_kosong{padding:8px;color:#7187a3;font-size:11px}
+.pb_cari_pintasan{
+ display:flex;
+ flex-wrap:wrap;
+ gap:12px;
+ margin-top:10px;
+ padding-top:9px;
+ border-top:1px solid #dce7f5;
+}
+.pb_cari_tautan{color:#1764c5;font-size:10px;font-weight:800;text-decoration:none}
+.pb_cari_tautan:hover{text-decoration:underline;color:#103d78}
+@media(max-width:700px){
+ .pb_mesin_pencari{margin:9px;padding:10px}
+ .pb_cari_form{grid-template-columns:1fr 1fr}
+ .pb_cari_masukan{grid-column:1/-1}
+ .pb_cari_tombol{width:100%}
+ .pb_cari_hasil{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:no-preference){
+ .pb_cari_item{transition:border-color .15s ease,box-shadow .15s ease}
+ .pb_cari_item:hover{border-color:#8db7e8;box-shadow:0 3px 12px #123b6310}
+}
