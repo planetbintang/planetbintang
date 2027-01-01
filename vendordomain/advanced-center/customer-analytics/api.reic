@@ -1,0 +1,16 @@
+{
+  "module_id": 411,
+  "base": "/api/hosting",
+  "endpoint": "/systems/411",
+  "methods": {
+    "GET": "List tenant-scoped records",
+    "POST": "Create tenant-scoped record",
+    "PUT": "Update tenant-scoped record by UUID",
+    "DELETE": "Delete tenant-scoped record by UUID"
+  },
+  "auth": "Bearer session token",
+  "tenant_isolation": true,
+  "role_guard": "server-side",
+  "audit": true,
+  "provider_mutation": false
+}

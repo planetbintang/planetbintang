@@ -1,0 +1,3777 @@
+{
+  "product": "PlanetBintang",
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-15T16:24:58.690Z",
+  "source": "repository-root-listing-bootstrap",
+  "count": 314,
+  "services": [
+    {
+      "serviceKey": "page/activedomains",
+      "serviceName": "ActiveDomains",
+      "category": "dashboard-page",
+      "path": "ActiveDomains.html",
+      "entryPoint": "ActiveDomains.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/aliases",
+      "serviceName": "Aliases",
+      "category": "dashboard-page",
+      "path": "Aliases.html",
+      "entryPoint": "Aliases.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/analytics",
+      "serviceName": "analytics",
+      "category": "dashboard-page",
+      "path": "analytics.html",
+      "entryPoint": "analytics.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/application",
+      "serviceName": "Application",
+      "category": "dashboard-page",
+      "path": "Application.html",
+      "entryPoint": "Application.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/authentication",
+      "serviceName": "authentication",
+      "category": "dashboard-page",
+      "path": "authentication.html",
+      "entryPoint": "authentication.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/auto-responders",
+      "serviceName": "Auto-responders",
+      "category": "dashboard-page",
+      "path": "Auto-responders.html",
+      "entryPoint": "Auto-responders.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/backups",
+      "serviceName": "Backups",
+      "category": "dashboard-page",
+      "path": "Backups.html",
+      "entryPoint": "Backups.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/bookmarks",
+      "serviceName": "Bookmarks",
+      "category": "dashboard-page",
+      "path": "Bookmarks.html",
+      "entryPoint": "Bookmarks.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/browseranalytics",
+      "serviceName": "BrowserAnalytics",
+      "category": "dashboard-page",
+      "path": "BrowserAnalytics.html",
+      "entryPoint": "BrowserAnalytics.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/browsercache",
+      "serviceName": "BrowserCache",
+      "category": "dashboard-page",
+      "path": "BrowserCache.html",
+      "entryPoint": "BrowserCache.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/browserhistory",
+      "serviceName": "BrowserHistory",
+      "category": "dashboard-page",
+      "path": "BrowserHistory.html",
+      "entryPoint": "BrowserHistory.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/browsersettings",
+      "serviceName": "BrowserSettings",
+      "category": "dashboard-page",
+      "path": "BrowserSettings.html",
+      "entryPoint": "BrowserSettings.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/cache",
+      "serviceName": "Cache",
+      "category": "dashboard-page",
+      "path": "Cache.html",
+      "entryPoint": "Cache.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/captures",
+      "serviceName": "Captures",
+      "category": "dashboard-page",
+      "path": "Captures.html",
+      "entryPoint": "Captures.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/channels",
+      "serviceName": "Channels",
+      "category": "dashboard-page",
+      "path": "Channels.html",
+      "entryPoint": "Channels.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/charts",
+      "serviceName": "Charts",
+      "category": "dashboard-page",
+      "path": "Charts.html",
+      "entryPoint": "Charts.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/clusters",
+      "serviceName": "clusters",
+      "category": "dashboard-page",
+      "path": "clusters.html",
+      "entryPoint": "clusters.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/config",
+      "serviceName": "Config",
+      "category": "dashboard-page",
+      "path": "Config.html",
+      "entryPoint": "Config.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/cookies",
+      "serviceName": "cookies",
+      "category": "dashboard-page",
+      "path": "cookies.html",
+      "entryPoint": "cookies.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/create-account",
+      "serviceName": "Create Account",
+      "category": "dashboard-page",
+      "path": "Create Account.html",
+      "entryPoint": "Create Account.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/custom-reports",
+      "serviceName": "Custom Reports",
+      "category": "dashboard-page",
+      "path": "Custom Reports.html",
+      "entryPoint": "Custom Reports.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/customers",
+      "serviceName": "Customers",
+      "category": "dashboard-page",
+      "path": "Customers.html",
+      "entryPoint": "Customers.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/dns-records",
+      "serviceName": "DNS Records",
+      "category": "dashboard-page",
+      "path": "DNS Records.html",
+      "entryPoint": "DNS Records.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/dnshistory",
+      "serviceName": "DNSHistory",
+      "category": "dashboard-page",
+      "path": "DNSHistory.html",
+      "entryPoint": "DNSHistory.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/dnsmanagementcenter",
+      "serviceName": "DNSManagementCenter",
+      "category": "dashboard-page",
+      "path": "DNSManagementCenter.html",
+      "entryPoint": "DNSManagementCenter.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/dnstemplates",
+      "serviceName": "DNSTemplates",
+      "category": "dashboard-page",
+      "path": "DNSTemplates.html",
+      "entryPoint": "DNSTemplates.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/dashboards",
+      "serviceName": "Dashboards",
+      "category": "dashboard-page",
+      "path": "Dashboards.html",
+      "entryPoint": "Dashboards.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/data-sources",
+      "serviceName": "Data Sources",
+      "category": "dashboard-page",
+      "path": "Data Sources.html",
+      "entryPoint": "Data Sources.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/database",
+      "serviceName": "database",
+      "category": "dashboard-page",
+      "path": "database.html",
+      "entryPoint": "database.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/digest",
+      "serviceName": "Digest",
+      "category": "dashboard-page",
+      "path": "Digest.html",
+      "entryPoint": "Digest.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/documentation",
+      "serviceName": "Documentation",
+      "category": "dashboard-page",
+      "path": "Documentation.html",
+      "entryPoint": "Documentation.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/domains",
+      "serviceName": "Domains",
+      "category": "dashboard-page",
+      "path": "Domains.html",
+      "entryPoint": "Domains.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/email-routing",
+      "serviceName": "Email Routing",
+      "category": "dashboard-page",
+      "path": "Email Routing.html",
+      "entryPoint": "Email Routing.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/email-server-management",
+      "serviceName": "Email Server Management",
+      "category": "dashboard-page",
+      "path": "Email Server Management.html",
+      "entryPoint": "Email Server Management.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/email",
+      "serviceName": "Email",
+      "category": "dashboard-page",
+      "path": "Email.html",
+      "entryPoint": "Email.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/export-formats",
+      "serviceName": "Export Formats",
+      "category": "dashboard-page",
+      "path": "Export Formats.html",
+      "entryPoint": "Export Formats.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/export",
+      "serviceName": "Export",
+      "category": "dashboard-page",
+      "path": "Export.html",
+      "entryPoint": "Export.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/extensions",
+      "serviceName": "Extensions",
+      "category": "dashboard-page",
+      "path": "Extensions.html",
+      "entryPoint": "Extensions.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/filters",
+      "serviceName": "Filters",
+      "category": "dashboard-page",
+      "path": "Filters.html",
+      "entryPoint": "Filters.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/flags",
+      "serviceName": "Flags",
+      "category": "dashboard-page",
+      "path": "Flags.html",
+      "entryPoint": "Flags.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/forwarding",
+      "serviceName": "Forwarding",
+      "category": "dashboard-page",
+      "path": "Forwarding.html",
+      "entryPoint": "Forwarding.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/groups",
+      "serviceName": "Groups",
+      "category": "dashboard-page",
+      "path": "Groups.html",
+      "entryPoint": "Groups.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/history",
+      "serviceName": "history",
+      "category": "dashboard-page",
+      "path": "history.html",
+      "entryPoint": "history.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/ip-address-management",
+      "serviceName": "IP-Address-Management",
+      "category": "dashboard-page",
+      "path": "IP-Address-Management.html",
+      "entryPoint": "IP-Address-Management.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/importexport",
+      "serviceName": "importexport",
+      "category": "dashboard-page",
+      "path": "importexport.html",
+      "entryPoint": "importexport.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/in-app",
+      "serviceName": "In-App",
+      "category": "dashboard-page",
+      "path": "In-App.html",
+      "entryPoint": "In-App.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/inbound",
+      "serviceName": "inbound",
+      "category": "dashboard-page",
+      "path": "inbound.html",
+      "entryPoint": "inbound.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/inventory",
+      "serviceName": "Inventory",
+      "category": "dashboard-page",
+      "path": "Inventory.html",
+      "entryPoint": "Inventory.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/kpis",
+      "serviceName": "KPIs",
+      "category": "dashboard-page",
+      "path": "KPIs.html",
+      "entryPoint": "KPIs.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/library",
+      "serviceName": "Library",
+      "category": "dashboard-page",
+      "path": "Library.html",
+      "entryPoint": "Library.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/logs",
+      "serviceName": "logs",
+      "category": "dashboard-page",
+      "path": "logs.html",
+      "entryPoint": "logs.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/lookahead",
+      "serviceName": "Lookahead",
+      "category": "dashboard-page",
+      "path": "Lookahead.html",
+      "entryPoint": "Lookahead.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/manage-accounts",
+      "serviceName": "Manage Accounts",
+      "category": "dashboard-page",
+      "path": "Manage Accounts.html",
+      "entryPoint": "Manage Accounts.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/metrics",
+      "serviceName": "Metrics",
+      "category": "dashboard-page",
+      "path": "Metrics.html",
+      "entryPoint": "Metrics.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/migration",
+      "serviceName": "Migration",
+      "category": "dashboard-page",
+      "path": "Migration.html",
+      "entryPoint": "Migration.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/monitoring",
+      "serviceName": "monitoring",
+      "category": "dashboard-page",
+      "path": "monitoring.html",
+      "entryPoint": "monitoring.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/networks",
+      "serviceName": "Networks",
+      "category": "dashboard-page",
+      "path": "Networks.html",
+      "entryPoint": "Networks.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/notification-preferences",
+      "serviceName": "Notification-Preferences",
+      "category": "dashboard-page",
+      "path": "Notification-Preferences.html",
+      "entryPoint": "Notification-Preferences.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/orders",
+      "serviceName": "Orders",
+      "category": "dashboard-page",
+      "path": "Orders.html",
+      "entryPoint": "Orders.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/outbound",
+      "serviceName": "outbound",
+      "category": "dashboard-page",
+      "path": "outbound.html",
+      "entryPoint": "outbound.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/patterns",
+      "serviceName": "Patterns",
+      "category": "dashboard-page",
+      "path": "Patterns.html",
+      "entryPoint": "Patterns.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/performance",
+      "serviceName": "performance",
+      "category": "dashboard-page",
+      "path": "performance.html",
+      "entryPoint": "performance.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/performancemonitoring",
+      "serviceName": "PerformanceMonitoring",
+      "category": "dashboard-page",
+      "path": "PerformanceMonitoring.html",
+      "entryPoint": "PerformanceMonitoring.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/permissions",
+      "serviceName": "Permissions",
+      "category": "dashboard-page",
+      "path": "Permissions.html",
+      "entryPoint": "Permissions.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/priority",
+      "serviceName": "Priority",
+      "category": "dashboard-page",
+      "path": "Priority.html",
+      "entryPoint": "Priority.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/products",
+      "serviceName": "Products",
+      "category": "dashboard-page",
+      "path": "Products.html",
+      "entryPoint": "Products.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/propagation",
+      "serviceName": "Propagation",
+      "category": "dashboard-page",
+      "path": "Propagation.html",
+      "entryPoint": "Propagation.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/push",
+      "serviceName": "Push",
+      "category": "dashboard-page",
+      "path": "Push.html",
+      "entryPoint": "Push.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/quantifiers",
+      "serviceName": "Quantifiers",
+      "category": "dashboard-page",
+      "path": "Quantifiers.html",
+      "entryPoint": "Quantifiers.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/queues",
+      "serviceName": "queues",
+      "category": "dashboard-page",
+      "path": "queues.html",
+      "entryPoint": "queues.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/quiet-hours",
+      "serviceName": "Quiet-Hours",
+      "category": "dashboard-page",
+      "path": "Quiet-Hours.html",
+      "entryPoint": "Quiet-Hours.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/quotas",
+      "serviceName": "Quotas",
+      "category": "dashboard-page",
+      "path": "Quotas.html",
+      "entryPoint": "Quotas.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/real-time",
+      "serviceName": "Real-time",
+      "category": "dashboard-page",
+      "path": "Real-time.html",
+      "entryPoint": "Real-time.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/records",
+      "serviceName": "Records",
+      "category": "dashboard-page",
+      "path": "Records.html",
+      "entryPoint": "Records.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/redirects",
+      "serviceName": "Redirects",
+      "category": "dashboard-page",
+      "path": "Redirects.html",
+      "entryPoint": "Redirects.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/relay",
+      "serviceName": "relay",
+      "category": "dashboard-page",
+      "path": "relay.html",
+      "entryPoint": "relay.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/sms",
+      "serviceName": "SMS",
+      "category": "dashboard-page",
+      "path": "SMS.html",
+      "entryPoint": "SMS.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/smtp-settings",
+      "serviceName": "smtp-settings",
+      "category": "dashboard-page",
+      "path": "smtp-settings.html",
+      "entryPoint": "smtp-settings.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/ssl-certificates",
+      "serviceName": "SSL Certificates",
+      "category": "dashboard-page",
+      "path": "SSL Certificates.html",
+      "entryPoint": "SSL Certificates.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/scheduled-reports",
+      "serviceName": "Scheduled Reports",
+      "category": "dashboard-page",
+      "path": "Scheduled Reports.html",
+      "entryPoint": "Scheduled Reports.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/schedules",
+      "serviceName": "schedules",
+      "category": "dashboard-page",
+      "path": "schedules.html",
+      "entryPoint": "schedules.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/search-indexing-settings",
+      "serviceName": "Search-Indexing-Settings",
+      "category": "dashboard-page",
+      "path": "Search-Indexing-Settings.html",
+      "entryPoint": "Search-Indexing-Settings.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/security",
+      "serviceName": "security",
+      "category": "dashboard-page",
+      "path": "security.html",
+      "entryPoint": "security.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/sessions",
+      "serviceName": "Sessions",
+      "category": "dashboard-page",
+      "path": "Sessions.html",
+      "entryPoint": "Sessions.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/settings",
+      "serviceName": "settings",
+      "category": "dashboard-page",
+      "path": "settings.html",
+      "entryPoint": "settings.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/sharing",
+      "serviceName": "Sharing",
+      "category": "dashboard-page",
+      "path": "Sharing.html",
+      "entryPoint": "Sharing.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/snapshots",
+      "serviceName": "Snapshots",
+      "category": "dashboard-page",
+      "path": "Snapshots.html",
+      "entryPoint": "Snapshots.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/storage",
+      "serviceName": "Storage",
+      "category": "dashboard-page",
+      "path": "Storage.html",
+      "entryPoint": "Storage.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/tabs",
+      "serviceName": "Tabs",
+      "category": "dashboard-page",
+      "path": "Tabs.html",
+      "entryPoint": "Tabs.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/templates",
+      "serviceName": "templates",
+      "category": "dashboard-page",
+      "path": "templates.html",
+      "entryPoint": "templates.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/testing",
+      "serviceName": "Testing",
+      "category": "dashboard-page",
+      "path": "Testing.html",
+      "entryPoint": "Testing.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/upload",
+      "serviceName": "Upload",
+      "category": "dashboard-page",
+      "path": "Upload.html",
+      "entryPoint": "Upload.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/vms",
+      "serviceName": "VMs",
+      "category": "dashboard-page",
+      "path": "VMs.html",
+      "entryPoint": "VMs.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/verification",
+      "serviceName": "Verification",
+      "category": "dashboard-page",
+      "path": "Verification.html",
+      "entryPoint": "Verification.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/webhooks",
+      "serviceName": "webhooks",
+      "category": "dashboard-page",
+      "path": "webhooks.html",
+      "entryPoint": "webhooks.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/zones",
+      "serviceName": "Zones",
+      "category": "dashboard-page",
+      "path": "Zones.html",
+      "entryPoint": "Zones.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/accessibility",
+      "serviceName": "accessibility",
+      "category": "dashboard-page",
+      "path": "accessibility.html",
+      "entryPoint": "accessibility.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/actions",
+      "serviceName": "actions",
+      "category": "dashboard-page",
+      "path": "actions.html",
+      "entryPoint": "actions.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/active-flows",
+      "serviceName": "active-flows",
+      "category": "dashboard-page",
+      "path": "active-flows.html",
+      "entryPoint": "active-flows.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/add-new-user",
+      "serviceName": "add-new-user",
+      "category": "dashboard-page",
+      "path": "add-new-user.html",
+      "entryPoint": "add-new-user.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/advanced",
+      "serviceName": "advanced",
+      "category": "dashboard-page",
+      "path": "advanced.html",
+      "entryPoint": "advanced.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "service/aireber",
+      "serviceName": "aireber",
+      "category": "platform",
+      "path": "aireber",
+      "entryPoint": "aireber/index.html",
+      "description": "Direktori sistem PlanetBintang terdeteksi dari root repositori.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "kind": "application-directory"
+      }
+    },
+    {
+      "serviceKey": "page/airefer-templates",
+      "serviceName": "airefer-Templates",
+      "category": "dashboard-page",
+      "path": "airefer-Templates.html",
+      "entryPoint": "airefer-Templates.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/airefer-actions",
+      "serviceName": "airefer-actions",
+      "category": "dashboard-page",
+      "path": "airefer-actions.html",
+      "entryPoint": "airefer-actions.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/airefer-approvals",
+      "serviceName": "airefer-approvals",
+      "category": "dashboard-page",
+      "path": "airefer-approvals.html",
+      "entryPoint": "airefer-approvals.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/airefer-conditions",
+      "serviceName": "airefer-conditions",
+      "category": "dashboard-page",
+      "path": "airefer-conditions.html",
+      "entryPoint": "airefer-conditions.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "service/airz",
+      "serviceName": "airz",
+      "category": "infrastructure",
+      "path": "airz",
+      "entryPoint": "airz/index.html",
+      "description": "Direktori sistem PlanetBintang terdeteksi dari root repositori.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "kind": "application-directory"
+      }
+    },
+    {
+      "serviceKey": "page/alerts",
+      "serviceName": "alerts",
+      "category": "dashboard-page",
+      "path": "alerts.html",
+      "entryPoint": "alerts.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/analytics-settings",
+      "serviceName": "analytics-settings",
+      "category": "dashboard-page",
+      "path": "analytics-settings.html",
+      "entryPoint": "analytics-settings.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/analyticsconfiguration",
+      "serviceName": "analyticsconfiguration",
+      "category": "dashboard-page",
+      "path": "analyticsconfiguration.html",
+      "entryPoint": "analyticsconfiguration.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/apache",
+      "serviceName": "apache",
+      "category": "dashboard-page",
+      "path": "apache.html",
+      "entryPoint": "apache.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/api",
+      "serviceName": "api",
+      "category": "dashboard-page",
+      "path": "api.html",
+      "entryPoint": "api.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/apiconfiguration",
+      "serviceName": "apiconfiguration",
+      "category": "dashboard-page",
+      "path": "apiconfiguration.html",
+      "entryPoint": "apiconfiguration.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/approvals",
+      "serviceName": "approvals",
+      "category": "dashboard-page",
+      "path": "approvals.html",
+      "entryPoint": "approvals.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/audit",
+      "serviceName": "audit",
+      "category": "dashboard-page",
+      "path": "audit.html",
+      "entryPoint": "audit.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/audits",
+      "serviceName": "audits",
+      "category": "dashboard-page",
+      "path": "audits.html",
+      "entryPoint": "audits.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "service/automation",
+      "serviceName": "automation",
+      "category": "automation",
+      "path": "automation",
+      "entryPoint": "automation/index.html",
+      "description": "Direktori sistem PlanetBintang terdeteksi dari root repositori.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "kind": "application-directory"
+      }
+    },
+    {
+      "serviceKey": "page/backup-restore-manager",
+      "serviceName": "backup-restore-manager",
+      "category": "dashboard-page",
+      "path": "backup-restore-manager.html",
+      "entryPoint": "backup-restore-manager.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/backup",
+      "serviceName": "backup",
+      "category": "dashboard-page",
+      "path": "backup.html",
+      "entryPoint": "backup.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/backuprestore",
+      "serviceName": "backuprestore",
+      "category": "dashboard-page",
+      "path": "backuprestore.html",
+      "entryPoint": "backuprestore.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/backupsettings",
+      "serviceName": "backupsettings",
+      "category": "dashboard-page",
+      "path": "backupsettings.html",
+      "entryPoint": "backupsettings.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/benchmarks",
+      "serviceName": "benchmarks",
+      "category": "dashboard-page",
+      "path": "benchmarks.html",
+      "entryPoint": "benchmarks.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/billing",
+      "serviceName": "billing",
+      "category": "dashboard-page",
+      "path": "billing.html",
+      "entryPoint": "billing.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "service/bintang",
+      "serviceName": "bintang",
+      "category": "platform",
+      "path": "bintang",
+      "entryPoint": "bintang/index.html",
+      "description": "Direktori sistem PlanetBintang terdeteksi dari root repositori.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "kind": "application-directory"
+      }
+    },
+    {
+      "serviceKey": "page/cache-performance-settings",
+      "serviceName": "cache-performance-settings",
+      "category": "dashboard-page",
+      "path": "cache-performance-settings.html",
+      "entryPoint": "cache-performance-settings.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/cache-performance",
+      "serviceName": "cache-performance",
+      "category": "dashboard-page",
+      "path": "cache-performance.html",
+      "entryPoint": "cache-performance.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/calendar",
+      "serviceName": "calendar",
+      "category": "dashboard-page",
+      "path": "calendar.html",
+      "entryPoint": "calendar.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/cdn",
+      "serviceName": "cdn",
+      "category": "dashboard-page",
+      "path": "cdn.html",
+      "entryPoint": "cdn.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/character-sets",
+      "serviceName": "character-sets",
+      "category": "dashboard-page",
+      "path": "character-sets.html",
+      "entryPoint": "character-sets.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/cms",
+      "serviceName": "cms",
+      "category": "dashboard-page",
+      "path": "cms.html",
+      "entryPoint": "cms.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/code-repositories",
+      "serviceName": "code-repositories",
+      "category": "dashboard-page",
+      "path": "code-repositories.html",
+      "entryPoint": "code-repositories.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/common-ports-grid",
+      "serviceName": "common-ports-grid",
+      "category": "dashboard-page",
+      "path": "common-ports-grid.html",
+      "entryPoint": "common-ports-grid.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/compliance",
+      "serviceName": "compliance",
+      "category": "dashboard-page",
+      "path": "compliance.html",
+      "entryPoint": "compliance.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/compression",
+      "serviceName": "compression",
+      "category": "dashboard-page",
+      "path": "compression.html",
+      "entryPoint": "compression.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/conditions",
+      "serviceName": "conditions",
+      "category": "dashboard-page",
+      "path": "conditions.html",
+      "entryPoint": "conditions.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/controls",
+      "serviceName": "controls",
+      "category": "dashboard-page",
+      "path": "controls.html",
+      "entryPoint": "controls.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/cron-jobs",
+      "serviceName": "cron-jobs",
+      "category": "dashboard-page",
+      "path": "cron-jobs.html",
+      "entryPoint": "cron-jobs.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/dashboard",
+      "serviceName": "dashboard",
+      "category": "dashboard-page",
+      "path": "dashboard.html",
+      "entryPoint": "dashboard.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/database-cache",
+      "serviceName": "database-cache",
+      "category": "dashboard-page",
+      "path": "database-cache.html",
+      "entryPoint": "database-cache.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/databasesettings",
+      "serviceName": "databasesettings",
+      "category": "dashboard-page",
+      "path": "databasesettings.html",
+      "entryPoint": "databasesettings.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/dataretention",
+      "serviceName": "dataretention",
+      "category": "dashboard-page",
+      "path": "dataretention.html",
+      "entryPoint": "dataretention.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/debug",
+      "serviceName": "debug",
+      "category": "dashboard-page",
+      "path": "debug.html",
+      "entryPoint": "debug.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/deployment",
+      "serviceName": "deployment",
+      "category": "dashboard-page",
+      "path": "deployment.html",
+      "entryPoint": "deployment.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/digitalmarketing",
+      "serviceName": "digitalmarketing",
+      "category": "dashboard-page",
+      "path": "digitalmarketing.html",
+      "entryPoint": "digitalmarketing.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/dkim",
+      "serviceName": "dkim",
+      "category": "dashboard-page",
+      "path": "dkim.html",
+      "entryPoint": "dkim.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/dmarc",
+      "serviceName": "dmarc",
+      "category": "dashboard-page",
+      "path": "dmarc.html",
+      "entryPoint": "dmarc.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/domain-catalog",
+      "serviceName": "domain-catalog",
+      "category": "dashboard-page",
+      "path": "domain-catalog.html",
+      "entryPoint": "domain-catalog.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/email-authentication",
+      "serviceName": "email-authentication",
+      "category": "dashboard-page",
+      "path": "email-authentication.html",
+      "entryPoint": "email-authentication.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/email-hosts",
+      "serviceName": "email-hosts",
+      "category": "dashboard-page",
+      "path": "email-hosts.html",
+      "entryPoint": "email-hosts.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/email-ports",
+      "serviceName": "email-ports",
+      "category": "dashboard-page",
+      "path": "email-ports.html",
+      "entryPoint": "email-ports.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/email-protocols",
+      "serviceName": "email-protocols",
+      "category": "dashboard-page",
+      "path": "email-protocols.html",
+      "entryPoint": "email-protocols.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/email-ratelimits",
+      "serviceName": "email-ratelimits",
+      "category": "dashboard-page",
+      "path": "email-ratelimits.html",
+      "entryPoint": "email-ratelimits.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/email-security",
+      "serviceName": "email-security",
+      "category": "dashboard-page",
+      "path": "email-security.html",
+      "entryPoint": "email-security.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/email-ssltls",
+      "serviceName": "email-ssltls",
+      "category": "dashboard-page",
+      "path": "email-ssltls.html",
+      "entryPoint": "email-ssltls.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "service/emailserver",
+      "serviceName": "emailserver",
+      "category": "communication",
+      "path": "emailserver",
+      "entryPoint": "emailserver/index.html",
+      "description": "Direktori sistem PlanetBintang terdeteksi dari root repositori.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "kind": "application-directory"
+      }
+    },
+    {
+      "serviceKey": "page/encoding",
+      "serviceName": "encoding",
+      "category": "dashboard-page",
+      "path": "encoding.html",
+      "entryPoint": "encoding.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/environment-deployment-settings",
+      "serviceName": "environment-deployment-settings",
+      "category": "dashboard-page",
+      "path": "environment-deployment-settings.html",
+      "entryPoint": "environment-deployment-settings.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/exceptions",
+      "serviceName": "exceptions",
+      "category": "dashboard-page",
+      "path": "exceptions.html",
+      "entryPoint": "exceptions.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/feature-workbench",
+      "serviceName": "feature-workbench",
+      "category": "dashboard-page",
+      "path": "feature-workbench.html",
+      "entryPoint": "feature-workbench.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/file-upload-settings",
+      "serviceName": "file-upload-settings",
+      "category": "dashboard-page",
+      "path": "file-upload-settings.html",
+      "entryPoint": "file-upload-settings.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/files",
+      "serviceName": "files",
+      "category": "dashboard-page",
+      "path": "files.html",
+      "entryPoint": "files.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/firewall-rule-editor",
+      "serviceName": "firewall-rule-editor",
+      "category": "dashboard-page",
+      "path": "firewall-rule-editor.html",
+      "entryPoint": "firewall-rule-editor.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/firewall",
+      "serviceName": "firewall",
+      "category": "dashboard-page",
+      "path": "firewall.html",
+      "entryPoint": "firewall.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/formatting",
+      "serviceName": "formatting",
+      "category": "dashboard-page",
+      "path": "formatting.html",
+      "entryPoint": "formatting.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/ftp",
+      "serviceName": "ftp",
+      "category": "dashboard-page",
+      "path": "ftp.html",
+      "entryPoint": "ftp.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "service/galeri",
+      "serviceName": "galeri",
+      "category": "content",
+      "path": "galeri",
+      "entryPoint": "galeri/index.html",
+      "description": "Direktori sistem PlanetBintang terdeteksi dari root repositori.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "kind": "application-directory"
+      }
+    },
+    {
+      "serviceKey": "page/gdpr",
+      "serviceName": "gdpr",
+      "category": "dashboard-page",
+      "path": "gdpr.html",
+      "entryPoint": "gdpr.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/git-feature-catalog",
+      "serviceName": "git-feature-catalog",
+      "category": "dashboard-page",
+      "path": "git-feature-catalog.html",
+      "entryPoint": "git-feature-catalog.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/github-operations",
+      "serviceName": "github-operations",
+      "category": "dashboard-page",
+      "path": "github-operations.html",
+      "entryPoint": "github-operations.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "service/hosting",
+      "serviceName": "hosting",
+      "category": "infrastructure",
+      "path": "hosting",
+      "entryPoint": "hosting/index.html",
+      "description": "Direktori sistem PlanetBintang terdeteksi dari root repositori.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "kind": "application-directory"
+      }
+    },
+    {
+      "serviceKey": "page/hostmanagementcenter",
+      "serviceName": "hostmanagementcenter",
+      "category": "dashboard-page",
+      "path": "hostmanagementcenter.html",
+      "entryPoint": "hostmanagementcenter.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/hosts",
+      "serviceName": "hosts",
+      "category": "dashboard-page",
+      "path": "hosts.html",
+      "entryPoint": "hosts.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/index",
+      "serviceName": "index",
+      "category": "dashboard-page",
+      "path": "index.html",
+      "entryPoint": "index.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "service/infrastructure",
+      "serviceName": "infrastructure",
+      "category": "infrastructure",
+      "path": "infrastructure",
+      "entryPoint": "infrastructure/index.html",
+      "description": "Direktori sistem PlanetBintang terdeteksi dari root repositori.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "kind": "application-directory"
+      }
+    },
+    {
+      "serviceKey": "page/integrations",
+      "serviceName": "integrations",
+      "category": "dashboard-page",
+      "path": "integrations.html",
+      "entryPoint": "integrations.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_charts",
+      "serviceName": "io_Charts",
+      "category": "dashboard-page",
+      "path": "io_Charts.html",
+      "entryPoint": "io_Charts.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_custom-reports",
+      "serviceName": "io_Custom Reports",
+      "category": "dashboard-page",
+      "path": "io_Custom Reports.html",
+      "entryPoint": "io_Custom Reports.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_dashboards",
+      "serviceName": "io_Dashboards",
+      "category": "dashboard-page",
+      "path": "io_Dashboards.html",
+      "entryPoint": "io_Dashboards.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_data-sources",
+      "serviceName": "io_Data Sources",
+      "category": "dashboard-page",
+      "path": "io_Data Sources.html",
+      "entryPoint": "io_Data Sources.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_export-formats",
+      "serviceName": "io_Export Formats",
+      "category": "dashboard-page",
+      "path": "io_Export Formats.html",
+      "entryPoint": "io_Export Formats.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_kpis",
+      "serviceName": "io_KPIs",
+      "category": "dashboard-page",
+      "path": "io_KPIs.html",
+      "entryPoint": "io_KPIs.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_metrics",
+      "serviceName": "io_Metrics",
+      "category": "dashboard-page",
+      "path": "io_Metrics.html",
+      "entryPoint": "io_Metrics.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_permissions",
+      "serviceName": "io_Permissions",
+      "category": "dashboard-page",
+      "path": "io_Permissions.html",
+      "entryPoint": "io_Permissions.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_real-time",
+      "serviceName": "io_Real-time",
+      "category": "dashboard-page",
+      "path": "io_Real-time.html",
+      "entryPoint": "io_Real-time.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_scheduled-reports",
+      "serviceName": "io_Scheduled Reports",
+      "category": "dashboard-page",
+      "path": "io_Scheduled Reports.html",
+      "entryPoint": "io_Scheduled Reports.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_search-indexing-settings",
+      "serviceName": "io_Search-Indexing-Settings",
+      "category": "dashboard-page",
+      "path": "io_Search-Indexing-Settings.html",
+      "entryPoint": "io_Search-Indexing-Settings.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_sharing",
+      "serviceName": "io_Sharing",
+      "category": "dashboard-page",
+      "path": "io_Sharing.html",
+      "entryPoint": "io_Sharing.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_templates",
+      "serviceName": "io_templates",
+      "category": "dashboard-page",
+      "path": "io_templates.html",
+      "entryPoint": "io_templates.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_actions",
+      "serviceName": "io_actions",
+      "category": "dashboard-page",
+      "path": "io_actions.html",
+      "entryPoint": "io_actions.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_active-flows",
+      "serviceName": "io_active-flows",
+      "category": "dashboard-page",
+      "path": "io_active-flows.html",
+      "entryPoint": "io_active-flows.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_approvals",
+      "serviceName": "io_approvals",
+      "category": "dashboard-page",
+      "path": "io_approvals.html",
+      "entryPoint": "io_approvals.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_benchmarks",
+      "serviceName": "io_benchmarks",
+      "category": "dashboard-page",
+      "path": "io_benchmarks.html",
+      "entryPoint": "io_benchmarks.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_cache-performance-settings",
+      "serviceName": "io_cache-performance-settings",
+      "category": "dashboard-page",
+      "path": "io_cache-performance-settings.html",
+      "entryPoint": "io_cache-performance-settings.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_cdn",
+      "serviceName": "io_cdn",
+      "category": "dashboard-page",
+      "path": "io_cdn.html",
+      "entryPoint": "io_cdn.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_compression",
+      "serviceName": "io_compression",
+      "category": "dashboard-page",
+      "path": "io_compression.html",
+      "entryPoint": "io_compression.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_conditions",
+      "serviceName": "io_conditions",
+      "category": "dashboard-page",
+      "path": "io_conditions.html",
+      "entryPoint": "io_conditions.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_cron-jobs",
+      "serviceName": "io_cron-jobs",
+      "category": "dashboard-page",
+      "path": "io_cron-jobs.html",
+      "entryPoint": "io_cron-jobs.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_database-cache",
+      "serviceName": "io_database-cache",
+      "category": "dashboard-page",
+      "path": "io_database-cache.html",
+      "entryPoint": "io_database-cache.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_debug",
+      "serviceName": "io_debug",
+      "category": "dashboard-page",
+      "path": "io_debug.html",
+      "entryPoint": "io_debug.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_environment-deployment-settings",
+      "serviceName": "io_environment-deployment-settings",
+      "category": "dashboard-page",
+      "path": "io_environment-deployment-settings.html",
+      "entryPoint": "io_environment-deployment-settings.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_file-upload-settings",
+      "serviceName": "io_file-upload-settings",
+      "category": "dashboard-page",
+      "path": "io_file-upload-settings.html",
+      "entryPoint": "io_file-upload-settings.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_history",
+      "serviceName": "io_history",
+      "category": "dashboard-page",
+      "path": "io_history.html",
+      "entryPoint": "io_history.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_index",
+      "serviceName": "io_index",
+      "category": "dashboard-page",
+      "path": "io_index.html",
+      "entryPoint": "io_index.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_lazy-loading",
+      "serviceName": "io_lazy-loading",
+      "category": "dashboard-page",
+      "path": "io_lazy-loading.html",
+      "entryPoint": "io_lazy-loading.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_minification",
+      "serviceName": "io_minification",
+      "category": "dashboard-page",
+      "path": "io_minification.html",
+      "entryPoint": "io_minification.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_mongodb",
+      "serviceName": "io_mongodb",
+      "category": "dashboard-page",
+      "path": "io_mongodb.html",
+      "entryPoint": "io_mongodb.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_multi-tenancy-settings",
+      "serviceName": "io_multi-tenancy-settings",
+      "category": "dashboard-page",
+      "path": "io_multi-tenancy-settings.html",
+      "entryPoint": "io_multi-tenancy-settings.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_mysql",
+      "serviceName": "io_mysql",
+      "category": "dashboard-page",
+      "path": "io_mysql.html",
+      "entryPoint": "io_mysql.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_notifications",
+      "serviceName": "io_notifications",
+      "category": "dashboard-page",
+      "path": "io_notifications.html",
+      "entryPoint": "io_notifications.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_object-cache",
+      "serviceName": "io_object-cache",
+      "category": "dashboard-page",
+      "path": "io_object-cache.html",
+      "entryPoint": "io_object-cache.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_page-cache",
+      "serviceName": "io_page-cache",
+      "category": "dashboard-page",
+      "path": "io_page-cache.html",
+      "entryPoint": "io_page-cache.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_postgresql",
+      "serviceName": "io_postgresql",
+      "category": "dashboard-page",
+      "path": "io_postgresql.html",
+      "entryPoint": "io_postgresql.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_purge-rules",
+      "serviceName": "io_purge-rules",
+      "category": "dashboard-page",
+      "path": "io_purge-rules.html",
+      "entryPoint": "io_purge-rules.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_redis-cache",
+      "serviceName": "io_redis-cache",
+      "category": "dashboard-page",
+      "path": "io_redis-cache.html",
+      "entryPoint": "io_redis-cache.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_redis",
+      "serviceName": "io_redis",
+      "category": "dashboard-page",
+      "path": "io_redis.html",
+      "entryPoint": "io_redis.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_reports",
+      "serviceName": "io_reports",
+      "category": "dashboard-page",
+      "path": "io_reports.html",
+      "entryPoint": "io_reports.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_schedules",
+      "serviceName": "io_schedules",
+      "category": "dashboard-page",
+      "path": "io_schedules.html",
+      "entryPoint": "io_schedules.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_session-management",
+      "serviceName": "io_session-management",
+      "category": "dashboard-page",
+      "path": "io_session-management.html",
+      "entryPoint": "io_session-management.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_settings",
+      "serviceName": "io_settings",
+      "category": "dashboard-page",
+      "path": "io_settings.html",
+      "entryPoint": "io_settings.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_sqlite",
+      "serviceName": "io_sqlite",
+      "category": "dashboard-page",
+      "path": "io_sqlite.html",
+      "entryPoint": "io_sqlite.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_system-health",
+      "serviceName": "io_system-health",
+      "category": "dashboard-page",
+      "path": "io_system-health.html",
+      "entryPoint": "io_system-health.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_timers",
+      "serviceName": "io_timers",
+      "category": "dashboard-page",
+      "path": "io_timers.html",
+      "entryPoint": "io_timers.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_triggers",
+      "serviceName": "io_triggers",
+      "category": "dashboard-page",
+      "path": "io_triggers.html",
+      "entryPoint": "io_triggers.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_ttl-settings",
+      "serviceName": "io_ttl-settings",
+      "category": "dashboard-page",
+      "path": "io_ttl-settings.html",
+      "entryPoint": "io_ttl-settings.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_variables",
+      "serviceName": "io_variables",
+      "category": "dashboard-page",
+      "path": "io_variables.html",
+      "entryPoint": "io_variables.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/io_warm-up",
+      "serviceName": "io_warm-up",
+      "category": "dashboard-page",
+      "path": "io_warm-up.html",
+      "entryPoint": "io_warm-up.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/ipmanagement",
+      "serviceName": "ipmanagement",
+      "category": "dashboard-page",
+      "path": "ipmanagement.html",
+      "entryPoint": "ipmanagement.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/lazy-loading",
+      "serviceName": "lazy-loading",
+      "category": "dashboard-page",
+      "path": "lazy-loading.html",
+      "entryPoint": "lazy-loading.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/listening-ports-chart",
+      "serviceName": "listening-ports-chart",
+      "category": "dashboard-page",
+      "path": "listening-ports-chart.html",
+      "entryPoint": "listening-ports-chart.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/loadbalancer",
+      "serviceName": "loadbalancer",
+      "category": "dashboard-page",
+      "path": "loadbalancer.html",
+      "entryPoint": "loadbalancer.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/localization",
+      "serviceName": "localization",
+      "category": "dashboard-page",
+      "path": "localization.html",
+      "entryPoint": "localization.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/logging",
+      "serviceName": "logging",
+      "category": "dashboard-page",
+      "path": "logging.html",
+      "entryPoint": "logging.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/logout",
+      "serviceName": "logout",
+      "category": "dashboard-page",
+      "path": "logout.html",
+      "entryPoint": "logout.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/mail",
+      "serviceName": "mail",
+      "category": "dashboard-page",
+      "path": "mail.html",
+      "entryPoint": "mail.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/marketplace",
+      "serviceName": "marketplace",
+      "category": "dashboard-page",
+      "path": "marketplace.html",
+      "entryPoint": "marketplace.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/memcached",
+      "serviceName": "memcached",
+      "category": "dashboard-page",
+      "path": "memcached.html",
+      "entryPoint": "memcached.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/minification",
+      "serviceName": "minification",
+      "category": "dashboard-page",
+      "path": "minification.html",
+      "entryPoint": "minification.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/mobile",
+      "serviceName": "mobile",
+      "category": "dashboard-page",
+      "path": "mobile.html",
+      "entryPoint": "mobile.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/mongodb",
+      "serviceName": "mongodb",
+      "category": "dashboard-page",
+      "path": "mongodb.html",
+      "entryPoint": "mongodb.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/multi-tenancy-settings",
+      "serviceName": "multi-tenancy-settings",
+      "category": "dashboard-page",
+      "path": "multi-tenancy-settings.html",
+      "entryPoint": "multi-tenancy-settings.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/multitenancy",
+      "serviceName": "multitenancy",
+      "category": "dashboard-page",
+      "path": "multitenancy.html",
+      "entryPoint": "multitenancy.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/mysql",
+      "serviceName": "mysql",
+      "category": "dashboard-page",
+      "path": "mysql.html",
+      "entryPoint": "mysql.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/nat-port-forwarding-settings",
+      "serviceName": "nat-port-forwarding-settings",
+      "category": "dashboard-page",
+      "path": "nat-port-forwarding-settings.html",
+      "entryPoint": "nat-port-forwarding-settings.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/notificationmanagement",
+      "serviceName": "notificationmanagement",
+      "category": "dashboard-page",
+      "path": "notificationmanagement.html",
+      "entryPoint": "notificationmanagement.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/notifications",
+      "serviceName": "notifications",
+      "category": "dashboard-page",
+      "path": "notifications.html",
+      "entryPoint": "notifications.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/oauth",
+      "serviceName": "oauth",
+      "category": "dashboard-page",
+      "path": "oauth.html",
+      "entryPoint": "oauth.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/object-cache",
+      "serviceName": "object-cache",
+      "category": "dashboard-page",
+      "path": "object-cache.html",
+      "entryPoint": "object-cache.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/onboarding",
+      "serviceName": "onboarding",
+      "category": "dashboard-page",
+      "path": "onboarding.html",
+      "entryPoint": "onboarding.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "service/osmedia",
+      "serviceName": "osmedia",
+      "category": "virtualization",
+      "path": "osmedia",
+      "entryPoint": "osmedia/index.html",
+      "description": "Direktori sistem PlanetBintang terdeteksi dari root repositori.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "kind": "application-directory"
+      }
+    },
+    {
+      "serviceKey": "page/page-cache",
+      "serviceName": "page-cache",
+      "category": "dashboard-page",
+      "path": "page-cache.html",
+      "entryPoint": "page-cache.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/pb",
+      "serviceName": "pb",
+      "category": "dashboard-page",
+      "path": "pb.html",
+      "entryPoint": "pb.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/performance-monitoring",
+      "serviceName": "performance-monitoring",
+      "category": "dashboard-page",
+      "path": "performance-monitoring.html",
+      "entryPoint": "performance-monitoring.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/phishing-protection",
+      "serviceName": "phishing-protection",
+      "category": "dashboard-page",
+      "path": "phishing-protection.html",
+      "entryPoint": "phishing-protection.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/php-fpm",
+      "serviceName": "php-fpm",
+      "category": "dashboard-page",
+      "path": "php-fpm.html",
+      "entryPoint": "php-fpm.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/planetbintang-config",
+      "serviceName": "planetbintang-config",
+      "category": "dashboard-page",
+      "path": "planetbintang-config.html",
+      "entryPoint": "planetbintang-config.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/plugins",
+      "serviceName": "plugins",
+      "category": "dashboard-page",
+      "path": "plugins.html",
+      "entryPoint": "plugins.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/policies",
+      "serviceName": "policies",
+      "category": "dashboard-page",
+      "path": "policies.html",
+      "entryPoint": "policies.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/port-availability-checker",
+      "serviceName": "port-availability-checker",
+      "category": "dashboard-page",
+      "path": "port-availability-checker.html",
+      "entryPoint": "port-availability-checker.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/port-configuration-manager",
+      "serviceName": "port-configuration-manager",
+      "category": "dashboard-page",
+      "path": "port-configuration-manager.html",
+      "entryPoint": "port-configuration-manager.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/port-conflict-detector",
+      "serviceName": "port-conflict-detector",
+      "category": "dashboard-page",
+      "path": "port-conflict-detector.html",
+      "entryPoint": "port-conflict-detector.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/port-list-table",
+      "serviceName": "port-list-table",
+      "category": "dashboard-page",
+      "path": "port-list-table.html",
+      "entryPoint": "port-list-table.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/port-range-scanner",
+      "serviceName": "port-range-scanner",
+      "category": "dashboard-page",
+      "path": "port-range-scanner.html",
+      "entryPoint": "port-range-scanner.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/port-usage-statistics",
+      "serviceName": "port-usage-statistics",
+      "category": "dashboard-page",
+      "path": "port-usage-statistics.html",
+      "entryPoint": "port-usage-statistics.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/ports",
+      "serviceName": "ports",
+      "category": "dashboard-page",
+      "path": "ports.html",
+      "entryPoint": "ports.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/postgresql",
+      "serviceName": "postgresql",
+      "category": "dashboard-page",
+      "path": "postgresql.html",
+      "entryPoint": "postgresql.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/preferences",
+      "serviceName": "preferences",
+      "category": "dashboard-page",
+      "path": "preferences.html",
+      "entryPoint": "preferences.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/presets",
+      "serviceName": "presets",
+      "category": "dashboard-page",
+      "path": "presets.html",
+      "entryPoint": "presets.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/profile",
+      "serviceName": "profile",
+      "category": "dashboard-page",
+      "path": "profile.html",
+      "entryPoint": "profile.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/protocols",
+      "serviceName": "protocols",
+      "category": "dashboard-page",
+      "path": "protocols.html",
+      "entryPoint": "protocols.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/purge-rules",
+      "serviceName": "purge-rules",
+      "category": "dashboard-page",
+      "path": "purge-rules.html",
+      "entryPoint": "purge-rules.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/ratelimiting",
+      "serviceName": "ratelimiting",
+      "category": "dashboard-page",
+      "path": "ratelimiting.html",
+      "entryPoint": "ratelimiting.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/redis-cache",
+      "serviceName": "redis-cache",
+      "category": "dashboard-page",
+      "path": "redis-cache.html",
+      "entryPoint": "redis-cache.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/redis",
+      "serviceName": "redis",
+      "category": "dashboard-page",
+      "path": "redis.html",
+      "entryPoint": "redis.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "service/reic",
+      "serviceName": "reic",
+      "category": "system",
+      "path": "reic",
+      "entryPoint": "reic/index.html",
+      "description": "Direktori sistem PlanetBintang terdeteksi dari root repositori.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "kind": "application-directory"
+      }
+    },
+    {
+      "serviceKey": "page/reports",
+      "serviceName": "reports",
+      "category": "dashboard-page",
+      "path": "reports.html",
+      "entryPoint": "reports.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "service/rile",
+      "serviceName": "rile",
+      "category": "application",
+      "path": "rile",
+      "entryPoint": "rile/index.html",
+      "description": "Direktori sistem PlanetBintang terdeteksi dari root repositori.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "kind": "application-directory"
+      }
+    },
+    {
+      "serviceKey": "service/rilemanajer",
+      "serviceName": "rilemanajer",
+      "category": "storage",
+      "path": "rilemanajer",
+      "entryPoint": "rilemanajer/index.html",
+      "description": "Direktori sistem PlanetBintang terdeteksi dari root repositori.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "kind": "application-directory"
+      }
+    },
+    {
+      "serviceKey": "page/rolemanagement",
+      "serviceName": "rolemanagement",
+      "category": "dashboard-page",
+      "path": "rolemanagement.html",
+      "entryPoint": "rolemanagement.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/root-files-dashboard",
+      "serviceName": "root-files-dashboard",
+      "category": "dashboard-page",
+      "path": "root-files-dashboard.html",
+      "entryPoint": "root-files-dashboard.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/search",
+      "serviceName": "search",
+      "category": "dashboard-page",
+      "path": "search.html",
+      "entryPoint": "search.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/securityconfiguration",
+      "serviceName": "securityconfiguration",
+      "category": "dashboard-page",
+      "path": "securityconfiguration.html",
+      "entryPoint": "securityconfiguration.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "service/server",
+      "serviceName": "server",
+      "category": "infrastructure",
+      "path": "server",
+      "entryPoint": "server/index.html",
+      "description": "Direktori sistem PlanetBintang terdeteksi dari root repositori.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "kind": "application-directory"
+      }
+    },
+    {
+      "serviceKey": "page/serverlogs",
+      "serviceName": "serverlogs",
+      "category": "dashboard-page",
+      "path": "serverlogs.html",
+      "entryPoint": "serverlogs.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/service-control-center",
+      "serviceName": "service-control-center",
+      "category": "dashboard-page",
+      "path": "service-control-center.html",
+      "entryPoint": "service-control-center.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/service-health-check",
+      "serviceName": "service-health-check",
+      "category": "dashboard-page",
+      "path": "service-health-check.html",
+      "entryPoint": "service-health-check.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/service-metrics",
+      "serviceName": "service-metrics",
+      "category": "dashboard-page",
+      "path": "service-metrics.html",
+      "entryPoint": "service-metrics.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/services",
+      "serviceName": "services",
+      "category": "dashboard-page",
+      "path": "services.html",
+      "entryPoint": "services.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/session-management",
+      "serviceName": "session-management",
+      "category": "dashboard-page",
+      "path": "session-management.html",
+      "entryPoint": "session-management.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/skills",
+      "serviceName": "skills",
+      "category": "dashboard-page",
+      "path": "skills.html",
+      "entryPoint": "skills.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/smtp-server-configuration",
+      "serviceName": "smtp-server-configuration",
+      "category": "dashboard-page",
+      "path": "smtp-server-configuration.html",
+      "entryPoint": "smtp-server-configuration.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/socialmedia",
+      "serviceName": "socialmedia",
+      "category": "dashboard-page",
+      "path": "socialmedia.html",
+      "entryPoint": "socialmedia.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/spam-filter",
+      "serviceName": "spam-filter",
+      "category": "dashboard-page",
+      "path": "spam-filter.html",
+      "entryPoint": "spam-filter.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/spf",
+      "serviceName": "spf",
+      "category": "dashboard-page",
+      "path": "spf.html",
+      "entryPoint": "spf.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/sqlite",
+      "serviceName": "sqlite",
+      "category": "dashboard-page",
+      "path": "sqlite.html",
+      "entryPoint": "sqlite.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/standards",
+      "serviceName": "standards",
+      "category": "dashboard-page",
+      "path": "standards.html",
+      "entryPoint": "standards.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/startup-order-configuration",
+      "serviceName": "startup-order-configuration",
+      "category": "dashboard-page",
+      "path": "startup-order-configuration.html",
+      "entryPoint": "startup-order-configuration.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/system-health",
+      "serviceName": "system-health",
+      "category": "dashboard-page",
+      "path": "system-health.html",
+      "entryPoint": "system-health.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/systempreferences",
+      "serviceName": "systempreferences",
+      "category": "dashboard-page",
+      "path": "systempreferences.html",
+      "entryPoint": "systempreferences.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/text-units",
+      "serviceName": "text-units",
+      "category": "dashboard-page",
+      "path": "text-units.html",
+      "entryPoint": "text-units.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/theme",
+      "serviceName": "theme",
+      "category": "dashboard-page",
+      "path": "theme.html",
+      "entryPoint": "theme.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/timers",
+      "serviceName": "timers",
+      "category": "dashboard-page",
+      "path": "timers.html",
+      "entryPoint": "timers.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/tools",
+      "serviceName": "tools",
+      "category": "dashboard-page",
+      "path": "tools.html",
+      "entryPoint": "tools.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/triggers",
+      "serviceName": "triggers",
+      "category": "dashboard-page",
+      "path": "triggers.html",
+      "entryPoint": "triggers.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/ttl-settings",
+      "serviceName": "ttl-settings",
+      "category": "dashboard-page",
+      "path": "ttl-settings.html",
+      "entryPoint": "ttl-settings.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/typography",
+      "serviceName": "typography",
+      "category": "dashboard-page",
+      "path": "typography.html",
+      "entryPoint": "typography.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/userprofilesettings",
+      "serviceName": "userprofilesettings",
+      "category": "dashboard-page",
+      "path": "userprofilesettings.html",
+      "entryPoint": "userprofilesettings.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/validation",
+      "serviceName": "validation",
+      "category": "dashboard-page",
+      "path": "validation.html",
+      "entryPoint": "validation.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "page/variables",
+      "serviceName": "variables",
+      "category": "dashboard-page",
+      "path": "variables.html",
+      "entryPoint": "variables.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "service/vendordomain",
+      "serviceName": "vendordomain",
+      "category": "domain",
+      "path": "vendordomain",
+      "entryPoint": "vendordomain/index.html",
+      "description": "Direktori sistem PlanetBintang terdeteksi dari root repositori.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "kind": "application-directory"
+      }
+    },
+    {
+      "serviceKey": "page/virus-scan",
+      "serviceName": "virus-scan",
+      "category": "dashboard-page",
+      "path": "virus-scan.html",
+      "entryPoint": "virus-scan.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "service/vmdesktopreic",
+      "serviceName": "vmdesktopreic",
+      "category": "virtualization",
+      "path": "vmdesktopreic",
+      "entryPoint": "vmdesktopreic/index.html",
+      "description": "Direktori sistem PlanetBintang terdeteksi dari root repositori.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "kind": "application-directory"
+      }
+    },
+    {
+      "serviceKey": "page/warm-up",
+      "serviceName": "warm-up",
+      "category": "dashboard-page",
+      "path": "warm-up.html",
+      "entryPoint": "warm-up.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    },
+    {
+      "serviceKey": "service/webaplikasi",
+      "serviceName": "webaplikasi",
+      "category": "application",
+      "path": "webaplikasi",
+      "entryPoint": "webaplikasi/index.html",
+      "description": "Direktori sistem PlanetBintang terdeteksi dari root repositori.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "kind": "application-directory"
+      }
+    },
+    {
+      "serviceKey": "page/workflows",
+      "serviceName": "workflows",
+      "category": "dashboard-page",
+      "path": "workflows.html",
+      "entryPoint": "workflows.html",
+      "description": "Halaman menu atau dashboard PlanetBintang.",
+      "metadata": {
+        "detectedBy": "repository-root-scan",
+        "extension": "html"
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+import {mkdir,readFile,writeFile,rename} from "node:fs/promises";import {join} from "node:path";import {randomUUID} from "node:crypto";
+const dir=process.env.AICAIR_DATA_DIR||"./data";await mkdir(dir,{recursive:true});const defaults={users:[],models:[],agents:[],workflows:[],documents:[],sessions:[],audit:[]};const locks=new Map();
+export async function readStore(name){if(!Object.hasOwn(defaults,name))throw Error("Unknown store");try{return JSON.parse(await readFile(join(dir,name+".json"),"utf8"))}catch(e){if(e.code!=="ENOENT")throw e;return defaults[name]}}
+export async function writeStore(name,data){if(!Object.hasOwn(defaults,name))throw Error("Unknown store");const prev=locks.get(name)||Promise.resolve();const next=prev.then(async()=>{const tmp=join(dir,name+"."+randomUUID()+".tmp");await writeFile(tmp,JSON.stringify(data,null,2),{mode:0o600});await rename(tmp,join(dir,name+".json"))});locks.set(name,next);await next;return data}
+export async function addAudit(event){const rows=await readStore("audit");rows.push({id:randomUUID(),at:new Date().toISOString(),...event});await writeStore("audit",rows.slice(-10000))}
+export const id=()=>randomUUID();

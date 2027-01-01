@@ -1,0 +1,45 @@
+{
+  "versi": "terpadu",
+  "satuanDasar": "4px",
+  "komponen": [
+    "identitas",
+    "logo",
+    "navigasi",
+    "menu",
+    "judul",
+    "teks",
+    "tombol",
+    "kolom",
+    "pencarian",
+    "kartu",
+    "panel",
+    "metrik",
+    "gambar",
+    "formulir",
+    "dialog",
+    "jendela",
+    "footer",
+    "lapisan",
+    "fokus",
+    "responsif"
+  ],
+  "aturan": {
+    "desktop": 4,
+    "tablet": 3,
+    "ponsel": 2,
+    "sudut": 0,
+    "lebar": "100%"
+  },
+  "format": [
+    "aeea",
+    "ae",
+    "ea",
+    "ieje",
+    "nj",
+    "reic",
+    "reicss",
+    "reicjs",
+    "reicdb",
+    "reicg"
+  ]
+}

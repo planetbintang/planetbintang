@@ -1,0 +1,7 @@
+MODULE 475 · System Health
+ROOT: system-administration/system-health
+LAYOUT: Panel pemeriksaan
+APPEARANCE: Health monitor
+FUNCTION: Memeriksa indikator kesehatan sistem dari sumber terverifikasi.
+COMPONENTS: module-header, status-metrics, metadata-form, tenant-record-table, audit-context, export-action
+DATA SOURCE: authenticated VendorDomain Hosting API

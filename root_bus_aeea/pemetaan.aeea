@@ -1,0 +1,95 @@
+{
+  "nama": "Pemetaan Lapisan Akar PlanetBintang",
+  "versi": "2.0.0",
+  "akar": {
+    "relatif": "./",
+    "absolut": "/",
+    "githubPages": "/.L/"
+  },
+  "pusat": "aeea/waktu_jalan/root_bus.reicjs",
+  "penghubung": "aeea/waktu_jalan/integrasi_root.reicjs",
+  "lapisan": [
+    {
+      "nama": "REIC",
+      "jalur": "root_bus_aeea/registrasi.reicjs",
+      "peran": "registrasi dan kontrak"
+    },
+    {
+      "nama": "REICSS",
+      "jalur": "root_bus_aeea/peramban.reicjs",
+      "peran": "adaptasi peramban"
+    },
+    {
+      "nama": "REICJS",
+      "jalur": "root_bus_aeea/inti.reicjs",
+      "peran": "komunikasi inti"
+    },
+    {
+      "nama": "REICDB",
+      "jalur": "root_bus_aeea/keamanan.reicjs",
+      "peran": "validasi dan izin"
+    },
+    {
+      "nama": "REICG",
+      "jalur": "root_bus_aeea/panduan.reicg",
+      "peran": "aturan operasional"
+    },
+    {
+      "nama": "AE",
+      "jalur": "root_bus_aeea/pengaturan.aeea",
+      "peran": "konfigurasi inti"
+    },
+    {
+      "nama": "EA",
+      "jalur": "root_bus_aeea/pengaturan.aeea",
+      "peran": "konfigurasi sumber daya"
+    },
+    {
+      "nama": "IEJE",
+      "jalur": "root_bus_aeea/runtime.reicjs",
+      "peran": "integrasi runtime"
+    },
+    {
+      "nama": "NZ",
+      "jalur": "root_bus_aeea/pengaturan.aeea",
+      "peran": "kebijakan kernel"
+    }
+  ],
+  "kebijakan": {
+    "pertahankanKodeLama": true,
+    "asalSama": true,
+    "izinMinimum": true,
+    "kodeTakTepercaya": "isolasi"
+  },
+  "registriDirektori": "root_bus_aeea/registri_direktori.ae",
+  "pemuatUniversal": "aeea/waktu_jalan/pemuatan_peramban.reicjs",
+  "cakupanHalaman": "/.L/**",
+  "penyelesaianJalur": {
+    "relatif": "./",
+    "absolut": "/",
+    "akarProyek": "/.L/",
+    "normalisasi": "akar_proyek_tunggal"
+  },
+  "registrasi": {
+    "pemilik": "AEEA",
+    "wajib": true,
+    "duplikat": "tolak",
+    "lapisan": [
+      "REIC",
+      "REICSS",
+      "REICJS",
+      "REICDB",
+      "REICG",
+      "AE",
+      "EA",
+      "IEJE",
+      "NZ"
+    ]
+  },
+  "transportLintasHalaman": {
+    "jenis": "BroadcastChannel",
+    "asal": "sama",
+    "pesan": "metadata_operasional",
+    "rahasia": "dilarang"
+  }
+}

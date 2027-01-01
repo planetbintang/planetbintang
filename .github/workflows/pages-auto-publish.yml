@@ -1,0 +1,22 @@
+name: PlanetBintang GitHub Pages Manual Publish
+
+# Automatic production publishing is handled by workflow-center.yml on every
+# push to branch io. This legacy entry point is manual-only to prevent a
+# second independent deployment from racing the central production pipeline.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  publish:
+    name: Publish through the shared production pipeline
+    uses: ./.github/workflows/deploy-pages.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    secrets: inherit

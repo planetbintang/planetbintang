@@ -1,0 +1,61 @@
+{
+  "nama": "PlanetBintang Universal Runtime",
+  "versi": "3.0.0",
+  "pusat": "ROOT_BUS_AEEA",
+  "cakupan": "/",
+  "jalur": {
+    "relatif": "./",
+    "absolut": "/",
+    "akarProyek": "/"
+  },
+  "ekstensi": [
+    "aeea",
+    "ae",
+    "ea",
+    "ieje",
+    "nz",
+    "reic",
+    "reicss",
+    "reicjs",
+    "reicdb",
+    "reicg"
+  ],
+  "pengolah": {
+    "aeea": "manifest aplikasi dan layanan",
+    "ae": "data penyimpanan inti",
+    "ea": "data dan sumber daya publik",
+    "ieje": "lapisan antarmuka",
+    "nz": "aturan batas dan inti sistem",
+    "reic": "dokumen dan struktur sistem",
+    "reicss": "lembar gaya yang diterapkan ke halaman",
+    "reicjs": "modul JavaScript dengan izin eksplisit",
+    "reicdb": "data JSON",
+    "reicg": "konfigurasi dan panduan"
+  },
+  "keamanan": {
+    "kredensial": "tidak boleh disiarkan",
+    "asal": "sama",
+    "keluarAkar": "tolak",
+    "eksekusiSkrip": "izin eksplisit",
+    "ukuranMaksimumByte": 1048576
+  },
+  "pertahankanKodeLama": true,
+  "sistemPusat": {
+    "registri": "√/pusat_sistem.json",
+    "pengarah": "√/pengarah_pusat.js",
+    "sumberUtama": "/(√)",
+    "antarmukaPublik": "/(√PB)",
+    "sumberStandar": [
+      "/(root)",
+      "/(docs)"
+    ],
+    "pemuatan": "root_bus_aeea/pemuat_root.js",
+    "integrasi": "√/integrasi_seluruh_lapisan.js",
+    "direktoriInti": 16,
+    "aliasAkar": [
+      "acct/",
+      "sys/",
+      "storage/"
+    ]
+  }
+}

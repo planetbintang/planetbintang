@@ -1,0 +1,40 @@
+/* Runtime komponen dan ukuran layar PlanetBintang. */
+export function terapkan(){
+ const akar=document.documentElement;
+ const ukur=()=>{
+  akar.style.setProperty("--pb-lebar-viewport",Math.max(0,window.innerWidth)+"px");
+  akar.style.setProperty("--pb-tinggi-viewport",Math.max(0,window.innerHeight)+"px");
+ };
+ const peta={
+  identitas:".brand,.site-brand,.brand-identity,.header-brand",
+  logo:".brand-logo,.site-logo,.logo img,header img[alt*='PlanetBintang']",
+  navigasi:"nav,.main-navigation,[role='navigation']",
+  menu:".sidebar-menu,.main-menu,.common-site-menu-grid,.menu-list",
+  judul:"h1,h2,h3,h4",
+  teks:"p,label,small,.description,.supporting-text",
+  tombol:"button,.button,[role='button']",
+  kolom:"input,select,textarea",
+  pencarian:"input[type='search'],.search-box,.search-container",
+  kartu:".card,.metric-card,.vm-home-card,.home-ai-card,.workspace-card,.app-card",
+  panel:".panel,.section-block,.content-panel",
+  metrik:".metric-card,.metric,.stat-card",
+  gambar:"img,picture,svg",
+  formulir:"form",
+  dialog:"dialog,[role='dialog'],.modal",
+  jendela:".window,.app-window,.application-window",
+  footer:"footer",
+  lapisan:".layer,[data-layer]"
+ };
+ for(const [jenis,pemilih] of Object.entries(peta)){
+  document.querySelectorAll(pemilih).forEach(el=>{
+   const daftar=new Set((el.dataset.pbKomponen||"").split(/\\s+/).filter(Boolean));
+   daftar.add(jenis);
+   el.dataset.pbKomponen=[...daftar].join(" ");
+  });
+ }
+ ukur();
+ window.addEventListener("resize",ukur,{passive:true});
+ document.querySelectorAll("img:not([loading])").forEach(gambar=>gambar.loading="lazy");
+ document.querySelectorAll("button:not([type])").forEach(tombol=>tombol.type="button");
+ akar.dataset.pbRuntimeTataLetak="aktif";
+}

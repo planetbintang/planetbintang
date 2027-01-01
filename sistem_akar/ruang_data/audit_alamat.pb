@@ -1,0 +1,1 @@
+{"identitas":"audit_alamat","sistem":"PLANETBINTANG","akar":".","fungsi":"penguraian_alamat","algoritma":"operasi_biner","aktif":true,"standar":"bahasa_indonesia","skema":"pb://","versi":"1.0.0"}

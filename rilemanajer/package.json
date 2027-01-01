@@ -1,0 +1,1 @@
+{"name":"@planetbintang/rilemanajer","version":"1.0.0","private":true,"type":"module","description":"PlanetBintang persistent storage and file management service","scripts":{"start":"node server/start.mjs","test":"node --test tests/*.test.mjs"},"engines":{"node":">=20"}}

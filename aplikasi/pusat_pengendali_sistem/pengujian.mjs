@@ -1,0 +1,13 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+const akar = path.dirname(new URL(import.meta.url).pathname);
+const html = fs.readFileSync(path.join(akar,"index.html"),"utf8");
+const js = fs.readFileSync(path.join(akar,"mesin.js"),"utf8");
+const css = fs.readFileSync(path.join(akar,"tampilan.css"),"utf8");
+assert.match(html,/<html lang="id">/);
+assert.match(html,/mesin\.js/);
+assert.match(js,/function pindai/);
+assert.match(js,/function renderLayanan/);
+assert.match(css,/@media/);
+console.log("Pemeriksaan statis aplikasi 001 lulus.");

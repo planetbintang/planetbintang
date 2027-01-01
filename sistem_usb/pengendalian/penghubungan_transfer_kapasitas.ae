@@ -1,0 +1,8 @@
+PENYIMPANAN=penghubungan_transfer_kapasitas
+FORMAT=REKAMAN_KUNCI_NILAI
+KUNCI=identitas,waktu,status,nilai
+ATURAN=validasi_sebelum_simpan
+KEAMANAN=tanpa_data_rahasia
+PEMULIHAN=pertahankan_rekaman_terakhir
+BIDANG=pengendalian
+STATUS=SIAP

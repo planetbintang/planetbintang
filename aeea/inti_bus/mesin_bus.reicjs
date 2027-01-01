@@ -1,0 +1,255 @@
+/* MESIN PUSAT ROOT BUS PLANETBINTANG
+ * AEEA menjadi pusat registrasi, perutean, peristiwa, dan adapter protokol.
+ * API browser yang tidak tersedia akan ditandai tidak didukung, bukan disimulasikan.
+ */
+(function (global) {
+  "use strict";
+  if (global.PBRootBus) return;
+  /* Mesin lama kini menjadi pemuat kompatibilitas; registri tidak boleh bercabang. */
+  if (!global.PlanetBintangRootBus) {
+    (function siapkanPusat() {
+      var bagian = global.location.pathname.split("/").filter(Boolean);
+      var posisi = bagian.indexOf(".L");
+      var akar = global.location.origin + (posisi >= 0 ? "/.L/" : "/");
+      function muat(jalur) {
+        return global.fetch(new URL(jalur, akar).href, { credentials: "same-origin", cache: "no-cache" })
+          .then(function (jawaban) { if (!jawaban.ok) throw new Error("Berkas pusat tidak tersedia: " + jalur); return jawaban.text(); })
+          .then(function (isi) {
+            return new Promise(function (selesai, gagal) {
+              var blob = global.URL.createObjectURL(new global.Blob([isi], { type: "text/javascript" }));
+              var skrip = global.document.createElement("script");
+              skrip.src = blob; skrip.onload = function () { global.URL.revokeObjectURL(blob); selesai(); };
+              skrip.onerror = function () { global.URL.revokeObjectURL(blob); gagal(new Error("Pemuatan pusat gagal: " + jalur)); };
+              global.document.head.appendChild(skrip);
+            });
+          });
+      }
+      var urutan = Promise.resolve();
+      if (!global.PlanetBintangRootBus) urutan = urutan.then(function () { return muat("aeea/waktu_jalan/root_bus.reicjs"); });
+      urutan.then(function () { return global.PBRootBus ? null : muat("aeea/waktu_jalan/kompatibilitas_root.reicjs"); })
+        .then(function () { return global.__PB_ROOT_BUS_CROSS_CONTEXT__ ? null : muat("aeea/inti_bus/adaptor_lintas_jendela.reicjs"); })
+        .then(function () { return global.PlanetBintangRootIntegrasi ? global.PlanetBintangRootIntegrasi : muat("aeea/waktu_jalan/integrasi_root.reicjs"); })
+        .then(function () { return global.PlanetBintangRootIntegrasi || null; })
+        .catch(function (galat) { if (global.console) global.console.error("[AEEA ROOT BUS]", galat); });
+    }());
+    return;
+  }
+
+  var daftarLayanan = Object.create(null);
+  var daftarAdapter = Object.create(null);
+  var pelanggan = Object.create(null);
+  var riwayat = [];
+  var status = "menyiapkan";
+  var batasRiwayat = 100;
+  var kebijakan = {
+    protokol: ["http:", "https:", "ws:", "wss:"],
+    asalSama: true,
+    batasWaktu: 15000,
+    tolakTanpaDaftar: true
+  };
+
+  function catat(jenis, rincian) {
+    var catatan = {
+      waktu: new Date().toISOString(),
+      jenis: String(jenis),
+      rincian: String(rincian || "").slice(0, 240)
+    };
+    riwayat.push(catatan);
+    if (riwayat.length > batasRiwayat) riwayat.shift();
+    try {
+      global.dispatchEvent(new CustomEvent("pb:bus-log", { detail: catatan }));
+    } catch (abaikan) {}
+    return catatan;
+  }
+
+  function idJejak() {
+    return "pb-" + Date.now().toString(36) + "-" +
+      Math.random().toString(36).slice(2, 10);
+  }
+
+  function namaValid(nama) {
+    return typeof nama === "string" &&
+      /^[a-z][a-z0-9_.]{1,63}$/i.test(nama);
+  }
+
+  function daftar(nama, pelaksana, izin) {
+    if (!namaValid(nama) || typeof pelaksana !== "function") {
+      throw new TypeError("Nama layanan atau fungsi pelaksana tidak sah.");
+    }
+    if (daftarLayanan[nama]) {
+      throw new Error("Nama layanan sudah terdaftar: " + nama);
+    }
+    daftarLayanan[nama] = {
+      jalankan: pelaksana,
+      izin: Array.isArray(izin) ? izin.slice() : ["baca"],
+      aktif: true
+    };
+    catat("layanan-terdaftar", nama);
+    return function cabut() {
+      if (daftarLayanan[nama]) {
+        delete daftarLayanan[nama];
+        catat("layanan-dicabut", nama);
+      }
+    };
+  }
+
+  function panggil(nama, muatan, konteks) {
+    var layanan = daftarLayanan[nama];
+    var jejak = idJejak();
+    if (!layanan || !layanan.aktif) {
+      return Promise.reject(new Error("Layanan tidak terdaftar: " + nama));
+    }
+    var hak = konteks && konteks.izin ? konteks.izin : "baca";
+    if (layanan.izin.indexOf(hak) < 0) {
+      catat("akses-ditolak", nama + ":" + hak);
+      return Promise.reject(new Error("Izin layanan tidak mencukupi."));
+    }
+    var mulai = Date.now();
+    var pekerjaan;
+    try {
+      pekerjaan = Promise.resolve(layanan.jalankan(muatan, {
+        jejak: jejak,
+        pemanggil: konteks && konteks.pemanggil || "sistem",
+        izin: hak
+      }));
+    } catch (galat) {
+      pekerjaan = Promise.reject(galat);
+    }
+    return pekerjaan.then(function (hasil) {
+      catat("layanan-selesai", nama + ":" + (Date.now() - mulai) + "ms");
+      return { berhasil: true, jejak: jejak, hasil: hasil };
+    }, function (galat) {
+      catat("layanan-gagal", nama + ":" + (galat.message || String(galat)));
+      throw galat;
+    });
+  }
+
+  function daftarPenghubung(skema, penghubung) {
+    if (typeof skema !== "string" || !/^[a-z][a-z0-9+.-]*:$/.test(skema) ||
+        typeof penghubung !== "function") {
+      throw new TypeError("Definisi adapter protokol tidak sah.");
+    }
+    daftarAdapter[skema] = penghubung;
+    catat("adapter-terdaftar", skema);
+  }
+
+  function hubungkan(alamat, pilihan) {
+    var tujuan;
+    try {
+      tujuan = new URL(alamat, global.location.href);
+    } catch (galat) {
+      return Promise.reject(new Error("Alamat protokol tidak sah."));
+    }
+    var skema = tujuan.protocol.toLowerCase();
+    if (kebijakan.protokol.indexOf(skema) < 0) {
+      return Promise.reject(new Error("Protokol tidak diizinkan: " + skema));
+    }
+    if (kebijakan.asalSama &&
+        (skema === "http:" || skema === "https:") &&
+        tujuan.origin !== global.location.origin) {
+      return Promise.reject(new Error("Permintaan lintas asal memerlukan adapter dan izin CORS."));
+    }
+    if (daftarAdapter[skema]) {
+      return Promise.resolve(daftarAdapter[skema](tujuan, pilihan || {}));
+    }
+    if (skema === "http:" || skema === "https:") {
+      if (typeof global.fetch !== "function") {
+        return Promise.reject(new Error("API Fetch tidak tersedia."));
+      }
+      var pengendali = typeof AbortController === "function" ? new AbortController() : null;
+      var pengatur = global.setTimeout(function () {
+        if (pengendali) pengendali.abort();
+      }, kebijakan.batasWaktu);
+      var opsi = Object.assign({}, pilihan || {});
+      if (pengendali) opsi.signal = pengendali.signal;
+      return global.fetch(tujuan.href, opsi).then(function (jawaban) {
+        global.clearTimeout(pengatur);
+        return jawaban;
+      }, function (galat) {
+        global.clearTimeout(pengatur);
+        throw galat;
+      });
+    }
+    if (skema === "ws:" || skema === "wss:") {
+      if (typeof global.WebSocket !== "function") {
+        return Promise.reject(new Error("API WebSocket tidak tersedia."));
+      }
+      return Promise.resolve(new global.WebSocket(tujuan.href));
+    }
+    return Promise.reject(new Error("Adapter belum terdaftar untuk " + skema));
+  }
+
+  function terbitkan(topik, muatan) {
+    if (!namaValid(topik)) throw new TypeError("Topik peristiwa tidak sah.");
+    var daftar = pelanggan[topik] || [];
+    daftar.slice().forEach(function (fungsi) {
+      try { fungsi(muatan); }
+      catch (galat) { catat("pelanggan-gagal", topik + ":" + galat.message); }
+    });
+    try {
+      global.dispatchEvent(new CustomEvent("pb:bus:" + topik, { detail: muatan }));
+    } catch (abaikan) {}
+    catat("peristiwa-terbit", topik);
+  }
+
+  function berlangganan(topik, fungsi) {
+    if (!namaValid(topik) || typeof fungsi !== "function") {
+      throw new TypeError("Langganan peristiwa tidak sah.");
+    }
+    pelanggan[topik] = pelanggan[topik] || [];
+    pelanggan[topik].push(fungsi);
+    return function berhenti() {
+      pelanggan[topik] = (pelanggan[topik] || []).filter(function (item) {
+        return item !== fungsi;
+      });
+    };
+  }
+
+  function kemampuan() {
+    return {
+      fetch: typeof global.fetch === "function",
+      webSocket: typeof global.WebSocket === "function",
+      abortController: typeof global.AbortController === "function",
+      domParser: typeof global.DOMParser === "function",
+      blob: typeof global.Blob === "function",
+      objectUrl: !!(global.URL && global.URL.createObjectURL),
+      mesin: global.navigator && global.navigator.userAgent || "tidak diketahui",
+      protokol: kebijakan.protokol.slice()
+    };
+  }
+
+  function mulai(pengaturan) {
+    pengaturan = pengaturan || {};
+    if (pengaturan["timeout-ms"]) {
+      kebijakan.batasWaktu = Math.max(1000, Math.min(60000,
+        Number(pengaturan["timeout-ms"]) || 15000));
+    }
+    if (pengaturan["max-event-history"]) {
+      batasRiwayat = Math.max(20, Math.min(500,
+        Number(pengaturan["max-event-history"]) || 100));
+    }
+    status = "aktif";
+    catat("bus-aktif", "AEEA menjadi pusat root bus");
+    terbitkan("siap", { pemilik: "AEEA", status: status, kemampuan: kemampuan() });
+    return kemampuan();
+  }
+
+  var api = {
+    versi: "1.0.0",
+    pemilik: "AEEA",
+    status: function () { return status; },
+    mulai: mulai,
+    daftarLayanan: daftar,
+    panggil: panggil,
+    daftarPenghubung: daftarPenghubung,
+    hubungkan: hubungkan,
+    terbitkan: terbitkan,
+    berlangganan: berlangganan,
+    kemampuan: kemampuan,
+    riwayat: function () { return riwayat.slice(); },
+    layanan: function () { return Object.keys(daftarLayanan); }
+  };
+  Object.defineProperty(global, "PBRootBus", {
+    value: api, configurable: false, writable: false
+  });
+}(window));

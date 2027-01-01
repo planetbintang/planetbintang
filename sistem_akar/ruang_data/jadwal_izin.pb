@@ -1,0 +1,1 @@
+{"identitas":"jadwal_izin","sistem":"PLANETBINTANG","akar":".","fungsi":"pemeriksaan_integritas","algoritma":"operasi_biner","aktif":true,"standar":"bahasa_indonesia","skema":"pb://","versi":"1.0.0"}

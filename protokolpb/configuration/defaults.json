@@ -1,0 +1,25 @@
+{
+  "protocol": "PB/1.0",
+  "environment": "production",
+  "planetbintang": {
+    "identity": "PLANETBINTANG",
+    "systemRole": "central",
+    "protocol": "PB",
+    "rootBus": "pb://root/"
+  },
+  "routing": { "scheme": "pb", "fallback": "https", "strict": true },
+  "rootBus": {
+    "enabled": true,
+    "mode": "internal-integration",
+    "namespace": "root",
+    "entry": "pb://root/",
+    "maxPayloadBytes": 1048576,
+    "requestTimeoutMs": 15000,
+    "requireCapability": true,
+    "denyUnknownRoutes": true,
+    "preserveExternalSchemes": true
+  },
+  "runtime": { "requestTimeoutMs": 15000, "maxPayloadBytes": 1048576 },
+  "security": { "requireAuthentication": true, "allowWildcardOrigins": false },
+  "observability": { "structuredLogs": true, "includeSecrets": false }
+}

@@ -1,0 +1,9 @@
+ANTARMUKA_LIKS
+BAHASA=Indonesia
+ARSITEKTUR=LIKS
+FUNGSI=Berkas antarmuka LIKS
+PROSEDUR=tampilkan
+  MUAT=konfigurasi
+  HUBUNGKAN=layanan
+  TAMPILKAN=status
+AKHIR_PROSEDUR

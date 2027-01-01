@@ -1,0 +1,8 @@
+PB-MENU/1
+ACCOUNT=PUTIHBIRU
+LABEL=Recent Activity
+CATEGORY=dashboard
+URI=pb://PUTIHBIRU/dashboard/recent_activity
+ROUTE=./pb-menu-index.html?menu=dashboard%2Frecent_activity
+ROOT=./
+PROTOCOL=pb://

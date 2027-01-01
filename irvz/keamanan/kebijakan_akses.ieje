@@ -1,0 +1,8 @@
+IRVZ::KEBIJAKAN_AKSES
+prinsip=hak_akses_minimum
+akun_tamu=tidak_diizinkan
+ubah_konfigurasi=pengelola
+baca_status=pengelola,pengamat
+validasi_jalur=aktif
+validasi_masukan=aktif
+rahasia=gunakan_penyimpanan_rahasia_server

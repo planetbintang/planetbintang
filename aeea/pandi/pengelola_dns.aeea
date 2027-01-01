@@ -1,0 +1,16 @@
+MODUL=PENGELOLA_DNS
+BAHASA=Indonesia
+JENIS_REKAMAN=A,AAAA,CNAME,MX,NS,TXT,CAA,SRV,DS
+PROSEDUR=ubah_zona
+PERIKSA=hak_pengelola,format_rekaman,nilai_ttl,konflik_rekaman
+SIMPAN=data_zona_dns.ae
+CATAT=PERUBAHAN_ZONA
+AKHIR_PROSEDUR
+PROSEDUR=kelola_dnssec
+PERIKSA=kunci_penandatanganan,rekaman_ds,validasi_rantai
+JIKA=validasi_gagal
+TOLAK=perubahan
+JIKA_TIDAK
+TERBITKAN=PERUBAHAN_DNSSEC
+AKHIR_JIKA
+AKHIR_PROSEDUR

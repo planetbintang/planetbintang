@@ -1,0 +1,35 @@
+name: Audit kesehatan folder BATCH PlanetBintang
+on:
+  workflow_dispatch:
+  push:
+    branches: [io]
+    paths:
+      - '**/*batch*'
+      - 'scripts/audit-batch-folders.mjs'
+      - '.github/workflows/audit-batch-folders.yml'
+  schedule:
+    - cron: '17 2 * * 1'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Ambil cabang io
+        uses: actions/checkout@v4
+        with:
+          ref: io
+      - name: Siapkan Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Audit folder BATCH dan pemetaan sistem inti
+        run: node scripts/audit-batch-folders.mjs
+      - name: Simpan laporan audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: laporan-kesehatan-folder-batch
+          path: automation/reports/maintenance/batch-folder-health.*
+          if-no-files-found: error
+          retention-days: 90

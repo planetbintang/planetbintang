@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pusat Pengendalian PlanetBintang</title>
+<style>
+body{margin:0;background:#f1f8fc;color:#15334a;font:15px Arial}header{padding:18px;background:#fff;border-bottom:1px solid #cde0ed}h1{color:#075d9b;font-size:22px}main{max-width:1300px;margin:auto;padding:16px}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.panel{background:#fff;border:1px solid #d5e6f0;border-radius:10px;padding:14px;margin-top:12px}.angka{font-size:24px;color:#087fc3;font-weight:bold}input,select,button{padding:9px;border:1px solid #c7dce9;border-radius:6px}button{background:#087fc3;color:#fff;border:0}table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;padding:8px;border-bottom:1px solid #e2edf4}.row{display:flex;gap:8px;flex-wrap:wrap}.row input{flex:1}.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}.meter{height:8px;background:#e5f0f6}.meter span{display:block;background:#0981d1;height:8px;width:0}canvas{width:100%;height:150px}@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}}
+</style></head><body><header><h1>PUSAT PENGENDALIAN PLANETBINTANG</h1><p>Pengendalian • Pemantauan • Pelacakan • Indeks • Penyimpanan • Jaringan</p><p id="status_mesin" aria-live="polite">Menyiapkan 13 mesin sistem...</p></header>
+<main><section class="grid"><div class="panel">Aktivitas<div class="angka" id="jumlah">0</div></div><div class="panel">Direktori<div class="angka">13</div></div><div class="panel">Ruangan<div class="angka" id="ruang">0</div></div><div class="panel">Halaman<div class="angka" id="halaman">1</div></div><div class="panel">Jam<div class="angka" id="jam">00:00:00</div></div></section>
+<section class="cols"><div class="panel"><h2>Masukan dan keluaran aktivitas</h2><div class="row"><input id="nama" placeholder="Tempat, ruangan, halaman, direktori"><select id="jenis"><option>buka</option><option>baca</option><option>tulis</option><option>ubah</option><option>simpan</option><option>hapus</option><option>pindah</option><option>geser</option><option>sentuh</option><option>tekan</option><option>sentuh_satu</option><option>sentuh_dua</option></select><button id="catat">Catat</button></div><button id="ekspor">Ekspor catatan</button><table><thead><tr><th>Waktu</th><th>Aktivitas</th><th>Lokasi</th></tr></thead><tbody id="aktivitas"></tbody></table></div>
+<div class="panel"><h2>Pemantauan penyimpanan dan jaringan</h2><p id="kapasitas">Menghitung...</p><div class="meter"><span id="meter"></span></div><p id="jaringan">Jaringan belum diuji</p><button id="uji">Uji HTTP / HTTPS</button><p id="laju">Laju transfer belum tersedia</p><canvas id="grafik" width="500" height="150"></canvas></div></section>
+<section class="cols"><div class="panel"><h2>Indeks direktori</h2><table><tbody id="daftar"></tbody></table></div><div class="panel"><h2>Jam dan kalender</h2><div id="tanggal" class="angka"></div><h2>Kertas digital</h2><div class="row"><input id="knama" placeholder="Nama kertas"><input id="kisi" placeholder="Isi kertas"><button id="ksimpan">Simpan</button></div><p id="khasil"></p></div></section>
+<section class="panel"><h2>Audit dan indeks waktu</h2><table><tbody id="audit"></tbody></table></section></main>
+<script>
+const k="pb_pusat_pengendalian",dirs=["pusat_pengendalian","pemantauan","pelacakan_aktivitas","indeks_direktori","pengelolaan_ruangan","pengelolaan_halaman","penyimpanan","jaringan","sistem_waktu","dokumen_kertas","penerbitan_publik","analitik_grafik","keamanan"];let data=JSON.parse(localStorage.getItem(k)||"[]");const e=x=>document.getElementById(x),now=()=>new Date().toISOString();
+function safe(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function add(j,n){data.unshift({waktu:now(),jenis:j,nama:n||"pusat_pengendalian",pelaku:"pengguna"});data=data.slice(0,5000);localStorage.setItem(k,JSON.stringify(data));draw();}
+function draw(){e("jumlah").textContent=data.length;e("ruang").textContent=new Set(data.map(x=>x.nama)).size;e("halaman").textContent=1+data.filter(x=>x.jenis==="buka").length;e("aktivitas").innerHTML=data.slice(0,12).map(x=>"<tr><td>"+new Date(x.waktu).toLocaleTimeString("id-ID")+"</td><td>"+safe(x.jenis)+"</td><td>"+safe(x.nama)+"</td></tr>").join("");e("audit").innerHTML=data.slice(0,10).map(x=>"<tr><td>"+x.waktu+"</td><td>"+safe(x.jenis)+"</td><td>"+safe(x.pelaku)+"</td></tr>").join("");e("daftar").innerHTML=dirs.map(d=>"<tr><td>"+d+"</td><td>"+data.filter(x=>x.nama===d).length+" aktivitas</td></tr>").join("");let b=new Blob([JSON.stringify(data)]).size;e("kapasitas").textContent=(b/1024).toFixed(2)+" KB dari batas lokal 5 MB";e("meter").style.width=Math.min(100,b/5242880*100)+"%";graph();}
+function graph(){let c=e("grafik"),x=c.getContext("2d");x.clearRect(0,0,c.width,c.height);let a=Array.from({length:10},(_,i)=>data.filter(t=>new Date(t.waktu).getHours()===(new Date().getHours()-i+24)%24).length).reverse(),m=Math.max(1,...a);x.strokeStyle="#0981d1";x.lineWidth=3;x.beginPath();a.forEach((v,i)=>i?x.lineTo(15+i*50,130-v/m*110):x.moveTo(15,130-v/m*110));x.stroke();}
+e("catat").onclick=()=>{add(e("jenis").value,e("nama").value);e("nama").value="";};
+e("ekspor").onclick=()=>{let a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));a.href=u;a.download="catatan_aktivitas.json";a.click();URL.revokeObjectURL(u);add("ekspor","penyimpanan");};
+e("uji").onclick=async()=>{let t=performance.now();try{let r=await fetch(location.href,{cache:"no-store"});e("jaringan").textContent="HTTP "+r.status+" "+location.protocol;e("laju").textContent="Respons "+(performance.now()-t).toFixed(2)+" ms";add("uji_jaringan","jaringan");}catch(_){e("jaringan").textContent="Jaringan gagal atau luring";add("uji_jaringan","jaringan");}};
+e("ksimpan").onclick=()=>{let n=e("knama").value,v=e("kisi").value;if(!n||!v){e("khasil").textContent="Nama dan isi wajib diisi";return;}let a=JSON.parse(localStorage.getItem("pb_kertas")||"[]");a.push({luar:{nama:n,ekstensi:"kertas",ukuran:new Blob([v]).size},dalam:{isi:v,jenis:"teks",jumlah:1},sisi:["depan","belakang"],perpindahan:"luar_dalam",waktu:now()});localStorage.setItem("pb_kertas",JSON.stringify(a));e("khasil").textContent="Kertas tersimpan";add("simpan_kertas",n);};
+function clock(){let d=new Date();e("jam").textContent=d.toLocaleTimeString("id-ID");e("tanggal").textContent=d.toLocaleDateString("id-ID",{dateStyle:"full"});}
+document.addEventListener("visibilitychange",()=>add(document.hidden?"keluar":"masuk","halaman"));window.addEventListener("beforeunload",()=>localStorage.setItem(k,JSON.stringify(data)));clock();setInterval(clock,1000);draw();add("buka","pusat_pengendalian");
+</script><!-- Kontrak integrasi 1: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 2: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 3: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 4: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 5: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 6: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 7: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 8: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 9: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 10: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 11: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 12: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 13: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 14: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 15: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 16: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 17: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 18: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 19: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 20: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 21: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 22: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 23: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 24: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 25: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 26: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 27: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 28: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 29: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 30: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 31: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 32: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 33: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 34: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 35: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 36: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 37: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 38: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 39: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 40: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 41: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 42: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 43: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 44: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 45: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 46: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 47: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 48: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 49: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 50: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 51: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 52: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 53: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 54: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 55: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 56: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 57: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 58: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 59: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 60: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 61: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 62: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 63: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 64: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 65: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 66: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 67: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 68: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 69: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 70: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 71: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 72: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 73: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 74: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 75: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 76: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 77: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 78: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 79: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 80: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 81: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 82: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 83: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 84: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 85: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 86: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 87: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 88: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 89: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 90: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 91: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 92: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 93: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 94: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 95: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 96: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 97: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 98: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 99: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 100: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 101: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 102: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 103: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 104: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 105: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 106: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 107: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 108: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 109: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 110: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 111: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 112: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 113: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 114: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 115: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 116: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 117: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 118: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 119: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 120: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 121: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 122: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 123: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 124: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 125: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 126: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 127: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 128: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 129: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 130: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 131: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 132: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 133: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 134: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 135: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 136: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 137: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 138: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 139: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 140: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 141: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 142: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 143: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 144: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 145: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 146: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 147: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 148: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 149: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 150: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 151: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 152: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 153: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 154: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 155: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 156: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 157: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 158: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 159: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 160: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 161: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 162: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 163: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 164: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+<!-- Kontrak integrasi 165: kendali audit indeks waktu penyimpanan jaringan dan keluaran. -->
+
+<script id="mesin-pusat-terpadu">
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const kunci = "pb_pusat_pengendalian";
+const kertasKunci = "pb_kertas";
+const versi = "pusat_pengendalian_v2";
+const keadaan = {mulai: performance.now(), riwayat: [], indeks: new Map(), direktori: [], kertas: [], laju: [], masukan: 0, keluaran: 0};
+const waktu = () => new Date().toISOString();
+const aman = nilai => String(nilai ?? "").slice(0, 500);
+const baca = (k, awal) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? awal; } catch { return awal; } };
+const simpan = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
+function catat(aksi, rincian = {}) {
+  const entri = {indeks: keadaan.riwayat.length + 1, waktu: waktu(), aksi, rincian: aman(typeof rincian === "string" ? rincian : JSON.stringify(rincian)), halaman: location.pathname, protokol: location.protocol};
+  keadaan.riwayat.unshift(entri);
+  keadaan.riwayat = keadaan.riwayat.slice(0, 2000);
+  simpan(kunci, keadaan.riwayat);
+  gambarRiwayat();
+  window.dispatchEvent(new CustomEvent("pb:pusat:aktivitas", {detail: entri}));
+  return entri;
+}
+function elemen(tag, teks, induk) {
+  const n = document.createElement(tag);
+  if (teks !== undefined) n.textContent = teks;
+  if (induk) induk.append(n);
+  return n;
+}
+function tombol(teks, aksi, induk) {
+  const b = elemen("button", teks, induk);
+  b.type = "button";
+  b.addEventListener("click", aksi);
+  return b;
+}
+function bidang(label, id, induk, jenis = "text") {
+  const l = elemen("label", label, induk);
+  const i = elemen("input", undefined, l);
+  i.id = id; i.type = jenis; i.autocomplete = "off";
+  return i;
+}
+function panel(judul, induk) {
+  const p = elemen("section", undefined, induk);
+  p.className = "panel pb_panel";
+  elemen("h2", judul, p);
+  return p;
+}
+function tabel(kepala, induk) {
+  const t = elemen("table", undefined, induk);
+  const h = elemen("thead", undefined, t);
+  const r = elemen("tr", undefined, h);
+  kepala.forEach(x => elemen("th", x, r));
+  const b = elemen("tbody", undefined, t);
+  return b;
+}
+function baris(t, nilai) {
+  const r = elemen("tr", undefined, t);
+  nilai.forEach(x => elemen("td", String(x ?? ""), r));
+}
+function gambarRiwayat() {
+  const t = $("pb_riwayat");
+  if (!t) return;
+  t.replaceChildren();
+  keadaan.riwayat.slice(0, 30).forEach(x => baris(t, [x.indeks, new Date(x.waktu).toLocaleTimeString("id-ID"), x.aksi, x.halaman, x.rincian]));
+}
+function muatData() {
+  const lama = baca(kunci, []);
+  keadaan.riwayat = Array.isArray(lama) ? lama : [];
+  const k = baca(kertasKunci, []);
+  keadaan.kertas = Array.isArray(k) ? k : [];
+  keadaan.direktori = ["masuk", "keluar", "pusat_pengendalian", "pemantauan", "pelacakan_aktivitas", "indeks_direktori", "penyimpanan", "jaringan", "sistem_waktu", "dokumen_kertas", "penerbitan_publik", "analitik_grafik", "keamanan"];
+}
+function bangunAntarmuka() {
+  const utama = document.querySelector("main");
+  if (!utama || $("pb_integrasi_terpadu")) return;
+  const akar = elemen("div", undefined, utama);
+  akar.id = "pb_integrasi_terpadu";
+  const gaya = elemen("style");
+  gaya.textContent = ".pb_panel{margin-top:14px}.pb_grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.pb_kartu{background:#f4faff;border:1px solid #cfe3f1;padding:12px;min-width:0}.pb_kartu strong{display:block;font-size:22px;color:#087fc3}.pb_panel label{display:grid;gap:5px;margin:7px 0}.pb_panel input,.pb_panel select,.pb_panel textarea{box-sizing:border-box;width:100%;padding:9px;border:1px solid #c7dce9}.pb_panel button{margin:5px 5px 5px 0}.pb_panel table{min-width:650px}.pb_gulir{overflow:auto}.pb_dua{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pb_status{padding:8px;background:#eef7fc;border-left:3px solid #0981d1}.pb_grafik{width:100%;height:150px;background:#f7fbfe}@media(max-width:750px){.pb_grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pb_dua{grid-template-columns:1fr}}";
+  document.head.append(gaya);
+  const ringkas = panel("PUSAT KENDALI DAN PEMANTAUAN TERPADU", akar);
+  const kartu = elemen("div", undefined, ringkas); kartu.className = "pb_grid";
+  [["Aktivitas","pb_angka_aktivitas"],["Direktori","pb_angka_direktori"],["Kertas","pb_angka_kertas"],["Ukuran data","pb_angka_ukuran"]].forEach(([nama,id]) => {
+    const c = elemen("div", undefined, kartu); c.className = "pb_kartu";
+    elemen("span", nama, c); const v = elemen("strong","0",c); v.id = id;
+  });
+  const dua = elemen("div", undefined, akar); dua.className = "pb_dua";
+  const io = panel("MASUKAN DAN KELUARAN DIREKTORI", dua);
+  bidang("Nama direktori atau ruang","pb_nama_direktori",io);
+  const arah = elemen("select",undefined,io); arah.id = "pb_arah";
+  ["masuk","keluar"].forEach(x => { const o = elemen("option",x,arah); o.value=x; });
+  bidang("Jenis aktivitas","pb_jenis_io",io);
+  tombol("CATAT MASUKAN",() => prosesIO("masuk"),io);
+  tombol("CATAT KELUARAN",() => prosesIO("keluar"),io);
+  const direktori = tabel(["Indeks","Direktori","Arah","Waktu","Jumlah"],io);
+  direktori.id = "pb_tabel_direktori";
+  const indeks = panel("INDEKS, KUERI, DAN PENCARIAN",dua);
+  const cari = bidang("Kueri nama, lokasi, jenis, atau isi","pb_kueri",indeks);
+  tombol("CARI INDEKS",() => cariIndeks(cari.value),indeks);
+  const hasil = elemen("p","Masukkan kueri untuk mencari catatan aktivitas dan kertas.",indeks); hasil.id="pb_hasil_kueri";
+  const kertas = panel("KERTAS DIGITAL: LUAR, DALAM, DEPAN, BELAKANG",akar);
+  bidang("Nama kertas","pb_nama_kertas",kertas);
+  bidang("Ekstensi kertas","pb_ekstensi_kertas",kertas);
+  bidang("Isi kertas","pb_isi_kertas",kertas);
+  bidang("Jenis isi","pb_jenis_kertas",kertas);
+  tombol("SIMPAN KERTAS",simpanKertas,kertas);
+  tombol("PINDAHKAN LUAR KE DALAM",() => pindahKertas("luar","dalam"),kertas);
+  tombol("PINDAHKAN DALAM KE LUAR",() => pindahKertas("dalam","luar"),kertas);
+  const kt = tabel(["Nama luar","Ekstensi","Ukuran","Jenis isi","Jumlah","Posisi"],kertas); kt.id="pb_tabel_kertas";
+  const waktuPanel = panel("INDEKS WAKTU DAN KALENDER",akar);
+  const jam = elemen("strong","",waktuPanel); jam.id="pb_jam_lengkap";
+  const kalender = elemen("p","",waktuPanel); kalender.id="pb_kalender";
+  const jaringan = panel("JARINGAN, PROTOKOL, DAN LAJU TRANSFER",akar);
+  const status = elemen("p","Memeriksa keadaan jaringan...",jaringan); status.id="pb_status_jaringan"; status.className="pb_status";
+  tombol("UKUR RESPONS DAN LAJU",ukurJaringan,jaringan);
+  const laju = elemen("p","Belum ada pengukuran.",jaringan); laju.id="pb_laju_jaringan";
+  const grafik = elemen("canvas",undefined,jaringan); grafik.id="pb_grafik_laju"; grafik.className="pb_grafik"; grafik.width=900; grafik.height=150;
+  const simpanan = panel("PENYIMPANAN DAN PEMBAGIAN RUANG",akar);
+  const ukuran = elemen("p","Menghitung kapasitas...",simpanan); ukuran.id="pb_status_simpanan";
+  tombol("PERBARUI KAPASITAS",ukurSimpanan,simpanan);
+  tombol("EKSPOR SELURUH CATATAN",eksporSemua,simpanan);
+  const publik = panel("STATUS PENERBITAN PUBLIK",akar);
+  const pub = elemen("p","Status publikasi diperiksa berdasarkan alamat halaman aktif; penerbitan membutuhkan hak akses repositori.",publik); pub.id="pb_status_publik";
+  tombol("PERIKSA ALAMAT PUBLIK",() => {pub.textContent=location.protocol+"//"+location.host+location.pathname;catat("periksa_publik",pub.textContent);},publik);
+  const audit = panel("AUDIT AKTIVITAS TERKINI",akar);
+  const log = tabel(["Indeks","Jam","Aktivitas","Halaman","Rincian"],audit); log.id="pb_riwayat";
+}
+function prosesIO(arah) {
+  const nama = aman($("pb_nama_direktori").value).trim();
+  const jenis = aman($("pb_jenis_io").value).trim() || "baca";
+  if (!nama) { $("pb_nama_direktori").focus(); return; }
+  if (arah === "masuk") keadaan.masukan++; else keadaan.keluaran++;
+  const data = {nama,arah,jenis,waktu:waktu(),indeks:keadaan.riwayat.length+1};
+  keadaan.indeks.set(nama.toLocaleLowerCase("id"),data);
+  catat(arah,{direktori:nama,jenis});
+  gambarDirektori();
+}
+function gambarDirektori() {
+  const t=$("pb_tabel_direktori"); if(!t)return; t.replaceChildren();
+  keadaan.riwayat.filter(x=>["masuk","keluar"].includes(x.aksi)).slice(0,30).forEach((x,i)=>baris(t,[i+1,x.rincian,x.aksi,x.waktu,1]));
+}
+function cariIndeks(kueri) {
+  const q=aman(kueri).toLocaleLowerCase("id");
+  const hasil=keadaan.riwayat.filter(x=>(x.aksi+" "+x.rincian+" "+x.halaman).toLocaleLowerCase("id").includes(q));
+  const k=keadaan.kertas.filter(x=>JSON.stringify(x).toLocaleLowerCase("id").includes(q));
+  $("pb_hasil_kueri").textContent="Ditemukan "+hasil.length+" aktivitas dan "+k.length+" kertas.";
+  catat("cari_indeks",{kueri:q,hasil:hasil.length+k.length});
+}
+function simpanKertas() {
+  const nama=aman($("pb_nama_kertas").value).trim();
+  const isi=aman($("pb_isi_kertas").value);
+  if(!nama||!isi){$("pb_nama_kertas").focus();return;}
+  const item={luar:{nama,ekstensi:aman($("pb_ekstensi_kertas").value)||".kertas",ukuran:new Blob([isi]).size},dalam:{isi,jenis:aman($("pb_jenis_kertas").value)||"teks",jumlah:1},posisi:"luar",sisi:["depan","belakang"],waktu:waktu()};
+  keadaan.kertas.unshift(item); simpan(kertasKunci,keadaan.kertas);
+  catat("simpan_kertas",nama); gambarKertas();
+}
+function pindahKertas(dari,ke) {
+  const item=keadaan.kertas[0];
+  if(!item){catat("pindah_kertas","tidak_ada_kertas");return;}
+  if(item.posisi!==dari){catat("pindah_kertas","posisi_tidak_sesuai");return;}
+  item.posisi=ke;item.waktu_pindah=waktu();simpan(kertasKunci,keadaan.kertas);
+  catat("pindah_kertas",dari+" ke "+ke);gambarKertas();
+}
+function gambarKertas() {
+  const t=$("pb_tabel_kertas");if(!t)return;t.replaceChildren();
+  keadaan.kertas.slice(0,40).forEach(x=>baris(t,[x.luar.nama,x.luar.ekstensi,x.luar.ukuran+" bita",x.dalam.jenis,x.dalam.jumlah,x.posisi]));
+}
+function gambarWaktu() {
+  const d=new Date();$("pb_jam_lengkap").textContent=d.toLocaleTimeString("id-ID",{hour12:false})+" · "+d.toISOString();
+  $("pb_kalender").textContent=d.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+}
+async function ukurJaringan() {
+  const mulai=performance.now();let byte=0,status="gagal";
+  try {
+    const r=await fetch(location.href,{cache:"no-store"});
+    const teks=await r.clone().text();byte=new Blob([teks]).size;status="HTTP "+r.status+" · "+location.protocol;
+  } catch(e) { status="Tidak dapat mengukur: "+e.message; }
+  const ms=Math.max(1,performance.now()-mulai),bps=byte*8/(ms/1000),mbps=byte/(1024*1024)/(ms/1000),gbps=byte/(1024*1024*1024)/(ms/1000);
+  keadaan.laju.push({waktu:waktu(),bps,mbps,gbps,ms});keadaan.laju=keadaan.laju.slice(-40);
+  $("pb_status_jaringan").textContent=status+" · "+(navigator.onLine?"daring":"luring");
+  $("pb_laju_jaringan").textContent="Respons "+ms.toFixed(2)+" ms · "+bps.toFixed(2)+" bit/detik · "+mbps.toFixed(6)+" MB/detik · "+gbps.toFixed(9)+" GB/detik";
+  gambarGrafik();catat("ukur_jaringan",{byte,ms,bps,protokol:location.protocol});
+}
+function gambarGrafik() {
+  const c=$("pb_grafik_laju"),x=c.getContext("2d");x.clearRect(0,0,c.width,c.height);
+  const a=keadaan.laju.map(v=>v.mbps),maks=Math.max(0.000001,...a);
+  x.strokeStyle="#0981d1";x.lineWidth=3;x.beginPath();
+  a.forEach((v,i)=>{const px=10+i*(c.width-20)/Math.max(1,a.length-1),py=c.height-12-v/maks*(c.height-24);if(i)x.lineTo(px,py);else x.moveTo(px,py);});x.stroke();
+}
+async function ukurSimpanan() {
+  let penggunaan=0,kuota=0;
+  if(navigator.storage?.estimate){const e=await navigator.storage.estimate();penggunaan=e.usage||0;kuota=e.quota||0;}
+  const lokal=new Blob([localStorage.getItem(kunci)||"",localStorage.getItem(kertasKunci)||""]).size;
+  $("pb_status_simpanan").textContent="Penyimpanan peramban "+penggunaan+" bita dari kuota "+kuota+" bita; catatan pusat "+lokal+" bita. Angka ini bukan kapasitas peladen.";
+  catat("ukur_simpanan",{penggunaan,kuota,lokal});
+}
+function eksporSemua() {
+  const isi={sistem:versi,waktu:waktu(),aktivitas:keadaan.riwayat,kertas:keadaan.kertas,direktori:keadaan.direktori,laju:keadaan.laju};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(isi,null,2)],{type:"application/json"}));
+  const a=elemen("a");a.href=url;a.download="arsip_pusat_pengendalian.aeea";a.click();URL.revokeObjectURL(url);
+  catat("ekspor","arsip_pusat_pengendalian");
+}
+function hitungRingkas() {
+  $("pb_angka_aktivitas").textContent=keadaan.riwayat.length;
+  $("pb_angka_direktori").textContent=keadaan.direktori.length;
+  $("pb_angka_kertas").textContent=keadaan.kertas.length;
+  $("pb_angka_ukuran").textContent=(new Blob([JSON.stringify(keadaan.riwayat)]).size/1024).toFixed(2)+" KB";
+}
+function lacakPeristiwa(e) {
+  const t=e.target;if(!(t instanceof Element))return;
+  const tujuan=t.closest("button,a,input,select,textarea,[data-aktivitas]");
+  if(!tujuan||tujuan.closest("#pb_integrasi_terpadu"))return;
+  const aksi=tujuan.dataset.aktivitas||(tujuan.matches("a")?"buka":tujuan.matches("input,textarea,select")?"ubah":"tekan");
+  catat(aksi,{elemen:tujuan.id||tujuan.tagName,teks:aman(tujuan.getAttribute("aria-label")||tujuan.textContent).slice(0,80)});
+}
+function mulai() {
+  muatData();bangunAntarmuka();gambarRiwayat();gambarDirektori();gambarKertas();hitungRingkas();gambarWaktu();
+  document.addEventListener("click",lacakPeristiwa,true);
+  document.addEventListener("change",e=>{if(e.target.matches("input,select,textarea"))catat("ubah",{bidang:e.target.id||e.target.name||"masukan"});},true);
+  document.addEventListener("submit",e=>catat("simpan",{formulir:e.target.id||"formulir"}),true);
+  document.addEventListener("pointerdown",e=>catat("sentuh",{jenis:e.pointerType||"pointer",x:e.clientX,y:e.clientY}),{capture:true,passive:true});
+  document.addEventListener("dblclick",e=>catat("dua_sentuh",{sasaran:e.target.id||e.target.tagName}),true);
+  document.addEventListener("dragend",e=>catat("geser",{sasaran:e.target.id||e.target.tagName}),true);
+  window.addEventListener("online",()=>catat("jaringan_daring"));
+  window.addEventListener("offline",()=>catat("jaringan_luring"));
+  document.addEventListener("visibilitychange",()=>catat(document.hidden?"keluar":"masuk",{halaman:location.pathname}));
+  window.addEventListener("beforeunload",()=>simpan(kunci,keadaan.riwayat));
+  setInterval(()=>{gambarWaktu();hitungRingkas();},1000);
+  ukurSimpanan();
+  catat("buka",{sistem:versi,halaman:location.pathname});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mulai,{once:true});else mulai();
+})();
+</script>
+
+
+<script id="PB_PUSAT_MESIN_TERPADU">
+(function(){
+"use strict";
+const daftar=[
+["pusat_pengendalian","pusat_pengendalian/kendali_utama.aeea"],
+["pemantauan","pemantauan/pantau_gangguan.aeea"],
+["pelacakan_aktivitas","pelacakan_aktivitas/catat_sentuh.aeea"],
+["indeks_direktori","indeks_direktori/indeks_cari.ieje"],
+["pengelolaan_ruangan","pengelolaan_ruangan/ruang_aktivitas.aeea"],
+["pengelolaan_halaman","pengelolaan_halaman/halaman_daftar.aeea"],
+["penyimpanan","penyimpanan/arsip_data.aeea"],
+["jaringan","jaringan/pantau_jalur.aeea"],
+["sistem_waktu","sistem_waktu/hitung_durasi.aeea"],
+["dokumen_kertas","dokumen_kertas/kertas_dalam.aeea"],
+["penerbitan_publik","penerbitan_publik/terbit_umum.aeea"],
+["analitik_grafik","analitik_grafik/grafik_simpan.aeea"],
+["keamanan","keamanan/audit_akses.aeea"]
+];
+const antre=[];
+function pilih(aksi){
+ if(/kertas/.test(aksi))return "dokumen_kertas";
+ if(/jaringan|http|daring|luring/.test(aksi))return "jaringan";
+ if(/halaman|buka|masuk|keluar/.test(aksi))return "pengelolaan_halaman";
+ if(/sentuh|tekan|geser|pindah|dua_sentuh/.test(aksi))return "pelacakan_aktivitas";
+ if(/simpan|hapus|tulis|ubah|ekspor/.test(aksi))return "penyimpanan";
+ if(/pantau|gangguan/.test(aksi))return "pemantauan";
+ return "pusat_pengendalian";
+}
+function catatMesin(entri){
+ const domain=pilih(entri.aksi),mesin=window.PB&&window.PB[domain];
+ if(!mesin||typeof mesin.buat!=="function")return false;
+ try{
+  mesin.buat({nama:domain,jenis_aktivitas:entri.aksi,waktu_aktivitas:entri.waktu,lokasi:entri.halaman,protokol:entri.protokol,rincian:entri.rincian,status:"tercatat"},"antarmuka_pusat");
+  return true;
+ }catch(kesalahan){console.error("Pencatatan mesin gagal",domain,kesalahan);return false;}
+}
+window.addEventListener("pb:pusat:aktivitas",function(peristiwa){
+ const entri=peristiwa.detail||{};
+ if(!catatMesin(entri))antre.push(entri);
+});
+async function muat(){
+ window.PB=window.PB||{};
+ let aktif=0,masalah=[];
+ for(const [domain,jalur] of daftar){
+  try{
+   const hasil=await fetch("./"+jalur,{cache:"no-cache"});
+   if(!hasil.ok)throw new Error("HTTP "+hasil.status);
+   const kode=await hasil.text();
+   const skrip=document.createElement("script");
+   skrip.textContent=kode;
+   document.head.appendChild(skrip);
+   if(!window.PB[domain]||typeof window.PB[domain].buat!=="function")throw new Error("Kontrak mesin tidak tersedia");
+   aktif++;
+  }catch(kesalahan){masalah.push(domain+" ("+kesalahan.message+")");}
+ }
+ for(let i=0;i<antre.length;){
+  if(catatMesin(antre[i]))antre.splice(i,1);else i++;
+ }
+ const status=document.getElementById("status_mesin");
+ if(status){
+  status.textContent="Mesin aktif "+aktif+"/13 • "+(masalah.length?"Perlu pemeriksaan: "+masalah.join(", "):"Seluruh mesin inti terhubung");
+  status.dataset.status=masalah.length?"peringatan":"aktif";
+ }
+ window.dispatchEvent(new CustomEvent("pb:pusat:mesin",{detail:{aktif,total:daftar.length,masalah}}));
+}
+muat();
+})();
+</script>
+
+</body></html>

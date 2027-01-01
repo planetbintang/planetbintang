@@ -1,0 +1,252 @@
+{
+  "name": "AI CAIR Reference Integration Registry",
+  "version": "1.0.0",
+  "policy": {
+    "mode": "allowlisted-reference",
+    "externalExecution": false,
+    "secretsInBrowser": false,
+    "principle": "Referensi dipetakan menjadi kemampuan internal; bukan menyalin layanan, menjalankan kode pihak ketiga, atau mengirim data tanpa persetujuan."
+  },
+  "integrations": [
+    {
+      "id": "openai-platform",
+      "name": "OpenAI Platform",
+      "url": "https://platform.openai.com/",
+      "category": "ai-core",
+      "role": "Model gateway, Responses API, tool calling dan evaluasi",
+      "internal": [
+        "AI Core",
+        "API Gateway"
+      ],
+      "mode": "server-adapter"
+    },
+    {
+      "id": "replit",
+      "name": "Replit",
+      "url": "https://replit.com/",
+      "category": "development",
+      "role": "Pola IDE, terminal, preview dan deployment",
+      "internal": [
+        "Live Code IDE",
+        "Code Generator"
+      ],
+      "mode": "design-reference"
+    },
+    {
+      "id": "dify",
+      "name": "Dify",
+      "url": "https://dify.ai/",
+      "category": "agents",
+      "role": "Pola workflow AI, knowledge base dan agent builder",
+      "internal": [
+        "AI Agent Center",
+        "Workflow Automation"
+      ],
+      "mode": "design-reference"
+    },
+    {
+      "id": "flowise",
+      "name": "Flowise",
+      "url": "https://flowiseai.com/",
+      "category": "agents",
+      "role": "Pola visual agent dan pipeline pemrosesan",
+      "internal": [
+        "Agent Builder",
+        "AI Orchestration"
+      ],
+      "mode": "design-reference"
+    },
+    {
+      "id": "langflow",
+      "name": "Langflow",
+      "url": "https://www.langflow.org/",
+      "category": "agents",
+      "role": "Pola visual flow untuk LLM dan komponen AI",
+      "internal": [
+        "AI Orchestration",
+        "Prompt Studio"
+      ],
+      "mode": "design-reference"
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "url": "https://cursor.com/",
+      "category": "development",
+      "role": "Pola editor berbantuan AI dan navigasi kode",
+      "internal": [
+        "Live Code IDE",
+        "Code Generator"
+      ],
+      "mode": "design-reference"
+    },
+    {
+      "id": "v0",
+      "name": "v0",
+      "url": "https://v0.app/",
+      "category": "development",
+      "role": "Pola generasi antarmuka dari instruksi",
+      "internal": [
+        "Code Generator",
+        "Website Builder"
+      ],
+      "mode": "design-reference"
+    },
+    {
+      "id": "codesandbox",
+      "name": "CodeSandbox",
+      "url": "https://codesandbox.io/",
+      "category": "development",
+      "role": "Pola sandbox dan preview proyek",
+      "internal": [
+        "Live Code IDE",
+        "Runtime Manager"
+      ],
+      "mode": "design-reference"
+    },
+    {
+      "id": "stackblitz",
+      "name": "StackBlitz",
+      "url": "https://stackblitz.com/",
+      "category": "development",
+      "role": "Pola runtime pengembangan berbasis browser",
+      "internal": [
+        "Live Code IDE",
+        "Runtime Manager"
+      ],
+      "mode": "design-reference"
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "url": "https://github.com/",
+      "category": "development",
+      "role": "Repositori, version control, pull request dan Actions",
+      "internal": [
+        "Repository Manager",
+        "Deployment Center"
+      ],
+      "mode": "api-integration"
+    },
+    {
+      "id": "supabase",
+      "name": "Supabase",
+      "url": "https://supabase.com/",
+      "category": "backend-data",
+      "role": "Pola PostgreSQL, Auth, Storage dan realtime",
+      "internal": [
+        "Backend Manager",
+        "Database Manager"
+      ],
+      "mode": "api-integration"
+    },
+    {
+      "id": "appwrite",
+      "name": "Appwrite",
+      "url": "https://appwrite.io/",
+      "category": "backend-data",
+      "role": "Pola layanan backend, autentikasi dan penyimpanan",
+      "internal": [
+        "Backend Manager",
+        "Identity Manager"
+      ],
+      "mode": "api-integration"
+    },
+    {
+      "id": "firebase",
+      "name": "Firebase",
+      "url": "https://firebase.google.com/",
+      "category": "backend-data",
+      "role": "Pola database, autentikasi dan layanan aplikasi",
+      "internal": [
+        "Database Manager",
+        "Application Services"
+      ],
+      "mode": "api-integration"
+    },
+    {
+      "id": "railway",
+      "name": "Railway",
+      "url": "https://railway.com/",
+      "category": "cloud-ops",
+      "role": "Pola provisioning layanan dan deployment",
+      "internal": [
+        "Deployment Center",
+        "Server Manager"
+      ],
+      "mode": "api-integration"
+    },
+    {
+      "id": "render",
+      "name": "Render",
+      "url": "https://render.com/",
+      "category": "cloud-ops",
+      "role": "Pola hosting aplikasi, worker dan deployment",
+      "internal": [
+        "Deployment Center",
+        "Runtime Manager"
+      ],
+      "mode": "api-integration"
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare",
+      "url": "https://www.cloudflare.com/",
+      "category": "cloud-ops",
+      "role": "DNS, domain, edge, keamanan dan jaringan",
+      "internal": [
+        "Cloud Manager",
+        "Security Center"
+      ],
+      "mode": "api-integration"
+    },
+    {
+      "id": "grafana",
+      "name": "Grafana",
+      "url": "https://grafana.com/",
+      "category": "observability",
+      "role": "Pola dashboard metrik dan visualisasi",
+      "internal": [
+        "Monitoring Dashboard",
+        "Analytics"
+      ],
+      "mode": "api-integration"
+    },
+    {
+      "id": "datadog",
+      "name": "Datadog",
+      "url": "https://www.datadoghq.com/",
+      "category": "observability",
+      "role": "Pola observabilitas, log, tracing dan performa",
+      "internal": [
+        "Monitoring Dashboard",
+        "Log Center"
+      ],
+      "mode": "api-integration"
+    },
+    {
+      "id": "docker",
+      "name": "Docker",
+      "url": "https://www.docker.com/",
+      "category": "cloud-ops",
+      "role": "Container image dan lingkungan runtime",
+      "internal": [
+        "Runtime Manager",
+        "Server Manager"
+      ],
+      "mode": "deployment-integration"
+    },
+    {
+      "id": "kubernetes",
+      "name": "Kubernetes",
+      "url": "https://kubernetes.io/",
+      "category": "cloud-ops",
+      "role": "Orkestrasi workload dan cluster",
+      "internal": [
+        "Cloud Manager",
+        "Workload Orchestrator"
+      ],
+      "mode": "deployment-integration"
+    }
+  ]
+}

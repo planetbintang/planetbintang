@@ -1,0 +1,9 @@
+export async function fetchTrafficAnalytics({base,domain,days=30,fetcher=fetch,storage=sessionStorage,origin=globalThis.location?.origin}={}){
+ const api=String(base||"").trim().replace(/\/+$/,"");if(!api)throw new Error("URL API belum dikonfigurasi.");
+ const url=new URL(api);if(!["http:","https:"].includes(url.protocol))throw new Error("Protokol API tidak didukung.");
+ const target=String(domain||"").trim();if(!target||target.length>253||/[\s/]/.test(target))throw new Error("Nama domain tidak valid.");
+ const period=Number(days);if(![7,30,90].includes(period))throw new Error("Rentang analitik harus 7, 30, atau 90 hari.");
+ const endpoint=new URL(api+"/api/analytics/traffic");endpoint.searchParams.set("domain",target);endpoint.searchParams.set("days",String(period));
+ const headers={accept:"application/json"};let token="";try{token=storage?.getItem("vd-account-session")||""}catch{}if(token&&origin&&url.origin===origin)headers.authorization="Bearer "+token;
+ const response=await fetcher(endpoint,{headers,cache:"no-store"});const payload=await response.json().catch(()=>({error:"Respons API bukan JSON valid."}));if(!response.ok)throw new Error(payload.error||"Analytics API HTTP "+response.status);return payload;
+}

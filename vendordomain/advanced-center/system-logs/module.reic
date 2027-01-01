@@ -1,0 +1,7 @@
+MODULE 466 · System Logs
+ROOT: system-administration/system-logs
+LAYOUT: Tabel log dan filter
+APPEARANCE: Log explorer
+FUNCTION: Menelusuri catatan log sistem.
+COMPONENTS: module-header, status-metrics, metadata-form, tenant-record-table, audit-context, export-action
+DATA SOURCE: authenticated VendorDomain Hosting API

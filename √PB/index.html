@@ -7,6 +7,7 @@
 <meta name="description" content="Portal √PB PlanetBintang, layanan dan identitas sistem pada planetbintang.com.">
 <link rel="canonical" href="https://planetbintang.com/">
 <title>√PB · PLANETBINTANG</title>
+<script src="../√/pengarah_pusat.js"></script>
 <style>
 :root{color-scheme:light;--biru:#075fc4;--biru2:#178ff1;--tinta:#123d70;--redup:#58738d;--garis:#c8deef;--latar:#f3f9ff}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-width:320px;background:linear-gradient(135deg,#f7fcff,#edf7ff 52%,#e7f3ff);color:var(--tinta);font:15px/1.7 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -28,14 +29,15 @@ h1{font-size:clamp(42px,8vw,82px);line-height:1.02;letter-spacing:-.055em;color:
 .kaki{padding:22px 0;border-top:1px solid var(--garis);color:var(--redup);font-size:12px}
 @media(max-width:520px){.bungkus{width:calc(100% - 26px)}.kartu,.bagian{padding:17px}}
 </style>
+  <script defer src="../√/integrasi_seluruh_lapisan.js"></script>
 </head>
 <body>
-<header><div class="bungkus kepala"><div class="merek">√PB · PLANETBINTANG</div><a class="tautan" href="https://planetbintang.io/">SITUS UTAMA PLANETBINTANG.IO</a></div></header>
+<header><div class="bungkus kepala"><div class="merek">√PB · PLANETBINTANG</div><a class="tautan" href="../√/index.html">SISTEM PUSAT √/</a><a class="tautan" href="https://planetbintang.io/">SITUS UTAMA PLANETBINTANG.IO</a></div></header>
 <main class="bungkus">
 <span class="label">PORTAL SISTEM · IDENTITAS √PB</span>
 <h1>PLANETBINTANG</h1>
-<p class="pengantar">Portal √PB adalah ruang sistem pendamping PlanetBintang. Halaman ini ditempatkan pada direktori <b>√PB/</b> di repositori <b>planetbintang/planetbintang.io</b> dan menjadi sumber konten untuk pemetaan domain planetbintang.com.</p>
-<span class="status">KONTEN REPOSITORI SIAP · PERUTEAN DOMAIN MENUNGGU INFRASTRUKTUR</span>
+<p class="pengantar">Portal √PB adalah ruang sistem pendamping PlanetBintang. Halaman ini ditempatkan pada direktori <b>√PB/</b> di repositori <b>planetbintang/pb.planetbintang</b> cabang <b>io</b> dan menjadi antarmuka publik Sistem Pusat.</p>
+<span class="status">SUMBER √PB TERDAFTAR · PENERBITAN DOMAIN MENUNGGU INFRASTRUKTUR</span>
 <section class="grid">
 <article class="kartu"><h2>√PB · SISTEM INTI</h2><p>Identitas, konfigurasi, tata kelola, dan komponen sistem pendamping PlanetBintang.</p></article>
 <article class="kartu"><h2>PUSAT DOKUMENTASI</h2><p>Dokumentasi kebijakan domain, integrasi repositori, keamanan jaringan, dan pengoperasian sistem.</p></article>
@@ -44,6 +46,7 @@ h1{font-size:clamp(42px,8vw,82px);line-height:1.02;letter-spacing:-.055em;color:
 <section class="bagian"><h2>Pemetaan layanan</h2><p><b>planetbintang.io</b> adalah situs utama yang bersumber dari akar repositori.</p><p><b>planetbintang.com</b> ditujukan untuk menampilkan isi direktori √PB pada alamat akar domain melalui gerbang reverse proxy yang dikelola PB.</p></section>
 <section class="bagian"><h2>Dokumentasi pengaktifan domain</h2><p>Rincian prasyarat DNS, delegasi nameserver, konfigurasi gerbang, TLS/ACME, dan status verifikasi berada pada dokumentasi pusat.</p><p><a href="https://planetbintang.io/pengaktifan_domain_pb/">BUKA DOKUMENTASI PENGAKTIFAN DOMAIN PB</a></p></section>
 </main>
-<footer class="kaki"><div class="bungkus">PLANETBINTANG · √PB · SUMBER KONTEN: planetbintang/planetbintang.io/√PB</div></footer>
+<footer class="kaki"><div class="bungkus">PLANETBINTANG · √PB · SUMBER KONTEN: planetbintang/pb.planetbintang/√PB</div></footer>
+  <script>if("serviceWorker" in navigator && location.protocol==="https:"){navigator.serviceWorker.register("../root_bus_aeea.js",{scope:"../"}).catch(function(error){document.documentElement.dataset.pbRootBus="gagal";console.warn("Root Bus belum aktif:",error.message);});}</script>
 </body>
 </html>

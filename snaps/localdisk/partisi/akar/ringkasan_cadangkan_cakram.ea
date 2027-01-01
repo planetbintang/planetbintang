@@ -1,0 +1,10 @@
+# ringkasan cadangkan cakram
+bahasa: Indonesia
+sistem: PlanetBintang Localdisk
+jalur: localdisk/partisi/akar
+fungsi: cadangkan ringkasan cakram pada layanan Localdisk.
+masukan: identitas_perangkat, label_partisi, jalur, status, kebijakan_akses.
+keluaran: status_operasi, data_terverifikasi, catatan_peristiwa.
+aturan: validasi jalur; lindungi data lama; jangan menghapus tanpa izin; catat perubahan.
+prosedur: identifikasi sumber; periksa izin; validasi struktur; jalankan; verifikasi; simpan catatan.
+kegagalan: hentikan operasi yang tidak aman dan kembalikan status kesalahan.

@@ -1,0 +1,8 @@
+PB-MENU/1
+ACCOUNT=PUTIHBIRU
+LABEL=Your Teams
+CATEGORY=dashboard
+URI=pb://PUTIHBIRU/dashboard/your_teams
+ROUTE=./pb-menu-index.html?menu=dashboard%2Fyour_teams
+ROOT=./
+PROTOCOL=pb://

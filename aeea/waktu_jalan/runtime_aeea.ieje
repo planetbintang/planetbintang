@@ -1,0 +1,48 @@
+(()=>{'use strict';
+const dasar=new URL('../',document.currentScript.src);
+const akarProyek=new URL('../',dasar);
+async function siapkanRootBus(){
+ const muat=async jalur=>{
+  const url=new URL(jalur,akarProyek),jawaban=await fetch(url.href,{credentials:'same-origin',cache:'no-cache'});
+  if(!jawaban.ok)throw Error('ROOT BUS tidak dapat dimuat: '+jalur+' HTTP '+jawaban.status);
+  const isi=await jawaban.text(),blob=URL.createObjectURL(new Blob([isi],{type:'text/javascript'}));
+  try{await new Promise((selesai,gagal)=>{const n=document.createElement('script');n.src=blob;n.async=false;n.onload=selesai;n.onerror=()=>gagal(Error('Eksekusi gagal: '+jalur));document.head.append(n);});}
+  finally{URL.revokeObjectURL(blob);}
+ };
+ await muat('aeea/waktu_jalan/root_bus.reicjs');
+ await muat('aeea/waktu_jalan/kompatibilitas_root.reicjs');
+ await muat('aeea/inti_bus/adaptor_lintas_jendela.reicjs');
+ await muat('aeea/waktu_jalan/integrasi_root.reicjs');
+ if(window.PlanetBintangRootIntegrasi)await window.PlanetBintangRootIntegrasi;
+ const root=window.PlanetBintangRootBus;
+ if(!root)throw Error('Registri pusat AEEA belum tersedia.');
+ root.emit('runtime.page.connected',{halaman:location.pathname,akar:akarProyek.href,pusat:'AEEA'});
+ return root;
+}
+const kesiapanRootBus=siapkanRootBus();
+const daftar=[
+ {ekstensi:'.aeea',nama:'Aplikasi dan Antarmuka',jumlah:2800,berkas:'aplikasi/dasbor.aeea'},
+ {ekstensi:'.ae',nama:'Data Inti',jumlah:4200,berkas:'konfigurasi/inti.ae'},
+ {ekstensi:'.ea',nama:'Sumber Daya Publik',jumlah:2800,berkas:'penyimpanan/publik.ea'},
+ {ekstensi:'.ieje',nama:'Integrasi Layanan',jumlah:2100,berkas:'registri/layanan.ieje'},
+ {ekstensi:'.nz',nama:'Kernel Sistem',jumlah:2100,berkas:'inti/kernel.nz'}
+];
+const pilih=selektor=>document.querySelector(selektor);
+async function baca(jalur){const tanggapan=await fetch(new URL(jalur,dasar));if(!tanggapan.ok)throw Error(tanggapan.status);return tanggapan.text()}
+function uraikan(teks){try{return JSON.parse(teks)}catch{}const hasil={};let bagian='umum';for(const baris of teks.split(/\r?\n/)){const nilai=baris.trim();if(!nilai||nilai.startsWith('#')||nilai.startsWith(';'))continue;const judul=nilai.match(/^\[([^\]]+)\]$/);if(judul){bagian=judul[1];hasil[bagian]??={};continue}const posisi=nilai.indexOf('=');if(posisi>0){hasil[bagian]??={};hasil[bagian][nilai.slice(0,posisi).trim()]=nilai.slice(posisi+1).trim()}}return hasil}
+async function mulai(){
+ pilih('#year').textContent=new Date().getFullYear();pilih('#state').textContent='PANEL SIAP';
+ const wadah=pilih('#extensions');wadah.innerHTML='';
+ for(const item of daftar){const kartu=document.createElement('article');kartu.className='extension';const ekstensi=document.createElement('strong'),nama=document.createElement('b'),jumlah=document.createElement('span');ekstensi.textContent=item.ekstensi;nama.textContent=item.nama;try{uraikan(await baca(item.berkas));jumlah.textContent=item.jumlah.toLocaleString('id-ID')+' berkas tersedia'}catch(galat){jumlah.textContent='Berkas belum tersedia'}kartu.append(ekstensi,nama,jumlah);wadah.append(kartu)}
+ await periksa()
+}
+async function periksa(){
+ const wadah=pilih('#services');wadah.innerHTML='';
+ for(const [nama,jalur] of [['Kesehatan AEEA','kesehatan.nz'],['Konfigurasi Peladen','konfigurasi/peladen.nz'],['Pemuat AEEA','waktu_jalan/pemuat.nz'],['Katalog Penyimpanan','penyimpanan/katalog.ae'],['Kernel AEEA','inti/kernel.nz']]){
+  let status='Belum tersedia';try{const tanggapan=await fetch(new URL(jalur,dasar),{cache:'no-store'});status=tanggapan.ok?'BERKAS TERSEDIA':'HTTP '+tanggapan.status}catch(galat){status='Belum dapat dijangkau'}
+  const kartu=document.createElement('article');kartu.className='service';const judul=document.createElement('b'),keadaan=document.createElement('span');judul.textContent=nama;keadaan.textContent=status;kartu.append(judul,keadaan);wadah.append(kartu)
+ }
+}
+document.addEventListener('DOMContentLoaded',()=>{kesiapanRootBus.then(()=>{mulai();pilih('#refresh').addEventListener('click',periksa);}).catch(galat=>{pilih('#state').textContent='ROOT BUS GAGAL';console.error('[AEEA ROOT BUS]',galat);});});
+window.AEEA={versi:'1.2.0',daftar,baca,uraikan,periksa};
+})();

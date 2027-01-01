@@ -1,0 +1,32 @@
+name: AI CAIR Validation
+on:
+  push:
+    branches: [io]
+    paths:
+      - "aicair/**"
+      - ".github/workflows/aicair-ci.yml"
+  pull_request:
+    paths:
+      - "aicair/**"
+      - ".github/workflows/aicair-ci.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check backend syntax
+        working-directory: aicair/server
+        run: npm run check
+      - name: Run contract tests
+        working-directory: aicair/server
+        run: npm test
+      - name: Validate integration registry
+        run: node -e "const r=require('./aicair/integrations.json');if(r.integrations.length!==20)process.exit(1);console.log('Validated',r.integrations.length,'references')"

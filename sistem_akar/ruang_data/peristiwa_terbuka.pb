@@ -1,0 +1,1 @@
+{"identitas":"peristiwa_terbuka","sistem":"PLANETBINTANG","akar":".","fungsi":"penguraian_alamat","algoritma":"pemetaan_deterministik","aktif":true,"standar":"bahasa_indonesia","skema":"pb://","versi":"1.0.0"}

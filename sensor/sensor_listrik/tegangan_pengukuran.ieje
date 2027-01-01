@@ -1,0 +1,10 @@
+ARSITEKTUR SENSORS PLANETBINTANG
+Folder: sensor_listrik
+Nama berkas: tegangan_pengukuran.ieje
+Jenis: ieje
+Berkas integrasi untuk pertukaran data, protokol perangkat, pemetaan kanal, dan sinkronisasi layanan.
+Komponen: tegangan.
+Fungsi: pengukuran pada subsistem sensor listrik.
+Ketentuan: gunakan Bahasa Indonesia; validasi data; catat waktu, satuan, sumber, dan status; tangani nilai tidak sah dengan aman.
+Integrasi: inti_sensor, akuisisi_data, pengolahan_sinyal, komunikasi_sensor, diagnostik_sensor.
+Pelestarian: bagian dari rancangan sistem; tidak menghapus komponen lama.

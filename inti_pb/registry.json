@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "system": "PB CORE — PUTIH BIRU PLANETBINTANG",
+  "identity": {
+    "name": "PB",
+    "meaning": "Putih Biru PlanetBintang",
+    "primary": "#0981D1",
+    "background": "#FFFFFF"
+  },
+  "protocol": {
+    "scheme": "pb://",
+    "resolver": "../routing/router.js",
+    "registry": "../routing/registry.json",
+    "namespaces": {
+      "core": {
+        "enabled": true,
+        "targetType": "internal",
+        "path": "./",
+        "description": "Pusat kendali PlanetBintang"
+      },
+      "system": {
+        "enabled": true,
+        "targetType": "internal",
+        "path": "../",
+        "description": "Root aplikasi PlanetBintang"
+      },
+      "routing": {
+        "enabled": true,
+        "targetType": "internal",
+        "path": "../routing/",
+        "description": "PB Routing Control Center"
+      },
+      "browser": {
+        "enabled": true,
+        "targetType": "internal",
+        "path": "../",
+        "description": "Portal browser PlanetBintang"
+      },
+      "extensions": {
+        "enabled": true,
+        "targetType": "internal",
+        "path": "../routing/",
+        "description": "Registry ekstensi PlanetBintang"
+      },
+      "pages": {
+        "enabled": true,
+        "targetType": "external",
+        "url": "https://planetbintang.github.io/.L/",
+        "description": "GitHub Pages PlanetBintang"
+      },
+      "github": {
+        "enabled": true,
+        "targetType": "external",
+        "url": "https://github.com/planetbintang/.L/",
+        "description": "Repositori GitHub PlanetBintang"
+      }
+    }
+  },
+  "applications": [
+    {
+      "name": "Galeri",
+      "category": "Aplikasi",
+      "description": "Galeri dan sistem koleksi PlanetBintang.",
+      "url": "../galeri/",
+      "status": "Frontend"
+    },
+    {
+      "name": "Perpustakaan",
+      "category": "Aplikasi",
+      "description": "Portal perpustakaan digital.",
+      "url": "../perpustakaan/",
+      "status": "Frontend"
+    },
+    {
+      "name": "VM Desktop REIC",
+      "category": "Sistem",
+      "description": "Lingkungan desktop web PlanetBintang.",
+      "url": "../vmdesktopreic/",
+      "status": "Frontend"
+    },
+    {
+      "name": "OS Media",
+      "category": "Sistem",
+      "description": "Portal media dan sistem OS Media.",
+      "url": "../osmedia/",
+      "status": "Frontend"
+    },
+    {
+      "name": "RILE",
+      "category": "Sistem",
+      "description": "Manajemen dan navigasi file.",
+      "url": "../rile/",
+      "status": "Frontend"
+    },
+    {
+      "name": "IRC",
+      "category": "Komunikasi",
+      "description": "Portal komunikasi IRC.",
+      "url": "../irc/",
+      "status": "Frontend"
+    },
+    {
+      "name": "AI",
+      "category": "Kecerdasan",
+      "description": "Portal layanan AI.",
+      "url": "../ai/",
+      "status": "Frontend"
+    },
+    {
+      "name": "AIREBER",
+      "category": "Kecerdasan",
+      "description": "Sistem AIREBER PlanetBintang.",
+      "url": "../aireber/",
+      "status": "Frontend"
+    },
+    {
+      "name": "AirCloud",
+      "category": "Infrastruktur",
+      "description": "Portal layanan cloud.",
+      "url": "../aircloud/",
+      "status": "Frontend"
+    },
+    {
+      "name": "PTL Elektronik",
+      "category": "Bisnis",
+      "description": "Portal PTL Elektronik.",
+      "url": "../ptlelektronik/",
+      "status": "Frontend"
+    },
+    {
+      "name": "VendorDomain",
+      "category": "Infrastruktur",
+      "description": "Dashboard domain, DNS, hosting dan server.",
+      "url": "../vendordomain/dashboard/",
+      "status": "Frontend"
+    },
+    {
+      "name": "WebAplikasi",
+      "category": "Pengembangan",
+      "description": "Portal aplikasi dan pengelolaan web.",
+      "url": "../webaplikasi/",
+      "status": "Frontend"
+    }
+  ],
+  "integrations": [
+    {
+      "name": "GitHub Repository",
+      "protocol": "HTTPS / GitHub API",
+      "mode": "External service",
+      "url": "https://github.com/planetbintang/.L/",
+      "description": "Repositori kode dan sumber konfigurasi. Operasi API memerlukan autentikasi terpisah."
+    },
+    {
+      "name": "GitHub Pages",
+      "protocol": "HTTPS",
+      "mode": "Static hosting",
+      "url": "https://planetbintang.github.io/.L/",
+      "description": "Hosting frontend statis untuk dashboard dan aplikasi PlanetBintang."
+    },
+    {
+      "name": "PB Routing",
+      "protocol": "pb://",
+      "mode": "In-browser resolver",
+      "url": "../routing/",
+      "description": "Resolver namespace PB dan registry rute terdaftar."
+    }
+  ],
+  "storage": [
+    {
+      "name": "Member Configuration Database",
+      "status": "Backend required",
+      "description": "Database konfigurasi member terpisah per tenant; belum tersambung ke database server."
+    },
+    {
+      "name": "Authentication & Authorization",
+      "status": "Backend required",
+      "description": "Identitas, sesi, peran dan izin harus divalidasi oleh backend tepercaya."
+    },
+    {
+      "name": "Tenant Isolation",
+      "status": "Backend required",
+      "description": "Pemisahan data tenant harus ditegakkan di API dan database, bukan hanya browser."
+    },
+    {
+      "name": "System Configuration Registry",
+      "status": "Registry file active",
+      "description": "Registry publik PB Core dan PB Routing disimpan sebagai file JSON di repositori."
+    },
+    {
+      "name": "Browser Local Preferences",
+      "status": "Device local only",
+      "description": "Preferensi lokal browser tidak menjadi database bersama atau penyimpanan permanen akun."
+    }
+  ],
+  "security": {
+    "unknownRoutes": "deny",
+    "unknownExtensions": "do-not-execute",
+    "credentialsInPublicRegistry": false,
+    "tenantIsolationEnforced": false,
+    "backendConnected": false
+  }
+}

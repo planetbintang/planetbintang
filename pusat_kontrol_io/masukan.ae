@@ -1,0 +1,9 @@
+KONTRAK MASUKAN
+TERIMA: teks, simbol, angka, objek, aplikasi, berkas, folder, domain, alamat_host
+VALIDASI: jenis, nama, ukuran_byte, alamat, duplikasi
+SESI_LANGSUNG: data_valid_diteruskan_seketika
+SESI_TIDAK_LANGSUNG: data_valid_masuk_antrean
+BATAS_NAMA: 240_KARAKTER
+BATAS_NILAI: 4096_KARAKTER
+UKURAN: BILANGAN_BULAT_AMAN_TIDAK_NEGATIF
+PENOLAKAN: masukan_tidak_sah_tidak_diteruskan

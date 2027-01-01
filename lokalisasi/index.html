@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0981D1"><title>Lokalisasi Pengguna · PlanetBintang .L</title>
+<link rel="stylesheet" href="./gaya-lokal.css">
+<script defer src="./inti/mesin-lokal.js"></script>
+<script defer src="./formatlokal/format-lokal.js"></script>
+<script defer src="./deteksinegara/deteksi-negara.js"></script>
+<script defer src="./pengaturan/pengaturan.js"></script>
+</head>
+<body>
+<header><a href="../">PLANETBINTANG .L</a><span>SISTEM LOKALISASI</span></header>
+<main>
+<section class="hero"><p class="eyebrow">PREFERENSI PERANGKAT DAN WILAYAH</p><h1>Lokalisasi Pengguna</h1><p>Menyesuaikan bahasa, negara, wilayah, zona waktu, tanggal, angka, dan mata uang berdasarkan pengaturan perangkat serta pilihan Anda.</p></section>
+<section class="panel">
+<div class="panel-head"><div><h2>Identitas lokal terdeteksi</h2><p>Deteksi awal berjalan di perangkat. Lokasi GPS tidak diminta otomatis.</p></div><button id="refresh" type="button">Deteksi ulang</button></div>
+<div class="facts" id="facts" aria-live="polite"><p>Memeriksa pengaturan perangkat…</p></div>
+</section>
+<section class="panel">
+<h2>Preferensi pengguna</h2>
+<div class="fields">
+<label>Negara<select id="country"><option value="">Pilih negara</option><option value="ID">Indonesia</option><option value="US">Amerika Serikat</option><option value="GB">Britania Raya</option><option value="MY">Malaysia</option><option value="SG">Singapura</option><option value="JP">Jepang</option><option value="AU">Australia</option><option value="IN">India</option><option value="DE">Jerman</option><option value="FR">Prancis</option></select></label>
+<label>Bahasa<select id="language"><option value="id">Bahasa Indonesia</option><option value="en">English</option><option value="ms">Bahasa Melayu</option><option value="ja">日本語</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option></select></label>
+<label>Zona waktu<input id="timezone" readonly></label>
+<label>Format tanggal<select id="dateStyle"><option value="medium">Standar</option><option value="short">Ringkas</option><option value="long">Panjang</option></select></label>
+</div>
+<div class="actions"><button id="save" type="button">Simpan preferensi</button><button id="reset" class="secondary" type="button">Gunakan pengaturan perangkat</button></div>
+<p id="status" role="status"></p>
+</section>
+<section class="panel">
+<h2>Pratinjau format lokal</h2><div class="preview" id="preview"></div>
+</section>
+<section class="panel"><h2>Privasi dan sumber deteksi</h2><ul><li>Bahasa dan zona waktu dibaca dari peramban.</li><li>Negara hanya perkiraan dari locale/zona waktu sampai pengguna memilih negara.</li><li>GPS hanya dapat digunakan setelah izin eksplisit pengguna.</li><li>Preferensi disimpan lokal pada perangkat ini; tidak dikirim ke server.</li></ul></section>
+</main>
+<footer>PlanetBintang .L · Lokalisasi · Pengaturan dapat diubah kapan saja.</footer>
+</body></html>

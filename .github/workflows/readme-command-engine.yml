@@ -1,0 +1,26 @@
+name: README Command Engine
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 * * * *"
+permissions:
+  contents: read
+concurrency:
+  group: planetbintang-readme-command-engine
+  cancel-in-progress: false
+jobs:
+  scan-and-run-declared-commands:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout .L
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Scan README and execute allowlisted commands
+        env:
+          PB_OWNER: planetbintang
+          PB_GITHUB_TOKEN: ${{ secrets.PLANETBINTANG_TOKEN }}
+        run: node shell/readme-engine.mjs

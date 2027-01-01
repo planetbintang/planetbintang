@@ -1,0 +1,1 @@
+{"identitas":"repositori_konsisten","sistem":"PLANETBINTANG","akar":".","fungsi":"aritmetika_biner","algoritma":"pemetaan_deterministik","aktif":true,"standar":"bahasa_indonesia","skema":"pb://","versi":"1.0.0"}

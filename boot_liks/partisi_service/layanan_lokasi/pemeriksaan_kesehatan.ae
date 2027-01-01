@@ -1,0 +1,35 @@
+# BERKAS BOOT LIKS 13792
+# Bahasa: Indonesia
+# Partisi: SERVICE
+# Kelompok: layanan_lokasi
+# Fungsi: pemeriksaan_kesehatan
+# Jenis: AE
+[naskah]
+nama_sistem = "BOOT LIKS"
+nama_layanan = "layanan_lokasi"
+nama_operasi = "pemeriksaan_kesehatan"
+peran_berkas = "data, nilai, dan konfigurasi layanan"
+status_awal = "siap_diperiksa"
+versi_aturan = "1"
+sumber_data = partisi_service
+baca = diizinkan
+tulis = melalui_validasi
+[masukan]
+permintaan = "data_layanan_yang_sah"
+identitas = "wajib_diperiksa"
+parameter = "periksa_tipe_dan_batas"
+[kendali]
+langkah_01 = "periksa_ketersediaan_layanan"
+langkah_02 = "periksa_konfigurasi_dan_izin"
+langkah_03 = "jalankan_pemeriksaan_kesehatan"
+langkah_04 = "catat_hasil_dan_waktu"
+langkah_05 = "kembalikan_status"
+[ketentuan]
+berkas_asal = "jangan_diubah_tanpa_otorisasi"
+data_rusak = "hentikan_dan_laporkan"
+operasi_ganda = "cegah_dengan_kunci_permintaan"
+pemulihan = "gunakan_titik_pulih_terakhir"
+[keluaran]
+berhasil = "status_selesai"
+gagal = "status_gagal_dengan_keterangan"
+catatan = "wajib_disimpan"

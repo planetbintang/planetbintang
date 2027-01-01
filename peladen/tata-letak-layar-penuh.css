@@ -1,0 +1,219 @@
+/* TATA LETAK LAYAR PENUH PLANETBINTANG .L */
+/* Lapisan dasar */
+:root {
+  --pb-layar-dasar: #f7fbff;
+  --pb-layar-putih: #ffffff;
+  --pb-layar-biru: #087fe8;
+  --pb-layar-biru-gelap: #0754ad;
+  --pb-layar-teks: #12395f;
+  --pb-layar-redup: #607b98;
+  --pb-layar-garis: #c9def2;
+  --pb-layar-panel: rgba(255,255,255,.96);
+  --pb-layar-bidang: #edf6ff;
+  --pb-layar-bayangan: 0 8px 26px rgba(22,83,145,.09);
+}
+html, body {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+html { min-height: 100dvh; }
+body {
+  min-height: 100dvh;
+  overflow-x: hidden;
+  color: var(--pb-layar-teks);
+  background: var(--pb-layar-dasar);
+}
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Lapisan kerangka utama memenuhi ruang layar yang tersedia. */
+body:not(.pb-sumber-os) {
+  display: flex;
+  flex-direction: column;
+}
+body:not(.pb-sumber-os) .topbar {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+body:not(.pb-sumber-os) .shell {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  min-height: calc(100dvh - 78px);
+  margin: 0;
+  padding: clamp(8px, 1.2vw, 18px) clamp(5px, .8vw, 14px) 28px;
+}
+body:not(.pb-sumber-os) .footer {
+  flex: 0 0 auto;
+  width: 100%;
+  margin: 0;
+}
+
+/* Lapisan navigasi: posisi tetap, tanpa bidang samping yang menutup konten. */
+body.pb-sumber-os .pb-sos-menu {
+  position: fixed !important;
+  z-index: 20050 !important;
+  left: max(8px, env(safe-area-inset-left)) !important;
+  top: 50% !important;
+  bottom: auto !important;
+  width: clamp(164px, 16vw, 218px) !important;
+  max-height: calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  transform: translateY(-50%) !important;
+}
+body.pb-sumber-os .pb-sos-menu button {
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 48px !important;
+  margin: 0 !important;
+  border: 1px solid #b8d8f5 !important;
+  border-radius: 0 !important;
+  color: #124b80 !important;
+  background: rgba(255,255,255,.94) !important;
+  box-shadow: 0 3px 10px rgba(20,91,155,.08), inset 0 1px #fff !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+body.pb-sumber-os .pb-sos-menu button[aria-current="page"] {
+  border-color: var(--pb-layar-biru) !important;
+  background: #e8f4ff !important;
+  box-shadow: inset 3px 0 var(--pb-layar-biru) !important;
+}
+body.pb-sumber-os .pb-sos-menu button i {
+  border-radius: 0 !important;
+  background: var(--pb-layar-biru) !important;
+  box-shadow: none !important;
+}
+
+/* Lapisan halaman dan konten membentang penuh, tidak dibatasi kartu induk. */
+.platform-page, .enterprise-page, .tools-page, .snaps-page,
+.aircloud-page, .workspace-panel, .section-block,
+#platformPage, #enterpriseMapPage, #toolsPage, #snapsPage,
+#airCloudPage, #fileManager {
+  width: 100%;
+  max-width: none !important;
+  min-width: 0;
+}
+.platform-page, .enterprise-page, .tools-page, .snaps-page,
+.aircloud-page, .workspace-panel {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+main, main > section, .shell > section {
+  min-width: 0;
+  max-width: 100%;
+}
+main img, main video, main iframe, main canvas,
+.shell img, .shell video, .shell iframe, .shell canvas {
+  max-width: 100%;
+}
+
+/* Lapisan panel, kartu, tabel, dan formulir memakai batas putih-biru. */
+.panel, .metric-card, .repo-card, .host-card, .setting-item,
+.common-site-menu-card, .workspace-panel, .platform-view,
+.enterprise-map-shell, .fm-toolbar, .fm-github-catalog {
+  border-color: var(--pb-layar-garis);
+  background-color: var(--pb-layar-panel);
+  box-shadow: var(--pb-layar-bayangan);
+}
+table { width: 100%; max-width: 100%; border-collapse: collapse; }
+th, td { border-color: var(--pb-layar-garis); }
+input, select, textarea {
+  max-width: 100%;
+  border-color: var(--pb-layar-garis);
+  color: var(--pb-layar-teks);
+  background-color: #fff;
+}
+button, .text-button, .icon-button {
+  border-color: var(--pb-layar-garis);
+}
+a { text-underline-offset: 3px; }
+
+/* Lapisan jendela dan dialog berada di atas konten tanpa mengubah alur halaman. */
+#pbApplicationWindow { z-index: 20080; }
+#pbApplicationDock { z-index: 20070; }
+[hidden] { display: none !important; }
+
+/* Desktop lebar: gunakan seluruh bidang kerja. */
+@media (min-width: 1100px) {
+  body:not(.pb-sumber-os) .shell {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  body.pb-sumber-os .pb-home-hero {
+    width: 100%;
+    min-height: 100dvh;
+    height: 100dvh;
+  }
+}
+
+/* Tablet: jaga navigasi dan isi tetap proporsional. */
+@media (max-width: 900px) {
+  body:not(.pb-sumber-os) .shell {
+    min-height: calc(100dvh - 70px);
+    padding: 9px 7px 22px;
+  }
+  body.pb-sumber-os .pb-sos-menu {
+    width: 176px !important;
+  }
+}
+
+/* Ponsel: ruang aman perangkat, navigasi tetap di kiri, konten tidak terpotong. */
+@media (max-width: 650px) {
+  body:not(.pb-sumber-os) .topbar {
+    min-height: 62px;
+    height: auto;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  body:not(.pb-sumber-os) .shell {
+    width: 100%;
+    min-height: calc(100dvh - 62px);
+    padding: 7px 5px calc(18px + env(safe-area-inset-bottom));
+  }
+  body.pb-sumber-os .pb-sos-menu {
+    left: max(5px, env(safe-area-inset-left)) !important;
+    width: min(156px, 41vw) !important;
+    max-height: calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+    gap: 5px !important;
+  }
+  body.pb-sumber-os .pb-sos-menu button {
+    min-height: 43px !important;
+    height: 43px !important;
+    padding: 4px 6px !important;
+    gap: 6px !important;
+    font-size: 12px !important;
+  }
+  body.pb-sumber-os .pb-sos-menu button i {
+    flex: 0 0 30px !important;
+    width: 30px !important;
+    height: 30px !important;
+    font-size: 18px !important;
+  }
+  .platform-page, .enterprise-page, .tools-page, .snaps-page,
+  .aircloud-page, .workspace-panel {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+}
+
+/* Ponsel mendatar dan layar pendek. */
+@media (max-height: 520px) {
+  body.pb-sumber-os .pb-sos-menu {
+    max-height: calc(100dvh - 12px) !important;
+    gap: 3px !important;
+  }
+  body.pb-sumber-os .pb-sos-menu button {
+    min-height: 36px !important;
+    height: 36px !important;
+  }
+}

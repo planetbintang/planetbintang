@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f2f8fd"><meta name="rilemanajer-api" content="/api/rilemanajer/v1">
+<title>RILEMANAJER · PlanetBintang</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./app.css"><link rel="stylesheet" href="./menu_rilemanajer.css"><link rel="stylesheet" href="../../auto-isi-form.css?v=20261216-regex-v1">
+</head>
+<body>
+<header class="top"><a class="brand" href="../">PLANETBINTANG <span>RILEMANAJER</span></a><div class="status" id="connection">MENYIAPKAN PENYIMPANAN</div></header>
+<main class="shell">
+<section class="heading"><div><p class="eyebrow">APLIKASI PENGELOLAAN BERKAS · WEB</p><h1>Pengelola Berkas</h1><p>Kelola berkas, folder, ruang penyimpanan, dan informasi berkas melalui layanan RILEMANAJER.</p></div><button id="refresh" class="primary">Muat ulang</button></section>
+
+<section class="autofill-panel" aria-labelledby="autofillTitle">
+ <div class="autofill-head"><div><p class="eyebrow">INTEGRASI FORMULIR · RILEMANAJER</p><h2 id="autofillTitle">AUTO ISI FORM</h2><p>Isi kolom yang dikenali dari identitas dan konfigurasi PlanetBintang. Nilai lama dan kolom sensitif tidak disentuh.</p></div><span class="autofill-chip">DATABASE LANGSUNG</span></div>
+ <label class="form-label" for="formName">Nama formulir</label><input id="formName" class="form-input" value="Formulir PlanetBintang" maxlength="160">
+ <label class="form-label" for="formFields">Kolom formulir (JSON)</label>
+ <textarea id="formFields" class="form-json" spellcheck="false">[
+  {"name":"project","label":"Nama proyek","type":"text","value":""},
+  {"name":"repository","label":"Repository","type":"text","value":""},
+  {"name":"branch","label":"Cabang","type":"text","value":""},
+  {"name":"website","label":"Alamat situs","type":"url","value":""},
+  {"name":"date","label":"Tanggal","type":"date","value":""},
+  {"name":"description","label":"Deskripsi","type":"textarea","value":""}
+]</textarea>
+ <div class="autofill-actions"><button id="autoFill" class="primary">AUTO ISI SEKARANG</button><button id="autoFillRegex">AUTO ISI REGEX</button><button id="saveForm">SIMPAN KE DATABASE</button><button id="loadForms">RIWAYAT TERSIMPAN</button></div>
+ <div id="autofillSummary" class="autofill-summary" role="status" aria-live="polite">Siap membaca kolom formulir.</div>
+ <div id="autofillHistory" class="autofill-history"></div>
+</section>
+\n<section class="metrics">
+<article><small>JUMLAH BERKAS</small><strong id="objectCount">—</strong></article>
+<article><small>RUANG TERPAKAI</small><strong id="usedBytes">—</strong></article>
+<article><small>SISA RUANG</small><strong id="freeBytes">—</strong></article>
+<article><small>RUANG PENYIMPANAN</small><strong id="namespaceCount">—</strong></article>
+</section>
+<section class="workspace">
+<aside><h2>Ruang penyimpanan</h2><nav id="namespaces" aria-label="Daftar ruang penyimpanan"></nav><div class="note">Data produksi harus berada pada penyimpanan tetap di luar folder publik GitHub Pages.</div></aside>
+<section class="browser">
+<div class="toolbar"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Cari nama berkas atau lokasi…"></label><button id="upFolder">Naik satu tingkat</button><button id="newFolder">Folder baru</button><label class="upload">Unggah berkas<input id="upload" type="file" multiple></label></div>
+<div class="crumb" id="breadcrumb">/</div>
+<div class="tablewrap"><table><thead><tr><th>Nama</th><th>Jenis</th><th>Ukuran</th><th>Terakhir diubah</th><th>Tindakan</th></tr></thead><tbody id="objects"><tr><td colspan="5" class="empty">Menghubungkan ke RILEMANAJER…</td></tr></tbody></table></div>
+<p id="message" class="message" role="status" aria-live="polite">Menunggu layanan penyimpanan.</p>
+</section></section></main>
+<script src="../../auto-isi-form.js?v=20261216-regex-v1" defer></script>
+<script type="module" src="./app.mjs"></script><script src="./menu_rilemanajer.js" defer></script>
+</body></html>

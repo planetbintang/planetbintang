@@ -1,0 +1,17 @@
+Options -Indexes
+DirectoryIndex beranda.aeea
+AddType text/html .aeea
+AddType text/css .ea
+AddType application/javascript .ieje
+
+<FilesMatch "\\.(aeea|ae|ea|ieje|nz)$">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "^(beranda\\.aeea|tampilan\\.ea|runtime_aeea\\.ieje|kesehatan\\.nz)$">
+    Require all granted
+</FilesMatch>
+
+<FilesMatch "^(kesehatan|pemuat)\\.nz$">
+    SetHandler application/x-httpd-php
+</FilesMatch>

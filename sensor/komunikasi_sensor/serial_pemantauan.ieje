@@ -1,0 +1,10 @@
+ARSITEKTUR SENSORS PLANETBINTANG
+Folder: komunikasi_sensor
+Nama berkas: serial_pemantauan.ieje
+Jenis: ieje
+Berkas integrasi untuk pertukaran data, protokol perangkat, pemetaan kanal, dan sinkronisasi layanan.
+Komponen: serial.
+Fungsi: pemantauan pada subsistem komunikasi sensor.
+Ketentuan: gunakan Bahasa Indonesia; validasi data; catat waktu, satuan, sumber, dan status; tangani nilai tidak sah dengan aman.
+Integrasi: inti_sensor, akuisisi_data, pengolahan_sinyal, komunikasi_sensor, diagnostik_sensor.
+Pelestarian: bagian dari rancangan sistem; tidak menghapus komponen lama.

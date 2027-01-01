@@ -1,0 +1,19 @@
+{
+  "module": 468,
+  "name": "Audit Trail",
+  "gates": [
+    "authenticated-session",
+    "tenant-isolation",
+    "rbac",
+    "audit",
+    "secret-rejection",
+    "no-provider-side-effects"
+  ],
+  "checks": [
+    "load",
+    "create",
+    "update",
+    "delete",
+    "export"
+  ]
+}

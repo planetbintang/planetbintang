@@ -1,16 +1,16 @@
-# Integrasi dan Kode Sistem — al.l
+# Integrasi dan Kode Sistem — pb.planetbintang
 
-Kode JavaScript aktif di peramban untuk mendaftarkan sistem ke wadah PB.
+Kode berikut aktif di peramban untuk mendaftarkan sistem dan mengirim peristiwa ke wadah PB.
 
 ```javascript
 (function () {
   "use strict";
   const pb = window.PB = window.PB || {};
   pb.sistem = pb.sistem || {};
-  pb.sistem["al.l"] = {nama:"al.l",jenis:"Sistem AL.L",repositori:"https://github.com/planetbintang/al.l",status:"terdaftar",waktu:new Date().toISOString()};
-  window.dispatchEvent(new CustomEvent("pb:sistem:terdaftar", {detail:pb.sistem["al.l"]}));
+  pb.sistem["pb.planetbintang"] = {nama:"pb.planetbintang",jenis:"Sistem inti PB",repositori:"https://github.com/planetbintang/pb.planetbintang",status:"terdaftar",waktu:new Date().toISOString()};
+  window.dispatchEvent(new CustomEvent("pb:sistem:terdaftar", {detail:pb.sistem["pb.planetbintang"]}));
 })();
-window.addEventListener("pb:sistem:terdaftar", e => {if(e.detail?.nama) console.info("PB:",e.detail.nama);});
+window.addEventListener("pb:sistem:terdaftar", e => {if(e.detail && e.detail.nama) console.info("PB:",e.detail.nama);});
 ```
 
-Kode ini adalah jembatan peristiwa peramban, bukan API backend. Jangan menyimpan rahasia di kode publik. Verifikasi asal, izin, cabang, dan validasi sebelum produksi.
+Jembatan ini tidak menyediakan koneksi jaringan atau API backend. Verifikasi endpoint, autentikasi, otorisasi, dan validasi data sebelum produksi.

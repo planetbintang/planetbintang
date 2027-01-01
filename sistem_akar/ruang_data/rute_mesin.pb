@@ -1,0 +1,1 @@
+{"identitas":"rute_mesin","sistem":"PLANETBINTANG","akar":".","fungsi":"pengujian_sistem","algoritma":"pemetaan_deterministik","aktif":true,"standar":"bahasa_indonesia","skema":"pb://","versi":"1.0.0"}

@@ -1,0 +1,22 @@
+{
+  "nama": "Pangkalan Data Indeks NID",
+  "versi": 1,
+  "keterangan": "Skema indeks hasil pemindaian; indeks aktual dibuat saat pemindaian dan dapat diekspor.",
+  "kolom": [
+    "repositori",
+    "cabang",
+    "waktu_pemindaian",
+    "lokasi",
+    "jenis",
+    "bahasa",
+    "ukuran",
+    "sha"
+  ],
+  "metadata_riwayat": [
+    "nama_penulis",
+    "waktu_penulisan_komit",
+    "nama_pengubah",
+    "waktu_pengubahan_komit",
+    "sha_komit"
+  ]
+}

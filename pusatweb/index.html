@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Pusat integrasi dan akses seluruh repositori PlanetBintang.">
+<title>Pusat Web | PlanetBintang</title>
+<style>
+:root{color-scheme:light;--biru:#087fc8;--birutua:#07558c;--latar:#f3f9ff;--garis:#d7e9f7;--teks:#17364d}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff 0%,#edf7ff 65%,#e5f3ff 100%);color:var(--teks);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:30px clamp(18px,5vw,64px) 24px;border-bottom:1px solid var(--garis);background:#ffffffdf}
+.merek{font-weight:850;letter-spacing:.08em;color:var(--birutua)}h1{margin:12px 0 4px;font-size:clamp(27px,5vw,44px);line-height:1.1}header p{max-width:760px;margin:10px 0;color:#547086}
+main{max-width:1400px;margin:auto;padding:26px clamp(16px,4vw,48px) 60px}
+.ringkasan{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}.angka{background:#fff;border:1px solid var(--garis);padding:12px 18px;min-width:130px}.angka b{display:block;color:var(--biru);font-size:24px}.angka span{font-size:12px;color:#58768b}
+.kontrol{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.kontrol input,.kontrol select{min-height:44px;border:1px solid #b9d8ed;background:#fff;padding:10px 13px;color:var(--teks);font:inherit}.kontrol input{flex:1;min-width:220px}
+.daftar{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.kartu{display:flex;flex-direction:column;gap:8px;min-height:104px;padding:15px;background:#fff;border:1px solid var(--garis);text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}.kartu:hover{border-color:var(--biru);transform:translateY(-2px)}.nama{font-weight:750;overflow-wrap:anywhere}.status{font-size:10px;font-weight:800;letter-spacing:.08em;width:max-content;padding:2px 7px}.publik{background:#e6f5ff;color:#07558c}.privat{background:#fff2df;color:#88510b}small{color:#668196}
+.catatan{margin-top:26px;padding:16px;border-left:4px solid var(--biru);background:#fff;border-top:1px solid var(--garis);border-right:1px solid var(--garis);border-bottom:1px solid var(--garis)}
+footer{padding:22px clamp(18px,5vw,64px);border-top:1px solid var(--garis);color:#668196;background:#fff;font-size:12px}
+</style></head>
+<body>
+<header><div class="merek">PLANETBINTANG · PUSAT WEB</div><h1>PUSAT INTEGRASI REPOSITORI</h1><p>Satu titik akses untuk menelusuri repositori PlanetBintang, memeriksa cabang sumber, dan membuka proyek pada GitHub. Berkas sumber tetap dipertahankan di repositori asal.</p></header>
+<main>
+<section class="ringkasan" aria-label="Ringkasan repositori"><div class="angka"><b>84</b><span>Repositori sumber</span></div><div class="angka"><b>44</b><span>Repositori publik</span></div><div class="angka"><b>40</b><span>Repositori privat</span></div></section>
+<div class="kontrol"><input id="cari" type="search" placeholder="Cari nama repositori..." aria-label="Cari repositori"><select id="jenis" aria-label="Filter visibilitas"><option value="semua">Semua visibilitas</option><option value="public">Publik</option><option value="private">Privat</option></select></div>
+<section class="daftar" id="daftar"><a class="kartu" href="https://github.com/planetbintang/pencarianutama/tree/io" target="_blank" rel="noopener"><span class="nama">pencarianutama</span><span class="status publik">PUBLIK</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/hubcodepanel/tree/main" target="_blank" rel="noopener"><span class="nama">hubcodepanel</span><span class="status privat">PRIVAT</span><small>Cabang: main</small></a>
+<a class="kartu" href="https://github.com/planetbintang/launcerutama/tree/io" target="_blank" rel="noopener"><span class="nama">launcerutama</span><span class="status publik">PUBLIK</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/elit../tree/io" target="_blank" rel="noopener"><span class="nama">elit..</span><span class="status privat">PRIVAT</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/Reber/tree/main" target="_blank" rel="noopener"><span class="nama">Reber</span><span class="status privat">PRIVAT</span><small>Cabang: main</small></a>
+<a class="kartu" href="https://github.com/planetbintang/payment/tree/main" target="_blank" rel="noopener"><span class="nama">payment</span><span class="status privat">PRIVAT</span><small>Cabang: main</small></a>
+<a class="kartu" href="https://github.com/planetbintang/rep/tree/main" target="_blank" rel="noopener"><span class="nama">rep</span><span class="status privat">PRIVAT</span><small>Cabang: main</small></a>
+<a class="kartu" href="https://github.com/planetbintang/project/tree/main" target="_blank" rel="noopener"><span class="nama">project</span><span class="status privat">PRIVAT</span><small>Cabang: main</small></a>
+<a class="kartu" href="https://github.com/planetbintang/meapp/tree/main" target="_blank" rel="noopener"><span class="nama">meapp</span><span class="status privat">PRIVAT</span><small>Cabang: main</small></a>
+<a class="kartu" href="https://github.com/planetbintang/myapp/tree/main" target="_blank" rel="noopener"><span class="nama">myapp</span><span class="status privat">PRIVAT</span><small>Cabang: main</small></a>
+<a class="kartu" href="https://github.com/planetbintang/io/tree/io" target="_blank" rel="noopener"><span class="nama">io</span><span class="status privat">PRIVAT</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/menu/tree/io" target="_blank" rel="noopener"><span class="nama">menu</span><span class="status publik">PUBLIK</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/0/tree/io" target="_blank" rel="noopener"><span class="nama">0</span><span class="status privat">PRIVAT</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/1/tree/io" target="_blank" rel="noopener"><span class="nama">1</span><span class="status privat">PRIVAT</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/2/tree/io" target="_blank" rel="noopener"><span class="nama">2</span><span class="status privat">PRIVAT</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/3/tree/io" target="_blank" rel="noopener"><span class="nama">3</span><span class="status privat">PRIVAT</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/4/tree/io" target="_blank" rel="noopener"><span class="nama">4</span><span class="status privat">PRIVAT</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/5/tree/io" target="_blank" rel="noopener"><span class="nama">5</span><span class="status privat">PRIVAT</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/6/tree/io" target="_blank" rel="noopener"><span class="nama">6</span><span class="status privat">PRIVAT</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/7/tree/io" target="_blank" rel="noopener"><span class="nama">7</span><span class="status privat">PRIVAT</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/8/tree/io" target="_blank" rel="noopener"><span class="nama">8</span><span class="status privat">PRIVAT</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/9/tree/io" target="_blank" rel="noopener"><span class="nama">9</span><span class="status privat">PRIVAT</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/lisensimediadigital/tree/io" target="_blank" rel="noopener"><span class="nama">lisensimediadigital</span><span class="status privat">PRIVAT</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/southeastapp/tree/io" target="_blank" rel="noopener"><span class="nama">southeastapp</span><span class="status privat">PRIVAT</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/ptl/tree/digital" target="_blank" rel="noopener"><span class="nama">ptl</span><span class="status privat">PRIVAT</span><small>Cabang: digital</small></a>
+<a class="kartu" href="https://github.com/planetbintang/Profile/tree/io" target="_blank" rel="noopener"><span class="nama">Profile</span><span class="status privat">PRIVAT</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/modeperbaikan/tree/io" target="_blank" rel="noopener"><span class="nama">modeperbaikan</span><span class="status privat">PRIVAT</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/.southeastapp.digital/tree/io" target="_blank" rel="noopener"><span class="nama">.southeastapp.digital</span><span class="status privat">PRIVAT</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/Docs/tree/io" target="_blank" rel="noopener"><span class="nama">Docs</span><span class="status privat">PRIVAT</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/cd/tree/io" target="_blank" rel="noopener"><span class="nama">cd</span><span class="status privat">PRIVAT</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/bank/tree/io" target="_blank" rel="noopener"><span class="nama">bank</span><span class="status privat">PRIVAT</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/aiueon/tree/io" target="_blank" rel="noopener"><span class="nama">aiueon</span><span class="status privat">PRIVAT</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/file.online/tree/io" target="_blank" rel="noopener"><span class="nama">file.online</span><span class="status privat">PRIVAT</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/jenis/tree/io" target="_blank" rel="noopener"><span class="nama">jenis</span><span class="status privat">PRIVAT</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/datapost/tree/io" target="_blank" rel="noopener"><span class="nama">datapost</span><span class="status privat">PRIVAT</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/.../tree/i" target="_blank" rel="noopener"><span class="nama">...</span><span class="status privat">PRIVAT</span><small>Cabang: i</small></a>
+<a class="kartu" href="https://github.com/planetbintang/Dashboard/tree/io" target="_blank" rel="noopener"><span class="nama">Dashboard</span><span class="status privat">PRIVAT</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/public_html/tree/io" target="_blank" rel="noopener"><span class="nama">public_html</span><span class="status privat">PRIVAT</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/owner/tree/io" target="_blank" rel="noopener"><span class="nama">owner</span><span class="status publik">PUBLIK</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/ptlstudio/tree/main" target="_blank" rel="noopener"><span class="nama">ptlstudio</span><span class="status publik">PUBLIK</span><small>Cabang: main</small></a>
+<a class="kartu" href="https://github.com/planetbintang/.sumberkode/tree/io" target="_blank" rel="noopener"><span class="nama">.sumberkode</span><span class="status publik">PUBLIK</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/index.html.app/tree/io" target="_blank" rel="noopener"><span class="nama">index.html.app</span><span class="status privat">PRIVAT</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/browser/tree/io" target="_blank" rel="noopener"><span class="nama">browser</span><span class="status privat">PRIVAT</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/al.l/tree/io" target="_blank" rel="noopener"><span class="nama">al.l</span><span class="status publik">PUBLIK</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/100.100.100.9/tree/io" target="_blank" rel="noopener"><span class="nama">100.100.100.9</span><span class="status publik">PUBLIK</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/aireber/tree/io" target="_blank" rel="noopener"><span class="nama">aireber</span><span class="status privat">PRIVAT</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/appmanusim/tree/main" target="_blank" rel="noopener"><span class="nama">appmanusim</span><span class="status privat">PRIVAT</span><small>Cabang: main</small></a>
+<a class="kartu" href="https://github.com/planetbintang/PUTIHBIRU/tree/io" target="_blank" rel="noopener"><span class="nama">PUTIHBIRU</span><span class="status publik">PUBLIK</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/.run/tree/io" target="_blank" rel="noopener"><span class="nama">.run</span><span class="status publik">PUBLIK</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/view/tree/io" target="_blank" rel="noopener"><span class="nama">view</span><span class="status publik">PUBLIK</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/A/tree/io" target="_blank" rel="noopener"><span class="nama">A</span><span class="status publik">PUBLIK</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/B/tree/io" target="_blank" rel="noopener"><span class="nama">B</span><span class="status publik">PUBLIK</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/C/tree/io" target="_blank" rel="noopener"><span class="nama">C</span><span class="status publik">PUBLIK</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/D/tree/io" target="_blank" rel="noopener"><span class="nama">D</span><span class="status publik">PUBLIK</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/E/tree/io" target="_blank" rel="noopener"><span class="nama">E</span><span class="status publik">PUBLIK</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/G/tree/io" target="_blank" rel="noopener"><span class="nama">G</span><span class="status publik">PUBLIK</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/F/tree/io" target="_blank" rel="noopener"><span class="nama">F</span><span class="status publik">PUBLIK</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/H/tree/io" target="_blank" rel="noopener"><span class="nama">H</span><span class="status publik">PUBLIK</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/I/tree/io" target="_blank" rel="noopener"><span class="nama">I</span><span class="status publik">PUBLIK</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/j/tree/io" target="_blank" rel="noopener"><span class="nama">j</span><span class="status publik">PUBLIK</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/K/tree/io" target="_blank" rel="noopener"><span class="nama">K</span><span class="status publik">PUBLIK</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/l/tree/io" target="_blank" rel="noopener"><span class="nama">l</span><span class="status publik">PUBLIK</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/m/tree/io" target="_blank" rel="noopener"><span class="nama">m</span><span class="status publik">PUBLIK</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/N/tree/io" target="_blank" rel="noopener"><span class="nama">N</span><span class="status publik">PUBLIK</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/O/tree/io" target="_blank" rel="noopener"><span class="nama">O</span><span class="status publik">PUBLIK</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/P/tree/io" target="_blank" rel="noopener"><span class="nama">P</span><span class="status publik">PUBLIK</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/q/tree/io" target="_blank" rel="noopener"><span class="nama">q</span><span class="status publik">PUBLIK</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/R/tree/io" target="_blank" rel="noopener"><span class="nama">R</span><span class="status publik">PUBLIK</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/S/tree/io" target="_blank" rel="noopener"><span class="nama">S</span><span class="status publik">PUBLIK</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/T/tree/io" target="_blank" rel="noopener"><span class="nama">T</span><span class="status publik">PUBLIK</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/u/tree/io" target="_blank" rel="noopener"><span class="nama">u</span><span class="status publik">PUBLIK</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/V/tree/io" target="_blank" rel="noopener"><span class="nama">V</span><span class="status publik">PUBLIK</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/W/tree/io" target="_blank" rel="noopener"><span class="nama">W</span><span class="status publik">PUBLIK</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/x/tree/io" target="_blank" rel="noopener"><span class="nama">x</span><span class="status publik">PUBLIK</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/Y/tree/io" target="_blank" rel="noopener"><span class="nama">Y</span><span class="status publik">PUBLIK</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/Z/tree/io" target="_blank" rel="noopener"><span class="nama">Z</span><span class="status publik">PUBLIK</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/sy/tree/io" target="_blank" rel="noopener"><span class="nama">sy</span><span class="status publik">PUBLIK</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/isi/tree/io" target="_blank" rel="noopener"><span class="nama">isi</span><span class="status publik">PUBLIK</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/ol/tree/io" target="_blank" rel="noopener"><span class="nama">ol</span><span class="status publik">PUBLIK</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/www/tree/io" target="_blank" rel="noopener"><span class="nama">www</span><span class="status publik">PUBLIK</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/webaplikasi/tree/io" target="_blank" rel="noopener"><span class="nama">webaplikasi</span><span class="status publik">PUBLIK</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/airefer/tree/main" target="_blank" rel="noopener"><span class="nama">airefer</span><span class="status publik">PUBLIK</span><small>Cabang: main</small></a>
+<a class="kartu" href="https://github.com/planetbintang/.io/tree/io" target="_blank" rel="noopener"><span class="nama">.io</span><span class="status privat">PRIVAT</span><small>Cabang: io</small></a>
+<a class="kartu" href="https://github.com/planetbintang/planetbintang.L/tree/main" target="_blank" rel="noopener"><span class="nama">planetbintang.L</span><span class="status publik">PUBLIK</span><small>Cabang: main</small></a></section>
+<div class="catatan"><b>Catatan akses dan keamanan</b><br>Repositori privat tetap memerlukan izin masuk GitHub dan tidak otomatis dapat dibaca pengunjung situs publik. Portal ini menyediakan indeks dan tautan sumber; isi repositori belum disalin atau dipublikasikan massal. Sebelum penggabungan berkas privat ke situs publik, setiap sumber harus diperiksa untuk token, kata sandi, kunci API, data pribadi, berkas biner, lisensi, dan konflik nama.</div>
+</main>
+<footer>PLANETBINTANG · PUSAT WEB · Sumber inventaris: repositori yang terlihat oleh koneksi GitHub saat pembaruan.</footer>
+<script>
+const cari=document.getElementById('cari'),jenis=document.getElementById('jenis'),kartu=[...document.querySelectorAll('.kartu')];
+function saring(){const q=cari.value.toLocaleLowerCase('id'),j=jenis.value;kartu.forEach(k=>{const nama=k.querySelector('.nama').textContent.toLocaleLowerCase('id'),privat=k.querySelector('.status').classList.contains('privat');k.hidden=!(nama.includes(q)&&(j==='semua'||(j==='private')===privat));});}
+cari.addEventListener('input',saring);jenis.addEventListener('change',saring);
+</script></body></html>

@@ -1,0 +1,48 @@
+SISTEM TITIK PLANETBINTANG
+Versi: 1.0.0
+Bahasa: id-ID
+Repositori: planetbintang/planetbintang.github.io
+Cabang: io
+
+IDENTITAS AKAR
+Titik (.) mewakili akar repositori.
+Namespace sistem akar: .planetbintang/
+Ruang titik dua: :/
+Alamat Pages: https://planetbintang.github.io/
+Alamat domain: https://planetbintang.com/
+
+SKEMA ALAMAT
+pb://planetbintang
+pb://planetbintang.github.io
+pb://planetbintang/planetbintang.github.io
+pb://planetbintang.com
+pb://com.planetbintang
+
+ATURAN PEMETAAN
+1. Akar titik dipetakan ke akar GitHub Pages.
+2. Direktori titik dua menjadi ruang sistem terpisah di dalam repositori.
+3. Domain planetbintang.github.io dipetakan ke alamat Pages.
+4. Domain planetbintang.com dipetakan ke alamat domain utama.
+5. Jalur relatif tidak boleh keluar dari akar.
+6. HTTPS diwajibkan untuk alamat web resmi.
+7. Kredensial dan port khusus ditolak.
+8. Data masukan divalidasi sebelum diproses.
+
+ARITMETIKA BINER
+Bilangan biner hanya menerima digit 0 dan 1.
+Operasi yang disediakan: tambah, kurang, kali, bagi, sisa, konversi desimal.
+Pengurangan negatif dan pembagian dengan nol ditolak.
+Operasi bilangan besar menggunakan BigInt pada mesin JavaScript.
+
+INTEGRASI
+Mesin utama: .planetbintang/sistem_titik/mesin_titik.js
+Antarmuka ruang titik dua: :/sistem_titik/index.html
+Penghubung antarmuka: :/sistem_titik/penghubung_titik.js
+API mandiri: window.PBTitik
+Kompatibilitas: tidak mengubah atau menimpa window.PB yang telah ada.
+
+KEAMANAN DAN BATAS
+Tidak menyimpan token, kata sandi, atau kunci API.
+Tidak mengklaim backend eksternal aktif tanpa koneksi yang terverifikasi.
+Tidak menjalankan perintah server dari halaman statis.
+Tidak menghapus atau mengganti berkas lama.

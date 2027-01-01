@@ -1,0 +1,10 @@
+LIKS_NATIVE_FILE
+extension=nz
+area=kernel
+service=system
+component=recovery
+operation=allocate
+system=LIKS
+format=native
+status=ready
+end=LIKS_NATIVE_FILE

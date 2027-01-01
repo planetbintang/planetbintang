@@ -1,0 +1,139 @@
+# KONFIGURASI INTEGRASI UTAMA PLANETBINTANG
+# Format: AEEA 1.0
+# Cakupan: seluruh direktori dan berkas pada repositori ini
+# Cabang sasaran: io
+# Prinsip: tambah dan integrasikan tanpa menghapus kode lama.
+
+identitas:
+  nama: PlanetBintang
+  jenis: sistem_terpadu
+  versi: "1.0"
+  bahasa: id_ID
+  akar: "."
+  pusat_integrasi: "√/"
+  registri_pusat: "√/pusat_sistem.json"
+  indeks_pusat: "√/index.html"
+  indeks_metadata_pusat: "√/indeks.aeea"
+  mesin_integrasi: ".planetbintang/inti/penghubung_keseluruhan.js"
+  berkas_konfigurasi: ".aeea"
+
+penemuan:
+  cakupan: seluruh_direktori
+  pemindaian: rekursif
+  sertakan_direktori_tersembunyi: benar
+  kecualikan:
+    - ".git/"
+    - ".github/cache/"
+    - "node_modules/"
+    - "vendor/"
+    - "dist/"
+    - "build/"
+  perlakuan_berkas_lama: pertahankan
+  perlakuan_berkas_tidak_dikenal: daftarkan_dan_jangan_ubah
+
+aturan_direktori:
+  setiap_direktori:
+    wajib_terdaftar: benar
+    identitas: jalur_rel
+    konfigurasi_lokal: ".aeea"
+    pewarisan: konfigurasi_akar
+    prioritas: konfigurasi_lokal_mengganti_hanya_kunci_yang_ditetapkan
+    jangan_buat_berkas_kosong: benar
+  direktori_baru:
+    daftarkan_otomatis: benar
+    validasi_sebelum_digunakan: benar
+    jangan_menghapus_direktori_lama: benar
+
+integrasi:
+  akar_sistem: "√/"
+  protokol: "pb://"
+  repositori: "planetbintang/pb.planetbintang"
+  cabang: "io"
+  inti: "inti/"
+  runtime: "runtime/"
+  bus_peristiwa: "root_bus/"
+  pengelola_integrasi: "aeea/"
+  antarmuka_depan: "antarmuka_depan/"
+  antarmuka_belakang: "antarmuka_belakang/"
+  penyimpanan: "penyimpanan/"
+  data: "data/"
+  konfigurasi: "konfigurasi/"
+  layanan: "layanan/"
+  dokumentasi: "dokumentasi/"
+  pemetaan:
+    frontend_backend: melalui_api_terdaftar
+    backend_database: melalui_lapisan_data
+    aplikasi_runtime: melalui_pendaftaran_layanan
+    sistem_lama: melalui_adaptor_tanpa_penggantian
+
+
+lapisan_aktif:
+  identitas_protokol: ".planetbintang/inti/konfigurasi_identitas.reic"
+  protokol_pb: ".planetbintang/protokol_pb/konfigurasi_pb.reic"
+  mesin_inti: ".planetbintang/inti/mesin_akar.js"
+  antarmuka_akar: "index.html"
+  antarmuka_pusat: "√/index.html"
+  antarmuka_publik: "√PB/index.html"
+  layanan_belakang: ".planetbintang/layanan/mesin_layanan_terpadu.js"
+  runtime_pemuat: "root_bus_aeea/pemuat_root.js"
+  runtime_pelaksana: "root_bus_aeea/pelaksana_universal.js"
+  pengarah_pusat: "√/pengarah_pusat.js"
+  integrasi_seluruh_lapisan: "√/integrasi_seluruh_lapisan.js"
+  keamanan: ".planetbintang/inti/mesin_keamanan.js"
+  api_integrasi: ".planetbintang/inti/mesin_integrasi.js"
+  data: "√/data/"
+  penyimpanan: "√/storage/"
+  akun: "acct/"
+  kendali_pemantauan: "sys/"
+  dokumentasi: "√/dokumentasi/"
+  pengujian: "tests/"
+  penerbitan: "√/pusat_sistem.json"
+  status: "terdaftar_dan_diperiksa_oleh_runtime"
+
+kontrak:
+  penamaan:
+    bahasa: Indonesia
+    pemisah_kata: "_"
+    larangan_pemisah: "-"
+    angka_dalam_nama: hindari
+  berkas:
+    wajib_memiliki_isi: benar
+    ekstensi_asli: pertahankan
+    nama_asli: pertahankan_kecuali_disetujui
+  dependensi:
+    catat_sumber_dan_tujuan: benar
+    tolak_siklus_kritis: benar
+    periksa_jalur: benar
+  keamanan:
+    rahasia: jangan_simpan_di_repositori
+    akses: hak_minimum
+    validasi_masukan: wajib
+    komunikasi: gunakan_api_terdaftar
+
+siklus:
+  - temukan_direktori_dan_berkas
+  - baca_konfigurasi_akar_dan_lokal
+  - bentuk_registri_sistem
+  - periksa_dependensi_dan_jalur
+  - hubungkan_layanan_melalui_bus
+  - validasi_kontrak_antarmuka
+  - catat_status_integrasi
+  - laporkan_kegagalan_tanpa_menghapus_data
+
+validasi:
+  wajib:
+    - konfigurasi_dapat_dibaca
+    - jalur_tujuan_tersedia
+    - dependensi_terdaftar
+    - tidak_ada_referensi_berkas_yang_hilang
+    - tidak_ada_konflik_kunci_konfigurasi
+    - berkas_lama_tetap_utuh
+  gagal:
+    tindakan: hentikan_perubahan_terkait
+    pemulihan: pertahankan_keadaan_sebelumnya
+    laporan: "aeea/pemantauan/hasil_validasi"
+
+catatan:
+  status: kontrak_integrasi_dideklarasikan
+  batasan: konfigurasi_ini_tidak_menjalankan_layanan_dengan_sendirinya
+  penerapan_runtime: penghubung_runtime_harus_membaca_dan_memvalidasi_berkas_ini

@@ -1,0 +1,26 @@
+/* PENGAWAS PUSAT: waktu, kalender, direktori aktivitas, storage dan jaringan. */
+"use strict";
+(()=>{
+const $=id=>document.getElementById(id), catatan=[], layanan=[];
+let indeks=0,sampel={byte:0,waktu:Date.now()};
+const format=n=>{if(n<1024)return n.toFixed(0)+" B";const u=["KB","MB","GB","TB"];let i=-1;do{n/=1024;i++;}while(n>=1024&&i<u.length-1);return n.toFixed(2)+" "+u[i];};
+function rekam(direktori,arah,aktivitas,hasil="tercatat"){
+const d=new Date(),x={indeks:++indeks,waktu:d.toLocaleTimeString("id-ID",{hour12:false}),direktori,arah,aktivitas,hasil,cap:d.getTime()};
+catatan.unshift(x);if(catatan.length>100)catatan.pop();gambarTabel();$("pantauAktivitas").textContent=catatan.length;$("pantauIndeks").textContent=indeks;gambarGrafik();
+}
+function gambarTabel(){const t=$("tabelPantauAktivitas");t.replaceChildren();if(!catatan.length){const r=document.createElement("tr"),c=document.createElement("td");c.colSpan=6;c.textContent="Menunggu aktivitas.";r.append(c);t.append(r);return;}catatan.slice(0,25).forEach(x=>{const r=document.createElement("tr");[x.indeks,x.waktu,x.direktori,x.arah,x.aktivitas,x.hasil].forEach(v=>{const c=document.createElement("td");c.textContent=String(v);r.append(c);});t.append(r);});}
+function gambarGrafik(){const c=$("grafikPantau");if(!c)return;const w=c.clientWidth||500,h=130,r=window.devicePixelRatio||1;c.width=w*r;c.height=h*r;const x=c.getContext("2d");x.scale(r,r);x.clearRect(0,0,w,h);x.strokeStyle="#dceaf5";for(let y=10;y<h;y+=30){x.beginPath();x.moveTo(0,y);x.lineTo(w,y);x.stroke();}const a=Array(12).fill(0),now=Date.now();catatan.forEach(v=>{const m=Math.floor((now-v.cap)/300000);if(m>=0&&m<12)a[11-m]++;});const max=Math.max(4,...a),step=w/12;x.fillStyle="#1386c8";a.forEach((v,i)=>x.fillRect(i*step+step*.2,h-12-v/max*(h-28),step*.58,v/max*(h-28)));}
+function waktu(){const d=new Date();$("pantauJam").textContent=d.toLocaleTimeString("id-ID",{hour12:false});$("pantauTanggal").textContent=d.toLocaleDateString("id-ID");$("pantauKalender").textContent=d.toLocaleDateString("id-ID",{dateStyle:"full"});$("pantauIndeksWaktu").textContent=d.getHours()*3600+d.getMinutes()*60+d.getSeconds();$("pantauZona").textContent=Intl.DateTimeFormat().resolvedOptions().timeZone;}
+async function storage(){try{const s=await navigator.storage.estimate(),u=s.usage||0,q=s.quota||0;$("ruangPakai").textContent=format(u);$("ruangSisa").textContent=q?format(Math.max(0,q-u)):"Tidak diketahui";$("ruangKuota").textContent=q?format(q):"Tidak diketahui";$("barPenyimpanan").style.width=q?Math.min(100,u/q*100)+"%":"0%";}catch{$("ruangPakai").textContent="Tidak tersedia";}}
+function jaringan(){let b=0;try{performance.getEntriesByType("resource").forEach(e=>b+=e.transferSize||0);}catch{}const n=Date.now(),l=Math.max(0,(b-sampel.byte)/Math.max(.001,(n-sampel.waktu)/1000));sampel={byte:b,waktu:n};$("pantauLaju").textContent=format(l)+"/s";$("pantauBit").textContent=Math.round(l*8).toLocaleString("id-ID")+" bit/s";$("pantauMB").textContent=(l/1048576).toFixed(4)+" MB/s";$("pantauGB").textContent=(l/1073741824).toFixed(6)+" GB/s";$("statusInternet").textContent=navigator.onLine?"PERANGKAT TERHUBUNG":"LURUH";}
+function gambarLayanan(){const t=$("tabelLayanan");t.replaceChildren();$("pantauDomain").textContent=layanan.length;if(!layanan.length){const r=document.createElement("tr"),c=document.createElement("td");c.colSpan=5;c.textContent="Belum ada layanan.";r.append(c);t.append(r);return;}layanan.forEach((v,i)=>{const r=document.createElement("tr");[i+1,v.nama,v.url,new URL(v.url).protocol.toUpperCase().replace(":",""),"TERDAFTAR · BELUM DIPERIKSA"].forEach(z=>{const c=document.createElement("td");c.textContent=z;r.append(c);});t.append(r);});}
+$("formLayanan").addEventListener("submit",e=>{e.preventDefault();try{const u=new URL($("alamatLayanan").value.trim()),n=$("namaLayananPantau").value.trim();if(!["http:","https:"].includes(u.protocol))throw Error("Protokol harus HTTP atau HTTPS.");if(!n)throw Error("Nama layanan wajib diisi.");if(layanan.some(v=>v.url===u.href))throw Error("Alamat sudah terdaftar.");layanan.push({nama:n,url:u.href});gambarLayanan();rekam("direktori_domain","MASUK","registrasi_layanan","berhasil");e.target.reset();}catch(err){$("pesanIO").textContent="Pendaftaran ditolak: "+err.message;}});
+const tabel=$("daftarObjek");if(tabel)new MutationObserver(()=>{rekam("direktori_pusat","KELUAR","perubahan_tabel_objek","terpantau");}).observe(tabel,{childList:true,subtree:true});
+$("formObjek").addEventListener("submit",()=>rekam("direktori_masuk","MASUK","permintaan_objek","diterima"),true);
+$("prosesKeluaran").addEventListener("click",()=>rekam("direktori_keluar","KELUAR","pemrosesan_antrean","dijalankan"));
+window.addEventListener("online",()=>rekam("jaringan","MASUK","status_jaringan","online"));
+window.addEventListener("offline",()=>rekam("jaringan","KELUAR","status_jaringan","offline"));
+window.addEventListener("resize",gambarGrafik);
+waktu();storage();jaringan();gambarLayanan();rekam("kernel","MASUK","pemantauan_dimulai","aktif");
+setInterval(waktu,1000);setInterval(()=>{storage();jaringan();gambarGrafik();},5000);
+})();

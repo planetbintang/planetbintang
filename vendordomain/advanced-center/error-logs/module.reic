@@ -1,0 +1,7 @@
+MODULE 467 · Error Logs
+ROOT: system-administration/error-logs
+LAYOUT: Daftar error
+APPEARANCE: Error viewer
+FUNCTION: Menelusuri kesalahan aplikasi.
+COMPONENTS: module-header, status-metrics, metadata-form, tenant-record-table, audit-context, export-action
+DATA SOURCE: authenticated VendorDomain Hosting API

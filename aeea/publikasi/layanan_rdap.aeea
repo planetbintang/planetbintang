@@ -1,0 +1,24 @@
+LAYANAN_RDAP_LIKS
+NAMA=layanan_rdap
+BAHASA=Indonesia
+TUJUAN=publikasi_data_registrasi_yang_diizinkan
+JALUR_DOMAIN=/rdap/domain/
+JALUR_PENDAFTAR=/rdap/entity/
+JALUR_NAMESERVER=/rdap/nameserver/
+PROSEDUR=cari_domain
+  TERIMA=nama_domain
+  VALIDASI=nama_domain
+  AMBIL=data_domain_publik
+  SAMARKAN=data_pribadi_terbatas
+  BENTUK=jawaban_rdap
+  KEMBALIKAN=jawaban
+AKHIR_PROSEDUR
+PROSEDUR=cari_pendaftar
+  TERIMA=identitas_pendaftar
+  PERIKSA=hak_akses_data
+  AMBIL=data_pendaftar_yang_diizinkan
+  KEMBALIKAN=jawaban_terbatas
+AKHIR_PROSEDUR
+KEAMANAN=BATASI_PERMINTAAN
+KEAMANAN=CATAT_AUDIT
+KEAMANAN=JANGAN_PUBLIKASIKAN_DATA_RAHASIA

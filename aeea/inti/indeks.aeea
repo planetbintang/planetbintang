@@ -1,0 +1,22 @@
+LIKS
+NAMA=LIKS
+BAHASA=Indonesia
+TUJUAN=Layanan Integrasi Komputer Sistem
+VERSI=1
+PERAN=Pengendali Utama
+MODUL=layanan,penyimpanan,publikasi,tampilan,keamanan,pemantauan
+MULAI
+  BACA=liks/inti/peta_layanan.nz
+  MUAT=liks/layanan/pengatur_layanan.aeea
+  HUBUNGKAN=liks/penyimpanan/pengelola_data.ae
+  HUBUNGKAN=liks/publikasi/ruang_publik.ea
+  HUBUNGKAN=liks/tampilan/lapisan_tampilan.ieje
+  PERIKSA=semua_layanan
+  JIKA=layanan_tidak_siap
+    CATAT=liks/penyimpanan/catatan_layanan.ae
+    STATUS=TERBATAS
+  JIKA_TIDAK
+    STATUS=SIAP
+  AKHIR_JIKA
+  TAMPILKAN=liks/tampilan/lapisan_tampilan.ieje
+AKHIR

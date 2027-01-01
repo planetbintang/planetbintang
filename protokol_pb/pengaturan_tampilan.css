@@ -1,0 +1,46 @@
+:root {
+  --pb-warna-utama: #087fc8;
+  --pb-warna-gelap: #075c91;
+  --pb-warna-latar: #f3f8fc;
+  --pb-warna-panel: #ffffff;
+  --pb-warna-garis: #d5e7f5;
+  --pb-warna-teks: #12304a;
+  --pb-radius-panel: 16px;
+  --pb-jarak-panel: 20px;
+}
+.pb-panel {
+  color: var(--pb-warna-teks);
+  background: var(--pb-warna-panel);
+  border: 1px solid var(--pb-warna-garis);
+  border-radius: var(--pb-radius-panel);
+  padding: var(--pb-jarak-panel);
+}
+.pb-tombol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  color: #fff;
+  background: var(--pb-warna-utama);
+  border: 1px solid var(--pb-warna-utama);
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.pb-tombol:focus-visible,
+.pb-masukan:focus-visible {
+  outline: 3px solid #8bcaff;
+  outline-offset: 2px;
+}
+.pb-masukan {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  color: var(--pb-warna-teks);
+  background: #fff;
+  border: 1px solid #b9d5e9;
+  border-radius: 8px;
+  font: inherit;
+}

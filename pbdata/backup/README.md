@@ -1,0 +1,1 @@
+Backup: jadwal, enkripsi, checksum, retensi, akses terbatas, dan uji pemulihan berkala. Backup dianggap valid setelah restore test.

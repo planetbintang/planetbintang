@@ -1,0 +1,12 @@
+AEEA-PUBLIC-STORAGE/1
+name=Kontrak Penyimpanan Publik PlanetBintang AEEA
+version=1.2
+root=publik
+allowed=css,js,images,fonts,documents
+execute=false
+listing=false
+upload=authenticated-only
+mime-validation=required
+size-limit-mb=20
+private-files=deny
+cache-control=explicit

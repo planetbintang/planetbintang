@@ -1,0 +1,12 @@
+system: "widget-statistik"
+code: "006"
+header: "VendorDomain / Sistem 006 / Widget Statistik"
+regions:
+ - overview: "domain totals, active domains, workspace members, file metadata"
+ - activity: "daily activity chart derived from authenticated account overview"
+ - health: "account overview and health endpoint response states"
+ - history: "latest tenant activity rows with period filter"
+ - preferences: "compact display and refresh preference stored locally"
+ - actions: "refresh data, export CSV, filter 7/30/90 days"
+responsive: true
+accessibility: "semantic headings, labelled controls, aria-live status, keyboard access"

@@ -1,0 +1,65 @@
+{
+  "standar": "PLANETBINTANG_AEEA_V1",
+  "nama": "bentuk",
+  "berkas": "bentuk.ea",
+  "kategori": "tampilan",
+  "format": "JSON UTF-8",
+  "fungsi": "Geometri komponen.",
+  "konfigurasi": {
+    "tema": {
+      "latar": "#FFFFFF",
+      "permukaan": "#F5FAFF",
+      "utama": "#0981D1",
+      "teks": "#17324D",
+      "garis": "#D7E8F6",
+      "sudut": 8
+    },
+    "responsif": {
+      "lebar_minimum": 320,
+      "titik_henti": [
+        480,
+        768,
+        1024,
+        1280,
+        1600
+      ]
+    },
+    "aksesibilitas": {
+      "fokus_terlihat": true,
+      "kontras": "WCAG AA",
+      "papan_ketik": true
+    },
+    "penyimpanan": {
+      "utama": "IndexedDB",
+      "cadangan": "localStorage"
+    },
+    "api": {
+      "metode": [
+        "GET",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE"
+      ],
+      "format": "application/json"
+    },
+    "graphql": {
+      "metode": "POST",
+      "operasi": [
+        "Query",
+        "Mutation"
+      ]
+    },
+    "peran": "token_tampilan"
+  },
+  "integrasi": {
+    "mesin": "./mesin.js",
+    "tampilan": "./tampilan.css",
+    "graphql": "./skema.graphql"
+  },
+  "perlindungan": {
+    "hapus_lama": false,
+    "validasi": true,
+    "versi": 1
+  }
+}

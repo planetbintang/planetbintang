@@ -1,0 +1,24 @@
+PENGELOLA_DNS_LIKS
+NAMA=pengelola_dns
+BAHASA=Indonesia
+JENIS_REKAMAN=A,AAAA,CNAME,MX,NS,TXT,CAA,SRV,DS
+PROSEDUR=ubah_zona
+  PERIKSA=hak_pengelola
+  PERIKSA=format_rekaman
+  PERIKSA=nilai_ttl
+  PERIKSA=konflik_rekaman
+  SIMPAN=liks/penyimpanan/zona_dns.ae
+  TERBITKAN=perubahan_zona
+  CATAT=liks/penyimpanan/riwayat_dns.ae
+AKHIR_PROSEDUR
+PROSEDUR=kelola_dnssec
+  PERIKSA=kunci_penandatanganan
+  PERIKSA=rantai_kepercayaan
+  PERIKSA=rekaman_ds
+  JIKA validasi_gagal
+    TOLAK=perubahan_dnssec
+    CATAT=liks/penyimpanan/peringatan_dns.ae
+  JIKA_TIDAK
+    TERBITKAN=rekaman_dnssec
+  AKHIR_JIKA
+AKHIR_PROSEDUR

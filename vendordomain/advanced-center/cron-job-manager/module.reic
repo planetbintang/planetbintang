@@ -1,0 +1,7 @@
+MODULE 463 · Cron Job Manager
+ROOT: system-administration/cron-job-manager
+LAYOUT: Tabel jadwal
+APPEARANCE: Konfigurasi cron
+FUNCTION: Mengelola definisi jadwal cron.
+COMPONENTS: module-header, status-metrics, metadata-form, tenant-record-table, audit-context, export-action
+DATA SOURCE: authenticated VendorDomain Hosting API

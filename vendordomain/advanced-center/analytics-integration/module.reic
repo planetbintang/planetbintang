@@ -1,0 +1,9 @@
+VENDORDOMAIN MODULE 489
+NAME: Analytics Integration
+FUNCTION: Koneksi layanan analitik.
+LAYOUT: Daftar provider
+APPEARANCE: Analytics connector
+API: authenticated tenant-scoped /api/hosting/systems/489
+PERSISTENCE: PostgreSQL + File Manager REIC + audit
+MODE: metadata draft only; provider operations disabled until verified server adapter
+SECURITY: bearer session, tenant isolation, role enforcement, secret rejection

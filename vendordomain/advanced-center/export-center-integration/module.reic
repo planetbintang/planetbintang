@@ -1,0 +1,9 @@
+VENDORDOMAIN MODULE 497
+NAME: Export Center
+FUNCTION: Ekspor data berdasarkan filter.
+LAYOUT: Filter dan format
+APPEARANCE: Export wizard
+API: authenticated tenant-scoped /api/hosting/systems/497
+PERSISTENCE: PostgreSQL + File Manager REIC + audit
+MODE: metadata draft only; provider operations disabled until verified server adapter
+SECURITY: bearer session, tenant isolation, role enforcement, secret rejection

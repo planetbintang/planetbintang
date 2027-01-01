@@ -1,0 +1,7 @@
+MODULE 470 · Alert Manager
+ROOT: system-administration/alert-manager
+LAYOUT: Aturan dan riwayat
+APPEARANCE: Alert console
+FUNCTION: Mengelola aturan peringatan dan ambang batas.
+COMPONENTS: module-header, status-metrics, metadata-form, tenant-record-table, audit-context, export-action
+DATA SOURCE: authenticated VendorDomain Hosting API

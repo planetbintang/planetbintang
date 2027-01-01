@@ -1,0 +1,13 @@
+NAMA=INTEGRASI TERPADU PLANETBINTANG
+JENIS=REGISTRI PUSAT KENDALI
+IDENTITAS=indeks_berkas_otomatis_layanan
+AKAR=../../
+CAKUPAN=seluruh_folder_dan_berkas
+RUJUKAN=../jalur_penghubung/
+MESIN_HITUNG=../mesin_perhitungan/
+VALIDASI=keberadaan_jalur_dan_kesesuaian_jenis
+SINKRONISASI=indeks_dan_cap_waktu
+PEMULIHAN=rujukan_cadangan
+KELUARAN=status_integrasi
+URUTAN=44
+AKHIR=selesai

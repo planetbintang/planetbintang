@@ -1,0 +1,89 @@
+openapi: 3.1.0
+info:
+  title: PlanetBintang AI CAIR API
+  version: 1.0.0
+  description: Tenant-scoped AI, agent, workflow and knowledge API.
+servers:
+  - url: /api
+security:
+  - bearerAuth: []
+paths:
+  /health:
+    get:
+      security: []
+      summary: Health check
+      responses:
+        '200':
+          description: Service is healthy
+  /auth/login:
+    post:
+      security: []
+      summary: Create an eight-hour bearer session
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: {type: string, format: email}
+                password: {type: string, minLength: 1}
+      responses:
+        '200': {description: Authenticated}
+        '401': {description: Invalid credentials}
+  /status:
+    get:
+      summary: Tenant service counts
+      responses:
+        '200': {description: Status}
+        '401': {description: Authentication required}
+  /models:
+    get:
+      summary: List tenant models
+      responses:
+        '200': {description: Model list}
+  /agents:
+    get:
+      summary: List tenant agents
+      responses:
+        '200': {description: Agent list}
+    post:
+      summary: Create a draft agent
+      responses:
+        '201': {description: Agent created}
+  /workflows:
+    get:
+      summary: List tenant workflow definitions
+      responses:
+        '200': {description: Workflow list}
+  /knowledge/documents:
+    get:
+      summary: List tenant knowledge documents
+      responses:
+        '200': {description: Document list}
+    post:
+      summary: Ingest a knowledge document
+      responses:
+        '201': {description: Document indexed}
+  /knowledge/search:
+    post:
+      summary: Search tenant knowledge chunks
+      responses:
+        '200': {description: Search results}
+  /chat:
+    post:
+      summary: Send a prompt to the configured model provider
+      responses:
+        '200': {description: Model response}
+  /audit:
+    get:
+      summary: Read tenant audit events
+      responses:
+        '200': {description: Audit events}
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: signed-token

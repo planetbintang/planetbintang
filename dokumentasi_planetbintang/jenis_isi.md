@@ -1,12 +1,12 @@
-# Jenis Isi — al.l
+# Jenis Isi — pb.planetbintang
 
-Repositori `planetbintang/al.l` dipetakan sebagai **Sistem AL.L**. Cocokkan isi ini dengan berkas sumber pada cabang utama.
+Repositori `planetbintang/pb.planetbintang` dipetakan sebagai **Sistem inti PB**. Isi aktual harus diverifikasi terhadap kode cabang utama.
 
-- Antarmuka dan aset visual.
-- Logika aplikasi dan validasi.
+- Antarmuka dan aset.
+- Logika aplikasi serta validasi.
 - Konfigurasi dan dependensi.
 - Data dan metadata nonrahasia.
-- Dokumentasi teknis dan panduan.
+- Dokumentasi teknis.
 - Pengujian dan integrasi.
 
-Fokus: fungsi khusus AL.L sesuai implementasi kode dan konfigurasi repositori. Catat jalur berkas dan status aktual setiap komponen.
+Fokus: penghubung komponen PlanetBintang, protokol PB, dan layanan inti. Catat jalur sumber, versi, dan status setiap komponen.

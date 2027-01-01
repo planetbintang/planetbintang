@@ -1,0 +1,10 @@
+ARSITEKTUR SENSORS PLANETBINTANG
+Folder: sensor_industri
+Nama berkas: kondisi_pengukuran.ae
+Jenis: ae
+Berkas penyimpanan untuk skema data sensor, catatan pengukuran, metadata perangkat, dan kebijakan retensi.
+Komponen: kondisi.
+Fungsi: pengukuran pada subsistem sensor industri.
+Ketentuan: gunakan Bahasa Indonesia; validasi data; catat waktu, satuan, sumber, dan status; tangani nilai tidak sah dengan aman.
+Integrasi: inti_sensor, akuisisi_data, pengolahan_sinyal, komunikasi_sensor, diagnostik_sensor.
+Pelestarian: bagian dari rancangan sistem; tidak menghapus komponen lama.

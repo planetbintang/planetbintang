@@ -1,0 +1,9 @@
+INTEGRASI=PLANETBINTANG_USB
+KOMPONEN=pengukuran_antarmuka_05_04
+ARAH=pengenalan_protokol
+SUMBER=mesin_usb
+TUJUAN=layanan_usb
+PEMETAAN=permintaan:masukan;hasil:keluaran;galat:laporan
+URUTAN=validasi;otorisasi;eksekusi;verifikasi;catat
+KONFLIK=tolak_perubahan_bersamaan;gunakan_keadaan_terbaru
+KOMPATIBILITAS=antarmuka_html;mesin_javascript;penyimpanan

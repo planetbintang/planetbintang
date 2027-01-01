@@ -1,0 +1,20 @@
+{
+  "id": "./cariilustrasiindonesia.html",
+  "name": "PlanetBintang GALERI",
+  "short_name": "GALERI",
+  "description": "Jelajahi dan kelola koleksi media PlanetBintang.",
+  "lang": "id-ID",
+  "start_url": "./cariilustrasiindonesia.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f8fc",
+  "theme_color": "#0759df",
+  "icons": [
+    {
+      "src": "./galeri-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087fc7">
+<title>LOCALDISK | PLANETBINTANG</title>
+<style>
+:root{color-scheme:light;--biru:#087fc7;--biru2:#eaf5ff;--garis:#cfe3f5;--teks:#163650;--redup:#607d94}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#f8fcff,#eaf5ff);font:15px system-ui,Arial,sans-serif;color:var(--teks)}
+header{background:#fff;border-bottom:1px solid var(--garis);padding:22px clamp(16px,4vw,42px);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+h1{font-size:clamp(20px,4vw,30px);margin:0;color:#075f9d;letter-spacing:.04em}header p{margin:6px 0 0;color:var(--redup)}
+main{max-width:1200px;margin:auto;padding:24px clamp(14px,3vw,30px) 60px}
+.jalur{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:18px 0 28px}
+.panel,.kartu{background:#fff;border:1px solid var(--garis);border-radius:12px;box-shadow:0 8px 24px #14547d0b}
+.panel{padding:20px}.simbol{font-size:32px;font-weight:800;color:var(--biru)}.panel h2{margin:6px 0}.panel p{color:var(--redup);margin:4px 0}
+h2.bagian{font-size:19px;margin:28px 0 12px}
+.alat{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+input,select{font:inherit;border:1px solid var(--garis);border-radius:8px;padding:11px 13px;background:#fff;color:var(--teks)}
+input{flex:1;min-width:190px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.kartu{padding:16px;min-height:105px;text-align:left;color:var(--teks);cursor:pointer;transition:.15s}
+.kartu:hover,.kartu[aria-pressed=true]{border-color:var(--biru);background:#f2f9ff;transform:translateY(-2px)}
+.kartu strong{display:block;font-size:14px;color:#075f9d}.kartu small{display:block;margin-top:8px;color:var(--redup);line-height:1.45}
+.rincian{margin-top:18px;padding:18px;background:#fff;border:1px solid var(--garis);border-radius:10px;min-height:90px}
+.tag{display:inline-block;background:var(--biru2);color:#075f9d;border-radius:6px;padding:5px 9px;font-weight:700;margin:4px 4px 4px 0}
+footer{margin-top:30px;color:var(--redup);font-size:13px}
+@media(max-width:520px){header{align-items:flex-start}.kartu{min-height:88px}}
+</style>
+</head>
+<body>
+<header><div><h1>LOCALDISK — PLANETBINTANG</h1><p>Pengelola disk lokal, label, identitas, partisi, dan menu boot.</p></div><span class="tag">ARSITEKTUR PENYIMPANAN</span></header>
+<main>
+<h2 class="bagian">JALUR PARTISI UTAMA</h2>
+<section class="jalur">
+<article class="panel"><div class="simbol">./</div><h2>PARTISI BOOT</h2><p>Jalur relatif terhadap direktori kerja atau titik awal proses.</p><span class="tag">JALUR RELATIF</span><span class="tag">BOOT</span></article>
+<article class="panel"><div class="simbol">/</div><h2>PARTISI AKAR</h2><p>Akar hierarki sistem berkas dan acuan jalur absolut.</p><span class="tag">JALUR ABSOLUT</span><span class="tag">AKAR SISTEM</span></article>
+</section>
+<h2 class="bagian">MENU LOCALDISK</h2>
+<div class="alat"><input id="cari" type="search" placeholder="Cari menu, label, atau fungsi..." aria-label="Cari menu"><select id="saring" aria-label="Saring kategori"><option value="">SEMUA KATEGORI</option><option>PARTISI</option><option>IDENTITAS</option><option>PENYIMPANAN</option><option>BOOT</option><option>SISTEM</option></select></div>
+<section class="grid" id="menu" aria-live="polite"></section>
+<section class="rincian" id="rincian" aria-live="polite"><strong>PILIH MENU LOCALDISK</strong><p>Informasi label, jalur, dan fungsi menu akan ditampilkan di sini.</p></section>
+<h2 class="bagian">IDENTITAS JALUR</h2>
+<div class="panel"><p><strong>Jalur relatif:</strong> <code>./</code> — ditafsirkan dari direktori kerja aktif.</p><p><strong>Jalur absolut:</strong> <code>/</code> — dimulai dari akar sistem berkas.</p><p><strong>Catatan keselamatan:</strong> halaman ini merupakan antarmuka pengelolaan dan katalog arsitektur. Operasi format, pemasangan, pengubahan tabel partisi, dan penulisan sektor harus dijalankan oleh pengandar serta runtime sistem operasi dengan pemeriksaan izin dan cadangan data.</p></div>
+<footer>PlanetBintang · Localdisk · Bahasa Indonesia · Berkas lama dipertahankan</footer>
+</main>
+<script>
+const daftar=[
+['LOCALDISK','PENYIMPANAN','Pusat kendali perangkat disk lokal.','/','Akar pengelolaan disk'],
+['PERANGKAT','IDENTITAS','Pengenalan perangkat dan karakteristik media.','/perangkat','Identitas perangkat'],
+['PARTISI','PARTISI','Daftar partisi, batas, dan jenis sistem berkas.','/partisi','Daftar partisi'],
+['PARTISI AKAR','PARTISI','Identitas partisi akar dengan jalur absolut.','/','Label partisi akar'],
+['PARTISI BOOT','BOOT','Identitas partisi boot dengan jalur relatif.','./','Label partisi boot'],
+['LABEL PARTISI','IDENTITAS','Nama tampilan dan label setiap partisi.','label','Pengelolaan label'],
+['IDENTITAS DISK','IDENTITAS','Pengenal unik perangkat dan media penyimpanan.','identitas','Identitas media'],
+['SISTEM BERKAS','PENYIMPANAN','Jenis sistem berkas dan pemeriksaan dukungan.','sistem_berkas','Sistem berkas'],
+['PENGELOLA PENYIMPANAN','PENYIMPANAN','Pengelolaan ruang, titik kait, dan kapasitas.','penyimpanan','Pengelola media'],
+['JALUR RELATIF','PARTISI','Resolusi jalur dari direktori kerja aktif.','./','Resolver jalur relatif'],
+['JALUR ABSOLUT','PARTISI','Resolusi jalur dari akar sistem berkas.','/','Resolver jalur absolut'],
+['PEMUAT BOOT','BOOT','Pemeriksaan sumber dan konfigurasi pemuatan.','boot','Layanan pemuatan'],
+['PEMULIHAN','SISTEM','Pemeriksaan dan pemulihan struktur penyimpanan.','pemulihan','Layanan pemulihan'],
+['KONFIGURASI','SISTEM','Pengaturan perangkat, label, dan kebijakan.','konfigurasi','Konfigurasi sistem'],
+['PEMERIKSAAN SISTEM','SISTEM','Validasi konsistensi identitas dan metadata.','pemeriksaan','Validasi sistem']
+];
+const wadah=document.querySelector('#menu'),rincian=document.querySelector('#rincian');
+function tampilkan(){const kata=document.querySelector('#cari').value.toLocaleLowerCase('id'),kategori=document.querySelector('#saring').value;const hasil=daftar.filter(x=>(!kategori||x[1]===kategori)&&x.join(' ').toLocaleLowerCase('id').includes(kata));wadah.replaceChildren();hasil.forEach(x=>{const b=document.createElement('button');b.className='kartu';b.type='button';b.setAttribute('aria-pressed','false');const t=document.createElement('strong');t.textContent=x[0];const d=document.createElement('small');d.textContent=x[2];b.append(t,d);b.addEventListener('click',()=>{wadah.querySelectorAll('button').forEach(v=>v.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');rincian.replaceChildren();const h=document.createElement('strong');h.textContent=x[0];const p=document.createElement('p');p.textContent=x[2];const jal=document.createElement('p');jal.textContent='Jalur acuan: '+x[3];const label=document.createElement('span');label.className='tag';label.textContent=x[4];rincian.append(h,p,jal,label)});wadah.append(b)});if(!hasil.length){const p=document.createElement('p');p.textContent='Tidak ada menu yang sesuai dengan pencarian.';wadah.append(p)}}
+document.querySelector('#cari').addEventListener('input',tampilkan);document.querySelector('#saring').addEventListener('change',tampilkan);tampilkan();
+</script>
+</body>
+</html>

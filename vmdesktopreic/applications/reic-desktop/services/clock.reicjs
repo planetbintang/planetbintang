@@ -1,0 +1,1 @@
+export function updateClock(){const node=document.querySelector("#clock");if(!node)return;node.dateTime=new Date().toISOString();node.textContent=new Intl.DateTimeFormat("id-ID",{dateStyle:"medium",timeStyle:"medium"}).format(new Date());}

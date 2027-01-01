@@ -1,0 +1,14 @@
+AEEA-INTEGRATION/2
+name=Penghubung Integrasi Root Bus PlanetBintang
+version=1.3
+root-bus=inti_bus/bus_akar.nz
+protocol=http,https,ws,wss,internal-event
+routes=/health,/api/aeea/*,/api/root-bus/*
+adapters=gerbang_web,penyimpanan_data,penyimpanan_publik,runtime_aplikasi,registri_domain,pengelola_dns,root_bus
+request-validation=required
+response-format=application-json
+cors=allowlist-only
+timeout-seconds=30
+retry=bounded
+idempotency=required-for-write
+trace-id=required

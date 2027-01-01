@@ -1,0 +1,7 @@
+MODULE 472 · System Updates
+ROOT: system-administration/system-updates
+LAYOUT: Daftar versi
+APPEARANCE: Update center
+FUNCTION: Mengelola metadata pembaruan sistem.
+COMPONENTS: module-header, status-metrics, metadata-form, tenant-record-table, audit-context, export-action
+DATA SOURCE: authenticated VendorDomain Hosting API

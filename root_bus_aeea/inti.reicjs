@@ -1,0 +1,61 @@
+/* Inti ROOT BUS AEEA — pengendali pusat layanan PlanetBintang. */
+const STATUS_AWAL = "siap";
+export class RootBusAEEA extends EventTarget {
+  constructor(konfigurasi = {}) {
+    super();
+    this.identitas = konfigurasi.identitas || "planetbintang.root.bus.aeea";
+    this.layanan = new Map();
+    this.koneksi = new Map();
+    this.status = STATUS_AWAL;
+    this.pengaturan = Object.freeze({ batasWaktu: 12000, percobaan: 2, ...konfigurasi });
+    this.catatan = [];
+  }
+  daftar(nama, layanan, metadata = {}) {
+    if (!/^[a-z][a-z0-9_.]*$/.test(nama) || !layanan) throw new TypeError("Identitas atau layanan tidak sah.");
+    if (this.layanan.has(nama)) throw new Error("Layanan sudah terdaftar: " + nama);
+    const entri = { nama, layanan, metadata, status: "terdaftar", waktu: Date.now() };
+    this.layanan.set(nama, entri);
+    this.catat("registrasi", { nama });
+    this.kirim("layanan:terdaftar", entri);
+    return () => this.lepas(nama);
+  }
+  lepas(nama) {
+    const ada = this.layanan.delete(nama);
+    if (ada) this.catat("pelepasan", { nama });
+    return ada;
+  }
+  ambil(nama) {
+    const entri = this.layanan.get(nama);
+    if (!entri) throw new Error("Layanan tidak ditemukan: " + nama);
+    return entri.layanan;
+  }
+  async panggil(tujuan, operasi, muatan, konteks = {}) {
+    const layanan = this.ambil(tujuan);
+    if (typeof layanan[operasi] !== "function") throw new Error("Operasi tidak tersedia.");
+    const mulai = performance.now();
+    try {
+      const hasil = await Promise.race([
+        Promise.resolve(layanan[operasi](muatan, konteks)),
+        new Promise((_, gagal) => setTimeout(() => gagal(new Error("Batas waktu layanan terlampaui.")), this.pengaturan.batasWaktu))
+      ]);
+      this.catat("panggilan", { tujuan, operasi, durasi: performance.now() - mulai, berhasil: true });
+      return hasil;
+    } catch (kesalahan) {
+      this.catat("panggilan", { tujuan, operasi, berhasil: false, pesan: kesalahan.message });
+      throw kesalahan;
+    }
+  }
+  kirim(jenis, rincian = {}) {
+    this.dispatchEvent(new CustomEvent(jenis, { detail: rincian }));
+  }
+  catat(jenis, rincian) {
+    const rekaman = { waktu: new Date().toISOString(), jenis, rincian };
+    this.catatan.push(rekaman);
+    if (this.catatan.length > 1000) this.catatan.shift();
+    this.kirim("bus:aktivitas", rekaman);
+  }
+  ringkasan() {
+    return { identitas: this.identitas, status: this.status, jumlahLayanan: this.layanan.size, layanan: [...this.layanan.keys()], aktivitas: this.catatan.length };
+  }
+}
+export const rootBusAEEA = new RootBusAEEA();

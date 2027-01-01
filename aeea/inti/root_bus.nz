@@ -1,0 +1,41 @@
+# KERNEL ROOT BUS PLANETBINTANG
+# Berkas kebijakan dan identitas kernel; bukan kode yang dieksekusi.
+nama=PlanetBintang Root Bus Kernel
+versi=1.0.0
+pusat=AEEA
+status=aktif
+model=event_bus_terpusat
+transport_internal=publish_subscribe
+transport_lintas_jendela=postmessage_tervalidasi
+transport_jaringan=adapter_terpisah
+protokol_dasar=HTTP,HTTPS,WS,WSS
+mesin_peramban=Chromium,Gecko,WebKit
+lingkungan=desktop,tablet,seluler,webview
+ekstensi_struktur=aeea
+ekstensi_tampilan=reicss
+ekstensi_fungsi=reicjs
+ekstensi_data=ae
+ekstensi_publik=ea
+ekstensi_penghubung=ieje
+ekstensi_kebijakan=nz
+keamanan_tanpa_eval=true
+keamanan_validasi_kanal=true
+keamanan_batas_pendengar=128
+keamanan_asal_sama=true
+pencatatan_kesalahan=true
+pemulihan_runtime=true
+
+adaptor_lintas_jendela=broadcast_channel_asal_sama
+identitas_bus=PlanetBintangRootBus
+registri_layanan=satu_kontrak_aeea_dengan_sinkronisasi_metadata_lintas_dokumen
+peristiwa_lintas_jendela=topik_terpilih
+batas_muatan_lintas_jendela=65536
+larangan_siarkan=rahasia,kredensial,pembayaran,token,sesi
+
+akar_proyek=/.L/
+jalur_rel=./
+jalur_abs=/
+normalisasi_jalur=akar_proyek_tunggal
+pemuat_universal=aeea/waktu_jalan/pemuatan_peramban.reicjs
+registri_direktori=root_bus_aeea/registri_direktori.ae
+kompatibilitas=PBRootBus_menggunakan_PlanetBintangRootBus

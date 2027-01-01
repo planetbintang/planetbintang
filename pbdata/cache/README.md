@@ -1,0 +1,1 @@
+Cache: TTL eksplisit, invalidasi, batas memori, key namespace, dan larangan menyimpan token atau data rahasia tanpa enkripsi.

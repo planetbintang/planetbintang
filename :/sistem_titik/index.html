@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Ruang Sistem Titik PlanetBintang untuk alamat PB, domain, dan aritmetika biner.">
+<meta name="theme-color" content="#0981d1">
+<title>Sistem Titik | PlanetBintang</title>
+<style>
+:root{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#16324a;background:#f3f8fc;font-synthesis:none}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fff 0%,#edf6fd 58%,#e3f1fc 100%)}
+header{padding:28px clamp(18px,5vw,64px);background:#fff;border-bottom:1px solid #d7e7f3}
+.merek{font-size:13px;font-weight:800;letter-spacing:.16em;color:#0981d1}
+h1{margin:8px 0 4px;font-size:clamp(25px,4vw,38px);letter-spacing:-.04em}
+header p{margin:0;color:#60788b}
+main{width:min(1040px,92vw);margin:28px auto 56px;display:grid;gap:18px}
+.kartu{background:#fff;border:1px solid #d7e7f3;border-radius:14px;padding:22px;box-shadow:0 8px 28px #17466a0b}
+h2{margin:0 0 14px;font-size:18px}
+label{display:block;font-weight:700;font-size:13px;margin:12px 0 7px}
+input,select{width:100%;min-height:44px;border:1px solid #b9d2e5;border-radius:8px;padding:10px 12px;font:inherit;color:#16324a;background:#fff}
+button{border:0;border-radius:8px;background:#0981d1;color:#fff;padding:11px 17px;font-weight:750;cursor:pointer;margin-top:12px}
+button:hover{background:#0769ac}
+.hasil{margin-top:14px;padding:13px;border-radius:8px;background:#f0f7fc;border:1px solid #d6e8f5;overflow-wrap:anywhere;min-height:46px}
+.status{display:inline-block;padding:5px 9px;border-radius:6px;background:#e4f5ed;color:#176b43;font-weight:800;font-size:12px}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+footer{text-align:center;padding:20px;color:#668094;font-size:12px}
+@media(max-width:650px){.dua{grid-template-columns:1fr}.kartu{padding:17px}}
+</style>
+</head>
+<body>
+<header>
+<div class="merek">PLANETBINTANG · PB</div>
+<h1>SISTEM TITIK</h1>
+<p>Ruang alamat akar, domain, direktori titik dua, dan aritmetika biner.</p>
+</header>
+<main>
+<section class="kartu">
+<h2>Status mesin</h2>
+<div id="status" class="hasil">Memuat mesin sistem…</div>
+</section>
+<section class="kartu">
+<h2>Penerjemah alamat PB</h2>
+<label for="alamat">Masukkan alamat atau identitas</label>
+<input id="alamat" value="pb://planetbintang" autocomplete="off">
+<button id="terjemahkan" type="button">TERJEMAHKAN ALAMAT</button>
+<div id="hasilAlamat" class="hasil" aria-live="polite">Hasil alamat akan ditampilkan di sini.</div>
+</section>
+<section class="kartu">
+<h2>Kalkulator aritmetika biner</h2>
+<div class="dua">
+<div><label for="angkaA">Bilangan pertama</label><input id="angkaA" value="1010" inputmode="numeric"></div>
+<div><label for="angkaB">Bilangan kedua</label><input id="angkaB" value="10" inputmode="numeric"></div>
+</div>
+<label for="operasi">Operasi</label>
+<select id="operasi">
+<option value="tambah">Penjumlahan</option>
+<option value="kurang">Pengurangan</option>
+<option value="kali">Perkalian</option>
+<option value="bagi">Pembagian</option>
+</select>
+<button id="hitung" type="button">HITUNG BINER</button>
+<div id="hasilBiner" class="hasil" aria-live="polite">Hasil perhitungan akan ditampilkan di sini.</div>
+</section>
+<section class="kartu">
+<h2>Identitas sistem</h2>
+<p>Ruang akar: <code>.planetbintang/</code></p>
+<p>Ruang titik dua: <code>:/</code></p>
+<p>Skema internal: <code>pb://</code></p>
+<p>Repositori: <code>planetbintang/planetbintang.github.io</code></p>
+<p>Cabang: <code>io</code></p>
+</section>
+</main>
+<footer>PLANETBINTANG · SISTEM TITIK · Bahasa Indonesia</footer>
+<script src="penghubung_titik.js"></script>
+</body>
+</html>

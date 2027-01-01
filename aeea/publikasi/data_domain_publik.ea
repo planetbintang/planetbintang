@@ -1,0 +1,9 @@
+DATA_DOMAIN_PUBLIK_LIKS
+NAMA=data_domain_publik
+BAHASA=Indonesia
+MUATAN=nama_domain,status_domain,tanggal_pembuatan,tanggal_kedaluwarsa,nameserver,registrar
+SEMBUNYIKAN=nama_lengkap_pemilik,alamat,email,nomor_identitas,nomor_telepon
+AKSES=PUBLIK_TERBATAS
+ATURAN=HANYA_DATA_YANG_DIIZINKAN
+ATURAN=SAMARKAN_DATA_PRIBADI
+ATURAN=CATAT_PENGAMBILAN_DATA

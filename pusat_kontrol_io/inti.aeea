@@ -1,0 +1,8 @@
+PUSAT KONTROL IO PLANETBINTANG
+VERSI: 1
+BAHASA: INDONESIA
+KOMPONEN: kernel, sistem_operasi, pengendali_io, direktori_pusat
+ALUR: masukan -> validasi -> sesi -> indeks -> penyimpanan_memori -> keluaran
+JENIS_OBJEK: aplikasi, berkas, direktori, domain, host, teks, simbol, angka
+KEBIJAKAN: pertahankan_berkas_lama
+STATUS: aktif_pada_sesi_peramban

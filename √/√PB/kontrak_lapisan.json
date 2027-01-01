@@ -1,0 +1,19 @@
+{
+  "nama_lapisan": "√PB",
+  "peran": "Antarmuka layanan dan portal publik",
+  "integrasi": "Portal √PB dan pengarah navigasi",
+  "mode_operasi": "antarmuka_publik",
+  "bergantung_pada": "√/planetbintang",
+  "protokol": "pb://",
+  "repositori": "planetbintang/pb.planetbintang",
+  "cabang": "io",
+  "kontrak_versi": "1.0.0",
+  "status": "terdaftar_belum_terverifikasi",
+  "aturan": [
+    "Pertahankan berkas dan fungsi yang sudah ada.",
+    "Jangan menyimpan rahasia atau token pada antarmuka publik.",
+    "Gunakan HTTPS untuk koneksi backend.",
+    "Validasi jalur, bentuk data, dan hak akses sebelum operasi tulis.",
+    "Catat perubahan penting dan sediakan prosedur pemulihan."
+  ]
+}

@@ -1,0 +1,19 @@
+# PENGELOLA KEAMANAN
+
+KERANGKA: DEWASAPANEL
+
+TUJUAN
+Mengatur kebijakan akses, audit, sertifikat, dan pemantauan keamanan.
+
+ATURAN KERJA
+- Validasi seluruh masukan dan konfigurasi.
+- Terapkan hak akses minimum dan prinsip aman secara bawaan.
+- Catat peristiwa penting dengan identitas korelasi.
+- Tangani kegagalan tanpa merusak data yang sudah tersimpan.
+- Sediakan pemeriksaan kesehatan dan pengujian otomatis.
+
+HUBUNGAN SISTEM
+Komponen berkomunikasi melalui kontrak antarmuka DEWASA yang terdokumentasi. Ketergantungan eksternal ditempatkan pada adaptor agar mesin inti tetap dapat diuji.
+
+PEMELIHARAAN
+Dokumentasikan perubahan, pertahankan fitur lama, dan gunakan Bahasa Indonesia pada nama serta keterangan komponen.

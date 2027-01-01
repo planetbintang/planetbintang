@@ -1,0 +1,73 @@
+name: RILE · PlanetBintang Live Workflow Index
+
+on:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [rile-sync]
+  schedule:
+    - cron: "*/15 * * * *"
+  push:
+    branches: [io]
+    paths:
+      - "scripts/build-rile-index.mjs"
+      - ".github/workflows/rile-index.yml"
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: rile-live-index
+  cancel-in-progress: true
+
+jobs:
+  refresh-index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout PlanetBintang
+        uses: actions/checkout@v4
+        with:
+          ref: io
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Collect public PlanetBintang repositories and Actions
+        env:
+          GITHUB_OWNER: planetbintang
+          KNOWN_PRIVATE_REPOSITORIES: "41"
+          GH_TOKEN: ${{ secrets.PLANETBINTANG_GH_TOKEN || github.token }}
+        run: node scripts/build-rile-index.mjs
+      - name: Commit refreshed RILE data when changed
+        env:
+          GITHUB_OWNER: planetbintang
+          KNOWN_PRIVATE_REPOSITORIES: "41"
+          GH_TOKEN: ${{ secrets.PLANETBINTANG_GH_TOKEN || github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git add rile/data/index.json
+            if git diff --cached --quiet; then
+              echo "RILE index unchanged"
+              exit 0
+            fi
+            git commit -m "chore(rile): refresh live workflow index"
+            git fetch origin io
+            if git rebase origin/io; then
+              if git push origin HEAD:io; then
+                exit 0
+              fi
+            else
+              echo "Rebase conflict detected; rebuilding RILE index from the newest io branch."
+              git rebase --abort || true
+              git reset --hard origin/io
+              node scripts/build-rile-index.mjs
+            fi
+            echo "Publish attempt $attempt raced with another PlanetBintang commit; retrying."
+            sleep $((attempt * 3))
+          done
+          echo "Could not publish RILE data after three attempts."
+          exit 1

@@ -1,0 +1,10 @@
+ARSITEKTUR SENSORS PLANETBINTANG
+Folder: keamanan_sensor
+Nama berkas: sensor_sensor_pemeriksaan.nz
+Jenis: nz
+Berkas inti untuk aturan sistem, parameter baku, batas keselamatan, dan konfigurasi komponen.
+Komponen: sensor_sensor.
+Fungsi: pemeriksaan pada subsistem keamanan sensor.
+Ketentuan: gunakan Bahasa Indonesia; validasi data; catat waktu, satuan, sumber, dan status; tangani nilai tidak sah dengan aman.
+Integrasi: inti_sensor, akuisisi_data, pengolahan_sinyal, komunikasi_sensor, diagnostik_sensor.
+Pelestarian: bagian dari rancangan sistem; tidak menghapus komponen lama.

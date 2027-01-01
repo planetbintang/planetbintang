@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087fc8">
+<title>Shell · PlanetBintang .L</title>
+<link rel="stylesheet" href="./shell.css">
+</head>
+<body>
+<main class="shell-app">
+<header class="top"><a href="../" class="brand">PLANETBINTANG <span>/.L</span></a><div><b>ROOT SHELL</b><small>VPS · GITHUB · RUNTIME</small></div><a href="https://github.com/planetbintang/.L/tree/io" target="_blank" rel="noopener">REPOSITORI ↗</a></header>
+<section class="intro"><p class="eyebrow">PLANETBINTANG / SYSTEM TOOLS</p><h1>Shell Terpadu</h1><p>Terminal operasional untuk memeriksa VPS, repositori, dan layanan PlanetBintang. Perintah dibatasi ke daftar aman; tidak menyediakan eksekusi teks shell bebas.</p></section>
+<section class="connect panel">
+<div class="section-title"><div><span class="eyebrow">01 / KONEKSI</span><h2>Koneksi VPS</h2></div><output id="connectionState" class="state">BELUM TERHUBUNG</output></div>
+<div class="fields"><label>Alamat API VPS<input id="apiBase" type="url" placeholder="https://shell-api.domain-anda.tld" autocomplete="url"></label><label>Token akses<input id="apiToken" type="password" placeholder="Token shell VPS" autocomplete="current-password"></label></div>
+<div class="actions"><button id="connectBtn">Uji koneksi</button><button id="saveConfig" class="secondary">Simpan sesi</button><button id="clearConfig" class="secondary">Putuskan</button></div>
+<p class="hint">Alamat API dan token hanya disimpan di session browser jika Anda memilih Simpan sesi. Jangan masukkan private key atau password SSH.</p>
+</section>
+<section class="panel">
+<div class="section-title"><div><span class="eyebrow">02 / TERMINAL</span><h2>Konsol perintah</h2></div><button id="refreshStatus" class="secondary">Periksa status</button></div>
+<div class="quick" id="quickCommands">
+<button data-command="help">help</button><button data-command="status">status</button><button data-command="pwd">pwd</button><button data-command="ls">ls</button><button data-command="git-status">git-status</button><button data-command="git-branch">git-branch</button><button data-command="git-log">git-log</button><button data-command="node-version">node-version</button><button data-command="disk">disk</button><button data-command="memory">memory</button>
+</div>
+<div id="terminalOutput" class="output" role="log" aria-live="polite"><div class="line muted">PlanetBintang Shell siap. Hubungkan API VPS, lalu pilih perintah yang diizinkan.</div></div>
+<form id="commandForm" class="command-form"><span aria-hidden="true">›</span><input id="commandInput" autocomplete="off" spellcheck="false" placeholder="Ketik nama perintah yang tersedia, misalnya status" aria-label="Perintah"><button type="submit">Jalankan</button></form>
+<p class="hint">Hanya nama perintah allowlist yang diterima. Argumen bebas, pipe, redirect, subshell, dan perintah sistem arbitrer ditolak.</p>
+</section>
+<section class="panel"><div class="section-title"><div><span class="eyebrow">03 / REPOSITORI</span><h2>PlanetBintang .L</h2></div><span class="state">BRANCH IO</span></div><div class="repo-grid"><div><small>Repositori</small><b>planetbintang/.L</b></div><div><small>Branch kerja</small><b>io</b></div><div><small>Folder VPS</small><b>/srv/planetbintang/.L</b></div><div><small>Publikasi</small><b>GitHub Pages</b></div></div><p><a href="https://github.com/planetbintang/.L/tree/io" target="_blank" rel="noopener">Buka kode branch io ↗</a> · <a href="https://planetbintang.github.io/.L/" target="_blank" rel="noopener">Buka situs publik ↗</a></p></section>
+<footer>PLANETBINTANG .L · SHELL TERPADU · AKSES TERBATAS</footer>
+</main><script src="./shell.js"></script>
+</body></html>

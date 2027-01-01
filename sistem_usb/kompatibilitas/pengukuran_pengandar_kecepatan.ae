@@ -1,0 +1,8 @@
+PENYIMPANAN=pengukuran_pengandar_kecepatan
+FORMAT=REKAMAN_KUNCI_NILAI
+KUNCI=identitas,waktu,status,nilai
+ATURAN=validasi_sebelum_simpan
+KEAMANAN=tanpa_data_rahasia
+PEMULIHAN=pertahankan_rekaman_terakhir
+BIDANG=kompatibilitas
+STATUS=SIAP

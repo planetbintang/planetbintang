@@ -1,0 +1,6 @@
+PB-ACCESS/1
+role=pengunjung;read=dashboard,layanan,catatan;write=scan,filter
+role=operator;read=all;write=scan,refresh,clear-log
+role=administrator;read=all;write=all
+scope=client-interface
+note=Hak akses antarmuka bukan pengganti otorisasi backend.

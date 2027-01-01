@@ -1,0 +1,10 @@
+LIKS_NATIVE_FILE
+extension=nz
+area=kernel
+service=apache
+component=permission
+operation=authorize
+system=LIKS
+format=native
+status=ready
+end=LIKS_NATIVE_FILE

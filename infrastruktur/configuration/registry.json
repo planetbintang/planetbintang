@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "registryId": "planetbintang.configuration.registry",
+  "backend": "AIREBER",
+  "database": "Netlify PostgreSQL",
+  "authentication": "/api/account",
+  "configurationApi": "/api/config",
+  "schema": "aireber/db/schema.ts",
+  "sourceRegistry": "data/system-registry.json",
+  "serviceManifest": "planetbintang-service-registry.json",
+  "scopes": {
+    "system": {"table":"pb_system_configs","owner":"platform","writeRole":"admin","versionTable":"pb_config_versions"},
+    "member": {"table":"pb_member_configs","owner":"authenticated aireber_users.id","writeRole":"member","isolated":true,"versionTable":"pb_config_versions"}
+  },
+  "services": [
+    {"id":"dashboard","label":"Dashboard Utama","scope":"system"},
+    {"id":"dns","label":"DNS","scope":"system"},
+    {"id":"domains","label":"Domain","scope":"member"},
+    {"id":"email","label":"Email","scope":"member"},
+    {"id":"hosting","label":"Hosting","scope":"member"},
+    {"id":"vm","label":"VM","scope":"member"},
+    {"id":"ai","label":"AI","scope":"member"},
+    {"id":"files","label":"File Manager","scope":"member"},
+    {"id":"galeri","label":"Galeri","scope":"member"}
+  ],
+  "security": {
+    "identitySource":"AIREBER authenticated session",
+    "tenantKeySource":"server-side aireber_users.id",
+    "adminSource":"AIREBER_ADMIN_EMAILS mapped to role=admin at registration",
+    "versioning":"optimistic baseVersion and append-only snapshots",
+    "secrets":"Never store credentials or API keys in configuration JSON"
+  }
+}

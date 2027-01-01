@@ -1,0 +1,1 @@
+{"identitas":"pekerjaan_inti","sistem":"PLANETBINTANG","akar":".","fungsi":"aritmetika_biner","algoritma":"validasi_berlapis","aktif":true,"standar":"bahasa_indonesia","skema":"pb://","versi":"1.0.0"}

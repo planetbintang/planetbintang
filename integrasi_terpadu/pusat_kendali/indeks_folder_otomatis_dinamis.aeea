@@ -1,0 +1,15 @@
+NAMA SISTEM: INTEGRASI TERPADU PLANETBINTANG
+NAMA BERKAS: indeks_folder_otomatis_dinamis
+JENIS BERKAS: AEEA
+TUJUAN: Menghubungkan sistem, folder, berkas, layanan, antarmuka, dan runtime repositori secara terpadu.
+CAKUPAN: Seluruh jalur repositori yang dapat dibaca pada cabang aktif.
+PENEMUAN: Telusuri indeks direktori dan catat jalur relatif; jangan mengubah atau menghapus berkas sumber.
+RUJUKAN: Gunakan jalur relatif dan tautan internal yang tervalidasi; tolak tujuan di luar repositori.
+INTEGRITAS: Periksa keberadaan target, jenis berkas, ukuran, dan checksum sebelum menghubungkan.
+ARITMATIKA: jumlah = a + b; perkalian = a * b; kuadrat = a * a; pemeriksaan = (jumlah + kuadrat) mod 65521.
+BINER: Ubah nilai menjadi representasi biner hanya untuk pengenal, pemetaan, dan pemeriksaan integritas.
+KENDALI: Operasi deklaratif; tidak menjalankan kode asing, tidak menimpa sumber, dan tidak menghapus data.
+KEGAGALAN: Catat target yang hilang, tautan putus, konflik nama, dan hasil hitung yang tidak sah.
+PEMULIHAN: Pertahankan sumber asli; bangun ulang indeks dari struktur repositori.
+KELUARAN: status, jalur_sumber, jalur_tujuan, nilai_hitung, checksum, waktu_pemeriksaan.
+KUNCI: indeks_folder_otomatis_dinamis

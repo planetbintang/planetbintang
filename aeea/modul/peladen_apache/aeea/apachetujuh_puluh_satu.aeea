@@ -1,0 +1,9 @@
+LIKS-MODULE/1
+kind=application-module
+contract=PlanetBintang-AEEA
+runtime=liks-runtime
+input-validation=required
+output-encoding=utf-8
+permissions=kernel-policy
+identity=derived-from-file-path
+status=scaffold

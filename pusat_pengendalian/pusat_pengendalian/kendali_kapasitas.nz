@@ -1,0 +1,195 @@
+/* SISTEM PLANETBINTANG PUSAT PENGENDALIAN KAPASITAS
+   Mesin pembagian penyimpanan, direktori, dan pengukuran ruang.
+   Antarmuka AIREBER untuk pertukaran data antarsistem.
+*/
+"use strict";
+(()=>{
+const nama="kendali_kapasitas";
+const keadaan={ruang:new Map(),indeks:new Map(),nomor:0};
+const waktu=()=>new Date().toISOString();
+const ukuran=nilai=>new TextEncoder().encode(String(nilai??"")).length;
+const aman=nilai=>String(nilai??"").trim().slice(0,240);
+function buat(data){
+ if(!data||typeof data!=="object")throw new TypeError("Data kapasitas tidak sah.");
+ const direktori=aman(data.direktori);
+ if(!direktori)throw new Error("Nama direktori wajib diisi.");
+ const isi=String(data.isi??"");
+ const x={id:nama+"_"+(++keadaan.nomor),direktori,isi,byte:ukuran(isi),waktu:waktu(),status:"aktif"};
+ keadaan.ruang.set(x.id,x);keadaan.indeks.set(direktori,x.id);return {...x};
+}
+function baca(id){const x=keadaan.ruang.get(String(id));return x?{...x}:null;}
+function cari(q=""){q=aman(q).toLocaleLowerCase("id");return [...keadaan.ruang.values()].filter(x=>(x.direktori+" "+x.isi).toLocaleLowerCase("id").includes(q)).map(x=>({...x}));}
+function hitung(){let byte=0;for(const x of keadaan.ruang.values())byte+=x.byte;return {berkas:keadaan.ruang.size,byte,bit:byte*8,megabita:byte/1048576,gigabita:byte/1073741824};}
+function pindah(id,tujuan){const x=keadaan.ruang.get(String(id));if(!x)throw new Error("Catatan tidak ditemukan.");x.direktori=aman(tujuan);x.waktu=waktu();keadaan.indeks.set(x.direktori,x.id);return {...x};}
+function hapus(id){const x=keadaan.ruang.get(String(id));if(!x)return false;keadaan.ruang.delete(String(id));if(keadaan.indeks.get(x.direktori)===x.id)keadaan.indeks.delete(x.direktori);return true;}
+function laporan(){return {nama,waktu:waktu(),ringkasan:hitung(),direktori:[...keadaan.indeks.keys()]};}
+function ekspor(){return {nama,waktu:waktu(),data:[...keadaan.ruang.values()].map(x=>({...x}))};}
+function impor(data){if(!Array.isArray(data))throw new TypeError("Data impor harus berupa daftar.");return data.map(buat);}
+function batas(kuota){const s=hitung();return {terpakai:s.byte,kuota:Number(kuota)||0,sisa:Math.max(0,(Number(kuota)||0)-s.byte)};}
+function laju(byte,milidetik){return milidetik>0?Number(byte)/(Number(milidetik)/1000):0;}
+function urutkan(kunci="waktu"){return [...keadaan.ruang.values()].sort((a,b)=>String(a[kunci]||"").localeCompare(String(b[kunci]||""))).map(x=>({...x}));}
+function bersihkan(){keadaan.ruang.clear();keadaan.indeks.clear();return true;}
+const api=Object.freeze({buat,baca,cari,hitung,pindah,hapus,laporan,ekspor,impor,batas,laju,urutkan,bersihkan,ukuran});
+globalThis.PB=globalThis.PB||{};
+globalThis.PB.pusat_pengendalian=globalThis.PB.pusat_pengendalian||{};
+globalThis.PB.pusat_pengendalian[nama]=api;
+})();
+// Aturan kapasitas 001: Pisahkan ruang penyimpanan berdasarkan direktori dan pemilik data.
+// Aturan kapasitas 002: Hitung ukuran isi menggunakan panjang byte UTF delapan.
+// Aturan kapasitas 003: Jangan menyamakan byte dengan bit tanpa perkalian delapan.
+// Aturan kapasitas 004: Hitung megabita dan gigabita dengan pembagi biner yang konsisten.
+// Aturan kapasitas 005: Catat waktu pembuatan dan perubahan menggunakan format waktu baku.
+// Aturan kapasitas 006: Gunakan indeks utama untuk direktori dan indeks sekunder untuk berkas.
+// Aturan kapasitas 007: Periksa nama direktori sebelum menerima masukan baru.
+// Aturan kapasitas 008: Batasi nama direktori agar tidak melebihi dua ratus empat puluh karakter.
+// Aturan kapasitas 009: Ukur isi setelah normalisasi data selesai.
+// Aturan kapasitas 010: Pertahankan isi lama sebelum perubahan disahkan.
+// Aturan kapasitas 011: Catat perpindahan asal dan tujuan secara terpisah.
+// Aturan kapasitas 012: Perbarui indeks setelah perpindahan berhasil.
+// Aturan kapasitas 013: Jangan menghapus catatan yang tidak ditemukan.
+// Aturan kapasitas 014: Hitung ruang terpakai dari seluruh berkas aktif.
+// Aturan kapasitas 015: Hitung ruang tersisa setelah kuota diketahui.
+// Aturan kapasitas 016: Jangan membuat klaim kuota jika peramban tidak melaporkannya.
+// Aturan kapasitas 017: Bedakan ruang lokal dan ruang jaringan.
+// Aturan kapasitas 018: Catat laju transfer sebagai byte per detik.
+// Aturan kapasitas 019: Ubah byte per detik menjadi bit per detik dengan faktor delapan.
+// Aturan kapasitas 020: Ubah byte per detik menjadi megabita per detik.
+// Aturan kapasitas 021: Ubah byte per detik menjadi gigabita per detik.
+// Aturan kapasitas 022: Gunakan rentang waktu terukur untuk menghitung laju.
+// Aturan kapasitas 023: Jangan membagi laju dengan rentang waktu nol.
+// Aturan kapasitas 024: Kelompokkan catatan berdasarkan direktori.
+// Aturan kapasitas 025: Kelompokkan catatan berdasarkan jenis isi.
+// Aturan kapasitas 026: Kelompokkan catatan berdasarkan waktu perubahan.
+// Aturan kapasitas 027: Sediakan pencarian nama dan isi direktori.
+// Aturan kapasitas 028: Sediakan pengurutan berdasarkan waktu dan nama.
+// Aturan kapasitas 029: Ekspor data dengan metadata waktu dan indeks.
+// Aturan kapasitas 030: Validasi data impor sebelum menyimpan.
+// Aturan kapasitas 031: Jangan menimpa data aktif tanpa pemeriksaan.
+// Aturan kapasitas 032: Gunakan salinan data ketika memberikan keluaran.
+// Aturan kapasitas 033: Jaga indeks tetap konsisten setelah penghapusan.
+// Aturan kapasitas 034: Jaga indeks tetap konsisten setelah pemindahan.
+// Aturan kapasitas 035: Catat jumlah berkas sebelum dan sesudah operasi.
+// Aturan kapasitas 036: Catat ukuran sebelum dan sesudah operasi.
+// Aturan kapasitas 037: Laporkan kegagalan tanpa menghentikan sistem.
+// Aturan kapasitas 038: Pisahkan masukan dari keluaran.
+// Aturan kapasitas 039: Gunakan status aktif untuk catatan yang dapat dibaca.
+// Aturan kapasitas 040: Gunakan status tertunda untuk antrean yang belum diproses.
+// Aturan kapasitas 041: Gunakan status arsip untuk data yang tidak aktif.
+// Aturan kapasitas 042: Jangan menerbitkan data privat tanpa izin.
+// Aturan kapasitas 043: Gunakan HTTPS untuk pertukaran data publik.
+// Aturan kapasitas 044: Validasi protokol sebelum membuka alamat jaringan.
+// Aturan kapasitas 045: Catat asal permintaan dan tujuan permintaan.
+// Aturan kapasitas 046: Ukur waktu respons jaringan secara terpisah dari laju transfer.
+// Aturan kapasitas 047: Bedakan data yang dikirim dan data yang diterima.
+// Aturan kapasitas 048: Catat jumlah bit yang dipindahkan.
+// Aturan kapasitas 049: Catat jumlah byte yang dipindahkan.
+// Aturan kapasitas 050: Gunakan indeks waktu untuk mengurutkan aktivitas.
+// Aturan kapasitas 051: Gunakan jam lokal untuk tampilan pengguna.
+// Aturan kapasitas 052: Gunakan waktu universal untuk rekaman lintas sistem.
+// Aturan kapasitas 053: Hitung durasi aktivitas dari waktu mulai dan selesai.
+// Aturan kapasitas 054: Catat pembacaan direktori sebagai aktivitas baca.
+// Aturan kapasitas 055: Catat perubahan isi sebagai aktivitas ubah.
+// Aturan kapasitas 056: Catat penyimpanan berhasil sebagai aktivitas simpan.
+// Aturan kapasitas 057: Catat perpindahan sebagai aktivitas pindah.
+// Aturan kapasitas 058: Catat penghapusan sebagai aktivitas hapus.
+// Aturan kapasitas 059: Catat pembukaan sebagai aktivitas buka.
+// Aturan kapasitas 060: Catat penulisan sebagai aktivitas tulis.
+// Aturan kapasitas 061: Catat pergeseran sebagai aktivitas geser.
+// Aturan kapasitas 062: Catat sentuhan sebagai aktivitas sentuh.
+// Aturan kapasitas 063: Catat tekanan sebagai aktivitas tekan.
+// Aturan kapasitas 064: Bedakan satu sentuhan dan dua sentuhan.
+// Aturan kapasitas 065: Gunakan ambang waktu untuk sentuhan berjangka.
+// Aturan kapasitas 066: Gunakan ambang waktu untuk tekanan berjangka.
+// Aturan kapasitas 067: Jangan menafsirkan sentuhan sebagai identitas pengguna.
+// Aturan kapasitas 068: Batasi pengumpulan data pada kebutuhan sistem.
+// Aturan kapasitas 069: Jangan menyimpan rahasia atau kata sandi pada jejak.
+// Aturan kapasitas 070: Gunakan pengenal catatan yang tidak bertabrakan.
+// Aturan kapasitas 071: Gunakan nomor urut yang bertambah secara konsisten.
+// Aturan kapasitas 072: Periksa kapasitas sebelum operasi tulis besar.
+// Aturan kapasitas 073: Berikan peringatan jika kuota mendekati batas.
+// Aturan kapasitas 074: Jangan menghapus berkas untuk mengosongkan kuota secara otomatis.
+// Aturan kapasitas 075: Berikan pilihan ekspor sebelum pembersihan data.
+// Aturan kapasitas 076: Pastikan hasil ekspor dapat dibaca kembali.
+// Aturan kapasitas 077: Pastikan data impor memiliki struktur yang sah.
+// Aturan kapasitas 078: Pastikan setiap direktori memiliki nama yang jelas.
+// Aturan kapasitas 079: Pastikan setiap berkas memiliki ekstensi yang diizinkan.
+// Aturan kapasitas 080: Pertahankan metadata luar dan isi dalam secara terpisah.
+// Aturan kapasitas 081: Hubungkan kertas luar dengan isi kertas.
+// Aturan kapasitas 082: Catat sisi depan dan sisi belakang dokumen.
+// Aturan kapasitas 083: Catat ukuran kertas dalam byte.
+// Aturan kapasitas 084: Catat jenis isi kertas.
+// Aturan kapasitas 085: Catat jumlah isi kertas.
+// Aturan kapasitas 086: Catat indeks induk dan indeks turunan.
+// Aturan kapasitas 087: Gunakan indeks utama satu.
+// Aturan kapasitas 088: Gunakan indeks turunan satu titik satu.
+// Aturan kapasitas 089: Gunakan indeks turunan satu titik dua.
+// Aturan kapasitas 090: Jaga hubungan induk dan anak tetap valid.
+// Aturan kapasitas 091: Catat arah luar menuju dalam.
+// Aturan kapasitas 092: Catat arah dalam menuju luar.
+// Aturan kapasitas 093: Catat perpindahan dua arah.
+// Aturan kapasitas 094: Catat perpindahan sisi dalam saja.
+// Aturan kapasitas 095: Catat perpindahan sisi luar saja.
+// Aturan kapasitas 096: Pisahkan direktori masuk dan direktori keluar.
+// Aturan kapasitas 097: Gunakan status masukan diterima setelah validasi.
+// Aturan kapasitas 098: Gunakan status keluaran selesai setelah pemrosesan.
+// Aturan kapasitas 099: Catat kegagalan validasi sebagai keluaran penolakan.
+// Aturan kapasitas 100: Jangan mengubah data jika validasi gagal.
+// Aturan kapasitas 101: Gunakan tabel untuk menampilkan baris dan kolom.
+// Aturan kapasitas 102: Gunakan garis tabel untuk memisahkan data.
+// Aturan kapasitas 103: Gunakan grafik untuk memperlihatkan perubahan dari waktu ke waktu.
+// Aturan kapasitas 104: Gunakan label yang menjelaskan satuan grafik.
+// Aturan kapasitas 105: Jangan menampilkan nilai laju tanpa satuan.
+// Aturan kapasitas 106: Jangan menganggap ukuran sumber daya mewakili seluruh jaringan.
+// Aturan kapasitas 107: Bedakan pengukuran sumber daya halaman dan perangkat.
+// Aturan kapasitas 108: Gunakan status jaringan daring atau luring.
+// Aturan kapasitas 109: Perbarui status jaringan saat peristiwa berubah.
+// Aturan kapasitas 110: Catat protokol HTTP atau HTTPS yang sedang digunakan.
+// Aturan kapasitas 111: Jangan mengirim data sensitif melalui HTTP.
+// Aturan kapasitas 112: Gunakan alamat aman untuk layanan publik.
+// Aturan kapasitas 113: Catat domain dan nama layanan.
+// Aturan kapasitas 114: Catat halaman dan jalur direktori.
+// Aturan kapasitas 115: Catat ruangan dan tempat induk.
+// Aturan kapasitas 116: Catat hubungan halaman dengan ruangan.
+// Aturan kapasitas 117: Gunakan indeks lokasi untuk pencarian ruang.
+// Aturan kapasitas 118: Gunakan indeks halaman untuk navigasi.
+// Aturan kapasitas 119: Gunakan indeks domain untuk layanan jaringan.
+// Aturan kapasitas 120: Gunakan indeks penyimpanan untuk berkas.
+// Aturan kapasitas 121: Gunakan indeks aktivitas untuk audit.
+// Aturan kapasitas 122: Gunakan indeks waktu untuk kalender.
+// Aturan kapasitas 123: Hitung detik sejak awal hari.
+// Aturan kapasitas 124: Catat tanggal dan zona waktu.
+// Aturan kapasitas 125: Jangan menganggap zona waktu semua perangkat sama.
+// Aturan kapasitas 126: Gunakan kalender lokal untuk tampilan.
+// Aturan kapasitas 127: Gunakan format waktu yang konsisten untuk penyimpanan.
+// Aturan kapasitas 128: Catat perubahan jam sistem jika terdeteksi.
+// Aturan kapasitas 129: Catat durasi proses dan latensi.
+// Aturan kapasitas 130: Hitung jumlah aktivitas per rentang waktu.
+// Aturan kapasitas 131: Hitung jumlah aktivitas per direktori.
+// Aturan kapasitas 132: Hitung jumlah aktivitas per ruangan.
+// Aturan kapasitas 133: Hitung jumlah aktivitas per halaman.
+// Aturan kapasitas 134: Hitung jumlah aktivitas per jenis tindakan.
+// Aturan kapasitas 135: Gunakan ringkasan untuk pusat pengendalian.
+// Aturan kapasitas 136: Gunakan tabel untuk jejak terperinci.
+// Aturan kapasitas 137: Gunakan grafik untuk kecenderungan aktivitas.
+// Aturan kapasitas 138: Gunakan pencarian untuk menemukan indeks.
+// Aturan kapasitas 139: Gunakan filter untuk mempersempit hasil.
+// Aturan kapasitas 140: Batasi jumlah baris yang dirender sekaligus.
+// Aturan kapasitas 141: Gunakan halaman untuk daftar yang besar.
+// Aturan kapasitas 142: Pertahankan antarmuka tetap responsif.
+// Aturan kapasitas 143: Jaga kontras teks dan latar.
+// Aturan kapasitas 144: Gunakan label formulir yang dapat dibaca.
+// Aturan kapasitas 145: Gunakan fokus papan ketik yang terlihat.
+// Aturan kapasitas 146: Jangan menghapus fitur lama tanpa alasan.
+// Aturan kapasitas 147: Pertahankan antarmuka lama selama integrasi.
+// Aturan kapasitas 148: Gunakan API publik yang terdokumentasi.
+// Aturan kapasitas 149: Jangan membuat koneksi jaringan tanpa tindakan pengguna.
+// Aturan kapasitas 150: Laporkan keterbatasan pengukuran dengan jelas.
+// Aturan kapasitas 151: Uji pembacaan, penulisan, perubahan, dan penghapusan.
+// Aturan kapasitas 152: Uji perpindahan direktori dan indeks.
+// Aturan kapasitas 153: Uji penghitungan byte dan bit.
+// Aturan kapasitas 154: Uji penghitungan megabita dan gigabita.
+// Aturan kapasitas 155: Uji pencarian dan pengurutan.
+// Aturan kapasitas 156: Uji ekspor dan impor.
+// Aturan kapasitas 157: Uji pemulihan data dari arsip.
+// Aturan kapasitas 158: Uji status jaringan daring dan luring.
+// Aturan kapasitas 159: Uji perubahan waktu dan kalender.

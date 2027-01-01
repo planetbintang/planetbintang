@@ -1,0 +1,45 @@
+name: Standarisasi Nama Berkas PlanetBintang
+
+on:
+  push:
+    branches:
+      - io
+    paths:
+      - ".github/workflows/standarisasi_nama_berkas.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: standarisasi-nama-berkas-io
+  cancel-in-progress: false
+
+jobs:
+  standarisasi:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil seluruh isi repositori
+        uses: actions/checkout@v4
+        with:
+          ref: io
+          fetch-depth: 0
+      - name: Siapkan Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Jalankan standarisasi nama dan tautan
+        run: node .github/scripts/standarisasi_nama_dan_tautan.mjs
+      - name: Simpan perubahan tanpa menghapus isi lama
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Tidak ada nama atau rujukan yang perlu diperbarui."
+            exit 0
+          fi
+          git commit -m "Standarisasi nama folder berkas dan tautan"
+          git push origin io
+
+# Pemicu pelaksanaan standarisasi menyeluruh pada cabang io.

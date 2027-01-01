@@ -1,0 +1,12 @@
+KONFIGURASI=USB
+NAMA=pengendalian_cadangan_03_20
+KELOMPOK=pemulihan_perangkat
+AKTIF=true
+IZIN=eksplisit
+BATAS_WAKTU=30
+BATASAN=akses_minimum;tanpa_format_ulang_otomatis
+VALIDASI=aktif
+PENCATATAN=aktif
+PEMULIHAN=aman
+BAHASA=id
+VERSI_SKEMA=1

@@ -1,0 +1,52 @@
+name: PlanetBintang - Monitor Pembangunan Katalog
+
+on:
+  push:
+    branches: [io]
+    paths:
+      - ".github/workflows/planetbintang-katalog-monitor.yml"
+      - "scripts/pantau-pembangunan.mjs"
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: planetbintang-katalog-monitor
+  cancel-in-progress: false
+
+jobs:
+  scan-and-record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Ambil sumber
+        uses: actions/checkout@v4
+        with:
+          ref: io
+          fetch-depth: 1
+
+      - name: Siapkan Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Pindai repositori dan katalog
+        env:
+          GITHUB_TOKEN: ${{ secrets.PLANETBINTANG_TOKEN || secrets.GITHUB_TOKEN }}
+          GITHUB_OWNER: planetbintang
+        run: node scripts/pantau-pembangunan.mjs
+
+      - name: Simpan riwayat permanen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/pembangunan/terakhir.json data/pembangunan/riwayat.jsonl
+          if git diff --cached --quiet; then
+            echo "Tidak ada perubahan data."
+          else
+            git commit -m "Catat hasil pemantauan pembangunan katalog"
+            git push origin HEAD:io
+          fi

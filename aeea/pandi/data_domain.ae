@@ -1,0 +1,7 @@
+ENTITAS=DOMAIN
+KUNCI=nama_domain,akhiran_domain
+ATRIBUT=nama_domain,akhiran_domain,status,pemilik_id,pendaftar_id,tanggal_daftar,tanggal_berakhir,nameserver,versi_data
+STATUS=MENUNGGU,AKTIF,DIBATASI,SENGKETA,KEDALUWARSA,DICABUT
+KENDALA=nama_domain_unik
+KENDALA=pemilik_dan_pendaftar_terdaftar
+KENDALA=perubahan_status_memiliki_alasan

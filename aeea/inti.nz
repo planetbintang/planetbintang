@@ -1,0 +1,20 @@
+AEEA-KERNEL/1
+name=PlanetBintang AEEA Root Bus
+version=1.3
+mode=universal-root-bus
+root-owner=aeea
+root-bus=inti_bus/bus_akar.nz
+root-runtime=inti_bus/mesin_bus.reicjs
+root-adapters=inti_bus/penghubung_protokol.ieje
+protocol-registry=inti_bus/daftar_protokol.ae
+extensions=.aeea,.ae,.ea,.ieje,.nz,.reic,.reicss,.reicjs,.reicdb,.reicg
+execution=deny-by-default
+public-root=publik
+private-root=penyimpanan/pribadi
+secrets-source=environment
+logging=audit
+health-route=/health
+path-traversal=deny
+unsigned-extension=deny
+production-debug=false
+service-routing=registered-only

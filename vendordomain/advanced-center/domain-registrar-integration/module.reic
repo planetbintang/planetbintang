@@ -1,0 +1,9 @@
+VENDORDOMAIN MODULE 495
+NAME: Domain Registrar Integration
+FUNCTION: Koneksi registrar domain terakreditasi.
+LAYOUT: Registrar dan konfigurasi API
+APPEARANCE: Registrar connector
+API: authenticated tenant-scoped /api/hosting/systems/495
+PERSISTENCE: PostgreSQL + File Manager REIC + audit
+MODE: metadata draft only; provider operations disabled until verified server adapter
+SECURITY: bearer session, tenant isolation, role enforcement, secret rejection

@@ -1,0 +1,8 @@
+CATATAN_LAYANAN_LIKS
+NAMA=catatan_layanan
+BAHASA=Indonesia
+JENIS=penyimpanan_catatan
+FORMAT=baris_terstruktur
+KOLOM=waktu,layanan,kejadian,status,keterangan
+ATURAN=jangan_simpan_kata_sandi_atau_kunci_rahasia
+RETENSI=ikuti_kebijakan_penyimpanan

@@ -1,0 +1,560 @@
+{
+  "name": "PlanetBintang Continuation Systems",
+  "version": "1.0.0",
+  "branch": "io",
+  "range": "01-30",
+  "physicalFilesPerSystem": 10,
+  "totalSystems": 30,
+  "totalPhysicalFiles": 300,
+  "systems": [
+    {
+      "id": 1,
+      "directory": "01-layout",
+      "name": "Kerangka visual aplikasi",
+      "path": "development/continuation/stages/01-layout/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 2,
+      "directory": "02-header",
+      "name": "Header responsif",
+      "path": "development/continuation/stages/02-header/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 3,
+      "directory": "03-navigation",
+      "name": "Navigasi utama",
+      "path": "development/continuation/stages/03-navigation/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 4,
+      "directory": "04-sidebar",
+      "name": "Sidebar adaptif",
+      "path": "development/continuation/stages/04-sidebar/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 5,
+      "directory": "05-typography",
+      "name": "Sistem tipografi",
+      "path": "development/continuation/stages/05-typography/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 6,
+      "directory": "06-copy-audit",
+      "name": "Pembersihan typo",
+      "path": "development/continuation/stages/06-copy-audit/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 7,
+      "directory": "07-language",
+      "name": "Konsistensi bahasa Indonesia",
+      "path": "development/continuation/stages/07-language/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 8,
+      "directory": "08-page-description",
+      "name": "Deskripsi setiap halaman",
+      "path": "development/continuation/stages/08-page-description/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 9,
+      "directory": "09-surfaces",
+      "name": "Tekstur permukaan aplikasi",
+      "path": "development/continuation/stages/09-surfaces/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 10,
+      "directory": "10-palette",
+      "name": "Aksen putih dan biru laut",
+      "path": "development/continuation/stages/10-palette/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 11,
+      "directory": "11-accessibility",
+      "name": "Kontras aksesibilitas",
+      "path": "development/continuation/stages/11-accessibility/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 12,
+      "directory": "12-panel-consistency",
+      "name": "Konsistensi sudut dan garis panel",
+      "path": "development/continuation/stages/12-panel-consistency/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 13,
+      "directory": "13-heading-hierarchy",
+      "name": "Hierarki judul dan subjudul",
+      "path": "development/continuation/stages/13-heading-hierarchy/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 14,
+      "directory": "14-button-clarity",
+      "name": "Tombol dengan fungsi yang jelas",
+      "path": "development/continuation/stages/14-button-clarity/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 15,
+      "directory": "15-operational-status",
+      "name": "Status operasional yang akurat",
+      "path": "development/continuation/stages/15-operational-status/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 16,
+      "directory": "16-system-search",
+      "name": "Pencarian sistem",
+      "path": "development/continuation/stages/16-system-search/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 17,
+      "directory": "17-repository-filter",
+      "name": "Filter repositori",
+      "path": "development/continuation/stages/17-repository-filter/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 18,
+      "directory": "18-file-tree",
+      "name": "Pohon berkas",
+      "path": "development/continuation/stages/18-file-tree/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 19,
+      "directory": "19-file-preview",
+      "name": "Pratinjau isi berkas",
+      "path": "development/continuation/stages/19-file-preview/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 20,
+      "directory": "20-editor-save",
+      "name": "Editor kode dengan penyimpanan",
+      "path": "development/continuation/stages/20-editor-save/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 21,
+      "directory": "21-local-storage",
+      "name": "Penyimpanan lokal",
+      "path": "development/continuation/stages/21-local-storage/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 22,
+      "directory": "22-server-sync",
+      "name": "Sinkronisasi server",
+      "path": "development/continuation/stages/22-server-sync/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 23,
+      "directory": "23-activity-history",
+      "name": "Riwayat aktivitas",
+      "path": "development/continuation/stages/23-activity-history/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 24,
+      "directory": "24-form-validation",
+      "name": "Validasi formulir",
+      "path": "development/continuation/stages/24-form-validation/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 25,
+      "directory": "25-operational-notifications",
+      "name": "Notifikasi operasional",
+      "path": "development/continuation/stages/25-operational-notifications/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 26,
+      "directory": "26-error-handling",
+      "name": "Penanganan kesalahan",
+      "path": "development/continuation/stages/26-error-handling/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 27,
+      "directory": "27-live-metrics-dashboard",
+      "name": "Dashboard metrik aktual",
+      "path": "development/continuation/stages/27-live-metrics-dashboard/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 28,
+      "directory": "28-reic-component-catalog",
+      "name": "Katalog komponen REIC",
+      "path": "development/continuation/stages/28-reic-component-catalog/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 29,
+      "directory": "29-reic-generator",
+      "name": "Generator REIC",
+      "path": "development/continuation/stages/29-reic-generator/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    },
+    {
+      "id": 30,
+      "directory": "30-development-orchestrator",
+      "name": "Development Orchestrator",
+      "path": "development/continuation/stages/30-development-orchestrator/",
+      "files": [
+        "README.md",
+        "manifest.json",
+        "config.json",
+        "styles.css",
+        "validators.js",
+        "diagnostics.js",
+        "tests.js",
+        "integration.md",
+        "acceptance.md",
+        "runtime.js"
+      ]
+    }
+  ],
+  "integration": {
+    "entry": "index.html",
+    "runner": "development/continuation/stages/continuation-runner.js",
+    "css": "30 stylesheets",
+    "scripts": "120 stage modules plus runner",
+    "nonDestructive": true,
+    "range": "01-30",
+    "stylesheets": "30 stylesheets"
+  }
+}

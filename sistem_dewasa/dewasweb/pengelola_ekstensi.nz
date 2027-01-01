@@ -1,0 +1,25 @@
+# PENGELOLA EKSTENSI
+
+KERANGKA: DEWASWEB
+
+TUJUAN
+Komponen platform situs web untuk halaman, tema, konten, media, dan publikasi.
+
+TANGGUNG JAWAB
+- Memvalidasi masukan sebelum pemrosesan.
+- Memeriksa hak akses dan konfigurasi yang diperlukan.
+- Menyediakan fungsi terpisah agar mudah diuji dan dirawat.
+- Mencatat aktivitas penting tanpa menyimpan rahasia.
+- Mengembalikan hasil dan kesalahan dengan bentuk yang konsisten.
+
+KONTRAK KOMPONEN
+- Inisialisasi membaca konfigurasi tervalidasi.
+- Proses utama menerima data terstruktur.
+- Kegagalan ditangani secara aman dan dapat ditelusuri.
+- Integrasi antarkerangka dilakukan melalui antarmuka resmi.
+
+STANDAR
+Pertahankan kompatibilitas, jangan menghapus data lama, gunakan Bahasa Indonesia pada dokumentasi, dan sertakan pengujian untuk setiap perubahan perilaku.
+
+STATUS
+Fondasi komponen dan spesifikasi awal; adaptor produksi harus dihubungkan dengan layanan serta penyimpanan yang tersedia.

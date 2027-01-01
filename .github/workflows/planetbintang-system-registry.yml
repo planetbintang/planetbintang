@@ -1,0 +1,40 @@
+name: PlanetBintang System Registry
+on:
+  push:
+    branches: [io]
+    paths-ignore:
+      - "aireber/system/registry.json"
+  workflow_dispatch:
+  schedule:
+    - cron: "17 2 * * *"
+permissions:
+  contents: write
+concurrency:
+  group: planetbintang-system-registry-io
+  cancel-in-progress: true
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: io
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Integrate shared configuration client into app entry pages
+        run: node aireber/scripts/integrate-planetbintang-config.mjs
+      - name: Generate service registry
+        run: node aireber/scripts/sync-planetbintang-registry.mjs
+      - name: Commit registry if changed
+        run: |
+          if git diff --quiet; then
+            echo "Registry and application integrations are unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Refresh PlanetBintang system registry"
+          git push origin HEAD:io

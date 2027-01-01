@@ -1,0 +1,14 @@
+AEEA-APPLICATION/1
+name=Lapisan Aplikasi PlanetBintang AEEA
+version=1.2
+entry=dashboard
+ui=responsif
+locale=id-ID
+modules=dasbor,pengelola_berkas,pengelola_layanan,pemantauan,pengaturan
+runtime=waktu_jalan
+route-prefix=/aeea
+api-prefix=/api/aeea
+security=aturan_kernel
+storage-adapter=ae
+public-assets=ea
+integration-router=ieje

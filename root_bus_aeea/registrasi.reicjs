@@ -1,0 +1,23 @@
+/* BUS SISTEM — kontrak registrasi seluruh komponen internal. */
+export const NAMA_SISTEM = ["reic","reicss","reicjs","reicdb","reicg","ae","ea","ieje","nz"];
+export class BusSistem {
+  constructor(root) { this.root = root; this.kontrak = new Map(); }
+  pasang(nama, layanan, versi = "1.0.0") {
+    if (!NAMA_SISTEM.includes(nama)) throw new Error("Jenis sistem tidak dikenal: " + nama);
+    const kontrak = { versi, siap: true, kemampuan: ["inisialisasi","status","hentikan"] };
+    const lepas = this.root.daftar("sistem." + nama, layanan, kontrak);
+    this.kontrak.set(nama, { layanan, kontrak, lepas });
+    return lepas;
+  }
+  daftarSemua() { return [...this.kontrak].map(([nama, data]) => ({ nama, ...data.kontrak })); }
+  async siapkanSemua(konteks = {}) {
+    const hasil = [];
+    for (const [nama, data] of this.kontrak) {
+      try {
+        if (typeof data.layanan.inisialisasi === "function") await data.layanan.inisialisasi(konteks);
+        hasil.push({ nama, status: "siap" });
+      } catch (kesalahan) { hasil.push({ nama, status: "gagal", pesan: kesalahan.message }); }
+    }
+    return hasil;
+  }
+}

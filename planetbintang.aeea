@@ -1,0 +1,9 @@
+NAMA_SISTEM=PLANETBINTANG
+DIREKTORI_AKAR=./
+PUSAT_REGISTRASI=./registrasi_sistem.reicdb
+RUNTIME_UNIVERSAL=./runtime_universal.reicjs
+BUS_UTAMA=PLANETBINTANG_ROOT_BUS
+MODE_PEMUATAN=AMAN
+PERTAHANKAN_BERKAS_LAMA=YA
+EKSTENSI_TERDAFTAR=.aeea,.ae,.ea,.ieje,.nz,.reic,.reicss,.reicjs,.reicdb,.reicg
+CATATAN=Direktori ./ menunjuk ke akar repositori dan bukan folder anak bernama titik.

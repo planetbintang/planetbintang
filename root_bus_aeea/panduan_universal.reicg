@@ -1,0 +1,24 @@
+PLANETBINTANG ROOT BUS RUNTIME 3.0
+Pusat: ROOT BUS AEEA
+Pemuat: root_bus_aeea/pemuat_root.js
+Pelaksana: root_bus_aeea/pelaksana_universal.js
+Manifest: root_bus_aeea/manifest_universal.aeea
+
+Jalur ./ diperlakukan relatif terhadap halaman pemanggil.
+Jalur / dipetakan ke akar proyek GitHub Pages agar tetap bekerja di /.L/.
+Jalur yang keluar dari akar proyek atau berbeda asal ditolak.
+
+AEEA dibaca sebagai manifest aplikasi.
+AE dan EA dibaca sebagai data penyimpanan.
+IEJE dan NZ dibaca sebagai deskripsi lapisan dan kebijakan.
+REIC dibaca sebagai dokumen atau struktur.
+REICSS diterapkan sebagai gaya halaman.
+REICJS hanya dijalankan dengan izin eksplisit.
+REICDB dibaca sebagai JSON.
+REICG dibaca sebagai konfigurasi.
+
+GitHub Pages tidak menjalankan ekstensi khusus secara langsung sebagai program.
+Pemuatan dilakukan oleh pemuat JavaScript peramban yang mengambil dan memproses isi ekstensi.
+Eksekusi kode dibatasi pada REICJS yang diotorisasi. Data tidak pernah dieksekusi sebagai kode.
+ROOT BUS memakai BroadcastChannel untuk metadata antartab pada asal yang sama.
+Integrasi ini tidak menghapus atau mengganti berkas lama selain pemuat ROOT BUS yang diperbarui.

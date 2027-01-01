@@ -1,0 +1,16 @@
+PB-ROOT-BUS-CONTRACT/1
+title=Kontrak Integrasi Pusat Root Bus
+peran=AEEA adalah pusat kendali dan perutean utama seluruh sistem PlanetBintang.
+aturan=Semua layanan wajib mendaftarkan nama, kemampuan, dan izin sebelum dipanggil.
+aturan=Tidak ada protokol yang dianggap didukung tanpa adapter dan uji kemampuan.
+aturan=Browser hanya menjalankan protokol yang disediakan API browser.
+aturan=Basis data, rahasia, dan operasi istimewa wajib melalui layanan peladen terautentikasi.
+aturan=Ekstensi tidak tepercaya ditolak secara bawaan.
+aturan=Kegagalan adapter tidak boleh menghentikan layanan bus lain.
+aturan=Setiap permintaan memiliki batas waktu dan identitas pelacakan.
+status=Arsitektur dan runtime sisi peramban; layanan peladen memerlukan endpoint nyata.
+
+aturan=Runtime bersama berada pada aeea/waktu_jalan/root_bus.reicjs dan menjadi satu-satunya pemilik API PBRootBus.
+aturan=Setiap subsistem wajib memuat runtime bersama sebelum mendaftarkan layanan.
+aturan=Komunikasi lintas dokumen memakai BroadcastChannel asal sama dan hanya untuk topik operasional yang diizinkan.
+aturan=Muatan rahasia, kredensial, token, data pembayaran, dan data sesi dilarang disiarkan lintas dokumen.

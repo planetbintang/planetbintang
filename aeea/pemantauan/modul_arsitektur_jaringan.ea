@@ -1,0 +1,10 @@
+PUBLIKASI_LIKS
+BAHASA=Indonesia
+ARSITEKTUR=LIKS
+FUNGSI=Berkas publikasi LIKS
+ATURAN=konten_publik_terverifikasi
+PROSEDUR=terbitkan
+  PERIKSA=izin_publikasi
+  PERIKSA=rahasia
+  TERBITKAN=konten
+AKHIR_PROSEDUR

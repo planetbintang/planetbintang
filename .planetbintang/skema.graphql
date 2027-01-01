@@ -1,0 +1,7 @@
+"""Kontrak GraphQL PlanetBintang."""
+scalar JSON
+type Rekaman { id: ID! data: JSON! dibuat_pada: String! diperbarui_pada: String! }
+type HasilDaftar { jumlah: Int! data: [Rekaman!]! }
+input MasukanRekaman { id: ID data: JSON! }
+type Query { rekaman(id: ID!): Rekaman daftarRekaman(batas: Int = 100, cari: String): HasilDaftar! }
+type Mutation { buatRekaman(masukan: MasukanRekaman!): Rekaman! ubahRekaman(id: ID!, data: JSON!): Rekaman! hapusRekaman(id: ID!): Boolean! }

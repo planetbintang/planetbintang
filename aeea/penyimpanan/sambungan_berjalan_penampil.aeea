@@ -1,0 +1,10 @@
+APLIKASI_LIKS
+BAHASA=Indonesia
+ARSITEKTUR=LIKS
+FUNGSI=Berkas aplikasi LIKS
+PROSEDUR=jalankan
+  PERIKSA=izin
+  PERIKSA=masukan
+  JALANKAN=layanan_terkait
+  CATAT=hasil
+AKHIR_PROSEDUR

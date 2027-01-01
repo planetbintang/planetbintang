@@ -1,0 +1,25 @@
+# BERKAS KONFIGURASI MODAL KONTEN PLANETBINTANG
+bahasa = "Indonesia"
+versi = "1.0"
+jenis = "konfigurasi_fungsi_modal"
+tema = "putih_biru_kaca_jernih"
+status = "aktif"
+
+[fungsi]
+buka_modal = true
+tutup_modal = true
+muat_konten = true
+validasi_konten = true
+simpan_konfigurasi = true
+pulihkan_konfigurasi = true
+cari_konfigurasi = true
+saring_konfigurasi = true
+atur_tata_letak = true
+atur_ukuran = true
+atur_posisi = true
+atur_fokus = true
+dukung_papan_ketik = true
+catat_aktivitas = true
+
+# Identitas kategori dan fungsi ditentukan oleh nama folder serta nama berkas.
+# Berkas ini merupakan templat konfigurasi yang dapat dibaca dan dikembangkan oleh mesin modal.

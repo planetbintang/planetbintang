@@ -1,0 +1,4 @@
+-- 422 Scheduled Reports
+-- Uses shared vendordomain_system_records; do not create a parallel per-module table.
+-- Apply backend migrations 010_analytics_reporting_401_425.sql and 012_advanced_systems_401_500.sql
+-- in the documented order before enabling Analytics 401-425 for production tenants.

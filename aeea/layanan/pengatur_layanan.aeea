@@ -1,0 +1,21 @@
+LAYANAN_LIKS
+NAMA=pengatur_layanan
+BAHASA=Indonesia
+FUNGSI=mengatur_seluruh_layanan
+DAFTAR=layanan_web,layanan_data,layanan_berkas,layanan_publikasi,layanan_keamanan
+PROSEDUR=mulai_layanan
+  UNTUK setiap layanan DALAM DAFTAR
+    PERIKSA=konfigurasi_layanan
+    JIKA konfigurasi_layanan_lengkap
+      JALANKAN=layanan
+      CATAT_STATUS=liks/penyimpanan/catatan_layanan.ae
+    JIKA_TIDAK
+      TANDAI=PERLU_KONFIGURASI
+    AKHIR_JIKA
+  AKHIR_UNTUK
+AKHIR_PROSEDUR
+PROSEDUR hentikan_layanan
+  HENTIKAN=layanan_aktif
+  SIMPAN=keadaan_layanan
+  CATAT=liks/penyimpanan/catatan_layanan.ae
+AKHIR_PROSEDUR

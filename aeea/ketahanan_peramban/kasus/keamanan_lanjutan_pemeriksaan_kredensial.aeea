@@ -1,0 +1,9 @@
+{
+  "nama": "pemeriksaan kredensial",
+  "kategori": "keamanan",
+  "ekstensi": ".aeea",
+  "jalur": "navigator.credentials",
+  "tingkat": "opsional",
+  "wajib": false,
+  "keterangan": "Pemeriksaan kemampuan peramban secara lokal. Ketidaktersediaan kemampuan opsional tidak menghentikan pemuatan sistem."
+}

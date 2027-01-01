@@ -1,0 +1,10 @@
+ARSITEKTUR SENSORS PLANETBINTANG
+Folder: sensor_tekanan
+Nama berkas: permukaan_pemantauan.aeea
+Jenis: aeea
+Berkas aplikasi untuk orkestrasi fungsi sensor, validasi masukan, pengelolaan status, dan penyajian hasil.
+Komponen: permukaan.
+Fungsi: pemantauan pada subsistem sensor tekanan.
+Ketentuan: gunakan Bahasa Indonesia; validasi data; catat waktu, satuan, sumber, dan status; tangani nilai tidak sah dengan aman.
+Integrasi: inti_sensor, akuisisi_data, pengolahan_sinyal, komunikasi_sensor, diagnostik_sensor.
+Pelestarian: bagian dari rancangan sistem; tidak menghapus komponen lama.

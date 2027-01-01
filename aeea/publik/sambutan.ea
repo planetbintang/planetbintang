@@ -1,0 +1,10 @@
+[publik]
+id=pb.liks.sambutan
+type=static-resource
+content_type=text/plain
+cache_control=public,max-age=300
+
+[sumber]
+title=PlanetBintang LIKS
+message=Runtime lokal siap dikonfigurasi.
+language=id

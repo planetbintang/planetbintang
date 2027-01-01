@@ -1,0 +1,18 @@
+# PARTISI HDD O
+# Bahasa: Indonesia
+# Kelompok: pengelolaan_hdd
+[naskah]
+sistem = "PARTISI HDD O"
+akar = "/"
+identitas = "/PLATTEL"
+rantai = "/PLATTEL/HARDWARE/PROCESS"
+masukan = "PLSD_INPUT"
+keluaran = "PLSD_HDD"
+media = "HDD_CD"
+operasi = "pemulihan"
+objek = "media"
+status = "siap_diperiksa"
+[ketentuan]
+validasi = "wajib"
+konfirmasi_operasi_berisiko = "wajib"
+cadangan = "wajib_sebelum_perubahan"

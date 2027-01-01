@@ -1,0 +1,11 @@
+{
+ "schemaVersion":1,"protocol":"PB/1.0",
+ "services":[
+  {"id":"putihbiru","namespace":"PUTIHBIRU","type":"internal","pathPrefix":"./","enabled":true,"capabilities":["navigate"]},
+  {"id":"system","namespace":"system","type":"internal","pathPrefix":"./","enabled":true,"capabilities":["navigate","read-registry"]},
+  {"id":"protocol","namespace":"protocol","type":"internal","pathPrefix":"./protokolpb/","enabled":true,"capabilities":["navigate","read-registry"]},
+  {"id":"pages","namespace":"pages","type":"web","baseUrl":"https://planetbintang.github.io/.L/","pathPrefix":"","enabled":true,"capabilities":["navigate"]},
+  {"id":"github","namespace":"github","type":"web","baseUrl":"https://github.com/planetbintang/.L/","pathPrefix":"","enabled":true,"capabilities":["navigate"]}
+ ],
+ "policy":{"unknownNamespace":"deny","disabledRoute":"deny","allowCredentials":false,"allowNonHttpTargets":false,"allowRawSockets":false}
+}

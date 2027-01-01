@@ -1,0 +1,19 @@
+RUANG_PUBLIK_LIKS
+NAMA=ruang_publik
+BAHASA=Indonesia
+JENIS=penyimpanan_berkas_terbit
+AKAR=liks/publikasi
+ISI=berkas_tampilan,media,unduhan,dokumen_publik
+ATURAN=berkas_harus_lolos_pemeriksaan
+PROSEDUR=terbitkan
+  PERIKSA=izin_publikasi
+  PERIKSA=isi_berkas
+  PERIKSA=rahasia_dan_kredensial
+  JIKA seluruh_pemeriksaan_lulus
+    TERBITKAN=berkas
+    CATAT=publikasi_berhasil
+  JIKA_TIDAK
+    TOLAK=publikasi
+    CATAT=publikasi_ditolak
+  AKHIR_JIKA
+AKHIR_PROSEDUR

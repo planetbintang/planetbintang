@@ -1,0 +1,14 @@
+PETA_LIKS
+NAMA=LIKS
+BAHASA=Indonesia
+URUTAN=inti,layanan,penyimpanan,publikasi,tampilan,keamanan,pemantauan
+EKSTENSI_AEEA=aplikasi_dan_pengendali
+EKSTENSI_AE=penyimpanan_utama_dan_data_internal
+EKSTENSI_EA=penyimpanan_publik_dan_berkas_terbit
+EKSTENSI_IEJE=lapisan_tampilan_dan_penghubung
+EKSTENSI_NZ=inti_konfigurasi_dan_peta_sistem
+ATURAN=nama_kecil
+PENGHUBUNG=garis_bawah
+LARANGAN=nama_berangka,nama_bertanda_hubung,ekstensi_di_luar_daftar
+KEAMANAN=akses_terkecil,pemeriksaan_masukan,pencatatan_perubahan
+PEMULIHAN=pertahankan_data_lama,catat_gagal,sembunyikan_rahasia

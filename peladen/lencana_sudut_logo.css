@@ -1,0 +1,36 @@
+/* Aksen dua segitiga pada sudut kanan bawah logo utama PlanetBintang. */
+.pb-logo-kiri-atas{
+  position:relative!important;
+  isolation:isolate;
+  overflow:visible!important;
+}
+.pb-logo-kiri-atas::before,
+.pb-logo-kiri-atas::after{
+  content:"";
+  position:absolute;
+  left:-7px;
+  right:auto;
+  top:-7px;
+  width:30px;
+  height:30px;
+  pointer-events:none;
+  z-index:3;
+}
+.pb-logo-kiri-atas::before{
+  background:#FF0C96FB;
+  clip-path:polygon(0 0,0 100%,100% 100%);
+}
+.pb-logo-kiri-atas::after{
+  background:#ffffff;
+  clip-path:polygon(0 0,100% 0,100% 100%);
+}
+@media(max-width:760px){
+  .pb-logo-kiri-atas::before,
+  .pb-logo-kiri-atas::after{
+    left:-5px;
+    right:auto;
+    top:-5px;
+    width:21px;
+    height:21px;
+  }
+}

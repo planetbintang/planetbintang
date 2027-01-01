@@ -1,0 +1,105 @@
+const dasar=[
+{nama:"Beranda PlanetBintang",jenis:"halaman",lokasi:"./",kata:"utama dashboard planetbintang"},
+{nama:"BrowserView",jenis:"aplikasi",lokasi:"BrowserView/",kata:"browser penjelajah web"},
+{nama:"RILEMANAJER",jenis:"aplikasi",lokasi:"rilemanajer/",kata:"file manager berkas folder"},
+{nama:"VMDESKTOPREIC",jenis:"aplikasi",lokasi:"vmdesktopreic/",kata:"desktop sistem operasi"},
+{nama:"Galeri",jenis:"aplikasi",lokasi:"galeri/",kata:"gambar media koleksi"},
+{nama:"Perpustakaan",jenis:"aplikasi",lokasi:"leksikon/",kata:"buku pengetahuan dokumen"},
+{nama:"AIREBER",jenis:"aplikasi",lokasi:"aireber/",kata:"kecerdasan buatan ai"},
+{nama:"VendorDomain",jenis:"aplikasi",lokasi:"vendordomain/",kata:"domain dns hosting server"},
+{nama:"DEWASA",jenis:"sistem",lokasi:"./",kata:"infrastruktur runtime layanan explorer pencarian"},
+{nama:"DEWASA",jenis:"sistem",lokasi:"./",kata:"mesin pencari explorer indeks"}
+];
+const kataNama=["berkas","folder","aplikasi","dokumen","gambar","arsip","database","konfigurasi","layanan","sistem","halaman","domain","proses","pengguna","media","indeks","penyimpanan","jaringan","mesin","antarmuka"];
+const kataJenis=["pengelola","pencari","pembaca","penulis","penyimpan","pemantau","penghubung","pengatur","pemeriksa","penampil"];
+const jalur=["data/","sistem/","aplikasi/","dokumen/","media/","layanan/","indeks/"];
+const ekstensi=[".aeea",".ae",".ea",".ieje",".nz"];
+const buatIndeks=()=>{
+ const hasil=[...dasar];
+ for(let nomor=0;nomor<13990;nomor++){
+  const nama=kataNama[nomor%kataNama.length];
+  const jenis=kataJenis[Math.floor(nomor/kataNama.length)%kataJenis.length];
+  const lokasi=jalur[Math.floor(nomor/(kataNama.length*kataJenis.length))%jalur.length];
+  const akhiran=ekstensi[nomor%ekstensi.length];
+  hasil.push({nama:jenis+" "+nama+" DEWASA "+(nomor+1),jenis:"indeks",lokasi:lokasi+(jenis+"_"+nama+"_"+(nomor+1))+akhiran,kata:nama+" "+jenis+" dewasa planetbintang sistem mandiri"});
+ }
+ return hasil;
+};
+const indeks=buatIndeks();
+const normalisasi=nilai=>String(nilai||"").toLocaleLowerCase("id").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
+const cocok=(entri,kunci)=>{const teks=normalisasi([entri.nama,entri.jenis,entri.lokasi,entri.kata].join(" "));return kunci.split(/\s+/).every(bagian=>teks.includes(bagian))};
+const aman=nilai=>String(nilai).replace(/[&<>"']/g,huruf=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[huruf]));
+const alamatWeb=kata=>"https://www.google.com/search?q="+encodeURIComponent(kata);
+const gaya=`
+#dewasa-hasil{position:fixed;z-index:100000;inset:0;background:#f3f8fc;color:#153a56;overflow:auto;font:14px system-ui,sans-serif}
+#dewasa-hasil .dw-bilah{position:sticky;top:0;background:#fff;border-bottom:1px solid #d5e5f0;padding:14px;display:flex;gap:10px;align-items:center}
+#dewasa-hasil .dw-bilah form{display:flex;flex:1;gap:8px;max-width:900px;margin:auto}
+#dewasa-hasil input{min-width:0;flex:1;padding:13px;border:1px solid #b8d4e8;border-radius:8px;color:#153a56;background:white}
+#dewasa-hasil button,#dewasa-hasil a.dw-tombol{border:1px solid #087dcc;background:#087dcc;color:white;padding:11px 16px;border-radius:7px;font-weight:700;text-decoration:none;cursor:pointer}
+#dewasa-hasil .dw-isi{max-width:1100px;margin:28px auto;padding:0 18px}
+#dewasa-hasil .dw-kisi{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+#dewasa-hasil .dw-kartu{background:#fff;border:1px solid #d8e7f1;border-radius:10px;padding:15px}
+#dewasa-hasil .dw-kartu b{display:block;color:#075e9e;margin-bottom:6px}
+#dewasa-hasil .dw-kartu small{display:block;color:#66849a;margin:6px 0}
+#dewasa-hasil .dw-kartu a{color:#087dcc;overflow-wrap:anywhere}
+#dewasa-hasil .dw-kepala{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+#dewasa-hasil .dw-tutup{background:#fff!important;color:#174a70!important;border-color:#c6dce9!important}
+@media(max-width:600px){#dewasa-hasil .dw-bilah{padding:9px}#dewasa-hasil .dw-isi{margin:18px auto}}
+`;
+function siapkanGaya(){if(document.getElementById("dewasa-gaya"))return;const lembar=document.createElement("style");lembar.id="dewasa-gaya";lembar.textContent=gaya;document.head.append(lembar)}
+function cari(kunci){const kata=normalisasi(kunci);if(!kata)return[];return indeks.filter(entri=>cocok(entri,kata)).slice(0,48)}
+const akarSitus=location.pathname.toLocaleLowerCase("id").includes("/browserview/")?new URL("../",location.href):new URL("./",location.href);
+function bukaHasil(kunci){siapkanGaya();let panel=document.getElementById("dewasa-hasil");if(!panel){panel=document.createElement("section");panel.id="dewasa-hasil";panel.setAttribute("aria-label","Hasil pencarian DEWASA");document.body.append(panel)}
+ const hasil=cari(kunci);const riwayat=JSON.parse(localStorage.getItem("dewasa_riwayat_pencarian")||"[]");riwayat.unshift({kata:kunci,waktu:new Date().toISOString()});localStorage.setItem("dewasa_riwayat_pencarian",JSON.stringify(riwayat.slice(0,100)));
+ panel.innerHTML='<header class="dw-bilah"><form id="dewasa-form-hasil"><input id="dewasa-kata-hasil" type="search" aria-label="Kata pencarian" value="'+aman(kunci)+'"><button type="submit">CARI</button></form><button class="dw-tutup" id="dewasa-tutup" type="button">TUTUP</button></header><main class="dw-isi"><div class="dw-kepala"><div><small>PLANETBINTANG / DEWASA / MESIN PENCARI</small><h1>DEWASA</h1><p>'+hasil.length+' hasil lokal ditampilkan dari 14.000 entri virtual.</p></div><a class="dw-tombol" target="_blank" rel="noopener" href="'+alamatWeb(kunci)+'">CARI DI WEB ↗</a></div><div class="dw-kisi">'+(hasil.map(entri=>'<article class="dw-kartu"><b>'+aman(entri.nama)+'</b><small>'+aman(entri.jenis)+' · '+aman(entri.lokasi)+'</small><a href="'+aman(new URL(entri.lokasi,akarSitus).href)+'">'+aman(entri.lokasi)+'</a></article>').join("")||'<p>Tidak ada hasil lokal yang cocok. Gunakan pencarian web untuk menemukan informasi lain.</p>')+'</div></main>';
+ panel.querySelector("#dewasa-tutup").addEventListener("click",()=>panel.remove());panel.querySelector("#dewasa-form-hasil").addEventListener("submit",acara=>{acara.preventDefault();bukaHasil(panel.querySelector("#dewasa-kata-hasil").value)});
+}
+function alamatAtauKata(teks){const nilai=String(teks||"").trim();return /^(https?:\/\/|pb:\/\/|localhost(?::\d+)?(?:\/|$)|[\w-]+\.[a-z]{2,}(?:\/|$))/i.test(nilai)}
+function hubungkanFormulir(){
+ const formulir=["#topbarSearchForm","#homeSearchForm","#globalSearchForm","#safariStartForm"].map(p=>document.querySelector(p)).filter(Boolean);
+ formulir.forEach(form=>form.addEventListener("submit",acara=>{const masukan=form.querySelector('input[type="search"],input[name="q"]');if(!masukan||!masukan.value.trim())return;acara.preventDefault();acara.stopImmediatePropagation();bukaHasil(masukan.value)},true));
+ const browser=document.querySelector("#browser-form");
+ if(browser)browser.addEventListener("submit",acara=>{const masukan=document.querySelector("#browser-address");if(!masukan||!masukan.value.trim()||alamatAtauKata(masukan.value))return;acara.preventDefault();acara.stopImmediatePropagation();bukaHasil(masukan.value);const catatan=document.querySelector(".bv-browser-note span");if(catatan)catatan.textContent="DEWASA · hasil pencarian lokal dan tautan pencarian web tersedia."},true);
+}
+
+const gayaPenjelajah=`
+#dewasa-penjelajah{position:fixed;z-index:100001;inset:0;background:#f4f8fc;color:#173b56;font:14px system-ui,sans-serif;overflow:auto}
+#dewasa-penjelajah header{position:sticky;top:0;background:white;border-bottom:1px solid #d6e5ef;padding:14px;display:flex;gap:10px;align-items:center}
+#dewasa-penjelajah header form{display:flex;gap:8px;flex:1}
+#dewasa-penjelajah input,#dewasa-penjelajah select{min-width:0;padding:12px;border:1px solid #bdd4e5;border-radius:7px;background:#fff;color:#173b56}
+#dewasa-penjelajah header input{flex:1}
+#dewasa-penjelajah button{padding:10px 14px;border:1px solid #087dcc;background:#087dcc;color:white;border-radius:6px;cursor:pointer;font-weight:700}
+#dewasa-penjelajah .dp-isi{max-width:1150px;margin:24px auto;padding:0 16px}
+#dewasa-penjelajah .dp-alat{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+#dewasa-penjelajah .dp-daftar{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+#dewasa-penjelajah .dp-item{background:white;border:1px solid #d8e6ef;border-radius:8px;padding:14px}
+#dewasa-penjelajah .dp-item b{display:block;color:#086cae;margin-bottom:6px}
+#dewasa-penjelajah .dp-item small{display:block;color:#6b8498;overflow-wrap:anywhere;margin-top:5px}
+#dewasa-penjelajah .dp-status{color:#5c788e;margin:14px 0}
+`;
+function bukaExplorer(kunci=""){
+ let painel=document.getElementById("dewasa-penjelajah");
+ if(!painel){painel=document.createElement("section");painel.id="dewasa-penjelajah";painel.setAttribute("aria-label","DEWASA Explorer");document.body.append(painel)}
+ if(!document.getElementById("dewasa-gaya-penjelajah")){const css=document.createElement("style");css.id="dewasa-gaya-penjelajah";css.textContent=gayaPenjelajah;document.head.append(css)}
+ painel.innerHTML='<header><strong>DEWASA EXPLORER</strong><form id="dewasa-explorer-form"><input id="dewasa-explorer-kata" type="search" placeholder="Cari berkas, folder, aplikasi, domain..." value="'+aman(kunci)+'"><button type="submit">CARI</button></form><button id="dewasa-explorer-tutup">TUTUP</button></header><main class="dp-isi"><h1>Penjelajah Sistem</h1><p>Jelajahi indeks, aplikasi, folder virtual dan layanan PlanetBintang.</p><div class="dp-alat"><select id="dewasa-explorer-jenis"><option value="">Semua jenis</option><option value="aplikasi">Aplikasi</option><option value="sistem">Sistem</option><option value="indeks">Indeks berkas</option></select><button id="dewasa-explorer-semua">TAMPILKAN SEMUA</button><button id="dewasa-explorer-riwayat">RIWAYAT</button></div><p class="dp-status" id="dewasa-explorer-status"></p><div class="dp-daftar" id="dewasa-explorer-daftar"></div></main>';
+ const kata=painel.querySelector("#dewasa-explorer-kata");
+ const jenis=painel.querySelector("#dewasa-explorer-jenis");
+ const daftar=painel.querySelector("#dewasa-explorer-daftar");
+ const status=painel.querySelector("#dewasa-explorer-status");
+ const gambar=()=>{
+  const hasil=(kata.value.trim()?cari(kata.value):indeks.slice(0,60)).filter(x=>!jenis.value||x.jenis===jenis.value).slice(0,120);
+  status.textContent=hasil.length+" entri ditampilkan · indeks "+indeks.length+" entri";
+  daftar.innerHTML=hasil.map(x=>'<article class="dp-item"><b>'+aman(x.nama)+'</b>'+aman(x.jenis)+'<small>'+aman(x.lokasi)+'</small><small>'+aman(x.kata)+'</small></article>').join("")||"<p>Tidak ada entri yang cocok.</p>";
+ };
+ gambar();
+ painel.querySelector("#dewasa-explorer-form").addEventListener("submit",e=>{e.preventDefault();gambar()});
+ jenis.addEventListener("change",gambar);
+ painel.querySelector("#dewasa-explorer-semua").addEventListener("click",()=>{kata.value="";jenis.value="";gambar()});
+ painel.querySelector("#dewasa-explorer-riwayat").addEventListener("click",()=>{const data=JSON.parse(localStorage.getItem("dewasa_riwayat_pencarian")||"[]");daftar.innerHTML=data.map(x=>'<article class="dp-item"><b>'+aman(x.kata)+'</b><small>'+aman(x.waktu)+'</small></article>').join("")||"<p>Belum ada riwayat.</p>";status.textContent=data.length+" riwayat pencarian"});
+ painel.querySelector("#dewasa-explorer-tutup").addEventListener("click",()=>painel.remove());
+}
+
+function pasangTombolExplorer(){if(document.getElementById("dewasa-tombol-explorer"))return;const tombol=document.createElement("button");tombol.id="dewasa-tombol-explorer";tombol.type="button";tombol.textContent="DEWASA EXPLORER";tombol.title="Buka penjelajah sistem (Ctrl+Shift+E)";tombol.style.cssText="position:fixed;right:18px;bottom:18px;z-index:99998;padding:12px 16px;background:#087dcc;color:white;border:1px solid #087dcc;border-radius:6px;font-weight:800;box-shadow:0 4px 16px #174a7022;cursor:pointer";tombol.addEventListener("click",()=>bukaExplorer());document.body.append(tombol);const nid=document.createElement("a");nid.id="dewasa-tombol-nid";nid.href=new URL("DEWASA/NID/",akarSitus).href;nid.textContent="BUKA NID";nid.style.cssText="position:fixed;right:18px;bottom:70px;z-index:99998;padding:12px 16px;background:white;color:#087dcc;border:1px solid #087dcc;border-radius:6px;font-weight:800;text-decoration:none;box-shadow:0 4px 16px #174a7022";document.body.append(nid)}
+function mulai(){hubungkanFormulir();pasangTombolExplorer();window.DEWASA=Object.freeze({nama:"DEWASA",versi:"1.0",jumlahEntri:indeks.length,cari,bukaHasil,bukaExplorer,riwayat:()=>JSON.parse(localStorage.getItem("dewasa_riwayat_pencarian")||"[]")});document.addEventListener("keydown",e=>{if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==="e"){e.preventDefault();bukaExplorer()}});document.dispatchEvent(new CustomEvent("dewasa:siap",{detail:{jumlahEntri:indeks.length}}))}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mulai,{once:true});else mulai();
+export {cari,bukaHasil};

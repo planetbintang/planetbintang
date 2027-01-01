@@ -1,0 +1,449 @@
+{
+  "nama": "Sistem Pusat PlanetBintang",
+  "identitas": "√/",
+  "protokol": "pb://",
+  "repositori": {
+    "utama": "planetbintang/pb.planetbintang",
+    "cabang": "io"
+  },
+  "status": "terdaftar_dan_dipetakan",
+  "urutan_direktori": [
+    "github.com",
+    "√PB",
+    "acct",
+    "sys",
+    "storage",
+    "arsip_dokumentasi",
+    "aset",
+    "data",
+    "dokumentasi",
+    "dokumentasi_planetbintang",
+    "gambar",
+    "gambar_vektor_dokumentasi",
+    "planetbintang",
+    "re_",
+    "tests",
+    "putihbiru"
+  ],
+  "fungsi_pusat": {
+    "github_com": "sumber_kode_dan_integrasi_repositori",
+    "√PB": "pusat_layanan_dan_antarmuka",
+    "acct": "akun_sesi_peran_dan_identitas",
+    "sys": "kendali_dan_layanan_sistem_inti",
+    "storage": "penyimpanan_berkas_dan_metadata",
+    "arsip_dokumentasi": "arsip_dan_riwayat_dokumentasi",
+    "aset": "inventaris_aset_digital",
+    "data": "data_operasional",
+    "dokumentasi": "dokumentasi_teknis_dan_operasional",
+    "dokumentasi_planetbintang": "dokumentasi_ekosistem",
+    "gambar": "media_visual",
+    "gambar_vektor_dokumentasi": "ilustrasi_vektor",
+    "planetbintang": "komponen_dan_layanan_utama",
+    "re_": "mesin_reic_dan_runtime",
+    "tests": "pengujian_dan_validasi",
+    "putihbiru": "layanan_putih_biru"
+  },
+  "aturan": {
+    "pertahankan_berkas_lama": true,
+    "hapus_berkas_lama": false,
+    "buat_github_actions": false,
+    "bahasa": "id-ID",
+    "pemisah_nama": "_",
+    "setiap_direktori_memiliki_berkas": true,
+    "akses_tulis": "terkendali",
+    "validasi_jalur": true
+  },
+  "sumber_penerbitan": {
+    "status": "terdaftar_sebagai_sumber_khusus",
+    "pilihan": [
+      "/(root)",
+      "/(docs)",
+      "/(√)",
+      "/(√PB)"
+    ],
+    "sumber_pusat": {
+      "label": "/(√)",
+      "direktori": "√/",
+      "indeks": "√/index.html",
+      "peran": "akar_sistem_pusat",
+      "mode": "penerbit_khusus"
+    },
+    "sumber_antarmuka": {
+      "label": "/(√PB)",
+      "direktori": "√PB/",
+      "indeks": "√PB/index.html",
+      "peran": "antarmuka_publik_utama",
+      "mode": "penerbit_khusus"
+    },
+    "batasan_pages_native": "GitHub Pages standar hanya mendukung /(root) atau /(docs) pada cabang terpilih. /(√) dan /(√PB) dicatat sebagai sumber khusus dan memerlukan penerbitan khusus di luar pemilih sumber native.",
+    "tanpa_github_actions": true
+  },
+  "lapisan_sistem": [
+    {
+      "nama": "penerbitan",
+      "berkas": [
+        "√/pusat_sistem.json",
+        "√/pengarah_pusat.js",
+        "√/sumber_penerbitan.pb.md"
+      ],
+      "fungsi": "pemetaan empat sumber dan pemilihan sumber khusus"
+    },
+    {
+      "nama": "antarmuka",
+      "berkas": [
+        "index.html",
+        "√/index.html",
+        "√PB/index.html"
+      ],
+      "fungsi": "titik masuk akar, pusat kendali, dan antarmuka publik"
+    },
+    {
+      "nama": "konfigurasi",
+      "berkas": [
+        "planetbintang-config.js",
+        "planetbintang-config-bridge.js"
+      ],
+      "fungsi": "menyimpan pilihan sumber dan menyebarkan status ke aplikasi"
+    },
+    {
+      "nama": "runtime",
+      "berkas": [
+        "root_bus_aeea.js",
+        "root_bus_aeea/pemuat_root.js",
+        "root_bus_aeea/pelaksana_universal.js",
+        "root_bus_aeea/manifest_universal.aeea",
+        "√/integrasi_seluruh_lapisan.js"
+      ],
+      "fungsi": "memuat pengarah pusat pada halaman dalam lingkup runtime"
+    },
+    {
+      "nama": "protokol",
+      "berkas": [
+        "√/pengarah_pusat.js"
+      ],
+      "fungsi": "menyelesaikan alamat pb:// dan label sumber khusus"
+    },
+    {
+      "nama": "keamanan",
+      "berkas": [
+        "√/pengarah_pusat.js",
+        "root_bus_aeea/pelaksana_universal.js"
+      ],
+      "fungsi": "validasi jalur, pembatasan akar, dan larangan akses lintas asal"
+    },
+    {
+      "nama": "data_dan_penyimpanan",
+      "berkas": [
+        "√/pusat_sistem.json",
+        "storage/identitas_direktori.pb",
+        "√/data/identitas_direktori.pb"
+      ],
+      "fungsi": "registri sumber dan pemetaan penyimpanan"
+    },
+    {
+      "nama": "akun_dan_akses",
+      "berkas": [
+        "acct/identitas_direktori.pb",
+        "planetbintang-config.js"
+      ],
+      "fungsi": "mengikuti konfigurasi sistem tanpa menyimpan rahasia di antarmuka"
+    },
+    {
+      "nama": "pengujian",
+      "berkas": [
+        "tests/pemeriksaan_sumber_pusat.js",
+        "tests/pemeriksaan_lapisan_sistem.js"
+      ],
+      "fungsi": "memeriksa pemetaan sumber dan penolakan traversal"
+    },
+    {
+      "nama": "dokumentasi",
+      "berkas": [
+        "√/lapisan_sistem.pb.md",
+        "√/sumber_penerbitan.pb.md"
+      ],
+      "fungsi": "mencatat batas penerbitan native dan operasi sumber khusus"
+    },
+    {
+      "nama": "layanan_belakang",
+      "berkas": [
+        ".planetbintang/layanan/mesin_layanan_terpadu.js",
+        ".planetbintang/layanan/uji_layanan_terpadu.js"
+      ],
+      "fungsi": "penghubung layanan, validasi, dan pengujian layanan belakang"
+    },
+    {
+      "nama": "integrasi_aplikasi",
+      "berkas": [
+        ".planetbintang/inti/penghubung_keseluruhan.js"
+      ],
+      "fungsi": "registrasi aplikasi dan 16 direktori pusat pada mesin inti"
+    },
+    {
+      "nama": "pemantauan",
+      "berkas": [
+        "sys/index.html",
+        "√/sys/identitas_direktori.pb",
+        ".planetbintang/pemantauan.aeea"
+      ],
+      "fungsi": "titik masuk kendali dan pemantauan dengan status layanan yang dapat diverifikasi"
+    },
+    {
+      "nama": "runtime_pusat",
+      "berkas": [
+        "√/pengarah_pusat.js",
+        "root_bus_aeea/pemuat_root.js",
+        "root_bus_aeea/pelaksana_universal.js"
+      ],
+      "fungsi": "pengarah pusat, pemuatan runtime, dan pendaftaran direktori lintas halaman"
+    },
+    {
+      "nama": "integrasi_ai",
+      "berkas": [
+        "mesin_ai/mesin.js",
+        ".planetbintang/layanan/mesin_layanan_terpadu.js"
+      ],
+      "fungsi": "titik integrasi AI; koneksi eksternal tetap tertunda sampai backend aman tersedia"
+    }
+  ],
+  "status_integrasi": "registri_pusat_dan_penghubung_lapisan_diterapkan; penerbitan_khusus_dan_backend_produksi_memerlukan_infrastruktur_terkelola",
+  "runtime": {
+    "pengarah": "√/pengarah_pusat.js",
+    "pemuatan": "root_bus_aeea/pemuat_root.js",
+    "registri": "√/pusat_sistem.json",
+    "status": "pemeriksaan_otomatis_berjalan_setelah_runtime_memuat; layanan_eksternal_tetap_tertunda_sampai_backend_produksi_terverifikasi",
+    "pemeriksaan_lapisan": "√/integrasi_seluruh_lapisan.js"
+  },
+  "pilihan_sumber_aktif": {
+    "sumber_pusat": "/(√)",
+    "antarmuka_publik": "/(√PB)",
+    "mode": "pusat"
+  },
+  "direktori_tingkat_akar": [
+    {
+      "nama": "acct",
+      "jalur": "acct/",
+      "tujuan_pusat": "√/acct/",
+      "indeks": "acct/index.html",
+      "status": "TERSEDIA",
+      "berkas_identitas": "acct/identitas_direktori.pb"
+    },
+    {
+      "nama": "sys",
+      "jalur": "sys/",
+      "tujuan_pusat": "√/sys/",
+      "indeks": "sys/index.html",
+      "status": "TERSEDIA",
+      "berkas_identitas": "sys/identitas_direktori.pb"
+    },
+    {
+      "nama": "storage",
+      "jalur": "storage/",
+      "tujuan_pusat": "√/storage/",
+      "indeks": "storage/index.html",
+      "status": "TERSEDIA",
+      "berkas_identitas": "storage/identitas_direktori.pb"
+    }
+  ],
+  "pemetaan_direktori_pusat": [
+    {
+      "nama": "github.com",
+      "jalur": "√/github.com/",
+      "berkas_identitas": "√/github.com/identitas_direktori.pb",
+      "status": "TERSEDIA"
+    },
+    {
+      "nama": "√PB",
+      "jalur": "√/√PB/",
+      "berkas_identitas": "√/√PB/identitas_direktori.pb",
+      "status": "TERSEDIA"
+    },
+    {
+      "nama": "acct",
+      "jalur": "√/acct/",
+      "berkas_identitas": "√/acct/identitas_direktori.pb",
+      "status": "TERSEDIA"
+    },
+    {
+      "nama": "sys",
+      "jalur": "√/sys/",
+      "berkas_identitas": "√/sys/identitas_direktori.pb",
+      "status": "TERSEDIA"
+    },
+    {
+      "nama": "storage",
+      "jalur": "√/storage/",
+      "berkas_identitas": "√/storage/identitas_direktori.pb",
+      "status": "TERSEDIA"
+    },
+    {
+      "nama": "arsip_dokumentasi",
+      "jalur": "√/arsip_dokumentasi/",
+      "berkas_identitas": "√/arsip_dokumentasi/identitas_direktori.pb",
+      "status": "TERSEDIA"
+    },
+    {
+      "nama": "aset",
+      "jalur": "√/aset/",
+      "berkas_identitas": "√/aset/identitas_direktori.pb",
+      "status": "TERSEDIA"
+    },
+    {
+      "nama": "data",
+      "jalur": "√/data/",
+      "berkas_identitas": "√/data/identitas_direktori.pb",
+      "status": "TERSEDIA"
+    },
+    {
+      "nama": "dokumentasi",
+      "jalur": "√/dokumentasi/",
+      "berkas_identitas": "√/dokumentasi/identitas_direktori.pb",
+      "status": "TERSEDIA"
+    },
+    {
+      "nama": "dokumentasi_planetbintang",
+      "jalur": "√/dokumentasi_planetbintang/",
+      "berkas_identitas": "√/dokumentasi_planetbintang/identitas_direktori.pb",
+      "status": "TERSEDIA"
+    },
+    {
+      "nama": "gambar",
+      "jalur": "√/gambar/",
+      "berkas_identitas": "√/gambar/identitas_direktori.pb",
+      "status": "TERSEDIA"
+    },
+    {
+      "nama": "gambar_vektor_dokumentasi",
+      "jalur": "√/gambar_vektor_dokumentasi/",
+      "berkas_identitas": "√/gambar_vektor_dokumentasi/identitas_direktori.pb",
+      "status": "TERSEDIA"
+    },
+    {
+      "nama": "planetbintang",
+      "jalur": "√/planetbintang/",
+      "berkas_identitas": "√/planetbintang/identitas_direktori.pb",
+      "status": "TERSEDIA"
+    },
+    {
+      "nama": "re_",
+      "jalur": "√/re_/",
+      "berkas_identitas": "√/re_/identitas_direktori.pb",
+      "status": "TERSEDIA"
+    },
+    {
+      "nama": "tests",
+      "jalur": "√/tests/",
+      "berkas_identitas": "√/tests/identitas_direktori.pb",
+      "status": "TERSEDIA"
+    },
+    {
+      "nama": "putihbiru",
+      "jalur": "√/putihbiru/",
+      "berkas_identitas": "√/putihbiru/identitas_direktori.pb",
+      "status": "TERSEDIA"
+    }
+  ],
+  "lapisan_runtime": {
+    "pengarah": "√/pengarah_pusat.js",
+    "penghubung_aplikasi": ".planetbintang/inti/penghubung_keseluruhan.js",
+    "pemuat_universal": "root_bus_aeea/pemuat_root.js",
+    "pelaksana_universal": "root_bus_aeea/pelaksana_universal.js",
+    "registri": "√/pusat_sistem.json",
+    "status": "TERSEDIA; 18 komponen diperiksa oleh integrator; layanan eksternal tetap tertunda sampai backend tervalidasi",
+    "jumlah_pemeriksaan": 18
+  },
+  "kontrak_direktori_pusat": [
+    {
+      "nama": "github.com",
+      "berkas": "√/github.com/kontrak_lapisan.json",
+      "status": "terdaftar_belum_terverifikasi"
+    },
+    {
+      "nama": "√PB",
+      "berkas": "√/√PB/kontrak_lapisan.json",
+      "status": "terdaftar_belum_terverifikasi"
+    },
+    {
+      "nama": "acct",
+      "berkas": "√/acct/kontrak_lapisan.json",
+      "status": "terdaftar_belum_terverifikasi"
+    },
+    {
+      "nama": "sys",
+      "berkas": "√/sys/kontrak_lapisan.json",
+      "status": "terdaftar_belum_terverifikasi"
+    },
+    {
+      "nama": "storage",
+      "berkas": "√/storage/kontrak_lapisan.json",
+      "status": "terdaftar_belum_terverifikasi"
+    },
+    {
+      "nama": "arsip_dokumentasi",
+      "berkas": "√/arsip_dokumentasi/kontrak_lapisan.json",
+      "status": "terdaftar_belum_terverifikasi"
+    },
+    {
+      "nama": "aset",
+      "berkas": "√/aset/kontrak_lapisan.json",
+      "status": "terdaftar_belum_terverifikasi"
+    },
+    {
+      "nama": "data",
+      "berkas": "√/data/kontrak_lapisan.json",
+      "status": "terdaftar_belum_terverifikasi"
+    },
+    {
+      "nama": "dokumentasi",
+      "berkas": "√/dokumentasi/kontrak_lapisan.json",
+      "status": "terdaftar_belum_terverifikasi"
+    },
+    {
+      "nama": "dokumentasi_planetbintang",
+      "berkas": "√/dokumentasi_planetbintang/kontrak_lapisan.json",
+      "status": "terdaftar_belum_terverifikasi"
+    },
+    {
+      "nama": "gambar",
+      "berkas": "√/gambar/kontrak_lapisan.json",
+      "status": "terdaftar_belum_terverifikasi"
+    },
+    {
+      "nama": "gambar_vektor_dokumentasi",
+      "berkas": "√/gambar_vektor_dokumentasi/kontrak_lapisan.json",
+      "status": "terdaftar_belum_terverifikasi"
+    },
+    {
+      "nama": "planetbintang",
+      "berkas": "√/planetbintang/kontrak_lapisan.json",
+      "status": "terdaftar_belum_terverifikasi"
+    },
+    {
+      "nama": "re_",
+      "berkas": "√/re_/kontrak_lapisan.json",
+      "status": "terdaftar_belum_terverifikasi"
+    },
+    {
+      "nama": "tests",
+      "berkas": "√/tests/kontrak_lapisan.json",
+      "status": "terdaftar_belum_terverifikasi"
+    },
+    {
+      "nama": "putihbiru",
+      "berkas": "√/putihbiru/kontrak_lapisan.json",
+      "status": "terdaftar_belum_terverifikasi"
+    }
+  ],
+  "integrasi_seluruh_lapisan": {
+    "pemeriksa": "√/integrasi_seluruh_lapisan.js",
+    "pemuatan": [
+      "index.html",
+      "√/index.html",
+      "√PB/index.html",
+      "root_bus_aeea/pemuat_root.js"
+    ],
+    "jumlah_lapisan_operasional": 13,
+    "jumlah_kontrak_direktori": 16,
+    "batas_verifikasi": "Keterjangkauan berkas tidak membuktikan layanan produksi, backend, autentikasi, basis data server, DNS, atau TLS aktif."
+  }
+}

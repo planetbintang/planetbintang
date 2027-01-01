@@ -1,0 +1,18 @@
+/* BUS PROTOKOL — pesan internal dan negosiasi kemampuan. */
+export class BusProtokol {
+  constructor(root, opsi = {}) { this.root = root; this.protokol = new Map(); this.maksimum = opsi.maksimum || 1048576; }
+  dukung(nama, pengolah, versi = "1") {
+    if (typeof pengolah !== "function") throw new TypeError("Pengolah protokol harus berupa fungsi.");
+    this.protokol.set(nama.toLowerCase(), { pengolah, versi });
+  }
+  negosiasi(daftarMitra = []) {
+    return daftarMitra.filter(nama => this.protokol.has(String(nama).toLowerCase())).map(nama => ({ nama, versi: this.protokol.get(String(nama).toLowerCase()).versi }));
+  }
+  async kirim(nama, pesan, konteks = {}) {
+    const protokol = this.protokol.get(String(nama).toLowerCase());
+    if (!protokol) throw new Error("Protokol tidak didukung: " + nama);
+    const ukuran = new TextEncoder().encode(typeof pesan === "string" ? pesan : JSON.stringify(pesan)).length;
+    if (ukuran > this.maksimum) throw new Error("Ukuran pesan melewati batas.");
+    return protokol.pengolah(pesan, konteks);
+  }
+}

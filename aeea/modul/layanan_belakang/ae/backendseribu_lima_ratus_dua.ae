@@ -1,0 +1,10 @@
+LIKS-MODULE/1
+kind=data-module
+contract=PlanetBintang-AE
+encoding=utf-8
+storage=managed-adapter
+transactions=required
+prepared-statements=required
+validation=required
+identity=derived-from-file-path
+status=scaffold

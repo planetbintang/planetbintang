@@ -1,0 +1,7 @@
+MODULE 462 · Queue Management
+ROOT: system-administration/queue-management
+LAYOUT: Tabel antrean
+APPEARANCE: Status job
+FUNCTION: Memantau antrean pekerjaan dan status job.
+COMPONENTS: module-header, status-metrics, metadata-form, tenant-record-table, audit-context, export-action
+DATA SOURCE: authenticated VendorDomain Hosting API

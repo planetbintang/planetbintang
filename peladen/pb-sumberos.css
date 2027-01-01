@@ -1,0 +1,201 @@
+/* PB SUMBER OS — layar utama putih-biru berdasarkan referensi pengguna */
+:root{--sos-blue:#087df0;--sos-deep:#073caa;--sos-ink:#073879;--sos-glass:rgba(255,255,255,.78)}
+html:has(body.pb-sumber-os),body.pb-sumber-os{min-width:320px;min-height:100%;overflow-x:hidden}
+body.pb-sumber-os{margin:0!important;color:var(--sos-ink)!important;background:radial-gradient(ellipse at 12% 8%,#29a7ff 0,rgba(67,179,255,.92) 23%,transparent 57%),radial-gradient(ellipse at 78% 85%,#fff 0,rgba(233,246,255,.92) 42%,transparent 70%),linear-gradient(125deg,#42b5ff 0%,#d8efff 58%,#fff 100%)!important;background-attachment:fixed!important}
+body.pb-sumber-os:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:
+radial-gradient(circle at 87% 9%,transparent 0 220px,rgba(0,130,255,.75) 221px 223px,transparent 224px),
+radial-gradient(circle at 87% 56%,transparent 0 245px,rgba(0,130,255,.9) 246px 248px,transparent 249px),
+radial-gradient(circle at 46% 108%,rgba(31,162,255,.75) 0 145px,transparent 146px),
+radial-gradient(circle at 45% 105%,transparent 0 200px,rgba(0,130,255,.65) 201px 203px,transparent 204px),
+linear-gradient(55deg,transparent 0 72%,rgba(0,133,255,.6) 72.08% 72.2%,transparent 72.28%),
+linear-gradient(125deg,transparent 0 80%,rgba(0,133,255,.45) 80.08% 80.2%,transparent 80.28%)}
+body.pb-sumber-os .topbar,body.pb-sumber-os .dashboard-sidebar,body.pb-sumber-os .footer{display:none!important}
+body.pb-sumber-os .shell{position:relative;z-index:1;max-width:none!important;width:100%;min-height:100dvh;margin:0!important;padding:0!important}
+body.pb-sumber-os .pb-home-hero{position:relative;min-height:100dvh!important;height:100dvh!important;box-sizing:border-box;margin:0!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;border:0!important;background:transparent!important;box-shadow:none!important}
+body.pb-sumber-os .pb-home-hero .pb-hero-copy{position:absolute;top:23%;left:50%;transform:translateX(-50%);width:min(650px,calc(100% - 40px));display:flex;flex-direction:column;align-items:center;text-align:center;z-index:3}
+body.pb-sumber-os .pb-home-hero .eyebrow,body.pb-sumber-os .pb-home-hero .hero-description,body.pb-sumber-os .pb-home-hero .hero-meta{display:none!important}
+body.pb-sumber-os .pb-home-hero h1{margin:0;color:#fff!important;font-size:clamp(38px,5vw,62px)!important;font-weight:900;letter-spacing:-.035em;text-shadow:0 4px 16px rgba(0,83,180,.18)}
+body.pb-sumber-os .pb-home-hero .pb-tagline{margin:4px 0 18px!important;color:#fff!important;font-size:clamp(17px,2vw,25px)!important;font-weight:850;font-style:normal;letter-spacing:.22em}
+body.pb-sumber-os .pb-home-hero .pb-hero-search{width:min(515px,calc(100vw - 36px))!important;height:64px;min-height:64px;margin:0!important;border:2px solid rgba(255,255,255,.96)!important;border-radius:32px!important;background:rgba(255,255,255,.88)!important;box-shadow:0 12px 30px rgba(18,100,180,.2)!important;backdrop-filter:blur(18px)}
+body.pb-sumber-os .pb-hero-search input{padding:0 26px!important;font-size:16px!important;color:#073879!important}
+body.pb-sumber-os .pb-hero-search .home-search-submit{width:65px;padding:0!important;background:transparent!important;color:#073caa!important;font-size:0!important}
+body.pb-sumber-os .pb-hero-search .home-search-submit:after{content:"⌕";font-size:35px;font-weight:800}
+body.pb-sumber-os .pb-home-hero .hero-logo,body.pb-sumber-os .pb-home-hero .hero-corner{display:none!important}
+.pb-sos-launcher,.pb-sos-control,.pb-sos-menu button{font-family:inherit;cursor:pointer}
+.pb-sos-launcher{position:fixed;z-index:20010;top:13px;left:14px;width:76px;height:76px;border:2px solid rgba(255,255,255,.95);border-radius:20px;background:linear-gradient(145deg,#39aaff,#0054e8);color:#fff;box-shadow:0 8px 22px #0756ad45,inset 0 2px 4px #fff9;font-size:0}
+.pb-sos-launcher:before{content:"";display:block;width:36px;height:36px;margin:auto;background:radial-gradient(circle,#fff 0 7px,transparent 8px) 0 0/18px 18px}
+.pb-sos-controls{position:fixed;z-index:20010;right:20px;top:20px;display:flex;gap:10px}
+.pb-sos-control{width:61px;height:61px;border:1px solid #fff;border-radius:17px;background:rgba(255,255,255,.83);color:#0758df;font-size:30px;box-shadow:0 7px 18px #1768b52b;backdrop-filter:blur(14px)}
+.pb-sos-control[aria-pressed=true]{background:#d7edff;box-shadow:inset 0 0 0 2px #1788ef}
+.pb-sos-menu{position:fixed;z-index:20010;left:16px;top:50%;transform:translateY(-50%);width:min(253px,calc(100vw - 32px));display:grid;gap:5px}
+.pb-sos-menu button{height:59px;display:flex;align-items:center;gap:13px;padding:5px 12px;border:2px solid rgba(255,255,255,.95);border-radius:17px;background:rgba(255,255,255,.76);color:#073879;text-align:left;font-size:21px;font-weight:800;box-shadow:0 5px 16px #1267b52b;backdrop-filter:blur(12px)}
+.pb-sos-menu button:hover{background:#fff;transform:translateX(3px)}
+.pb-sos-menu i{width:47px;height:47px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#168dff,#004ce4);color:#fff;font-style:normal;font-size:27px;box-shadow:inset 0 1px 3px #fff8}
+.pb-sos-power{position:fixed;right:17px;bottom:15px;z-index:20010;width:62px;height:62px;border:1px solid white;border-radius:17px;background:rgba(255,255,255,.86);color:#0758df;font-size:29px;box-shadow:0 7px 18px #1768b52b}
+body.pb-sumber-os .pb-app-launcher,body.pb-sumber-os .pb-root-files-launcher,body.pb-sumber-os .pb-core-systems,body.pb-sumber-os .pb-dashboard-cards,body.pb-sumber-os .pb-page-analytics,body.pb-sumber-os .common-site-menu,body.pb-sumber-os .section-block,body.pb-sumber-os #metricsOverview{display:none!important}
+body.pb-sumber-os #pbApplicationWindow{z-index:20030}
+body.pb-sumber-os .pb-sos-notice{position:fixed;z-index:20020;right:20px;top:92px;padding:12px 16px;background:#fff;color:#124a83;border:1px solid #b8dcfa;box-shadow:0 8px 24px #175c9b25}
+@media(max-width:700px){body.pb-sumber-os .pb-home-hero .pb-hero-copy{top:28%;width:calc(100% - 28px)}.pb-sos-launcher{width:56px;height:56px;top:10px;left:10px;border-radius:15px}.pb-sos-controls{top:12px;right:10px;gap:5px}.pb-sos-control{width:39px;height:39px;border-radius:12px;font-size:21px}.pb-sos-menu{left:10px;width:196px;gap:4px}.pb-sos-menu button{height:49px;font-size:16px;border-radius:13px;gap:9px}.pb-sos-menu i{width:37px;height:37px;font-size:22px}.pb-sos-power{width:48px;height:48px;right:10px;bottom:10px;font-size:23px}}
+@media(max-width:390px){.pb-sos-control{width:34px;height:36px;font-size:18px}.pb-sos-controls{gap:4px}.pb-sos-menu{width:176px}.pb-sos-menu button{font-size:14px}}
+
+/* Launcher dipindahkan ke sudut kiri atas pada tata letak Sumber OS. */
+body.pb-sumber-os .pbos-toolbar{display:none!important}
+body.pb-sumber-os .pbos-drawer{top:50%;bottom:auto;transform:translate(-50%,-50%);z-index:20040}
+
+
+/* PB SUMBER OS — penyelarasan akhir layar utama sesuai referensi 16:9 */
+body.pb-sumber-os{isolation:isolate;background:
+ radial-gradient(ellipse at 8% 7%,#139df5 0%,#59baff 30%,transparent 58%),
+ radial-gradient(ellipse at 74% 95%,#fff 0%,#e8f5ff 42%,transparent 68%),
+ linear-gradient(125deg,#50b8ff 0%,#c8e8ff 56%,#f8fcff 100%)!important}
+body.pb-sumber-os:before{z-index:-1;opacity:1}
+body.pb-sumber-os .pb-home-hero .pb-hero-copy{top:23.2%!important}
+body.pb-sumber-os .pb-home-hero h1{font-size:clamp(40px,4.4vw,62px)!important;line-height:1.08}
+body.pb-sumber-os .pb-home-hero .pb-tagline{letter-spacing:.2em!important;margin:7px 0 20px!important}
+.pb-sos-launcher{width:76px;height:76px}
+.pb-sos-controls{align-items:center}
+.pb-sos-control{display:grid;place-items:center;font-weight:900;line-height:1}
+.pb-sos-menu{top:56%!important}
+.pb-sos-menu button{min-width:0}
+.pb-sos-menu button:focus-visible,.pb-sos-control:focus-visible,.pb-sos-launcher:focus-visible,.pb-sos-power:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.pb-sos-power{font-size:32px!important;font-weight:800}
+.pb-sos-hidden{display:none!important}
+@media(max-width:700px){
+ body.pb-sumber-os .pb-home-hero .pb-hero-copy{top:27%!important}
+ .pb-sos-menu{top:55%!important}
+}
+@media(max-height:560px) and (min-width:701px){
+ .pb-sos-menu{top:54%!important;gap:3px}
+ .pb-sos-menu button{height:46px}
+ .pb-sos-menu i{width:36px;height:36px}
+ body.pb-sumber-os .pb-home-hero .pb-hero-copy{top:18%!important}
+}
+
+/* √ OS — final homepage presentation, preserving existing PlanetBintang modules. */
+:root{--sos-blue:#0787ed;--sos-deep:#0754d8;--sos-ink:#073879;--sos-glass:rgba(255,255,255,.82)}
+body.pb-sumber-os{color:#073879!important;background:radial-gradient(ellipse at 8% 8%,#169ff6 0%,#54b9ff 34%,transparent 62%),radial-gradient(ellipse at 91% 84%,#fff 0%,#eef8ff 40%,transparent 70%),linear-gradient(125deg,#42b2ff 0%,#c8e8ff 57%,#fbfdff 100%)!important}
+body.pb-sumber-os:before{opacity:1;background:radial-gradient(circle at 88% 10%,transparent 0 220px,rgba(0,132,255,.76) 221px 223px,transparent 224px),radial-gradient(circle at 87% 56%,transparent 0 245px,rgba(0,132,255,.88) 246px 248px,transparent 249px),radial-gradient(circle at 62% 105%,rgba(31,162,255,.72) 0 145px,transparent 146px),radial-gradient(circle at 46% 105%,transparent 0 200px,rgba(0,130,255,.62) 201px 203px,transparent 204px),linear-gradient(55deg,transparent 0 72%,rgba(0,133,255,.58) 72.08% 72.2%,transparent 72.28%),linear-gradient(125deg,transparent 0 80%,rgba(0,133,255,.42) 80.08% 80.2%,transparent 80.28%)}
+body.pb-sumber-os .pb-home-hero h1{font-size:clamp(42px,4.6vw,64px)!important;letter-spacing:-.045em!important}
+body.pb-sumber-os .pb-home-hero .pb-tagline{font-size:clamp(17px,2vw,25px)!important;letter-spacing:.22em!important}
+.pb-sos-control{font-size:0!important}.pb-sos-control:before{font-size:29px;line-height:1}
+.pb-sos-control[data-control=notifications]:before{content:'♟'}.pb-sos-control[data-control=wifi]:before{content:'◔'}.pb-sos-control[data-control=sound]:before{content:'◖'}.pb-sos-control[data-control=brightness]:before{content:'☼'}
+.pb-sos-menu button{transition:background .16s ease,transform .16s ease,box-shadow .16s ease}.pb-sos-menu button[aria-current=page]{background:#fff;border-color:#1688ee;box-shadow:0 0 0 2px #1688ee55}
+.pb-sos-notice{max-width:min(340px,calc(100vw - 30px));font-size:14px;font-weight:700}
+@media(max-width:700px){body.pb-sumber-os .pb-home-hero h1{font-size:clamp(34px,10vw,48px)!important}body.pb-sumber-os .pb-home-hero .pb-tagline{font-size:16px!important}}
+.pb-sos-control[data-control=notifications]:before{content:'🔔'}.pb-sos-control[data-control=wifi]:before{content:'⌁'}.pb-sos-control[data-control=sound]:before{content:'🔊'}.pb-sos-control[data-control=brightness]:before{content:'☀'}.pb-sos-control[data-control=power]:before{content:'⏻'}
+.pb-sos-control[data-control=power]{font-size:0!important}
+.pb-sos-power{position:fixed!important;right:16px!important;bottom:14px!important;width:61px!important;height:61px!important;border-radius:17px!important;font-size:0!important}
+.pb-sos-power:before{content:'■';font-size:27px;color:#087df0}
+@media(max-width:700px){.pb-sos-power{width:48px!important;height:48px!important;right:10px!important;bottom:10px!important}.pb-sos-control:before{font-size:23px}}
+
+/* √ OS — navigasi kiri satu kolom, terpisah dan tidak saling menimpa. */
+body.pb-sumber-os .pb-sos-menu{
+  position:fixed!important;
+  z-index:20050!important;
+  left:18px!important;
+  top:50%!important;
+  bottom:auto!important;
+  transform:translateY(-50%)!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-auto-flow:row!important;
+  grid-auto-rows:minmax(50px,auto)!important;
+  align-content:center!important;
+  justify-items:stretch!important;
+  gap:9px!important;
+  width:clamp(176px,17vw,226px)!important;
+  max-height:calc(100dvh - 150px)!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  padding:8px!important;
+  box-sizing:border-box!important;
+  isolation:isolate!important;
+}
+body.pb-sumber-os .pb-sos-menu button{
+  position:relative!important;
+  inset:auto!important;
+  display:flex!important;
+  width:100%!important;
+  min-width:0!important;
+  height:54px!important;
+  min-height:54px!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:5px 10px!important;
+  box-sizing:border-box!important;
+  flex:none!important;
+  float:none!important;
+  transform:none;
+  gap:10px!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+}
+body.pb-sumber-os .pb-sos-menu button:hover{transform:translateX(3px)!important}
+body.pb-sumber-os .pb-sos-menu button i{
+  position:relative!important;
+  flex:0 0 38px!important;
+  width:38px!important;
+  height:38px!important;
+  margin:0!important;
+}
+body.pb-sumber-os .pb-sos-menu button span{
+  display:block!important;
+  min-width:0!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+body.pb-sumber-os .pb-home-hero .pb-hero-copy{
+  z-index:2!important;
+  pointer-events:auto!important;
+}
+@media(max-width:700px){
+  body.pb-sumber-os .pb-sos-menu{
+    left:8px!important;
+    top:50%!important;
+    width:min(174px,43vw)!important;
+    max-height:calc(100dvh - 138px)!important;
+    gap:6px!important;
+    padding:5px!important;
+  }
+  body.pb-sumber-os .pb-sos-menu button{
+    height:47px!important;
+    min-height:47px!important;
+    padding:4px 7px!important;
+    gap:7px!important;
+    font-size:14px!important;
+  }
+  body.pb-sumber-os .pb-sos-menu button i{
+    flex-basis:33px!important;
+    width:33px!important;
+    height:33px!important;
+    font-size:19px!important;
+  }
+}
+@media(max-height:520px){
+  body.pb-sumber-os .pb-sos-menu{
+    top:50%!important;
+    max-height:calc(100dvh - 96px)!important;
+    grid-auto-rows:minmax(42px,auto)!important;
+    gap:4px!important;
+  }
+  body.pb-sumber-os .pb-sos-menu button{
+    height:42px!important;
+    min-height:42px!important;
+  }
+  body.pb-sumber-os .pb-sos-menu button i{
+    width:30px!important;height:30px!important;flex-basis:30px!important;
+  }
+}
+
+/* 2026-12-16 — Lima ikon kiri: label muncul sebagai slide interaktif. */
+body.pb-sumber-os .pb-sos-menu{left:18px!important;top:50%!important;transform:translateY(-50%)!important;width:64px!important;max-height:calc(100dvh - 150px)!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:12px!important;padding:8px!important;overflow:visible!important}
+body.pb-sumber-os .pb-sos-menu button{display:grid!important;place-items:center!important;width:52px!important;height:52px!important;min-height:52px!important;padding:0!important;margin:0!important;gap:0!important;border:1px solid rgba(255,255,255,.98)!important;border-bottom:3px solid #78b8ec!important;background:linear-gradient(145deg,#fff,#e8f4ff)!important;box-shadow:0 5px 15px rgba(10,83,160,.2),inset 0 1px #fff!important;color:#0754ad!important;overflow:hidden!important;transform:none!important}
+body.pb-sumber-os .pb-sos-menu button i{display:grid!important;place-items:center!important;width:100%!important;height:100%!important;flex:none!important;margin:0!important;border:0!important;border-radius:0!important;background:linear-gradient(145deg,#168dff,#0648d8)!important;color:#fff!important;font-size:25px!important;font-style:normal!important}
+body.pb-sumber-os .pb-sos-menu button .pb-sos-menu-label{display:none!important}
+body.pb-sumber-os .pb-sos-menu button:hover,body.pb-sumber-os .pb-sos-menu button[aria-current=page]{border-color:#087df0!important;background:#dceeff!important;box-shadow:0 0 0 3px rgba(8,125,240,.2),0 7px 18px rgba(10,83,160,.24)!important;transform:translateX(3px)!important}
+.pb-sos-menu-slide{position:fixed!important;z-index:20060!important;left:88px!important;top:50%!important;transform:translateY(-50%) translateX(-12px)!important;min-width:190px!important;max-width:min(280px,calc(100vw - 110px))!important;min-height:58px!important;padding:12px 20px!important;border:1px solid #fff!important;border-left:4px solid #087df0!important;background:linear-gradient(110deg,rgba(255,255,255,.98),rgba(222,241,255,.96))!important;color:#074782!important;font:850 14px/1.3 inherit!important;text-align:left!important;box-shadow:0 12px 28px rgba(5,67,133,.22)!important;backdrop-filter:blur(16px)!important;cursor:pointer!important;animation:pb-menu-slide-in .2s ease-out forwards}
+.pb-sos-menu-slide[hidden]{display:none!important}
+@keyframes pb-menu-slide-in{to{transform:translateY(-50%) translateX(0)}}
+@media(max-width:700px){body.pb-sumber-os .pb-sos-menu{left:8px!important;width:48px!important;gap:9px!important;padding:4px!important}body.pb-sumber-os .pb-sos-menu button{width:42px!important;height:42px!important;min-height:42px!important}body.pb-sumber-os .pb-sos-menu button i{font-size:21px!important}.pb-sos-menu-slide{left:62px!important;min-width:150px!important;min-height:50px!important;padding:10px 14px!important;font-size:12px!important}}
+@media(max-height:520px){body.pb-sumber-os .pb-sos-menu{gap:5px!important}body.pb-sumber-os .pb-sos-menu button{width:40px!important;height:40px!important;min-height:40px!important}}
+@media(prefers-reduced-motion:reduce){.pb-sos-menu-slide{animation:none!important;transform:translateY(-50%)!important}}

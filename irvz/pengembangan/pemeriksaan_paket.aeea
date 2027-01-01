@@ -1,0 +1,4 @@
+IRVZ::PEMERIKSAAN_PAKET
+langkah=periksa_manifest,periksa_ekstensi,periksa_jalur,periksa_konfigurasi,periksa_kebijakan_akses
+hasil=LAYAK,TIDAK_LAYAK
+gagal=jangan_jalankan_paket

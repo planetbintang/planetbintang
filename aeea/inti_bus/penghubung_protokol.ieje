@@ -1,0 +1,20 @@
+PB-ROOT-BUS-ADAPTERS/1
+name=Penghubung Protokol Root Bus
+owner=AEEA
+http=fetch,same-origin-default,abort-timeout
+https=fetch,tls-by-browser
+ws=WebSocket,explicit-origin-policy
+wss=WebSocket,tls-by-browser
+internal-event=CustomEvent,scoped-topic
+aeea=DOMParser,sanitized-import
+reicss=style-element,text-content
+reicjs=Blob-script,content-security-policy-required
+ae=validated-text-or-json
+ea=same-origin-public-resource
+ieje=registered-adapter-only
+nz=read-only-policy
+reicdb=server-connector-only
+reicg=text-content
+fallback=capability-detection
+
+broadcast_channel=lintas_dokumen_asal_sama,topik_terpilih,muatan_terbatas

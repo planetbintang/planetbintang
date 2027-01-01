@@ -1,0 +1,84 @@
+/* Homepage typography cleanup: remove neon/glow treatment from labels and UI text. */
+body:has(.pb-home-hero) *,
+body:has(.pb-home-hero) *::before,
+body:has(.pb-home-hero) *::after {
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+}
+body:has(.pb-home-hero) .topbar,
+body:has(.pb-home-hero) .main-nav,
+body:has(.pb-home-hero) .main-nav *,
+body:has(.pb-home-hero) .common-site-menu-grid,
+body:has(.pb-home-hero) .common-site-menu-grid *,
+body:has(.pb-home-hero) #overview,
+body:has(.pb-home-hero) #overview *,
+body:has(.pb-home-hero) .vm-home-showcase,
+body:has(.pb-home-hero) .vm-home-showcase *,
+body:has(.pb-home-hero) #metricsOverview,
+body:has(.pb-home-hero) #metricsOverview * {
+  filter: none !important;
+}
+body:has(.pb-home-hero) .main-nav a,
+body:has(.pb-home-hero) .main-nav summary,
+body:has(.pb-home-hero) .common-site-menu-card,
+body:has(.pb-home-hero) .common-site-menu-card *,
+body:has(.pb-home-hero) .home-ai-card,
+body:has(.pb-home-hero) .vm-home-card {
+  text-shadow: none !important;
+}
+
+/* Neutral white-blue finish: remove luminous/neon shadows from the root OS controls. */
+body:has(.pb-home-hero) :where(
+  .pb-sos-launcher,.pb-sos-control,.pb-sos-menu button,.pb-sos-menu i,.pb-sos-power,
+  .pb-sos-notice,.pbos-toolbar,.pbos-launcher-toggle,.pbos-drawer,.pbos-app-card,
+  #pbApplicationWindow,#pbApplicationWindow .pb-window-shell,
+  #pbFileManagerLaunch,#pbFileManagerOverlay,#pbFileManagerFrame
+){
+  text-shadow:none!important;
+  filter:none!important;
+  box-shadow:none!important;
+}
+body:has(.pb-home-hero) :where(.pb-sos-menu button[aria-current=page],.pb-sos-control[aria-pressed=true]){
+  box-shadow:none!important;
+  outline-color:#78acd4!important;
+}
+
+
+/* Pita gambar PlanetBintang bergerak pada bagian atas beranda. */
+body:has(.pb-home-hero) #overview.hero{isolation:isolate}
+body:has(.pb-home-hero) #overview.hero::after{
+  content:"";
+  position:absolute;
+  z-index:0;
+  top:10px;
+  left:0;
+  width:clamp(150px,24vw,310px);
+  height:clamp(54px,8vw,94px);
+  background-image:url("./PLANETBINTANGSATU.jpg");
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:contain;
+  pointer-events:none;
+  opacity:.96;
+  animation:pb-gambar-bergerak 18s linear infinite alternate;
+  will-change:transform;
+}
+@keyframes pb-gambar-bergerak{
+  from{transform:translateX(0)}
+  to{transform:translateX(calc(100vw - clamp(150px,24vw,310px)))}
+}
+@media(max-width:650px){
+  body:has(.pb-home-hero) #overview.hero::after{
+    top:8px;
+    width:clamp(112px,34vw,180px);
+    height:52px;
+    animation-duration:14s;
+  }
+  @keyframes pb-gambar-bergerak{
+    from{transform:translateX(0)}
+    to{transform:translateX(calc(100vw - clamp(112px,34vw,180px)))}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  body:has(.pb-home-hero) #overview.hero::after{animation:none;transform:none}
+}

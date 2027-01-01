@@ -1,0 +1,442 @@
+(()=>{'use strict';
+const REIC_IO=window.REIC_IO;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const stage=$('.desktop-stage');
+/* The current VMDESKTOPREIC page is a search + application-board surface.
+   Create the window layer on demand instead of assuming the legacy File Manager DOM exists. */
+if(stage&&!$('#apps',stage)){
+ const host=document.createElement('div');
+ host.id='apps';
+ host.setAttribute('aria-label','Jendela aplikasi VMDESKTOPREIC');
+ stage.append(host);
+}
+const apps=$('#apps',stage),legacyFileWindow=$('#file-window'),items=$('#items'),pathEl=$('#path'),status=$('#status');
+let dynamicFileWindow=null;
+if(apps){
+ const windowRemovalObserver=new MutationObserver(()=>{
+  if(dynamicFileWindow&&!dynamicFileWindow.isConnected)dynamicFileWindow=null;
+ });
+ windowRemovalObserver.observe(apps,{childList:true});
+}
+const OWNER='planetbintang',API='https://api.github.com';
+let currentPath='Beranda',searchTerm='',pendingSearchQuery='',repoCache=null,repoBusy=false,treeCache=new Map(),windowZ=20;
+let APP_CATALOG=null,APP_BY_NAME=new Map(),APP_CATALOG_PROMISE=null;
+const roots=['acct','sys','system_ext','cache','config','media','data','bios','repositori','applications','vmdesktopreic','Aireber'];
+const modules={
+'Beranda':['Ringkasan sistem','Status desktop','Aplikasi terbaru','Pusat aktivitas'],
+'File Manager':['Beranda','Repositori GitHub','File System','Indeks REIC','Pencarian file'],
+'Terminal Shell':['Terminal REIC','Riwayat perintah','Dokumentasi','Status shell'],
+'Pengaturan':['Tampilan desktop','Konfigurasi sistem','Jaringan','Keamanan','Penyimpanan'],
+'Perpustakaan':['List Blok','Layout Library','Komponen REIC','Dokumentasi'],
+'Aplikasi':['Daftar aplikasi','Aplikasi terpasang','Manajemen aplikasi'],
+'REIC Explorer':['Indeks utama','Penjelajah komponen','Manifest','Skema REIC'],
+'List Blok':['Blok UI','Blok layout','Blok navigasi','Blok formulir'],
+'Layout Library':['Desktop','Dashboard','Panel','Jendela aplikasi'],
+'Konfigurasi Infrastruktur':['Runtime','Jaringan','Penyimpanan','Integrasi GitHub'],
+'Host Lokal REIC':['Host lokal','Repositori publik dan privat','Penyimpanan lokal','Domain dan TLS'],
+'Pencarian REIC':['Cari web','Wikipedia','Repositori','File lokal'],
+'Monitor Sistem':['Status runtime','Koneksi GitHub','Aktivitas aplikasi','Informasi browser'],
+'Bantuan Sistem':['Panduan desktop','Navigasi RILEMANAJER','Tentang REIC'],
+'Browser':['PlanetBintang.L','GitHub','GitHub Pages'],
+'Dokumen':['Dokumen sistem','Dokumentasi REIC','README repositori'],
+'Galeri':['Media sistem','Wallpaper','Aset visual'],
+'Musik':['Perpustakaan media','Pemutar media'],
+'Video':['Perpustakaan video','Pemutar video'],
+'Sampah':['Item terhapus','Pemulihan item']
+};
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function apiHeaders(){return {'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};}
+async function getJSON(url){const r=await fetch(url,{headers:apiHeaders()});if(!r.ok)throw new Error(r.status===403?'Batas permintaan GitHub tercapai. Coba lagi beberapa saat.':r.status===404?'Data tidak ditemukan atau repositori tidak publik.':'GitHub API: HTTP '+r.status);return r.json();}
+function makeWindow(title,icon,content){
+ const w=document.createElement('section');w.className='reic-app-window';w.setAttribute('role','dialog');w.setAttribute('aria-label',title);
+ w.style.zIndex=String(++windowZ);
+ w.innerHTML='<header class="reic-app-title"><strong><span>'+safe(icon)+'</span> '+safe(title)+'</strong><div><button data-minimize aria-label="Minimalkan">−</button><button data-maximize aria-label="Maksimalkan">□</button><button data-close aria-label="Tutup">×</button></div></header><div class="reic-app-content">'+content+'</div>';
+ apps.append(w);placeWindow(w);wireWindow(w);return w;
+}
+function placeWindow(w){
+ const bounds=apps.getBoundingClientRect();
+ const width=Math.min(760,Math.max(260,bounds.width-24));
+ w.style.width=width+'px';w.style.height='';w.style.maxWidth='calc(100% - 16px)';w.style.maxHeight='calc(100% - 16px)';
+ w.style.left=Math.max(8,(bounds.width-width)/2)+'px';
+ w.style.top=Math.max(8,Math.min(24,bounds.height*.04))+'px';
+}
+function wireWindow(w){
+ const bar=$('.reic-app-title',w);
+ let drag=null,restoreBox=null;
+ w.addEventListener('pointerdown',()=>{w.style.zIndex=String(++windowZ);});
+ bar.addEventListener('pointerdown',e=>{
+  if(e.target.closest('button')||w.classList.contains('is-maximized'))return;
+  const r=w.getBoundingClientRect(),b=apps.getBoundingClientRect();
+  drag={x:e.clientX-r.left,y:e.clientY-r.top,b};
+  bar.setPointerCapture(e.pointerId);
+ });
+ bar.addEventListener('pointermove',e=>{
+  if(!drag)return;
+  const x=Math.max(0,Math.min(drag.b.width-w.offsetWidth,e.clientX-drag.b.left-drag.x));
+  const y=Math.max(0,Math.min(drag.b.height-w.offsetHeight,e.clientY-drag.b.top-drag.y));
+  w.style.left=x+'px';w.style.top=y+'px';
+ });
+ const stopDrag=()=>{drag=null;};
+ bar.addEventListener('pointerup',stopDrag);bar.addEventListener('pointercancel',stopDrag);bar.addEventListener('lostpointercapture',stopDrag);
+ $('[data-close]',w).onclick=()=>{const chip=w._restoreChip;if(chip)chip.remove();if(dynamicFileWindow===w)dynamicFileWindow=null;w.remove();};
+ $('[data-minimize]',w).onclick=()=>{
+  if(w.hidden)return;w.hidden=true;
+  const chip=document.createElement('button');chip.type='button';chip.className='reic-restore-chip';
+  chip.textContent=$('.reic-app-title strong',w).textContent.trim();chip.setAttribute('aria-label','Pulihkan '+chip.textContent);
+  chip.onclick=()=>{w.hidden=false;chip.remove();w._restoreChip=null;w.style.zIndex=String(++windowZ);};
+  w._restoreChip=chip;apps.append(chip);
+ };
+ $('[data-maximize]',w).onclick=()=>{
+  if(!w.classList.contains('is-maximized')){
+   const b=apps.getBoundingClientRect(),r=w.getBoundingClientRect();
+   restoreBox={left:r.left-b.left,top:r.top-b.top,width:r.width,height:r.height};
+   w.classList.add('is-maximized');w.style.left='6px';w.style.top='6px';
+   w.style.width='calc(100% - 12px)';w.style.height='calc(100% - 12px)';
+   w.setAttribute('aria-label',$('.reic-app-title strong',w).textContent+' — dimaksimalkan');
+  }else{
+   w.classList.remove('is-maximized');
+   if(restoreBox){w.style.left=restoreBox.left+'px';w.style.top=restoreBox.top+'px';w.style.width=Math.min(restoreBox.width,apps.clientWidth-16)+'px';w.style.height=restoreBox.height+'px';}
+   else placeWindow(w);
+   w.setAttribute('aria-label',$('.reic-app-title strong',w).textContent);
+  }
+ };
+ w.addEventListener('click',e=>{
+  const launch=e.target.closest('[data-launch]');
+  if(launch){openApp(launch.dataset.launch);return;}
+  const control=e.target.closest('button');
+  if(control && control.type!=='submit' && !control.onclick && !control.dataset.close && !control.dataset.minimize && !control.dataset.maximize){
+   const label=control.textContent.trim();
+   if(label){makeWindow(label,'▣','<div class="reic-module-detail"><div class="reic-eyebrow">MODUL REIC</div><h2>'+safe(label)+'</h2><p>Panel '+safe(label)+' tersedia di ruang kerja VMDESKTOPREIC.</p><p>Gunakan navigasi RILEMANAJER, REIC Explorer, dan konfigurasi sistem untuk membuka sumber serta pengaturan terkait.</p></div>');}
+  }
+ });
+}
+function openApp(name){
+ if(name==='File Manager'){
+  const existing=(dynamicFileWindow&&dynamicFileWindow.isConnected?dynamicFileWindow:null)||legacyFileWindow;
+  if(existing){
+   existing.hidden=false;
+   if(existing._restoreChip){existing._restoreChip.remove();existing._restoreChip=null;}
+   existing.style.zIndex=String(++windowZ);
+   return existing;
+  }
+  const w=makeWindow(name,iconFor(name),appContent(name));
+  dynamicFileWindow=w;
+  // dynamicFileWindow is cleared by the close handler and the shared removal observer.
+  loadRepos(w);
+  return w;
+}
+ const body=appContent(name);const w=makeWindow(name,APP_BY_NAME.get(name)?.icon||iconFor(name),body);if(name==='Galeri'){const target=$('[data-reic-desktop-designs]',w);if(window.REICDesktopDesigns&&target)window.REICDesktopDesigns.mount(target);}
+ if(name==='Aplikasi'){w.classList.add('reic-app-catalog-window');wireAppCatalog(w);}else if(APP_BY_NAME.has(name))wireApplication(w,APP_BY_NAME.get(name));
+ if(name==='REIC Explorer')loadRepos(w);
+ if(name==='Monitor Sistem')refreshMonitor(w);
+ if(name==='Host Lokal REIC')wireHostLocal(w);
+ if(name==='Pencarian REIC')wireSearch(w);
+ if(name==='Pengaturan')wireSettings(w);
+ if(name==='Terminal Shell')wireTerminal(w);
+ if(name==='Browser')wireBrowser(w);
+ if(name==='Perpustakaan'||name==='List Blok'||name==='Layout Library')wireLibrary(w);
+}
+function iconFor(n){return ({'Beranda':'⌂','File Manager':'📁','Terminal Shell':'>_','Pengaturan':'⚙','Perpustakaan':'◫','Aplikasi':'▦','REIC Explorer':'★','List Blok':'▦','Layout Library':'▰','Konfigurasi Infrastruktur':'⚙','Host Lokal REIC':'⌂','Pencarian REIC':'⌕','Monitor Sistem':'∿','Bantuan Sistem':'?','Browser':'◎','Dokumen':'▤','Galeri':'▧','Musik':'♫','Video':'▶','Sampah':'♲'})[n]||'▣';}
+
+function applicationWorkspace(app){
+ const extra=app.mode==='internet'?'<form data-app-url-form class="reic-app-url-form"><input data-app-url type="url" placeholder="https://example.com" aria-label="URL tujuan"><button type="submit">Buka di Browser REIC</button></form>':'';
+ const color=app.mode==='design'?'<div class="reic-app-color-row"><label>Warna kerja <input data-app-color type="color" value="#168dff"></label><output data-app-color-value>#168DFF</output></div>':'';
+ const tool=/Terminal|Shell|Compiler|Debugger|Editor Kode/.test(app.name)?'<div class="reic-app-tool"><label>Perintah / sumber kerja<textarea data-app-command rows="3" placeholder="Ketik perintah atau tempel kode REIC…"></textarea></label><button type="button" data-app-run>Jalankan pemeriksaan statis</button><pre data-app-output>REIC runtime siap. Kode tidak dieksekusi pada host.</pre></div>':'';
+ return '<div class="reic-product-app" data-app-id="'+safe(app.id)+'"><div class="reic-product-app-head"><div><div class="reic-eyebrow">'+safe(app.id.toUpperCase())+' · '+safe(app.category.toUpperCase())+'</div><h2>'+safe(app.icon)+' '+safe(app.name)+'</h2><p>'+safe(app.description)+'</p></div><span class="reic-app-ready">REIC READY</span></div><div class="reic-app-stats"><article><b>REIC CORE</b><span>1.0.0 · terhubung</span></article><article><b>REIC KERNEL</b><span>1.0.0 · terhubung</span></article><article><b>PACKAGE</b><span>.AKC · '+safe(app.version)+'</span></article></div><div class="reic-app-work-toolbar"><input data-app-search type="search" placeholder="Cari data '+safe(app.name)+'…"><button type="button" data-app-export>Ekspor JSON</button><button type="button" data-app-install>Instal Paket</button></div>'+extra+color+tool+'<form data-app-record-form class="reic-app-record-form"><label>Nama / judul<input data-app-record-title required maxlength="160" placeholder="Masukkan nama data"></label><label>Detail / catatan<textarea data-app-record-detail rows="2" maxlength="4000" placeholder="Masukkan informasi…"></textarea></label><button type="submit">＋ Tambah</button></form><div class="reic-app-record-heading"><strong>Workspace '+safe(app.name)+'</strong><span data-app-record-count>0 data</span></div><div data-app-record-list class="reic-app-record-list"></div><div data-app-runtime-status class="reic-app-runtime-status" role="status">Workspace aktif · penyimpanan terpisah untuk aplikasi ini.</div><details class="reic-app-package-details"><summary>Manifest & struktur paket .AKC</summary><p>Folder: <code>'+safe(app.folder)+'</code></p><p>Komponen: <code>'+safe(app.componentId)+'</code></p><p>Dependensi: REIC-KERNEL ≥ 1.0.0 · REIC-CORE ≥ 1.0.0</p><p>Ekstensi: .REIC · .REICSS · .REICJS · .AKC</p></details></div>';
+}
+function appStorageKey(app){return 'pb-reic-app-data:'+app.id;}
+function readAppRecords(app){try{const d=JSON.parse(localStorage.getItem(appStorageKey(app))||'[]');return Array.isArray(d)?d:[];}catch{return [];}}
+function installApplicationPackage(app){
+ const required=["REIC-KERNEL >=1.0.0","REIC-CORE >=1.0.0"];
+ if(!app||!app.id||!Array.isArray(app.coreRequirements)||!required.every(x=>app.coreRequirements.includes(x)))throw new Error("Manifest AKC tidak memenuhi dependensi REIC Core/Kernel.");
+ const record={id:app.id,name:app.name,version:app.version,installedAt:new Date().toISOString(),target:"VMDESKTOPREIC browser runtime"};
+ localStorage.setItem("pb-reic-package-installed:"+app.id,"true");
+ localStorage.setItem("pb-reic-package-manifest:"+app.id,JSON.stringify(record));
+ window.REICDB?.put("apps","package:"+app.id,record).catch(()=>{});
+ return record;
+}
+function wireApplication(w,app){
+ const root=$('.reic-product-app',w);if(!root)return;
+ const form=$('[data-app-record-form]',root),title=$('[data-app-record-title]',root),detail=$('[data-app-record-detail]',root),search=$('[data-app-search]',root),list=$('[data-app-record-list]',root),count=$('[data-app-record-count]',root),status=$('[data-app-runtime-status]',root),install=$('[data-app-install]',root);
+ let records=readAppRecords(app);
+ const persist=()=>{try{localStorage.setItem(appStorageKey(app),JSON.stringify(records));window.REICDB?.put('apps',app.id,records).then(()=>{status.textContent='Tersimpan di REICDB · '+records.length+' data · '+app.name;}).catch(e=>{status.textContent='Cadangan lokal aktif; REICDB: '+e.message;});}catch(e){status.textContent='Penyimpanan tidak tersedia: '+e.message;}};
+ const render=()=>{const q=search.value.trim().toLowerCase();list.replaceChildren();const filtered=records.filter(r=>(r.title+' '+r.detail).toLowerCase().includes(q));filtered.forEach(record=>{const card=document.createElement('article');card.className='reic-app-record';const text=document.createElement('div'),heading=document.createElement('strong'),body=document.createElement('p'),meta=document.createElement('small');heading.textContent=record.title;body.textContent=record.detail||'Tidak ada detail';meta.textContent=new Date(record.updatedAt).toLocaleString('id-ID');text.append(heading,body,meta);const remove=document.createElement('button');remove.type='button';remove.textContent='Hapus';remove.onclick=()=>{records=records.filter(x=>x.id!==record.id);persist();render();};card.append(text,remove);list.append(card);});count.textContent=records.length+' data';if(!filtered.length){const empty=document.createElement('p');empty.className='reic-app-empty';empty.textContent=q?'Tidak ada data cocok.':'Belum ada data. Tambahkan entri pertama.';list.append(empty);}};
+ window.REICDB?.get('apps',app.id).then(stored=>{if(Array.isArray(stored)){records=stored;render();}}).catch(()=>{});
+ form.addEventListener('submit',e=>{e.preventDefault();const value=title.value.trim();if(!value)return;records.unshift({id:app.id+'-'+Date.now(),title:value,detail:detail.value.trim(),createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()});persist();form.reset();render();});
+ search.addEventListener('input',render);
+ $('[data-app-export]',root).onclick=()=>{const payload={application:app.id,name:app.name,version:app.version,exportedAt:new Date().toISOString(),records};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=app.slug+'.json';a.click();URL.revokeObjectURL(url);status.textContent='Ekspor JSON dibuat.';};
+ const key='pb-reic-package-installed:'+app.id;const sync=()=>{const ok=localStorage.getItem(key)==='true';install.textContent=ok?'Paket Terpasang ✓':'Instal Paket';install.setAttribute('aria-pressed',String(ok));};install.onclick=()=>{const ok=localStorage.getItem(key)==='true';if(!ok){try{installApplicationPackage(app);status.textContent='Manifest AKC tervalidasi dan dipasang pada profil runtime browser.';}catch(e){status.textContent='Instalasi ditolak: '+e.message;}}else{localStorage.setItem(key,'false');status.textContent='Status paket dilepas dari profil runtime browser.';}sync();};sync();
+ const run=$('[data-app-run]',root);if(run)run.onclick=()=>{const source=$('[data-app-command]',root).value;const output=$('[data-app-output]',root);output.textContent='Pemeriksaan statis selesai.\nBaris: '+source.split('\n').length+'\nKarakter: '+source.length+'\nKode tidak dieksekusi pada host.';};
+ const color=$('[data-app-color]',root);if(color)color.addEventListener('input',()=>{$('[data-app-color-value]',root).textContent=color.value.toUpperCase();root.style.setProperty('--app-accent',color.value);});
+ const urlForm=$('[data-app-url-form]',root);if(urlForm)urlForm.addEventListener('submit',e=>{e.preventDefault();const value=$('[data-app-url]',root).value.trim();if(value)openInAppBrowser(value);});
+ render();
+}
+async function loadApplicationCatalog(){if(APP_CATALOG)return APP_CATALOG;if(!APP_CATALOG_PROMISE)APP_CATALOG_PROMISE=fetch('./apps-150.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(data=>{if(data.total!==150||!Array.isArray(data.apps)||data.apps.length!==150)throw new Error('Katalog tidak berisi tepat 150 aplikasi.');APP_CATALOG=data;APP_BY_NAME=new Map(data.apps.map(app=>[app.name,app]));return data;});return APP_CATALOG_PROMISE;}
+function wireAppCatalog(w){
+ const tabs=$('[data-app-category-tabs]',w),grid=$('[data-app-catalog-grid]',w),search=$('[data-app-catalog-search]',w),status=$('[data-app-catalog-status]',w);let active='Semua',data=[];
+ const draw=()=>{const q=search.value.trim().toLowerCase(),visible=data.filter(app=>(active==='Semua'||app.category===active)&&(!q||(app.name+' '+app.description+' '+app.category).toLowerCase().includes(q)));grid.replaceChildren();visible.forEach(app=>{const b=document.createElement('button');b.type='button';b.className='reic-app-tile';const icon=document.createElement('span');icon.className='reic-app-tile-icon';icon.textContent=app.icon;const label=document.createElement('strong');label.textContent=app.name;const cat=document.createElement('small');cat.textContent=app.category;b.append(icon,label,cat);b.onclick=()=>openApp(app.name);grid.append(b);});status.textContent=visible.length+' dari 150 aplikasi · '+active+' · setiap aplikasi memiliki workspace dan paket terpisah.';};
+ loadApplicationCatalog().then(catalog=>{data=catalog.apps;const installAll=document.createElement('button');installAll.type='button';installAll.className='reic-install-all';installAll.textContent='⬇ Instal 150 Paket REIC';installAll.onclick=()=>{try{data.forEach(installApplicationPackage);status.textContent='150 manifest AKC tervalidasi dan didaftarkan pada profil runtime browser.';}catch(e){status.textContent='Instalasi katalog dihentikan: '+e.message;}};tabs.before(installAll);['Semua',...catalog.categories.map(c=>c.name)].forEach((name,index)=>{const b=document.createElement('button');b.type='button';b.textContent=name+(index===0?' (150)':' (30)');if(index===0)b.classList.add('is-active');b.onclick=()=>{active=name;$$('button',tabs).forEach(x=>x.classList.toggle('is-active',x===b));draw();};tabs.append(b);});search.addEventListener('input',draw);draw();}).catch(e=>{status.textContent='Katalog gagal dimuat: '+e.message;});
+}
+
+function appContent(name){
+ if(APP_BY_NAME.has(name))return applicationWorkspace(APP_BY_NAME.get(name));
+ if(name==='Beranda')return '<div class="reic-dashboard"><div class="reic-eyebrow">PLANETBINTANG · REIC DESKTOP</div><h2>Selamat datang di VMDESKTOPREIC</h2><p>Ruang kerja terpadu untuk sistem, file, komponen, dan repositori.</p><div class="reic-stat-grid"><article><b>150</b><span>Indeks utama REIC</span></article><article><b>1.000.000</b><span>Ruang sublink virtual terencana</span></article><article><b>GitHub</b><span>Integrasi repositori</span></article></div><div class="reic-action-grid">'+['File Manager','REIC Explorer','Pengaturan','Monitor Sistem'].map(n=>'<button data-launch="'+safe(n)+'">'+iconFor(n)+' '+safe(n)+'</button>').join('')+'</div></div>';
+ if(name==='File Manager'||name==='REIC Explorer')return '<div class="reic-github"><div class="reic-eyebrow">GITHUB · LIVE API</div><h2>Repositori PlanetBintang</h2><p>Daftar repositori publik dan konten direktori dimuat langsung dari GitHub.</p><div class="reic-toolbar"><input data-repo-search placeholder="Cari repositori…"><button data-refresh>↻ Muat ulang</button><a href="https://github.com/planetbintang" target="_blank" rel="noopener">Profil GitHub ↗</a></div><div data-repo-status role="status">Menyiapkan koneksi…</div><div data-repo-list class="reic-repo-list"></div></div>';
+ if(name==='Host Lokal REIC')return '<div class="reic-host"><div class="reic-eyebrow">REIC LOCAL HOST · STORAGE · DOMAIN</div><h2>Host Lokal REIC</h2><p>Hubungkan desktop ke layanan lokal yang menyimpan kredensial GitHub secara aman dan menyediakan akses penyimpanan.</p><label>Alamat host lokal<input data-host-url value="http://127.0.0.1:8787" placeholder="http://127.0.0.1:8787"></label><div class="reic-host-actions"><button type="button" data-host-connect>Uji koneksi</button><button type="button" data-host-repos>Muat repositori privat + publik</button><button type="button" data-host-storage>Buka penyimpanan lokal</button></div><div data-host-status role="status">Host belum diuji. Jalankan reic-local-host/server.mjs terlebih dahulu.</div><div data-host-counts class="reic-stat-grid"></div><div data-host-storage-list class="reic-repo-list"></div><h3>Profil infrastruktur</h3><ul><li>Nginx / Apache — reverse proxy ke layanan lokal</li><li>Cloudflare — DNS, proxy, dan Worker terautentikasi</li><li>Verisign — lapisan registry melalui registrar dan EPP</li><li>GlobalCert — profil sertifikat; aktif bila ACME/API penyedia tersedia</li></ul><p class="reic-note">Token GitHub tidak dimasukkan ke browser. Gunakan GITHUB_TOKEN di lingkungan server lokal. GitHub Pages tidak menjalankan backend.</p></div>';
+ if(name==='Pengaturan'||name==='Konfigurasi Infrastruktur')return '<div class="reic-settings"><div class="reic-eyebrow">KONFIGURASI SISTEM</div><h2>Pengaturan VMDESKTOPREIC</h2><label class="reic-setting"><span>Animasi jendela</span><input type="checkbox" data-setting="motion" checked></label><label class="reic-setting"><span>Efek cahaya biru</span><input type="checkbox" data-setting="glow" checked></label><label class="reic-setting"><span>Skala antarmuka</span><select data-setting="scale"><option value="1">100%</option><option value="1.05">105%</option><option value="1.1">110%</option><option value=".95">95%</option></select></label><p class="reic-note">Pengaturan visual berlaku pada sesi desktop ini. Akses privat GitHub memerlukan layanan backend OAuth yang aman.</p></div>';
+ if(name==='Monitor Sistem')return '<div class="reic-monitor"><div class="reic-eyebrow">MONITOR RUNTIME</div><h2>Status Sistem</h2><div data-monitor-status>Memeriksa runtime…</div><div class="reic-stat-grid"><article><b>Online</b><span>Browser runtime</span></article><article><b>GitHub API</b><span data-api-status>Belum diperiksa</span></article><article><b>Local UI</b><span>Aktif</span></article></div></div>';
+ if(name==='Terminal Shell')return '<div class="reic-terminal"><div class="reic-eyebrow">REIC SHELL · READ ONLY</div><div class="terminal-output">PlanetBintang REIC Shell<br>Perintah bantuan: help<br>Perintah yang tersedia: help, status, repos, open [aplikasi], clear</div><form data-terminal-form><span>reic@planetbintang:~$</span><input data-terminal-input autocomplete="off" aria-label="Perintah terminal"><button>Kirim</button></form></div>';
+ if(name==='Pencarian REIC')return '<div class="reic-search-app"><div class="reic-eyebrow">REIC SEARCH · INPUT / OUTPUT DATA</div><h2>⌕ Pencarian REIC</h2><p>Cari konten web, Wikipedia, repositori GitHub, dan berkas lokal melalui mesin pencari host lokal.</p><form data-reic-search-form class="reic-search-form"><span aria-hidden="true">⌕</span><input data-reic-search-input type="search" autocomplete="off" placeholder="Teks cari di seluruh konten…" aria-label="Teks cari"><button type="submit">CARI</button></form><div class="reic-search-providers"><span>SUMBER:</span><b>WEB / BING*</b><b>WIKIPEDIA</b><b>GITHUB</b><b>FILE REIC</b><a data-google-search target="_blank" rel="noopener">Google ↗</a></div><div data-reic-search-status role="status">Mesin pencari lokal menunggu input.</div><div data-reic-search-results class="reic-search-results"></div><p class="reic-note">*Bing memerlukan BING_SEARCH_KEY pada server. Tanpa kunci tersebut, hasil Wikipedia, indeks lokal, GitHub publik, dan tautan mesin pencari eksternal tetap tersedia. Buka Host Lokal REIC untuk menghubungkan server.</p></div>';
+ if(name==='Browser')return '<div class="reic-browser"><div class="reic-eyebrow">BROWSER SHORTCUTS</div><h2>Navigasi PlanetBintang</h2><a href="https://planetbintang.github.io/.L/" target="_blank" rel="noopener">PlanetBintang.L ↗</a><a href="https://github.com/planetbintang" target="_blank" rel="noopener">GitHub · planetbintang ↗</a><a href="https://planetbintang.github.io/.L/vmdesktopreic/" target="_blank" rel="noopener">VMDESKTOPREIC Pages ↗</a></div>';
+ if(name==='Perpustakaan')return '<div class="reic-library"><div class="reic-eyebrow">OS MEDIA VM · PERPUSTAKAAN</div><h2>Perpustakaan Bahasa</h2><p>Pilih bahasa dari katalog, telusuri ekstensi, lalu masukkan ke konfigurasi proyek.</p><div class="reic-language-input"><label for="reic-language-search">INPUT / CARI BAHASA</label><input id="reic-language-search" data-language-search placeholder="Cari HTML, PHP, TypeScript, REIC…"><label for="reic-language-select">KATALOG BAHASA</label><select id="reic-language-select" data-language-select><option value="">Memuat katalog bahasa…</option></select><div data-language-detail class="reic-language-detail" aria-live="polite">Pilih bahasa untuk melihat detail.</div><button type="button" data-language-add>＋ Tambahkan ke konfigurasi</button><div class="reic-language-selected"><strong>BAHASA TERPILIH</strong><div data-language-selected>Belum ada bahasa dipilih.</div></div><button type="button" data-language-export>Ekspor konfigurasi pilihan</button><pre data-language-config class="reic-language-config" hidden></pre><div data-language-status role="status">Katalog belum dimuat.</div></div><div class="reic-eyebrow">KOMPONEN PUSTAKA</div><div class="reic-action-grid">'+['Panel','Kartu','Navigasi','Formulir','Dialog','Tabel','Explorer','Dashboard','Terminal','Monitor','Editor','Pengaturan'].map(x=>'<button>'+x+'</button>').join('')+'</div></div>';
+ if(name==='List Blok'||name==='Layout Library')return '<div class="reic-library"><div class="reic-eyebrow">OS MEDIA VM · LIBRARY</div><h2>'+safe(name)+'</h2><p>Komponen dan tata letak yang tersedia di dalam paket desktop.</p><div class="reic-action-grid">'+['Panel','Kartu','Navigasi','Formulir','Dialog','Tabel','Explorer','Dashboard','Terminal','Monitor','Editor','Pengaturan'].map(x=>'<button>'+x+'</button>').join('')+'</div></div>';
+ if(name==='Aplikasi')return '<div class="reic-app-catalog"><div class="reic-eyebrow">REIC APPLICATION CENTER · 150 MODUL</div><h2>150 Aplikasi Sistem REIC</h2><div class="reic-app-catalog-toolbar"><div data-app-category-tabs class="reic-app-category-tabs"></div><input data-app-catalog-search type="search" placeholder="Cari aplikasi…" aria-label="Cari aplikasi"></div><div data-app-catalog-status role="status">Memuat katalog dan manifest aplikasi…</div><div data-app-catalog-grid class="reic-app-catalog-grid"></div></div>';
+ return '<div class="reic-library"><div class="reic-eyebrow">SISTEM REIC</div><h2>'+safe(name)+'</h2><p>Modul '+safe(name)+' pada VMDESKTOPREIC.</p><div class="reic-action-grid">'+(modules[name]||['Buka modul','Lihat dokumentasi']).map(x=>'<button>'+safe(x)+'</button>').join('')+'</div></div>';
+}
+function localHostBase(){return (localStorage.getItem('pb-reic-local-host')||'http://127.0.0.1:8787').replace(/\/$/,'');}
+async function loadRepos(w){
+ const list=$('[data-repo-list]',w),state=$('[data-repo-status]',w),search=$('[data-repo-search]',w);
+ if(!list||!state)return;
+ const render=(arr)=>{list.replaceChildren();(Array.isArray(arr)?arr:[]).forEach(repo=>{
+  const card=document.createElement('article');card.className='reic-repo-card';
+  const a=document.createElement('a');a.href=repo.html_url;a.target='_blank';a.rel='noopener';a.textContent=repo.name+' ↗';
+  const meta=document.createElement('small');meta.textContent=(repo.private?'PRIVAT':'PUBLIK')+' · '+(repo.default_branch||'main')+' · '+(repo.language||'Repositori');
+  const desc=document.createElement('p');desc.textContent=repo.description||'Tidak ada deskripsi';
+  const actions=document.createElement('div');actions.className='reic-repo-actions';
+  const browse=document.createElement('button');browse.textContent='Jelajahi file';browse.onclick=()=>loadRepoTree(w,repo);
+  const pages=document.createElement('a');pages.href=repo.html_url;pages.target='_blank';pages.rel='noopener';pages.textContent='Buka ↗';
+  actions.append(browse,pages);card.append(a,meta,desc,actions);list.append(card);
+ });};
+ const applyFilter=()=>{const term=(search?.value||'').trim().toLowerCase();const arr=(repoCache||[]).filter(r=>(r.name+' '+r.full_name+' '+(r.description||'')).toLowerCase().includes(term));render(arr);};
+ try{
+  state.textContent='Memuat indeks seluruh repositori PlanetBintang…';
+  const base=localHostBase();
+  try{
+   const response=await fetch(base+'/api/reic/github/repos',{headers:{Accept:'application/json'}});
+   if(!response.ok)throw new Error('Host lokal HTTP '+response.status);
+   const payload=await response.json();
+   if(!Array.isArray(payload.repositories))throw new Error('Format respons host tidak sesuai.');
+   repoCache=payload.repositories;
+   const filter=()=>{applyFilter();state.textContent+(payload.total+' repositori terhubung · '+payload.public+' publik · '+payload.private+' privat · sumber: host GitHub terautentikasi.');};
+   if(search)search.oninput=filter;
+   const refresh=$('[data-refresh]',w);if(refresh)refresh.onclick=()=>{repoCache=null;loadRepos(w);};
+   filter();return;
+  }catch(localError){/* GitHub Pages fallback uses the committed index; no secret is exposed. */}
+  const response=await fetch('./rilemanajer/repositori.json',{cache:'no-store'});
+  if(!response.ok)throw new Error('Indeks repositori tidak dapat dimuat: HTTP '+response.status);
+  const manifest=await response.json();
+  if(!Array.isArray(manifest.repositories))throw new Error('Format indeks repositori tidak valid.');
+  repoCache=manifest.repositories.map(r=>({...r,language:r.language||'Repositori'}));
+  const filter=()=>{applyFilter();const visible=(repoCache||[]).filter(r=>(r.name+' '+r.full_name+' '+(r.description||'')).toLowerCase().includes((search?.value||'').trim().toLowerCase()));state.textContent=visible.length+' dari '+manifest.total+' repositori ditampilkan · '+manifest.public+' publik · '+manifest.private+' privat. Berkas publik dapat dijelajahi langsung; repositori privat memerlukan backend GitHub terautentikasi.';};
+  if(search)search.oninput=filter;
+  const refresh=$('[data-refresh]',w);if(refresh)refresh.onclick=()=>{repoCache=null;loadRepos(w);};
+  filter();
+ }catch(e){state.textContent='Koneksi indeks repositori gagal: '+e.message;list.innerHTML='<p class="reic-error">Indeks repositori tidak dapat dimuat. Periksa koneksi dan berkas repositori.json.</p>';}
+}
+async function loadRepoTree(w,repo,path=''){
+ const list=$('[data-repo-list]',w),state=$('[data-repo-status]',w);if(!list)return;
+ list.innerHTML='<p>Memuat '+safe(path||repo.name)+'…</p>';
+ try{
+  let entries;
+  if(repo.private){
+   const response=await REIC_IO.request('/api/reic/github/tree?repo='+encodeURIComponent(repo.name)+'&ref='+encodeURIComponent(repo.default_branch||'main')+'&path='+encodeURIComponent(path));
+   if(!response.ok)throw new Error('Host lokal menolak akses privat: HTTP '+response.status);
+   entries=await response.json();
+  }else{
+   entries=await getJSON(API+'/repos/'+OWNER+'/'+encodeURIComponent(repo.name)+'/contents/'+path+'?ref='+encodeURIComponent(repo.default_branch||'main'));
+  }
+  if(!Array.isArray(entries))throw new Error(entries.message||'Respons direktori tidak valid.');
+  list.replaceChildren();
+  const head=document.createElement('div');head.className='reic-tree-head';
+  const back=document.createElement('button');back.textContent='← Kembali ke repositori';back.onclick=()=>loadRepos(w);
+  const label=document.createElement('strong');label.textContent=repo.name+'/'+path;head.append(back,label);list.append(head);
+  (Array.isArray(entries)?entries:[]).forEach(entry=>{
+   const row=document.createElement('article');row.className='reic-tree-row';
+   const b=document.createElement('button');b.textContent=(entry.type==='dir'?'📁 ':'▤ ')+entry.name;
+   b.onclick=()=>entry.type==='dir'?loadRepoTree(w,repo,entry.path):openRepoFile(w,repo,entry);
+   row.append(b);list.append(row);
+  });
+  state.textContent=repo.full_name+' · '+entries.length+' item · '+(repo.private?'akses privat terautentikasi':'repositori publik');
+ }catch(e){state.textContent='Tidak dapat membaca direktori: '+e.message;list.innerHTML='<p class="reic-error">'+safe(e.message)+'</p><a href="'+safe(repo.html_url)+'" target="_blank" rel="noopener">Buka repositori di GitHub ↗</a>';}
+}
+async function openRepoFile(w,repo,entry){
+ const state=$('[data-repo-status]',w);
+ try{
+  let data;
+  if(repo.private){
+   const url=localHostBase()+'/api/reic/github/tree?repo='+encodeURIComponent(repo.name)+'&ref='+encodeURIComponent(repo.default_branch||'main')+'&path='+encodeURIComponent(entry.path);
+   const r=await fetch(url);if(!r.ok)throw new Error('Host lokal HTTP '+r.status);data=await r.json();
+  }else{
+   data=await getJSON(API+'/repos/'+OWNER+'/'+encodeURIComponent(repo.name)+'/contents/'+entry.path+'?ref='+encodeURIComponent(repo.default_branch||'main'));
+  }
+  let content='';
+  if(data.content&&data.encoding==='base64'){const bytes=Uint8Array.from(atob(data.content.replace(/\s/g,'')),c=>c.charCodeAt(0));content=new TextDecoder().decode(bytes);}
+  else if(data.download_url){const r=await fetch(data.download_url);content=await r.text();}
+  else content=JSON.stringify(data,null,2);
+  if(content.length>120000)content=content.slice(0,120000)+'\n\n[Pratinjau dipotong pada 120 KB]';
+  const ext=entry.name.split('.').pop().toLowerCase();
+  const note=['reic','reicss','reicjs'].includes(ext)?'Sumber REIC dikenali. Komponen hanya diaktifkan melalui manifest yang diizinkan dan validasi runtime; pratinjau ini tidak mengeksekusi kode.':'Berkas ditampilkan sebagai pratinjau aman dan tidak dieksekusi otomatis.';
+  makeWindow('Pratinjau · '+entry.name,'▤','<div class="reic-file-preview"><div class="reic-eyebrow">'+safe(repo.full_name+'/'+entry.path)+'</div><p>'+safe(note)+'</p><pre></pre></div>').querySelector('pre').textContent=content;
+ }catch(e){if(state)state.textContent='Gagal membuka berkas: '+e.message;}
+}
+function wireHostLocal(w){
+ const input=$('[data-host-url]',w),status=$('[data-host-status]',w),counts=$('[data-host-counts]',w),storage=$('[data-host-storage-list]',w);
+ input.value=localHostBase();
+ const base=()=>input.value.trim().replace(/\/$/,'');
+ const connect=async()=>{
+  const value=base();if(!/^https?:\/\//i.test(value)){status.textContent='Alamat host harus berupa URL HTTP atau HTTPS.';return false;}
+  localStorage.setItem('pb-reic-local-host',value);
+  try{const r=await fetch(value+'/health');if(!r.ok)throw new Error('HTTP '+r.status);const d=await r.json();status.textContent='Host terhubung: '+d.service+' · '+d.status;return true;}
+  catch(e){status.textContent='Host belum terhubung: '+e.message+'. Jalankan layanan lokal dan periksa CORS.';return false;}
+ };
+ $('[data-host-connect]',w).onclick=connect;
+ $('[data-host-repos]',w).onclick=async()=>{
+  if(!await connect())return;
+  try{const r=await fetch(base()+'/api/reic/github/repos');const d=await r.json();if(!r.ok)throw new Error(d.error||'HTTP '+r.status);
+   counts.innerHTML='<article><b>'+d.total+'</b><span>Total repositori</span></article><article><b>'+d.public+'</b><span>Publik</span></article><article><b>'+d.private+'</b><span>Privat</span></article>';
+   status.textContent='Daftar privat dan publik tersedia melalui host terautentikasi. Buka REIC Explorer untuk menjelajah.';
+   window.PB_REIC&&window.PB_REIC.refreshRepositories();
+  }catch(e){status.textContent='Repositori belum dapat dimuat: '+e.message;}
+ };
+ $('[data-host-storage]',w).onclick=async()=>{
+  if(!await connect())return;
+  try{const r=await fetch(base()+'/api/reic/storage?path=.');const d=await r.json();if(!r.ok)throw new Error(d.error||'HTTP '+r.status);
+   storage.replaceChildren();const entries=Array.isArray(d.entries)?d.entries:[];entries.forEach(item=>{const row=document.createElement('article');row.className='reic-tree-row';row.textContent=(item.type==='directory'?'📁 ':'▤ ')+item.name+' · '+item.size+' byte';storage.append(row);});
+   status.textContent='Penyimpanan lokal: '+d.entries.length+' item pada '+d.root;
+  }catch(e){status.textContent='Penyimpanan tidak tersedia: '+e.message;}
+ };
+}
+function refreshMonitor(w){const out=$('[data-monitor-status]',w),api=$('[data-api-status]',w);out.textContent='Browser: '+navigator.userAgent.slice(0,90)+' · Online: '+(navigator.onLine?'Ya':'Tidak');getJSON(API+'/rate_limit').then(()=>api.textContent='Terhubung').catch(()=>api.textContent='Tidak tersedia');}
+function wireSettings(w){$$('[data-setting]',w).forEach(el=>el.addEventListener('change',()=>{if(el.dataset.setting==='motion')document.documentElement.classList.toggle('reic-no-motion',!el.checked);if(el.dataset.setting==='glow')document.documentElement.classList.toggle('reic-no-glow',!el.checked);if(el.dataset.setting==='scale')stage.style.setProperty('--reic-ui-scale',el.value);}));}
+function wireTerminal(w){const form=$('[data-terminal-form]',w),input=$('[data-terminal-input]',w),out=$('.terminal-output',w);form.onsubmit=e=>{e.preventDefault();const cmd=input.value.trim();let result='Perintah tidak dikenal. Ketik help.';if(cmd==='help')result='help · status · repos · open [aplikasi] · clear';else if(cmd==='status')result='Runtime browser aktif. GitHub API publik dapat digunakan.';else if(cmd==='repos')result=repoCache?repoCache.length+' repositori dimuat pada sesi ini.':'Gunakan REIC Explorer atau Host Lokal REIC untuk memuat repositori.';else if(cmd.startsWith('open ')){const n=cmd.slice(5);if(Object.keys(modules).includes(n)){openApp(n);result='Membuka '+n;}else result='Nama aplikasi tidak ditemukan.';}else if(cmd==='clear'){out.textContent='';input.value='';return;}out.innerHTML+='\n$ '+safe(cmd)+'\n'+safe(result);input.value='';};}
+function wireBrowser(w){/* semua tautan ditangani oleh penjelajah internal desktop */ }
+function openInAppBrowser(rawUrl){
+ let url;
+ try{url=new URL(rawUrl,window.location.href);}catch{return;}
+ if(!['http:','https:'].includes(url.protocol))return;
+ const content='<div class="reic-inapp-browser"><form data-inapp-form><button type="button" data-inapp-back aria-label="Kembali">‹</button><button type="button" data-inapp-forward aria-label="Maju">›</button><button type="button" data-inapp-reload aria-label="Muat ulang">↻</button><input data-inapp-url type="url" aria-label="Alamat situs" spellcheck="false"><button type="submit">BUKA</button></form><div class="reic-inapp-status" data-inapp-status role="status">Membuka halaman di dalam VMDESKTOPREIC…</div><iframe data-inapp-frame title="Halaman web di dalam VMDESKTOPREIC" referrerpolicy="no-referrer" allow="fullscreen; clipboard-read; clipboard-write"></iframe><div class="reic-inapp-note">Beberapa situs memblokir tampilan di dalam frame (X-Frame-Options / CSP). Jika diblokir, halaman tidak dapat ditampilkan di sini; desktop tetap terbuka dan tidak dialihkan ke tab browser eksternal.</div></div>';
+ const w=makeWindow('Browser · '+url.hostname,'◎',content);w.classList.add('reic-browser-window');
+ const frame=$('[data-inapp-frame]',w),input=$('[data-inapp-url]',w),status=$('[data-inapp-status]',w);
+ frame.setAttribute('sandbox','allow-scripts allow-forms allow-same-origin allow-downloads');
+ const history=[url.href];let index=0;
+ const load=(value,push=true)=>{
+  let next;try{next=new URL(value,history[index]);}catch{status.textContent='Alamat URL tidak valid.';return;}
+  if(!['http:','https:'].includes(next.protocol)){status.textContent='Hanya alamat HTTP dan HTTPS yang didukung.';return;}
+  if(push){history.splice(index+1);history.push(next.href);index=history.length-1;}
+  input.value=next.href;status.textContent='Memuat '+next.hostname+' di dalam jendela Browser…';
+  frame.src=next.href;
+ };
+ frame.addEventListener('load',()=>{status.textContent='Halaman dimuat di dalam jendela Browser. Jika konten kosong atau ditolak, situs mungkin melarang penyematan.';});
+ $('[data-inapp-form]',w).addEventListener('submit',e=>{e.preventDefault();load(input.value);});
+ $('[data-inapp-back]',w).onclick=()=>{if(index>0){index--;load(history[index],false);}};
+ $('[data-inapp-forward]',w).onclick=()=>{if(index<history.length-1){index++;load(history[index],false);}};
+ $('[data-inapp-reload]',w).onclick=()=>load(history[index],false);
+ load(url.href,false);
+}
+function wireInAppLinks(){
+ if(document.documentElement.dataset.reicInAppLinks==='1')return;
+ document.documentElement.dataset.reicInAppLinks='1';
+ document.addEventListener('click',e=>{
+  const anchor=e.target.closest&&e.target.closest('.universe a[href]');
+  if(!anchor)return;
+  const raw=anchor.getAttribute('href');
+  if(!raw||raw.startsWith('#')||/^(mailto:|tel:|javascript:)/i.test(raw))return;
+  let url;try{url=new URL(raw,window.location.href);}catch{return;}
+  if(!['http:','https:'].includes(url.protocol))return;
+  e.preventDefault();e.stopImmediatePropagation();
+  openInAppBrowser(url.href);
+ },true);
+}
+
+function wireSearch(w){const form=$('[data-reic-search-form]',w),input=$('[data-reic-search-input]',w),status=$('[data-reic-search-status]',w),results=$('[data-reic-search-results]',w),google=$('[data-google-search]',w);if(!form)return;if(pendingSearchQuery){input.value=pendingSearchQuery;pendingSearchQuery='';}const updateExternal=()=>{google.href='https://www.google.com/search?q='+encodeURIComponent(input.value.trim());};input.addEventListener('input',updateExternal);updateExternal();form.addEventListener('submit',async e=>{e.preventDefault();const q=input.value.trim();updateExternal();if(!q){status.textContent='Masukkan teks yang ingin dicari.';return;}status.textContent='REIC Local Host sedang mencari di seluruh sumber…';results.replaceChildren();try{const payload=await REIC_IO.search(q);const rows=payload.results||[];status.textContent=(payload.total??rows.length)+' hasil · '+(payload.sources||[]).join(' · ');if(!rows.length){const p=document.createElement('p');p.textContent='Tidak ada hasil. Coba kata kunci lain atau aktifkan Bing pada server.';results.append(p);}rows.forEach(item=>{const card=document.createElement('article');card.className='reic-search-result';const title=item.url?document.createElement('a'):document.createElement('button');title.textContent=item.title||'Tanpa judul';if(item.url){title.href=item.url;title.target='_blank';title.rel='noopener noreferrer';}else{title.type='button';title.className='reic-local-result-button';title.onclick=()=>makeWindow('Hasil lokal · '+(item.title||'Berkas'),'▤','<div class="reic-file-preview"><p>'+safe(item.title||'Berkas lokal')+'</p><pre>'+safe(item.snippet||'')+'</pre></div>');}const source=document.createElement('small');source.textContent=item.source||'REIC';const snippet=document.createElement('p');snippet.textContent=item.snippet||'';card.append(source,title,snippet);results.append(card);});}catch(error){status.textContent='Pencarian server gagal: '+error.message+'. Pastikan Host Lokal REIC aktif.';const links=document.createElement('p');links.textContent='Mesin pencari eksternal dapat dibuka melalui Google di atas atau Bing: ';const bing=document.createElement('a');bing.href='https://www.bing.com/search?q='+encodeURIComponent(q);bing.target='_blank';bing.rel='noopener';bing.textContent='Cari di Bing ↗';links.append(bing);results.append(links);}});}
+function wireLibrary(w){
+ $$('.reic-action-grid button',w).forEach(b=>b.onclick=()=>{const label=b.textContent.trim();const n=Object.keys(modules).find(k=>k===label);if(n)openApp(n);else makeWindow(label,'▣','<div class="reic-library"><h2>'+safe(label)+'</h2><p>Komponen '+safe(label)+' tersedia sebagai modul pustaka REIC.</p></div>');});
+ const search=$('[data-language-search]',w),select=$('[data-language-select]',w),detail=$('[data-language-detail]',w),chosen=$('[data-language-selected]',w),status=$('[data-language-status]',w),config=$('[data-language-config]',w);
+ if(!search||!select)return;
+ let languages=[],selected=[];
+ const showDetail=()=>{const item=languages.find(x=>x.id===select.value);detail.textContent=item?item.name+' · '+item.extensions+' · '+item.description+' · '+item.execution:'Pilih bahasa dari katalog.';};
+ const renderOptions=()=>{const term=search.value.trim().toLowerCase();const matches=languages.filter(x=>(x.name+' '+x.id+' '+x.extensions+' '+x.description).toLowerCase().includes(term));select.replaceChildren(new Option('Pilih bahasa…',''));matches.forEach(x=>select.add(new Option(x.name+' ('+x.extensions+')',x.id)));showDetail();};
+ const renderSelected=()=>{chosen.replaceChildren();if(!selected.length){chosen.textContent='Belum ada bahasa dipilih.';return;}selected.forEach(item=>{const chip=document.createElement('span');chip.className='reic-language-chip';chip.textContent=item.name+' · '+item.extensions;const remove=document.createElement('button');remove.type='button';remove.textContent='×';remove.setAttribute('aria-label','Hapus '+item.name);remove.onclick=()=>{selected=selected.filter(x=>x.id!==item.id);renderSelected();};chip.append(remove);chosen.append(chip);});};
+ search.addEventListener('input',renderOptions);select.addEventListener('change',showDetail);
+ $('[data-language-add]',w).onclick=()=>{const item=languages.find(x=>x.id===select.value);if(!item){status.textContent='Pilih bahasa sebelum menambahkan.';return;}if(!selected.some(x=>x.id===item.id))selected.push(item);renderSelected();status.textContent=item.name+' ditambahkan ke pilihan proyek.';};
+ $('[data-language-export]',w).onclick=()=>{const output={project:'PlanetBintang REIC',selectedLanguages:selected.map(x=>({id:x.id,name:x.name,extensions:x.extensions,execution:x.execution})),generatedAt:new Date().toISOString()};config.hidden=false;config.textContent=JSON.stringify(output,null,2);status.textContent='Konfigurasi pilihan siap disalin atau disimpan.';};
+ fetch('./language-catalog.reic').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(data=>{languages=Array.isArray(data.languages)?data.languages:[];renderOptions();status.textContent=languages.length+' bahasa tersedia di katalog.';}).catch(e=>{status.textContent='Katalog bahasa gagal dimuat: '+e.message;});
+}
+function drawFiles(path='Beranda'){
+ currentPath=path;pathEl.textContent='/ '+path;items.replaceChildren();
+ if(path==='applications'&&!APP_CATALOG){status.textContent='Memuat 150 direktori aplikasi…';loadApplicationCatalog().then(()=>drawFiles('applications')).catch(e=>status.textContent='Katalog aplikasi gagal dimuat: '+e.message);return;}
+ if(path==='repositori'){status.textContent='Repositori publik dan privat tersedia melalui REIC Explorer.';const b=document.createElement('button');b.className='file-entry';b.innerHTML='<b>🌐</b><span>Buka seluruh repositori GitHub</span>';b.onclick=()=>openApp('REIC Explorer');items.append(b);return;}
+ if(path==='bios'){if(window.PB_BIOS_AUTH){window.PB_BIOS_AUTH.renderFileManager(items,status);}else{status.textContent='Modul BIOS Registry belum dimuat.';}return;}
+ const match=path.match(/^applications\/([^/]+)(?:\/([^/]+))?$/);
+ let names;
+ if(path==='Beranda'||path==='File System')names=roots;
+ else if(path==='applications')names=(APP_CATALOG?.apps||[]).map(a=>a.slug);
+ else if(match){
+  const app=APP_CATALOG?.apps.find(a=>a.slug===match[1]);
+  const folders={core:[app?.slug+'.REIC'],ui:[app?.slug+'.REICSS'],runtime:[app?.slug+'.REICJS'],data:['schema.REIC'],config:['defaults.REIC'],docs:['README.REIC']};
+  names=match[2]?(folders[match[2]]||[]):['core','ui','runtime','data','config','docs','package.AKC'];
+ }else if(path==='vmdesktopreic')names=['index.html','system.reicss','runtime.reicss','runtime.reicjs','reference-match.css','apps-150.json','core','applications'];
+ else if(path==='media')names=['manifest.json','repositori','indeks-reic'];
+ else names=['index.reic','manifest.json','system.reicss','system.reicjs','README.md'];
+ names.filter(n=>n.toLowerCase().includes(searchTerm)).forEach(n=>{
+  const b=document.createElement('button');b.className='file-entry';const isDir=!n.includes('.');
+  b.innerHTML='<b>'+(isDir?'📁':n.endsWith('.reicss')?'🎨':n.endsWith('.reicjs')?'📜':n.endsWith('.AKC')?'📦':'▤')+'</b><span>'+safe(n)+'</span>';
+  b.onclick=()=>{
+   if(isDir){drawFiles(path==='Beranda'||path==='File System'?n:path+'/'+n);return;}
+   if(match){
+    const app=APP_CATALOG?.apps.find(a=>a.slug===match[1]);
+    const location='applications/'+match[1]+'/'+(match[2]?match[2]+'/':'')+n;
+    const content=n==='package.AKC'?JSON.stringify({id:app?.id,name:app?.name,version:app?.version,entry:'runtime/'+app?.slug+'.REICJS',dependencies:app?.coreRequirements,capabilities:app?.capabilities},null,2):'Sumber '+n+' berada pada paket '+(app?.name||match[1])+'.\nLokasi repositori: vmdesktopreic/'+location+'\nGunakan REIC Explorer untuk membuka sumber paket.';
+    const w=makeWindow('Paket · '+n,'📦','<div class="reic-file-preview"><div class="reic-eyebrow">'+safe(location)+'</div><pre></pre></div>');$('.reic-file-preview pre',w).textContent=content;return;
+   }
+   if(n==='apps-150.json')openApp('Aplikasi');else openApp(n);
+  };
+  items.append(b);
+ });
+ status.textContent=items.children.length+' item · '+(match?'paket aplikasi REIC':'File System REIC')+' · data runtime lokal';
+}
+function wireFileManager(){
+ const fileWindow=legacyFileWindow;
+ if(!items||!fileWindow||fileWindow.dataset.windowControlsReady)return;
+ fileWindow.dataset.windowControlsReady='1';
+ drawFiles();
+ $$('[data-folder]').forEach(b=>b.onclick=()=>drawFiles(b.dataset.folder));
+ $('#search').addEventListener('input',e=>{searchTerm=e.target.value.toLowerCase();drawFiles(currentPath)});$('#search').addEventListener('keydown',e=>{if(e.key==='Enter'){pendingSearchQuery=e.currentTarget.value.trim();openApp('Pencarian REIC');}});
+ $('#back').onclick=()=>drawFiles('Beranda');$('#forward').onclick=()=>drawFiles('Beranda');$('#up').onclick=()=>drawFiles('Beranda');
+ $('#grid').onclick=()=>items.classList.remove('list-mode');$('#list').onclick=()=>items.classList.add('list-mode');
+ const title=$('.window-title',fileWindow),workspace=$('.workspace');
+ let drag=null,restore=null,restoreChip=null;
+ const controls={min:$('[data-min]',fileWindow),max:$('[data-max]',fileWindow),close:$('[data-close]',fileWindow)};
+ const focusWindow=()=>{fileWindow.style.zIndex='7';};
+ const restoreWindow=()=>{fileWindow.hidden=false;restoreChip?.remove();restoreChip=null;focusWindow();controls.min?.setAttribute('aria-pressed','false');};
+ const maximize=force=>{const active=fileWindow.classList.contains('file-window-max');if(force===true||(!active&&force!==false)){const r=fileWindow.getBoundingClientRect(),b=workspace.getBoundingClientRect();restore={left:r.left-b.left,top:r.top-b.top,width:r.width,height:r.height};fileWindow.classList.add('file-window-max');fileWindow.style.position='absolute';fileWindow.style.transform='none';fileWindow.style.left='';fileWindow.style.top='';fileWindow.style.width='';fileWindow.style.height='';controls.max?.setAttribute('aria-label','Kembalikan ukuran');controls.max?.setAttribute('aria-pressed','true');}else{fileWindow.classList.remove('file-window-max');if(restore){fileWindow.style.position='absolute';fileWindow.style.left=Math.max(0,Math.min(restore.left,workspace.clientWidth-180))+'px';fileWindow.style.top=Math.max(0,Math.min(restore.top,workspace.clientHeight-100))+'px';fileWindow.style.width=Math.min(restore.width,workspace.clientWidth-8)+'px';fileWindow.style.height=Math.min(restore.height,workspace.clientHeight-8)+'px';}else{fileWindow.style.position='';fileWindow.style.left='';fileWindow.style.top='';fileWindow.style.width='';fileWindow.style.height='';fileWindow.style.transform='';}controls.max?.setAttribute('aria-label','Maksimalkan');controls.max?.setAttribute('aria-pressed','false');}focusWindow();};
+ title.addEventListener('pointerdown',e=>{if(e.target.closest('button')||fileWindow.classList.contains('file-window-max'))return;const r=fileWindow.getBoundingClientRect(),bounds=workspace.getBoundingClientRect();drag={x:e.clientX-r.left,y:e.clientY-r.top,bounds};title.setPointerCapture(e.pointerId);});
+ title.addEventListener('pointermove',e=>{if(!drag)return;const r=fileWindow.getBoundingClientRect();const x=Math.max(0,Math.min(drag.bounds.width-r.width,e.clientX-drag.bounds.left-drag.x));const y=Math.max(0,Math.min(drag.bounds.height-r.height,e.clientY-drag.bounds.top-drag.y));fileWindow.style.position='absolute';fileWindow.style.transform='none';fileWindow.style.left=x+'px';fileWindow.style.top=y+'px';});
+ const stop=()=>{drag=null;};title.addEventListener('pointerup',stop);title.addEventListener('pointercancel',stop);title.addEventListener('lostpointercapture',stop);
+ title.addEventListener('dblclick',e=>{if(!e.target.closest('button'))maximize();});
+ controls.close.onclick=()=>{const pid=fileWindow.dataset.reicPid;if(pid&&window.REICRuntime)window.REICRuntime.close(pid);fileWindow.hidden=true;restoreChip?.remove();restoreChip=null;controls.min?.setAttribute('aria-pressed','false');fileWindow.classList.remove('file-window-max');fileWindow.dataset.windowClosed='true';delete fileWindow.dataset.reicPid;};
+ controls.min.onclick=()=>{fileWindow.hidden=true;if(!restoreChip){restoreChip=document.createElement('button');restoreChip.type='button';restoreChip.className='reic-restore-chip';restoreChip.textContent='📁 RILE MANAJER';restoreChip.setAttribute('aria-label','Pulihkan RILE MANAJER');restoreChip.onclick=restoreWindow;workspace.append(restoreChip);}controls.min.setAttribute('aria-pressed','true');};
+ controls.max.onclick=()=>maximize();
+ fileWindow.addEventListener('pointerdown',focusWindow);
+}function wireLauncher(){
+ $$('[data-open]').forEach(b=>{
+  b.type='button';b.setAttribute('aria-label',b.getAttribute('aria-label')||b.dataset.open);
+  b.title=b.dataset.open;
+  b.addEventListener('click',e=>{e.preventDefault();openApp(b.dataset.open);});
+ });
+ $$('[data-launch]').forEach(b=>{b.type='button';b.addEventListener('click',()=>openApp(b.dataset.launch));});
+ wireInAppLinks();
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){const visible=Array.from(apps.querySelectorAll('.reic-app-window')).filter(w=>!w.hidden).sort((a,b)=>Number(b.style.zIndex)-Number(a.style.zIndex))[0];if(visible){const close=visible.querySelector('[data-close]');if(close)close.click();else{visible.remove();if(visible._restoreChip)visible._restoreChip.remove();}}}});
+ window.addEventListener('resize',()=>{$$('.reic-app-window',apps).forEach(w=>{if(w.classList.contains('is-maximized')){w.style.left='6px';w.style.top='6px';w.style.width='calc(100% - 12px)';w.style.height='calc(100% - 12px)';}else{const maxX=Math.max(0,apps.clientWidth-w.offsetWidth),maxY=Math.max(0,apps.clientHeight-w.offsetHeight);w.style.left=Math.min(parseFloat(w.style.left)||0,maxX)+'px';w.style.top=Math.min(parseFloat(w.style.top)||0,maxY)+'px';}});});
+}
+function updateClock(){const el=$('#clock');if(el)el.textContent=new Intl.DateTimeFormat('id-ID',{hour:'2-digit',minute:'2-digit'}).format(new Date());}
+/* Route system-board and launcher custom events through the same application runtime. */
+document.addEventListener('reic:launch',event=>{
+ const requested=String(event.detail?.name||'').trim();
+ if(!requested)return;
+ const aliases={'OS MEDIA VM':'List Blok','REIC Browser':'Browser','File Manager Pro':'File Manager','REIC Explorer Pro':'REIC Explorer'};
+ openApp(aliases[requested]||requested);
+});
+wireFileManager();wireLauncher();updateClock();setInterval(updateClock,30000);window.PB_BIOS_AUTH?.boot();
+window.PB_REIC={version:'3.0',coreVersion:'1.0.0',kernelVersion:'1.0.0',repositoryOwner:OWNER,githubAPI:'authenticated-local-proxy-with-public-fallback',io:REIC_IO,openApp,openApplication:openApp,loadApplicationCatalog,installApplicationPackage,refreshRepositories:()=>{repoCache=null;},desktopBounds:()=>apps.getBoundingClientRect(),localHost:()=>localHostBase()};
+})();

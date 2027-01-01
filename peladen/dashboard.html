@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123d70"><meta name="description" content="PlanetBintang Enterprise Application Main Settings Dashboard">
+<title>Enterprise Settings Dashboard | PlanetBintang</title>
+<style>
+:root{--navy:#102b4d;--blue:#087bd0;--sky:#eaf5ff;--line:#dce8f3;--ink:#172b43;--muted:#70839a;--paper:#f4f8fc;--white:#fff;--shadow:0 8px 24px #173b6010}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px Inter,Segoe UI,Arial,sans-serif}
+a{color:inherit}.shell{min-height:100vh;display:grid;grid-template-columns:248px minmax(0,1fr)}
+.sidebar{background:linear-gradient(180deg,#102b4d,#173f6d);color:#fff;padding:20px 13px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{font-size:19px;font-weight:850;padding:7px 12px 18px;letter-spacing:.4px}.brand span{color:#65c3ff}.navlabel{font-size:10px;color:#91b4d4;text-transform:uppercase;letter-spacing:1.3px;padding:12px}
+.nav{display:grid;gap:3px}.nav a{padding:9px 11px;border-radius:6px;color:#d8e8f8;text-decoration:none;font-size:12px;border:1px solid transparent;display:flex;gap:9px;align-items:center}
+.nav a:hover,.nav a.active{background:#ffffff18;border-color:#ffffff18;color:#fff}.nav a.active:before{content:"";width:5px;height:5px;background:#58baff;border-radius:50%;flex:none}
+.main{min-width:0}.top{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 26px;position:sticky;top:0;z-index:4}
+.top strong{color:var(--navy)}.crumb{color:var(--muted);font-size:12px;margin-top:3px}.topright{display:flex;align-items:center;gap:10px}
+.searchbox{width:min(330px,36vw);border:1px solid var(--line);border-radius:7px;padding:10px 12px;background:#f9fcff;color:var(--ink)}
+.btn{border:1px solid var(--line);background:#fff;border-radius:7px;padding:9px 12px;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;font:inherit}
+.btn.primary{background:var(--blue);color:#fff;border-color:var(--blue)}.btn:hover{filter:brightness(.97)}
+.content{padding:24px;max-width:1500px;margin:auto}.hero{background:linear-gradient(110deg,#1268d7,#46b5e8);border-radius:12px;padding:22px 25px;color:#fff;box-shadow:var(--shadow);margin-bottom:17px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-30px;top:-100px;width:360px;height:260px;background:linear-gradient(130deg,#ffffff20,#ffffff03);transform:rotate(-20deg);border-radius:40px}
+.hero h1{margin:0 0 7px;font-size:24px}.hero p{margin:0;color:#e9f6ff;max-width:720px;line-height:1.55}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:16px 0 22px}
+.card,.panel{background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}.stat{padding:16px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:28px;margin:7px 0;color:var(--navy)}.stat em{font-size:11px;color:var(--blue);font-style:normal}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:22px 0 11px}.sectionhead h2{font-size:16px;margin:0;color:var(--navy)}.sectionhead p{margin:4px 0 0;color:var(--muted);font-size:11px}
+.groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.menu-card{min-height:68px;padding:13px 12px;display:flex;align-items:center;gap:11px;text-decoration:none;transition:transform .15s,border-color .15s}
+.menu-card:hover{transform:translateY(-2px);border-color:#9ac9ed}.ico{width:35px;height:35px;display:grid;place-items:center;border-radius:8px;background:#edf6ff;color:#1769b5;font-size:17px;flex:none}.menu-card b{font-size:12px;display:block}.menu-card small{font-size:10px;color:var(--muted);display:block;margin-top:4px}
+.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(250px,.8fr);gap:15px;margin-top:18px}.panel{padding:17px;margin-bottom:14px}.panel h2{font-size:15px;margin:0 0 13px}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding:15px 8px;background:#edf6ff;border-radius:8px}
+.step{text-align:center;position:relative;font-size:10px;color:#315979}.step:not(:last-child):after{content:"";position:absolute;left:60%;right:-40%;top:8px;height:2px;background:#8dbce5}
+.step i{display:block;width:15px;height:15px;margin:0 auto 7px;border:2px solid #2687cf;border-radius:50%;background:#fff;position:relative;z-index:1}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.metric{padding:10px;border:1px solid #edf2f7;border-radius:8px}.metric b{font-size:11px}.metric small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.spark{height:44px;margin-top:8px;background:linear-gradient(180deg,#dcefff,#fff);border-radius:5px;overflow:hidden}.spark svg{width:100%;height:100%}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.quick a{height:46px;border:1px solid var(--line);border-radius:7px;display:grid;place-items:center;text-decoration:none;background:#f8fbff;color:#1b5f9f;font-size:18px}.quick a:hover{background:#eaf5ff}
+.notice{padding:12px;border-radius:8px;background:#eff7ff;color:#356487;font-size:11px;line-height:1.55}.activity{display:grid;gap:10px}.event{display:flex;gap:9px;font-size:11px;align-items:flex-start}.dot{width:8px;height:8px;border-radius:50%;background:#2c9fe2;margin-top:3px;flex:none}.event small{display:block;color:var(--muted);margin-top:3px}
+.footer{padding:8px 0 24px;color:var(--muted);font-size:10px}.empty{grid-column:1/-1;color:var(--muted);padding:20px;text-align:center;border:1px dashed var(--line);border-radius:8px}
+@media(max-width:1100px){.groups{grid-template-columns:repeat(3,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:850px){.shell{grid-template-columns:1fr}.sidebar{position:relative;height:auto;max-height:250px}.nav{grid-template-columns:repeat(3,minmax(0,1fr))}.top{padding:0 14px}.content{padding:15px}.grid{grid-template-columns:1fr}}
+@media(max-width:520px){.nav{grid-template-columns:repeat(2,minmax(0,1fr))}.top{height:auto;min-height:64px;gap:8px;flex-wrap:wrap;padding:10px}.topright{width:100%}.searchbox{width:100%;flex:1}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:23px}.groups{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:18px}.hero h1{font-size:20px}.metrics{grid-template-columns:repeat(2,1fr)}.flow{overflow:auto;min-width:440px}.panel.flowwrap{overflow:auto}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar"><div class="brand">PLANET<span>BINTANG</span></div><div class="navlabel">Enterprise settings</div><nav class="nav" id="sidebarNav"></nav></aside>
+<main class="main">
+<header class="top"><div><strong>Enterprise Control Center</strong><div class="crumb">PlanetBintang / Settings / Dashboard</div></div><div class="topright"><input id="globalSearch" class="searchbox" type="search" placeholder="Cari menu dan pengaturan..." aria-label="Cari menu dan pengaturan"><button class="btn" id="profileBtn" type="button">◉ Admin</button></div></header>
+<section class="content">
+<div class="hero"><h1>Enterprise Application Main Settings</h1><p>Selamat datang di pusat pengaturan PlanetBintang. Kelola modul, konfigurasi, integrasi, keamanan, dan pemantauan melalui satu dashboard terpadu.</p></div>
+<div class="stats">
+<div class="card stat"><small>Menu tersedia</small><strong id="menuCount">35</strong><em>Modul pengaturan</em></div>
+<div class="card stat"><small>Halaman dashboard</small><strong>35</strong><em>Halaman menu terhubung</em></div>
+<div class="card stat"><small>Preferensi lokal</small><strong id="savedCount">0</strong><em>Pengaturan tersimpan di browser</em></div>
+<div class="card stat"><small>Catatan aktivitas</small><strong id="taskCount">0</strong><em>Riwayat lokal dashboard</em></div>
+</div>
+<div class="sectionhead"><div><h2>Menu utama pengaturan</h2><p>Pilih modul untuk membuka halaman pengelolaannya.</p></div><span class="crumb" id="resultCount">35 menu</span></div>
+<div class="groups" id="menuGrid"></div>
+<div class="grid">
+<div>
+<section class="panel flowwrap"><h2>Alur operasional</h2><div class="flow"><div class="step"><i></i>Permintaan</div><div class="step"><i></i>Validasi</div><div class="step"><i></i>Proses</div><div class="step"><i></i>Pemeriksaan</div><div class="step"><i></i>Selesai</div></div></section>
+<section class="panel"><h2>Indikator sistem</h2><div class="metrics">
+<div class="metric"><b>CPU / Proses</b><small>Visualisasi contoh, bukan telemetri server</small><div class="spark"><svg viewBox="0 0 160 44" preserveAspectRatio="none"><path d="M0 32 C18 8 28 38 48 24 S72 5 88 22 S115 36 132 16 S150 8 160 12" fill="none" stroke="#1879c5" stroke-width="2.2"/></svg></div></div>
+<div class="metric"><b>Memori</b><small>Menunggu koneksi monitoring backend</small><div class="spark"><svg viewBox="0 0 160 44" preserveAspectRatio="none"><path d="M0 26 C20 35 26 5 44 18 S70 38 88 18 S120 5 138 18 S150 22 160 10" fill="none" stroke="#55acd9" stroke-width="2.2"/></svg></div></div>
+<div class="metric"><b>Jaringan</b><small>Menunggu koneksi monitoring backend</small><div class="spark"><svg viewBox="0 0 160 44" preserveAspectRatio="none"><path d="M0 28 C18 8 34 40 52 22 S72 6 90 20 S120 33 138 16 S150 8 160 12" fill="none" stroke="#1879c5" stroke-width="2.2"/></svg></div></div>
+</div></section>
+</div>
+<div>
+<section class="panel"><h2>Akses cepat</h2><div class="quick">
+<a href="./database.html" title="Database">▤</a><a href="./security.html" title="Security">◇</a><a href="./billing.html" title="Billing">▣</a><a href="./files.html" title="Files">▧</a><a href="./api.html" title="API">⌘</a><a href="./integrations.html" title="Integrations">⇄</a><a href="./audit.html" title="Audit">✓</a><a href="./advanced.html" title="Advanced">⚙</a>
+</div></section>
+<section class="panel"><h2>Aktivitas dashboard</h2><div class="activity" id="activity"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn primary" id="addNote" type="button">+ Catatan</button><button class="btn" id="exportData" type="button">Ekspor JSON</button><label class="btn" for="importData">Impor JSON</label><input id="importData" type="file" accept="application/json" hidden></div></section>
+<div class="notice">Status metrik server, akun, billing, database, dan proses produksi akan tampil setelah API/backend terautentikasi dihubungkan. Dashboard statis ini tidak mengaku sebagai monitoring server realtime.</div>
+</div>
+</div>
+<div class="footer">PlanetBintang Enterprise Settings • HTML, CSS, dan JavaScript terintegrasi • Navigasi relatif ./</div>
+</section></main></div>
+<script>
+(()=>{
+const menus=[
+["Dashboard","dashboard.html","Overview dan ringkasan sistem","⌂"],["Database","database.html","Koneksi, tabel, dan query","▤"],["Security","security.html","Akses, sesi, dan kebijakan","◇"],["Billing","billing.html","Tagihan dan metode pembayaran","▣"],["Localization","localization.html","Bahasa, wilayah, dan format","◎"],["Theme","theme.html","Tema dan identitas visual","◐"],["Analytics","analytics-settings.html","Metrik dan laporan","▥"],["Performance","performance.html","Kinerja dan optimasi","⌁"],["Backup","backup.html","Cadangan dan jadwal","▧"],["Audit","audit.html","Jejak perubahan","✓"],["Notifications","notifications.html","Pemberitahuan sistem","♧"],["Calendar","calendar.html","Jadwal dan agenda","▦"],["Files","files.html","Berkas dan penyimpanan","▤"],["Search","search.html","Indeks dan pencarian","⌕"],["Multi-tenancy","multitenancy.html","Organisasi dan tenant","▦"],["Plugins","plugins.html","Ekstensi dan plugin","✣"],["Import/Export","importexport.html","Pertukaran data","⇄"],["Deployment","deployment.html","Rilis dan publikasi","↑"],["API","api.html","Endpoint dan dokumentasi","⌘"],["OAuth","oauth.html","Otorisasi aplikasi","◎"],["GDPR","gdpr.html","Privasi dan kepatuhan","◇"],["CMS","cms.html","Konten dan halaman","▧"],["Social Media","socialmedia.html","Kanal media sosial","◉"],["Digital Marketing","digitalmarketing.html","Kampanye dan pemasaran","✧"],["IP Management","ipmanagement.html","Alamat dan kebijakan IP","⌁"],["Cookies","cookies.html","Preferensi cookie","◒"],["Accessibility","accessibility.html","Aksesibilitas antarmuka","♿"],["Mobile","mobile.html","Pengaturan perangkat mobile","▯"],["Webhooks","webhooks.html","Event dan webhook","⇢"],["Rate Limiting","ratelimiting.html","Batas permintaan","◷"],["Logging","logging.html","Log dan diagnostik","≡"],["Onboarding","onboarding.html","Panduan pengguna baru","➜"],["Data Retention","dataretention.html","Retensi dan siklus data","◴"],["Integrations","integrations.html","Koneksi layanan eksternal","⇄"],["Advanced","advanced.html","Konfigurasi lanjutan","⚙"]
+];
+const key="pb.enterprise.main-settings.v2",$=s=>document.querySelector(s);
+let state={};try{state=JSON.parse(localStorage.getItem(key)||"{}")}catch{state={}}
+const safe=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function save(){localStorage.setItem(key,JSON.stringify(state));updateStats()}
+function renderMenus(filter=""){const f=filter.trim().toLowerCase(),found=menus.filter(m=>m.join(" ").toLowerCase().includes(f));$("#menuGrid").innerHTML=found.length?found.map(m=>'<a class="card menu-card" href="./'+m[1]+'"><span class="ico" aria-hidden="true">'+m[3]+'</span><span><b>'+safe(m[0])+'</b><small>'+safe(m[2])+'</small></span></a>').join(""):'<div class="empty">Tidak ada menu yang cocok dengan pencarian.</div>';$("#resultCount").textContent=found.length+" dari "+menus.length+" menu";$("#menuCount").textContent=menus.length}
+function renderNav(){const current=location.pathname.split("/").pop()||"dashboard.html";$("#sidebarNav").innerHTML=menus.map(m=>'<a class="'+(m[1]===current?"active":"")+'" href="./'+m[1]+'">'+safe(m[0])+'</a>').join("")}
+function renderActivity(){const list=Array.isArray(state.notes)?state.notes:[];$("#activity").innerHTML=list.length?list.slice(0,5).map(n=>'<div class="event"><i class="dot"></i><div>'+safe(n.text)+'<small>'+new Date(n.time).toLocaleString("id-ID")+'</small></div></div>').join(""):'<div class="event"><i class="dot"></i><div>Belum ada aktivitas lokal.<small>Catatan baru akan tercatat di browser ini.</small></div></div>';$("#taskCount").textContent=list.length}
+function updateStats(){$("#savedCount").textContent=Object.keys(state.preferences||{}).length;$("#taskCount").textContent=(state.notes||[]).length}
+$("#globalSearch").addEventListener("input",e=>renderMenus(e.target.value));
+$("#profileBtn").addEventListener("click",()=>alert("Profil administrator memerlukan autentikasi backend. Tidak ada sesi server aktif pada halaman statis ini."));
+$("#addNote").addEventListener("click",()=>{const text=prompt("Masukkan catatan aktivitas:");if(text&&text.trim()){state.notes=Array.isArray(state.notes)?state.notes:[];state.notes.unshift({text:text.trim(),time:new Date().toISOString()});save();renderActivity()}});
+$("#exportData").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="planetbintang-enterprise-settings.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+$("#importData").addEventListener("change",async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!data||typeof data!=="object"||Array.isArray(data))throw Error("format");state={...state,...data};save();renderActivity();alert("Data lokal berhasil diimpor.")}catch{alert("Impor gagal. Pastikan file JSON valid.")}e.target.value=""});
+renderNav();renderMenus();renderActivity();updateStats();
+})();
+</script>
+</body></html>

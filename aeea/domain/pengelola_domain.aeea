@@ -1,0 +1,38 @@
+PENGELOLA_DOMAIN_LIKS
+NAMA=pengelola_domain
+BAHASA=Indonesia
+PROSEDUR=periksa_nama_domain
+  BERSIHKAN=nama_domain
+  PERIKSA=karakter_yang_diizinkan
+  PERIKSA=akhiran_domain
+  PERIKSA=daftar_nama_terlarang
+  PERIKSA=keunikan_pada_registri
+  JIKA nama_domain_tersedia
+    KEMBALIKAN=TERSEDIA
+  JIKA_TIDAK
+    KEMBALIKAN=SUDAH_DIGUNAKAN_ATAU_DILARANG
+  AKHIR_JIKA
+AKHIR_PROSEDUR
+PROSEDUR=ajukan_pendaftaran
+  WAJIB=identitas_pendaftar
+  WAJIB=verifikasi_pemilik
+  WAJIB=persetujuan_kebijakan
+  PERIKSA=kelayakan_domain
+  SIMPAN=liks/penyimpanan/data_domain.ae
+  CATAT=liks/penyimpanan/riwayat_domain.ae
+  KEMBALIKAN=PERMOHONAN_DICATAT
+AKHIR_PROSEDUR
+PROSEDUR=perpanjang_domain
+  PERIKSA=status_domain
+  PERIKSA=hak_pendaftar
+  PERIKSA=masa_berlaku
+  PERBARUI=masa_berlaku_domain
+  CATAT=riwayat_perpanjangan
+AKHIR_PROSEDUR
+PROSEDUR=transfer_domain
+  WAJIB=persetujuan_pemilik
+  PERIKSA=kode_transfer
+  PERIKSA=masa_pembatasan
+  UBAH=pendaftar_pengelola
+  CATAT=riwayat_transfer
+AKHIR_PROSEDUR

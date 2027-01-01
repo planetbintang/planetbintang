@@ -1,0 +1,13 @@
+"use strict";
+const assert=require("node:assert/strict");
+const {buat}=require("../√/pengarah_pusat.js");
+const pusat=buat("https://contoh.invalid/proyek/");
+assert.equal(pusat.selesaikan("/(root)"),"https://contoh.invalid/proyek/");
+assert.equal(pusat.selesaikan("/(docs)"),"https://contoh.invalid/proyek/docs/");
+assert.equal(pusat.selesaikan("/(√)"),"https://contoh.invalid/proyek/√/index.html");
+assert.equal(pusat.selesaikan("/(√PB)"),"https://contoh.invalid/proyek/√PB/index.html");
+assert.equal(pusat.selesaikan("pb://home"),"https://contoh.invalid/proyek/√PB/index.html");
+assert.equal(pusat.selesaikan("pb://system"),"https://contoh.invalid/proyek/√/index.html");
+assert.throws(()=>pusat.selesaikan("../rahasia"));
+assert.throws(()=>pusat.selesaikan("%2e%2e/rahasia"));
+console.log("Pemeriksaan sumber pusat lulus.");

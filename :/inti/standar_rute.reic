@@ -1,0 +1,14 @@
+STANDAR=PLANETBINTANG_RUTE
+VERSI=1.0.0
+SKEMA=pb://
+DIREKTORI_IDENTITAS=.planetbintang/inti
+DIREKTORI_RUTE=:/inti
+PENGHUBUNG= penghubung_protokol.mjs
+MESIN_PENGURAI=../.planetbintang/inti/pengurai_alamat.mjs
+MESIN_RESOLUSI=../.planetbintang/inti/mesin_resolusi.mjs
+PEMISAH_IDENTITAS=.
+PEMISAH_RUTE=:
+FORMAT_KELUARAN=HTTPS
+WAJIB_HTTPS=true
+NAVIGASI_OTOMATIS=false
+PENGHAPUSAN_BERKAS_LAMA=false

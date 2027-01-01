@@ -1,0 +1,24 @@
+/* BUS PERAMBAN — deteksi fitur, bukan deteksi nama peramban semata. */
+export class BusPeramban {
+  deteksi(lingkungan = globalThis) {
+    const ua = lingkungan.navigator?.userAgent || "";
+    const fitur = {
+      modul: "noModule" in (lingkungan.document?.createElement("script") || {}),
+      pekerja: typeof lingkungan.Worker === "function",
+      penyimpanan: !!lingkungan.indexedDB,
+      cache: typeof lingkungan.caches !== "undefined",
+      pengamat: typeof lingkungan.MutationObserver === "function",
+      lembarGaya: typeof lingkungan.CSSStyleSheet === "function",
+      jaringan: typeof lingkungan.fetch === "function"
+    };
+    let mesin = "tidak_dikenal";
+    if (/Firefox\//i.test(ua)) mesin = "gecko";
+    else if (/AppleWebKit/i.test(ua) && /Safari/i.test(ua) && !/Chrome|Chromium|CriOS|Edg/i.test(ua)) mesin = "webkit";
+    else if (/Chrome|Chromium|CriOS|Edg/i.test(ua)) mesin = "chromium";
+    const seluler = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+    return { mesin, seluler, fitur, strategi: this.strategi(fitur, seluler) };
+  }
+  strategi(fitur, seluler) {
+    return { pemuatanModul: fitur.modul ? "modul" : "skrip_berurutan", pekerjaLatar: fitur.pekerja && !seluler, penyimpanan: fitur.penyimpanan ? "indexeddb" : "memori", gaya: fitur.lembarGaya ? "lembar_dinamis" : "gaya_tertanam" };
+  }
+}

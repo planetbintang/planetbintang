@@ -1,0 +1,19 @@
+# DASBOR UTAMA
+
+KERANGKA: DEWASAPANEL
+
+TUJUAN
+Dasbor utama menyajikan status domain, hosting, server, keamanan, dan layanan.
+
+KONTRAK
+- Terima masukan terstruktur dan validasi tipe serta batas nilainya.
+- Periksa identitas, izin, dan konfigurasi sebelum menjalankan operasi.
+- Pisahkan logika inti dari antarmuka dan adaptor eksternal.
+- Catat hasil operasi dan kesalahan tanpa membocorkan data rahasia.
+- Sediakan pengujian unit, integrasi, dan pemeriksaan kompatibilitas.
+
+INTEGRASI
+Gunakan antarmuka resmi antarkerangka DEWASA. Jangan mengakses penyimpanan atau layanan lain dengan cara pintas yang melewati pemeriksaan keamanan.
+
+PEMELIHARAAN
+Pertahankan perilaku lama yang tidak terkait, gunakan Bahasa Indonesia, dan dokumentasikan perubahan antarmuka.

@@ -1,0 +1,12 @@
+/* Shared AUTO ISI FORM controls, white-blue PlanetBintang UI. */
+.pb-autoisi-tools{display:flex;flex-direction:column;gap:8px;margin:12px 0;padding:12px;border:1px solid #cfe1ee;background:#f5faff;color:#174c70;font:inherit}
+.pb-autoisi-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;letter-spacing:.04em}
+.pb-autoisi-heading span{font-size:10px;color:#66859b}
+.pb-autoisi-actions{display:flex;flex-wrap:wrap;gap:7px}
+.pb-autoisi-actions button{min-height:34px;padding:8px 11px;border:1px solid #b8d3e6;background:#fff;color:#175c8d;font:600 11px/1.2 inherit;cursor:pointer}
+.pb-autoisi-actions button:first-child{background:#1479b9;border-color:#1479b9;color:#fff}
+.pb-autoisi-actions button:disabled{opacity:.55;cursor:wait}
+.pb-autoisi-status{margin:0;color:#587a92;font-size:11px;line-height:1.5}
+.pb-autoisi-status[data-state="error"]{color:#a33b42}
+.pb-autoisi-tools button:focus-visible{outline:2px solid #1479b9;outline-offset:2px}
+@media(max-width:600px){.pb-autoisi-heading{align-items:flex-start;flex-direction:column}.pb-autoisi-actions button{flex:1 1 130px}}

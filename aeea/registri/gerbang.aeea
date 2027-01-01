@@ -1,0 +1,23 @@
+[aplikasi]
+id=pb.liks.pusat
+name=Pusat PlanetBintang LIKS
+version=1.1
+entry=beranda.aeea
+status=ready
+
+[modul]
+apache=enabled
+php_runtime=enabled
+mariadb=enabled
+extension_loader=waktu_jalan/pemuat.nz
+file_manager=planned-adapter
+
+[antarmuka]
+language=id
+theme=white-blue
+layout=responsive
+navigation=dasbor,layanan,penyimpanan,integrasi,keamanan,catatan
+
+[batas]
+extension_types=5
+target_files=14000

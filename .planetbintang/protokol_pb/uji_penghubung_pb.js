@@ -1,0 +1,23 @@
+/* Uji penghubung kompatibilitas PB tanpa akses jaringan. */
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const path=require('node:path');
+const mesin=fs.readFileSync(path.join(__dirname,'mesin_protokol_pb.js'),'utf8');
+const penghubung=fs.readFileSync(path.join(__dirname,'penghubung_kompatibilitas.js'),'utf8');
+const elemenStatus={dataset:{},title:''};
+const dokumen={readyState:'complete',getElementById:()=>elemenStatus};
+const lingkungan={console,URL,Map,Set,Date,Object,TypeError,RangeError,Error,BigInt,document:dokumen};
+lingkungan.window=lingkungan;
+vm.runInNewContext(mesin,lingkungan,{filename:'mesin_protokol_pb.js'});
+vm.runInNewContext(penghubung,lingkungan,{filename:'penghubung_kompatibilitas.js'});
+assert.equal(typeof lingkungan.PB_PENGHUBUNG.uraiAlamat,'function');
+assert.equal(typeof lingkungan.PB_PENGHUBUNG.bukaAlamat,'function');
+const pages=lingkungan.PB_PENGHUBUNG.uraiAlamat('pb://planetbintang/galeri');
+assert.equal(pages.alamatTujuan,'https://planetbintang.github.io/galeri');
+const com=lingkungan.PB_PENGHUBUNG.uraiAlamat('pb://com.planetbintang');
+assert.equal(com.alamatTujuan,'https://planetbintang.com/');
+assert.equal(lingkungan.PB_PENGHUBUNG.periksa().siap,true);
+assert.equal(dokumen.getElementById('statusSistem').dataset.pbIntegrasi,'aktif');
+process.stdout.write('LULUS: penghubung kompatibilitas PB.\n');

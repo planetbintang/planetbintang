@@ -1,0 +1,7 @@
+# Penyunting Kode / data
+
+Artefak panduan dengan ID 003.17.16.
+
+- Pemilik: REIC Core
+- Status: siap integrasi dan validasi
+- Bahasa: Indonesia

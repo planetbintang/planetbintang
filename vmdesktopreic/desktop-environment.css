@@ -1,0 +1,20 @@
+/* Desktop Environment diagnostics and session controls. Existing REIC shell styles remain authoritative. */
+#pbDesktopEnvironmentToggle{border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;padding:5px 10px;font:600 11px/1.2 system-ui;cursor:pointer}
+#pbDesktopEnvironmentPanel[hidden]{display:none!important}
+#pbDesktopEnvironmentPanel{position:fixed;inset:0;z-index:12000;display:grid;place-items:center;padding:18px;background:rgba(2,18,54,.58);backdrop-filter:blur(8px);color:#102d4b;font:14px/1.45 system-ui,sans-serif}
+#pbDesktopEnvironmentPanel .pde-window{width:min(760px,100%);max-height:min(82dvh,760px);overflow:auto;background:#f8fcff;border:1px solid #8bc8ef;box-shadow:0 24px 80px #001b4770}
+#pbDesktopEnvironmentPanel .pde-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:linear-gradient(110deg,#0755a8,#0981d1);color:white}
+#pbDesktopEnvironmentPanel h2{font-size:17px;margin:0}#pbDesktopEnvironmentPanel p{margin:4px 0 0;color:#dcefff;font-size:12px}
+#pbDesktopEnvironmentPanel button{cursor:pointer;font:inherit}#pbDesktopEnvironmentPanel .pde-close{border:1px solid #ffffff80;background:transparent;color:white;padding:6px 10px}
+#pbDesktopEnvironmentPanel .pde-body{padding:16px;display:grid;gap:14px}
+#pbDesktopEnvironmentPanel .pde-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#pbDesktopEnvironmentPanel .pde-stat{padding:12px;border:1px solid #c8e0f2;background:white;min-width:0}
+#pbDesktopEnvironmentPanel .pde-stat b{display:block;font-size:20px;color:#0755a8}
+#pbDesktopEnvironmentPanel .pde-stat span{font-size:11px;color:#52718b}
+#pbDesktopEnvironmentPanel .pde-actions{display:flex;flex-wrap:wrap;gap:8px}
+#pbDesktopEnvironmentPanel .pde-actions button{padding:8px 11px;border:1px solid #8ab8da;background:#eaf6ff;color:#064a83}
+#pbDesktopEnvironmentPanel .pde-processes{max-height:230px;overflow:auto;border:1px solid #d1e3f0;background:white}
+#pbDesktopEnvironmentPanel .pde-process{display:flex;justify-content:space-between;gap:12px;padding:8px 10px;border-bottom:1px solid #e3eef6;font-size:12px}
+#pbDesktopEnvironmentPanel .pde-empty{padding:16px;color:#607b91;text-align:center}
+#pbDesktopEnvironmentPanel [data-pde-status]{font-size:12px;color:#52718b}
+@media(max-width:560px){#pbDesktopEnvironmentPanel{padding:8px}#pbDesktopEnvironmentPanel .pde-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#pbDesktopEnvironmentPanel .pde-window{max-height:90dvh}}

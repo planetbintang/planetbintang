@@ -1,7 +1,20 @@
-PUSAT DIREKTORI √
+SISTEM PUSAT PLANETBINTANG
 
-Folder ini menjadi ruang induk untuk pengelompokan berkas sistem PlanetBintang.
-Nama direktori: √
-Lokasi: planetbintang/.L/√/
-Bahasa: Indonesia
-Status: aktif
+Identitas: √/
+Protokol: pb://
+Repositori: planetbintang/pb.planetbintang
+Cabang: io
+
+SUMBER TERDAFTAR
+/(root)  = sumber akar standar
+/(docs)  = sumber dokumentasi standar
+/(√)     = sumber khusus Sistem Pusat PlanetBintang
+/(√PB)   = sumber khusus antarmuka publik √PB
+
+TITIK MASUK WEB
+index.html = antarmuka kendali Sistem Pusat
+pengarah_pusat.js = pengarah alamat, protokol, dan pilihan sumber
+pusat_sistem.json = registri konfigurasi pusat
+
+Lapisan: penerbitan, antarmuka, konfigurasi, runtime, protokol, keamanan, data, akun, pengujian, dokumentasi.
+Status: pusat terdaftar; runtime berjalan setelah berkas terbit dan termuat pada peramban.

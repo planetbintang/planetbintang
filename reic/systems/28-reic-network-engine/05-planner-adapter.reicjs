@@ -1,0 +1,2 @@
+/** REIC Network Engine: pure readiness adapter. Side effects belong in an authorized runtime service. */
+export function prepare28Work(input = {}) { const required=["requestId","operation","scope","authorization"]; const missing=required.filter((key)=>input[key]===undefined||input[key]===null||input[key]===""); return {systemId:28,system:"REIC Network Engine",ready:missing.length===0,missing,requiresRuntime:true}; }

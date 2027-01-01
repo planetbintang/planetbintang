@@ -1,0 +1,1 @@
+{"identitas":"algoritma_data","sistem":"PLANETBINTANG","akar":".","fungsi":"penguraian_alamat","algoritma":"validasi_berlapis","aktif":true,"standar":"bahasa_indonesia","skema":"pb://","versi":"1.0.0"}

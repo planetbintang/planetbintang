@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pusat Konfigurasi Modal Konten | PlanetBintang</title>
+<style>
+:root{color-scheme:light;--biru:#087fc5;--tinta:#173b59;--garis:#d2e7f7}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f9fcff,#eaf5ff);font:15px system-ui,sans-serif;color:var(--tinta)}
+header{padding:22px clamp(16px,4vw,48px);background:#fff;border-bottom:1px solid var(--garis)}
+h1{font-size:clamp(22px,4vw,34px);margin:0 0 6px}header p{margin:0;color:#5d7e98}
+main{max-width:1200px;margin:auto;padding:24px 16px}.ringkasan{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kartu,.panel{background:#fff;border:1px solid var(--garis);border-radius:12px;padding:16px;box-shadow:0 8px 28px #164b7010}
+.angka{font-size:28px;font-weight:750;color:var(--biru)}.alat{display:flex;gap:10px;margin:18px 0;flex-wrap:wrap}
+input,select{min-height:42px;border:1px solid #b9d8ee;border-radius:7px;padding:9px;background:white;color:var(--tinta)}
+input{flex:1;min-width:180px}button{border:1px solid #b9d8ee;background:#fff;color:#155b8d;padding:9px 14px;border-radius:7px;cursor:pointer}
+button.primer{background:var(--biru);color:white;border-color:var(--biru)}
+#daftar{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:14px}
+#halaman{display:flex;gap:8px;align-items:center;justify-content:center;margin:20px}
+@media(max-width:600px){.ringkasan{grid-template-columns:1fr}.alat>*{width:100%}}
+</style>
+</head>
+<body>
+<header><h1>KONFIGURASI MODAL KONTEN</h1><p>PlanetBintang /.L — Pusat pengelolaan modal berbahasa Indonesia</p></header>
+<main>
+<section class="ringkasan">
+<div class="kartu"><div class="angka" id="jumlah">14.000</div><div>Konfigurasi tersedia</div></div>
+<div class="kartu"><div class="angka" id="bidang">140</div><div>Bidang pengelolaan</div></div>
+<div class="kartu"><div class="angka" id="jenis">10</div><div>Jenis tata letak modal</div></div>
+</section>
+<section class="panel" style="margin-top:16px">
+<h2>Pengelola konfigurasi</h2>
+<div class="alat"><input id="cari" type="search" placeholder="Cari nama, bidang, atau jenis modal…"><select id="jenisPilih"><option value="">Semua jenis modal</option></select><button class="primer" id="muat">Muat konfigurasi</button></div>
+<div id="hasil" aria-live="polite">Memuat katalog konfigurasi…</div>
+<div id="daftar"></div>
+<div id="halaman"><button id="sebelum">Sebelumnya</button><span id="posisi">1 / 1</span><button id="sesudah">Berikutnya</button></div>
+</section>
+</main>
+<script src="mesin-modal.js"></script>
+<script>
+(()=>{const api=window.PlanetBintangModal;if(!api)return;
+const $=id=>document.getElementById(id);let halaman=0,hasil=[];
+const perHalaman=24;const data=api.daftar();const stats=api.statistik();
+$("jumlah").textContent=stats.jumlah.toLocaleString("id-ID");$("bidang").textContent=stats.bidang;$("jenis").textContent=stats.jenis;
+[...new Set(data.map(x=>x.jenis))].forEach(j=>{const o=document.createElement("option");o.value=j;o.textContent="Modal "+j;$("jenisPilih").append(o)});
+function tampil(){const q=$("cari").value;const j=$("jenisPilih").value;hasil=api.cari(q,14000).filter(x=>!j||x.jenis===j);const total=Math.max(1,Math.ceil(hasil.length/perHalaman));halaman=Math.min(halaman,total-1);
+$("daftar").replaceChildren(...hasil.slice(halaman*perHalaman,(halaman+1)*perHalaman).map(api.buatKartu));
+$("hasil").textContent=hasil.length.toLocaleString("id-ID")+" konfigurasi ditemukan";$("posisi").textContent=(halaman+1)+" / "+total;
+$("sebelum").disabled=halaman===0;$("sesudah").disabled=halaman>=total-1}
+$("cari").addEventListener("input",()=>{halaman=0;tampil()});$("jenisPilih").addEventListener("change",()=>{halaman=0;tampil()});
+$("muat").addEventListener("click",()=>{halaman=0;tampil()});$("sebelum").addEventListener("click",()=>{halaman--;tampil()});$("sesudah").addEventListener("click",()=>{halaman++;tampil()});tampil();
+})();
+</script>
+</body></html>

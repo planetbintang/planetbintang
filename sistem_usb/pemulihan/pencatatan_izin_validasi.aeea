@@ -1,0 +1,10 @@
+JENIS=KOMPONEN_USB
+NAMA=pencatatan_izin_validasi
+BIDANG=pemulihan
+STATUS=AKTIF
+TUJUAN=Menjalankan pencatatan izin pada sistem USB.
+MASUKAN=KONDISI_PERANGKAT, DATA_VALID
+KELUARAN=HASIL_OPERASI
+IZIN=PERSETUJUAN_PENGGUNA
+VALIDASI=WAJIB_SEBELUM_OPERASI
+CATATAN=Operasi dibatasi pada kemampuan peramban dan izin perangkat.

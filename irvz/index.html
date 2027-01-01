@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IRVZ — Paket Server PlanetBintang</title>
+<style>
+:root{color-scheme:light;--biru:#087fc9;--tinta:#18364b;--garis:#d8e8f3;--latar:#f3f9fd}*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff,var(--latar));font:15px system-ui, sans-serif;color:var(--tinta)}header{padding:30px clamp(18px,5vw,64px);background:#fff;border-bottom:1px solid var(--garis)}h1{margin:0;color:var(--biru);font-size:clamp(28px,5vw,46px)}header p{margin:8px 0 0;color:#557184}.wadah{max-width:1180px;margin:auto;padding:28px 18px}.kartu{background:#fff;border:1px solid var(--garis);padding:20px;margin:0 0 16px;box-shadow:0 8px 24px #1c5b8010}.angka{font-size:32px;font-weight:750;color:var(--biru)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.daftar{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}.daftar div{padding:10px;background:#f4faff;border:1px solid var(--garis)}code{color:#075e99}footer{padding:22px;color:#698397;text-align:center}
+</style></head><body><header><h1>IRVZ</h1><p>Paket Server Terpadu · PlanetBintang · Bahasa Indonesia</p></header><main class="wadah">
+<section class="grid"><article class="kartu"><div class="angka">14.000</div><b>Berkas paket</b><p>Disusun dalam 14 kelompok folder.</p></article><article class="kartu"><div class="angka">5</div><b>Ekstensi inti</b><p>.aeea · .ae · .ea · .ieje · .nz</p></article><article class="kartu"><div class="angka">IRVZ</div><b>Arsitektur perangkat</b><p>Nama arsitektur IRVZ menggantikan label arsitektur perangkat sebelumnya.</p></article></section>
+<section class="kartu"><h2>Susunan paket</h2><div class="daftar" id="daftar"></div></section>
+<section class="kartu"><h2>Lapisan layanan</h2><p>Pengelolaan paket, konfigurasi layanan, penyimpanan internal dan publik, penghubung modul, pencatatan, pemantauan, keamanan, serta pemulihan.</p><p>Ekstensi khusus IRVZ adalah format data paket PlanetBintang. Agar dapat dijalankan sebagai layanan server nyata, diperlukan mesin penerjemah IRVZ pada server; GitHub Pages hanya menyajikan berkas statis.</p></section>
+</main><footer>PlanetBintang · IRVZ · Seluruh nama dan keterangan menggunakan Bahasa Indonesia</footer>
+<script>
+const kelompok=["inti","layanan","konfigurasi","penyimpanan","jaringan","keamanan","akun","akses","proses","pemantauan","pencatatan","pemulihan","antarmuka","pengembangan"];
+const daftar=document.getElementById("daftar");kelompok.forEach((nama,i)=>{const el=document.createElement("div");el.textContent=(i+1)+". "+nama.toUpperCase()+" · 1.000 berkas";daftar.appendChild(el)});
+</script></body></html>

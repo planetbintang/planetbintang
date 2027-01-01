@@ -1,0 +1,7 @@
+MODULE 453 · System Settings
+ROOT: system-administration/system-settings
+LAYOUT: Navigasi pengaturan
+APPEARANCE: Settings center
+FUNCTION: Mengelola pengaturan sistem.
+COMPONENTS: module-header, status-metrics, metadata-form, tenant-record-table, audit-context, export-action
+DATA SOURCE: authenticated VendorDomain Hosting API

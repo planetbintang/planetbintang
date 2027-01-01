@@ -1,0 +1,22 @@
+{
+  "name": "reic-mybrowser-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Read-only public web page MCP server for Reic MyBrowser.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "stdio": "node --env-file-if-exists=.env server.mjs --stdio",
+    "check": "node --check server.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/express": "^2.0.2",
+    "@modelcontextprotocol/node": "^2.1.2",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "ipaddr.js": "^2.5.0",
+    "zod": "^4.6.7"
+  }
+}

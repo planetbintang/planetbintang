@@ -1,0 +1,339 @@
+{
+  "format": "planetbintang-konfigurasi",
+  "versi": 2,
+  "bahasa": "id",
+  "domain": "bus_akar",
+  "nama": "PB Root Bus",
+  "jenis": "definisi_induk",
+  "keterangan": "Definisi induk dan batas nilai konfigurasi.",
+  "konfigurasi": {
+    "nama": "PB Root Bus",
+    "mode": "integrasi_internal",
+    "alamat": "pb://root/",
+    "tolak_rute_tidak_dikenal": true,
+    "perlu_kapabilitas": true,
+    "batas_muatan_bita": 1048576,
+    "batas_waktu_milidetik": 15000
+  },
+  "kendali": {
+    "sumber": "protokolpb/konfigurasi_inti",
+    "dikelola_oleh": "PLANETBINTANG",
+    "protokol": "PB/1.0",
+    "mode": "integrasi_internal",
+    "rahasia_dilarang": true,
+    "perubahan_memerlukan_validasi": true,
+    "konfigurasi_lama_dipertahankan": true
+  },
+  "kompatibilitas": {
+    "pertahankan_konfigurasi_lama": true,
+    "menimpa_konfigurasi_lama": false,
+    "ubah_hanya_jika_disetujui": true,
+    "versi_minimum": "PB/1.0",
+    "strategi_perubahan": "bertahap_dan_dapat_dibatalkan"
+  },
+  "kebijakan_peran": {
+    "baca": "diizinkan_dengan_otorisasi",
+    "tulis": "hanya_pengelola_berwenang",
+    "hapus": "dilarang_tanpa_persetujuan",
+    "publikasi": "tidak_dipublikasikan_langsung",
+    "validasi_sebelum_pakai": true
+  },
+  "hubungan_komponen": [
+    {
+      "komponen": "pusat_planetbintang",
+      "alamat": "pb://root/pusat",
+      "arah": "induk",
+      "wajib": true
+    },
+    {
+      "komponen": "pb_root_bus",
+      "alamat": "pb://root/bus",
+      "arah": "inti",
+      "wajib": true
+    },
+    {
+      "komponen": "pb_router",
+      "alamat": "pb://inti/perutean",
+      "arah": "keluar_masuk",
+      "wajib": true
+    },
+    {
+      "komponen": "pb_executor",
+      "alamat": "pb://inti/pelaksana",
+      "arah": "pelaksanaan",
+      "wajib": true
+    },
+    {
+      "komponen": "pb_dispatcher",
+      "alamat": "pb://inti/pengarah",
+      "arah": "pengendali",
+      "wajib": true
+    },
+    {
+      "komponen": "rileway",
+      "alamat": "pb://gerbang/rileway",
+      "arah": "gerbang",
+      "wajib": false
+    },
+    {
+      "komponen": "penyimpanan",
+      "alamat": "pb://layanan/penyimpanan",
+      "arah": "layanan",
+      "wajib": false
+    },
+    {
+      "komponen": "pemantauan",
+      "alamat": "pb://layanan/pemantauan",
+      "arah": "layanan",
+      "wajib": false
+    }
+  ],
+  "aturan_operasional": [
+    {
+      "kode": "PB_BUS_AKAR_AEEA_01",
+      "sasaran": "alamat akar",
+      "kondisi": "pemeriksaan_1",
+      "tindakan": "tetapkan nilai baku",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "wajib",
+      "aktif": true
+    },
+    {
+      "kode": "PB_BUS_AKAR_AEEA_02",
+      "sasaran": "antrean pesan",
+      "kondisi": "pemeriksaan_2",
+      "tindakan": "periksa tipe dan rentang",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "wajib",
+      "aktif": true
+    },
+    {
+      "kode": "PB_BUS_AKAR_AEEA_03",
+      "sasaran": "pemeriksaan kapabilitas",
+      "kondisi": "pemeriksaan_3",
+      "tindakan": "tolak nilai yang tidak dikenal",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "wajib",
+      "aktif": true
+    },
+    {
+      "kode": "PB_BUS_AKAR_AEEA_04",
+      "sasaran": "batas muatan",
+      "kondisi": "pemeriksaan_4",
+      "tindakan": "catat perubahan definisi",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "wajib",
+      "aktif": true
+    },
+    {
+      "kode": "PB_BUS_AKAR_AEEA_05",
+      "sasaran": "batas waktu",
+      "kondisi": "pemeriksaan_1",
+      "tindakan": "tetapkan nilai baku",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "wajib",
+      "aktif": true
+    },
+    {
+      "kode": "PB_BUS_AKAR_AEEA_06",
+      "sasaran": "registrasi komponen",
+      "kondisi": "pemeriksaan_2",
+      "tindakan": "periksa tipe dan rentang",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "wajib",
+      "aktif": true
+    },
+    {
+      "kode": "PB_BUS_AKAR_AEEA_07",
+      "sasaran": "pengiriman pesan",
+      "kondisi": "pemeriksaan_3",
+      "tindakan": "tolak nilai yang tidak dikenal",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "terkendali",
+      "aktif": true
+    },
+    {
+      "kode": "PB_BUS_AKAR_AEEA_08",
+      "sasaran": "penanganan kegagalan",
+      "kondisi": "pemeriksaan_4",
+      "tindakan": "catat perubahan definisi",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "terkendali",
+      "aktif": true
+    },
+    {
+      "kode": "PB_BUS_AKAR_AEEA_09",
+      "sasaran": "isolasi layanan",
+      "kondisi": "pemeriksaan_1",
+      "tindakan": "tetapkan nilai baku",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "terkendali",
+      "aktif": true
+    },
+    {
+      "kode": "PB_BUS_AKAR_AEEA_10",
+      "sasaran": "status bus",
+      "kondisi": "pemeriksaan_2",
+      "tindakan": "periksa tipe dan rentang",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "terkendali",
+      "aktif": true
+    },
+    {
+      "kode": "PB_BUS_AKAR_AEEA_11",
+      "sasaran": "alamat akar",
+      "kondisi": "pemeriksaan_3",
+      "tindakan": "tolak nilai yang tidak dikenal",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "terkendali",
+      "aktif": true
+    },
+    {
+      "kode": "PB_BUS_AKAR_AEEA_12",
+      "sasaran": "antrean pesan",
+      "kondisi": "pemeriksaan_4",
+      "tindakan": "catat perubahan definisi",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "terkendali",
+      "aktif": true
+    },
+    {
+      "kode": "PB_BUS_AKAR_AEEA_13",
+      "sasaran": "pemeriksaan kapabilitas",
+      "kondisi": "pemeriksaan_1",
+      "tindakan": "tetapkan nilai baku",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "terkendali",
+      "aktif": true
+    },
+    {
+      "kode": "PB_BUS_AKAR_AEEA_14",
+      "sasaran": "batas muatan",
+      "kondisi": "pemeriksaan_2",
+      "tindakan": "periksa tipe dan rentang",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "terkendali",
+      "aktif": true
+    },
+    {
+      "kode": "PB_BUS_AKAR_AEEA_15",
+      "sasaran": "batas waktu",
+      "kondisi": "pemeriksaan_3",
+      "tindakan": "tolak nilai yang tidak dikenal",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "terkendali",
+      "aktif": true
+    },
+    {
+      "kode": "PB_BUS_AKAR_AEEA_16",
+      "sasaran": "registrasi komponen",
+      "kondisi": "pemeriksaan_4",
+      "tindakan": "catat perubahan definisi",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "terkendali",
+      "aktif": true
+    },
+    {
+      "kode": "PB_BUS_AKAR_AEEA_17",
+      "sasaran": "pengiriman pesan",
+      "kondisi": "pemeriksaan_1",
+      "tindakan": "tetapkan nilai baku",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "terkendali",
+      "aktif": true
+    },
+    {
+      "kode": "PB_BUS_AKAR_AEEA_18",
+      "sasaran": "penanganan kegagalan",
+      "kondisi": "pemeriksaan_2",
+      "tindakan": "periksa tipe dan rentang",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "terkendali",
+      "aktif": true
+    },
+    {
+      "kode": "PB_BUS_AKAR_AEEA_19",
+      "sasaran": "isolasi layanan",
+      "kondisi": "pemeriksaan_3",
+      "tindakan": "tolak nilai yang tidak dikenal",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "terkendali",
+      "aktif": true
+    },
+    {
+      "kode": "PB_BUS_AKAR_AEEA_20",
+      "sasaran": "status bus",
+      "kondisi": "pemeriksaan_4",
+      "tindakan": "catat perubahan definisi",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "terkendali",
+      "aktif": true
+    },
+    {
+      "kode": "PB_BUS_AKAR_AEEA_21",
+      "sasaran": "alamat akar",
+      "kondisi": "pemeriksaan_1",
+      "tindakan": "tetapkan nilai baku",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "terkendali",
+      "aktif": true
+    },
+    {
+      "kode": "PB_BUS_AKAR_AEEA_22",
+      "sasaran": "antrean pesan",
+      "kondisi": "pemeriksaan_2",
+      "tindakan": "periksa tipe dan rentang",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "terkendali",
+      "aktif": true
+    },
+    {
+      "kode": "PB_BUS_AKAR_AEEA_23",
+      "sasaran": "pemeriksaan kapabilitas",
+      "kondisi": "pemeriksaan_3",
+      "tindakan": "tolak nilai yang tidak dikenal",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "terkendali",
+      "aktif": true
+    },
+    {
+      "kode": "PB_BUS_AKAR_AEEA_24",
+      "sasaran": "batas muatan",
+      "kondisi": "pemeriksaan_4",
+      "tindakan": "catat perubahan definisi",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "terkendali",
+      "aktif": true
+    }
+  ],
+  "pemeriksaan": {
+    "periksa_format": true,
+    "periksa_versi": true,
+    "periksa_identitas": true,
+    "periksa_kapabilitas": true,
+    "periksa_alamat": true,
+    "periksa_batas_muatan": true,
+    "periksa_batas_waktu": true,
+    "periksa_kebocoran_rahasia": true,
+    "periksa_ketergantungan": true,
+    "periksa_kesiapan_runtime": true,
+    "tindakan_gagal": "tolak_dan_catat",
+    "tindakan_berhasil": "izinkan_dengan_audit"
+  },
+  "pencatatan": {
+    "format": "catatan_terstruktur",
+    "bahasa": "id",
+    "sertakan_waktu": true,
+    "sertakan_identitas_permintaan": true,
+    "sertakan_hasil": true,
+    "sertakan_rahasia": false,
+    "penyamaran_data_pribadi": true
+  },
+  "pemulihan": {
+    "aktif": true,
+    "simpan_konfigurasi_terakhir_sah": true,
+    "pulihkan_otomatis_pada_kegagalan_validasi": false,
+    "perlu_persetujuan_untuk_perubahan_induk": true,
+    "strategi": "pulihkan_versi_sah_terakhir"
+  }
+}

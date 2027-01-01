@@ -1,0 +1,25 @@
+name: PlanetBintang Integration Validation
+on:
+  push:
+    branches: [io]
+    paths: ['integrasi/**', 'chatgpt/**', 'livecode/**']
+  pull_request:
+    paths: ['integrasi/**', 'chatgpt/**', 'livecode/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: integrasi-validation
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate registry
+        run: node -e "const fs=require('fs');const r=JSON.parse(fs.readFileSync('integrasi/system.registry.json','utf8'));if(r.modules.length!==13)process.exit(1);for(const m of r.modules)if(!fs.existsSync(m.path))throw Error('Missing '+m.path);console.log('Registry OK')"
+      - name: Validate dashboard
+        run: test -s integrasi/dashboard/index.html

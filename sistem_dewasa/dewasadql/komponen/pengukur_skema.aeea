@@ -1,0 +1,5 @@
+KOMPONEN DEWASADQL
+
+DEWASADQL mengelola kueri, skema, relasi, transaksi, indeks, validasi, penyimpanan, dan optimasi data. Setiap komponen mengikuti konsistensi, keamanan, validasi, pencatatan, serta pemulihan.
+
+Berkas ini merupakan bagian dari arsitektur DEWASADQL. Implementasi wajib mempertahankan kompatibilitas, memeriksa masukan, menangani kegagalan secara terkendali, mencatat perubahan, dan berkomunikasi melalui antarmuka sistem yang terdokumentasi.

@@ -1,0 +1,10 @@
+ARSITEKTUR SENSORS PLANETBINTANG
+Folder: inti_sensor
+Nama berkas: penyelia_pemeriksaan.ae
+Jenis: ae
+Berkas penyimpanan untuk skema data sensor, catatan pengukuran, metadata perangkat, dan kebijakan retensi.
+Komponen: penyelia.
+Fungsi: pemeriksaan pada subsistem inti sensor.
+Ketentuan: gunakan Bahasa Indonesia; validasi data; catat waktu, satuan, sumber, dan status; tangani nilai tidak sah dengan aman.
+Integrasi: inti_sensor, akuisisi_data, pengolahan_sinyal, komunikasi_sensor, diagnostik_sensor.
+Pelestarian: bagian dari rancangan sistem; tidak menghapus komponen lama.

@@ -1,0 +1,31 @@
+/* PEMERIKSAAN ROOT BUS DAN ADAPTOR LINTAS DOKUMEN */
+(function (global) {
+  "use strict";
+  var bus = global.PlanetBintangRootBus;
+  if (!bus) throw new Error("Root Bus tidak tersedia.");
+  var hasil = [];
+  function uji(nama, fungsi) {
+    try { hasil.push({ nama: nama, status: fungsi() ? "lulus" : "gagal" }); }
+    catch (galat) { hasil.push({ nama: nama, status: "gagal", alasan: galat.message || String(galat) }); }
+  }
+  uji("api_root_bus", function () { return typeof bus.emit === "function" && typeof bus.register === "function"; });
+  uji("status_root_bus", function () { return bus.health().keadaan === "aktif"; });
+  uji("adaptor_lintas_jendela", function () { return !!bus.getService("root.transport"); });
+  uji("kanal_peristiwa", function () {
+    var diterima = false;
+    var lepas = bus.on("root.health.test", function () { diterima = true; });
+    bus.emit("root.health.test", { aktif: true });
+    lepas();
+    return diterima;
+  });
+  var laporan = {
+    nama: "Pemeriksaan Root Bus PlanetBintang",
+    versi: "1.1.0",
+    waktu: new Date().toISOString(),
+    status: hasil.every(function (item) { return item.status === "lulus"; }) ? "lulus" : "perlu_perbaikan",
+    pemeriksaan: hasil
+  };
+  global.PBRootBusHealth = laporan;
+  bus.emit("root.health.complete", laporan);
+  global.document.documentElement.setAttribute("data-pb-root-bus", laporan.status);
+}(window));

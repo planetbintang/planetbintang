@@ -1,0 +1,7 @@
+MODULE 471 · Maintenance Mode
+ROOT: system-administration/maintenance-mode
+LAYOUT: Kontrol dan jadwal
+APPEARANCE: Maintenance settings
+FUNCTION: Mengatur jadwal pemeliharaan dan cakupan layanan.
+COMPONENTS: module-header, status-metrics, metadata-form, tenant-record-table, audit-context, export-action
+DATA SOURCE: authenticated VendorDomain Hosting API

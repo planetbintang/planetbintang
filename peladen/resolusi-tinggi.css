@@ -1,0 +1,95 @@
+/* PlanetBintang .L — tampilan resolusi tinggi dan kepadatan piksel adaptif */
+:root {
+  color-scheme: light;
+  --pb-hd-blue: #0981d1;
+  --pb-hd-ink: #12324a;
+  --pb-hd-muted: #58748b;
+  --pb-hd-line: #d6e6f2;
+  --pb-hd-surface: #ffffff;
+  --pb-hd-soft: #f2f8fc;
+  --pb-hd-shadow: 0 18px 48px rgba(19, 67, 101, .10);
+  --pb-hd-content: 1760px;
+}
+html { scroll-behavior: smooth; text-size-adjust: 100%; -webkit-text-size-adjust: 100%; }
+body { min-width: 320px; min-height: 100vh; background: #f5faff; color: var(--pb-hd-ink); text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+img, video, canvas, svg { max-width: 100%; }
+img { image-rendering: auto; }
+main, .main-content, .page-content, .workspace, .dashboard-content { width: min(100% - 40px, var(--pb-hd-content)); margin-inline: auto; }
+button, input, select, textarea { font: inherit; }
+button, a, input, select, textarea { touch-action: manipulation; }
+:focus-visible { outline: 3px solid rgba(9,129,209,.65); outline-offset: 3px; }
+.card, .panel, .metric-card, .workspace-card, .dashboard-card, .fm-github-catalog, .section-block { box-shadow: var(--pb-hd-shadow); }
+.card, .panel, .metric-card, .workspace-card, .dashboard-card { border-color: var(--pb-hd-line); }
+h1, h2, h3, h4 { color: #123b59; text-wrap: balance; }
+p, li, label, input, textarea { text-wrap: pretty; }
+table { width: 100%; border-collapse: collapse; }
+pre, code { overflow-wrap: anywhere; }
+iframe { max-width: 100%; }
+.topbar { backdrop-filter: saturate(1.35) blur(14px); -webkit-backdrop-filter: saturate(1.35) blur(14px); }
+.topbar, .main-nav, .section-heading, .hero, .metrics { max-width: 100%; }
+.metric-card, .vm-home-card, .home-ai-card { min-width: 0; }
+.metric-card strong, .hash-value, .repo-name, .file-name { overflow-wrap: anywhere; }
+button, .button, .text-button, .main-nav a { min-height: 40px; }
+button, .button, .text-button { border-width: 1px; }
+@media (min-width: 1440px) {
+  :root { --pb-hd-content: 1840px; }
+  body { font-size: 16px; }
+  .hero { gap: 48px; }
+  .metrics { gap: 18px; }
+  .metric-card, .panel { padding: 22px; }
+  .section-block { padding: 28px; }
+  .vm-home-grid, .home-ai-gallery { gap: 22px; }
+}
+@media (min-width: 1920px) {
+  :root { --pb-hd-content: 2048px; }
+  body { font-size: 17px; }
+  h1 { font-size: clamp(2.2rem, 2.2vw, 3.4rem); }
+  h2 { font-size: clamp(1.7rem, 1.65vw, 2.5rem); }
+  .topbar { padding-inline: clamp(24px, 3vw, 64px); }
+  .main-nav { gap: 14px; }
+  .metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .vm-home-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 2560px) {
+  :root { --pb-hd-content: 2240px; }
+  body { font-size: 18px; }
+  .metric-card, .panel, .workspace-card, .dashboard-card { padding: 26px; }
+  .section-heading { gap: 36px; }
+}
+@media (min-width: 3840px) {
+  :root { --pb-hd-content: 2560px; }
+  body { font-size: 20px; }
+  h1 { font-size: 3.6rem; }
+  h2 { font-size: 2.8rem; }
+  .topbar { min-height: 88px; }
+  button, .button, .text-button, .main-nav a { min-height: 48px; }
+}
+@media (max-width: 900px) {
+  main, .main-content, .page-content, .workspace, .dashboard-content { width: min(100% - 28px, var(--pb-hd-content)); }
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  main, .main-content, .page-content, .workspace, .dashboard-content { width: min(100% - 20px, var(--pb-hd-content)); }
+  body { font-size: 14px; }
+  .metric-card, .panel, .workspace-card, .dashboard-card { padding: 14px; }
+  .section-block { padding: 14px; }
+  .metrics { gap: 9px; }
+  .vm-home-grid { grid-template-columns: 1fr; }
+}
+@media (min-resolution: 1.5dppx) {
+  body { -webkit-font-smoothing: antialiased; }
+  .card, .panel, .metric-card { border-width: 1px; }
+}
+@media (min-resolution: 2dppx) {
+  img, svg { image-rendering: auto; }
+  .topbar { backdrop-filter: saturate(1.4) blur(16px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+@media print {
+  body { background: #fff; color: #111; }
+  .topbar, .main-nav, button, .text-button { box-shadow: none !important; }
+  main, .main-content, .page-content { width: 100%; max-width: none; }
+}

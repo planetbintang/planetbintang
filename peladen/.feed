@@ -1,0 +1,8 @@
+PB-MENU/1
+ACCOUNT=PUTIHBIRU
+LABEL=Feed
+CATEGORY=dashboard
+URI=pb://PUTIHBIRU/dashboard/feed
+ROUTE=./pb-menu-index.html?menu=dashboard%2Ffeed
+ROOT=./
+PROTOCOL=pb://

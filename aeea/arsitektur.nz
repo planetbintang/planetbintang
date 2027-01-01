@@ -1,0 +1,34 @@
+# Arsitektur AEEA — PlanetBintang
+
+AEEA adalah arsitektur aplikasi dan infrastruktur terpadu PlanetBintang. Sistem ini menghubungkan antarmuka, kernel, runtime, layanan web, registri, domain, DNS, basis data, penyimpanan, dan integrasi.
+
+| Ekstensi | Jumlah | Tanggung jawab |
+|---|---:|---|
+| .ae | 4.200 | Data, katalog, dan skema |
+| .aeea | 2.800 | Aplikasi dan antarmuka |
+| .ea | 2.800 | Sumber daya publik |
+| .ieje | 2.100 | Penghubung dan adapter |
+| .nz | 2.100 | Kernel, konfigurasi, dan kebijakan |
+| **Total** | **14.000** | |
+
+## Struktur folder
+```text
+aeea/
+  aplikasi/ aset/ konfigurasi/ inti/
+  hasil_buatan/ integrasi/ modul/
+  pemasangan/ pandi/ registri/
+  domain/ dns/ dnssec/ pemilik/ pendaftar/
+  publik/ publikasi/ penyimpanan/ tampilan/
+  keamanan/ keuangan/ pemantauan/ jaringan/
+  dukungan/ waktu_jalan/ alat/
+```
+
+Apache menangani HTTP, PHP menjalankan runtime server, dan MariaDB menyediakan penyimpanan relasional. GitHub Pages hanya menyajikan panel statis; layanan server memerlukan host PHP dan basis data.
+
+## Root Bus sebagai pusat kendali
+
+AEEA adalah pemilik dan pengendali Root Bus PlanetBintang. Runtime bersama berada di aeea/waktu_jalan/root_bus.reicjs. Setiap subsistem yang memerlukan komunikasi terpusat harus memuat runtime yang sama, mendaftarkan layanan melalui API PBRootBus, dan mengikuti kebijakan kanal. Tidak diperkenankan membuat registri atau bus tandingan.
+
+Adapter lintas jendela menggunakan BroadcastChannel pada asal yang sama jika API tersedia. Jika tidak tersedia, komunikasi tetap berjalan pada konteks dokumen yang sedang aktif dan status keterbatasan dicatat. Pesan lintas jendela hanya mengirim topik operasional yang diizinkan, dibatasi ukurannya, dan tidak boleh membawa rahasia, kredensial, token, data pembayaran, atau data sesi.
+
+Root Bus peramban bukan pengganti layanan peladen. Basis data, TCP/UDP mentah, DNS, autentikasi, serta operasi istimewa harus melewati gerbang peladen yang memvalidasi identitas dan izin.

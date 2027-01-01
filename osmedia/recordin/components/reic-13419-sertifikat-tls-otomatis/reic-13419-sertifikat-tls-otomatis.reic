@@ -1,0 +1,37 @@
+--- REIC/1 ---
+id: reic-13419-sertifikat-tls-otomatis
+title: "Sertifikat TLS otomatis — Modul 090 / Unit 069"
+group: devops-observabilitas
+component_number: 13419
+style: ./reic-13419-sertifikat-tls-otomatis.css
+script: ./reic-13419-sertifikat-tls-otomatis.js
+render: html-fragment
+runtime: static-compatible
+inputs: query, text, option
+outputs: status, result, event
+integration: reic-event-bus
+integration_scope: browser-local
+integration_events: reic:mount, reic:action, reic:output
+integration_contract: detail.id, detail.title, detail.input, detail.mode
+accessibility: labels, live-output, keyboard-focus
+security: no-eval, no-inline-network, local-processing
+lifecycle: mount, validate, process, emit, render
+error_handling: empty-input, missing-elements, safe-text-output
+state: isolated-component, idempotent-init
+dependencies: vanilla-javascript, standard-css, html-fragment
+api: CustomEvent(reic:action)
+api: CustomEvent(reic:output)
+compatibility: github-pages, static-hosting
+observability: status-text, processed-timestamp
+links: #reic-13419, ../manifest.json
+--- END REIC HEADER ---
+
+<section class="reic-panel" data-reic-component="reic-13419-sertifikat-tls-otomatis" aria-labelledby="reic-13419-sertifikat-tls-otomatis-title">
+  <header class="reic-panel__header"><span class="reic-kicker">devops-observabilitas</span><h2 id="reic-13419-sertifikat-tls-otomatis-title" class="reic-title">Sertifikat TLS otomatis — Modul 090 / Unit 069</h2></header>
+  <p class="reic-description">Modul 13419 · Komponen terintegrasi OS MEDIA VM. Kelola masukan, lihat keluaran, dan hubungkan ke modul lain melalui event REIC.</p>
+  <form class="reic-form" data-reic-form><label for="reic-13419-sertifikat-tls-otomatis-input">Masukan</label><input id="reic-13419-sertifikat-tls-otomatis-input" name="query" type="text" autocomplete="off" placeholder="Masukkan data untuk Sertifikat TLS otomatis — Modul 090 / Unit 069"><label for="reic-13419-sertifikat-tls-otomatis-mode">Mode proses</label><select id="reic-13419-sertifikat-tls-otomatis-mode" name="mode"><option value="ringkas">Ringkas</option><option value="detail">Detail</option><option value="validasi">Validasi</option></select><div class="reic-actions"><button type="submit" data-reic-action>Jalankan modul</button><a href="../manifest.json" class="reic-link">Manifest komponen ↗</a></div></form>
+  <output class="reic-output" data-reic-output aria-live="polite">Menunggu masukan.</output>
+  <footer class="reic-status" data-reic-status>Siap · mode statis · reic-13419-sertifikat-tls-otomatis</footer>
+</section>
+
+<!-- Modul berjalan di browser. Integrasi server, akun, dan penyimpanan bersama harus dikonfigurasi eksplisit. -->

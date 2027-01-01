@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f9ff"><title>PB Icon Directory · PlanetBintang</title>
+<link rel="stylesheet" href="./icons.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../">√ <span>PLANETBINTANG</span></a><div><small>DESIGN SYSTEM / ASSET LIBRARY</small><h1>PB Icon Directory</h1><p>Direktori ikon SVG mandiri untuk seluruh antarmuka PlanetBintang.</p></div><span class="version">PB ICONS · 1.0</span></header>
+<main>
+<section class="toolbar"><label class="search">⌕ <input id="search" type="search" placeholder="Cari nama ikon, kategori, atau kata kunci…" autocomplete="off"></label><select id="category"><option value="all">Semua kategori</option></select><select id="style"><option value="all">Semua gaya</option><option value="outline">Outline</option><option value="duotone">Duotone</option><option value="solid">Solid</option></select><span id="count" aria-live="polite">Memuat ikon…</span></section>
+<section class="intro"><div><b>PB ICON SYSTEM</b><p>Ikon berbasis SVG inline, tajam pada berbagai resolusi, dapat diwarnai melalui CSS, tanpa Lucide dan tanpa ketergantungan CDN.</p></div><div class="stats"><strong id="total">0</strong><small>ICON TERDAFTAR</small></div></section>
+<section id="grid" class="grid" aria-live="polite"></section>
+<section class="guide"><h2>Integrasi</h2><p>Gunakan helper <code>PBIcons.render('home')</code> untuk memasang ikon pada elemen antarmuka.</p><pre><code>&lt;script src="./icons.js"&gt;&lt;/script&gt;
+&lt;span class="pb-icon"&gt;&lt;/span&gt;
+&lt;script&gt;
+document.querySelector('.pb-icon').innerHTML = PBIcons.render('home');
+&lt;/script&gt;</code></pre><p>Salin nama ikon dari kartu. Semua ikon memakai viewBox 24×24 dan atribut aksesibilitas.</p></section>
+</main><footer>PLANETBINTANG · PB PROTOCOL · ICON DIRECTORY</footer><script src="./icons.js"></script><script src="./catalog-2500.js"></script><script src="./directory.js"></script>
+</body></html>

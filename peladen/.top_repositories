@@ -1,0 +1,8 @@
+PB-MENU/1
+ACCOUNT=PUTIHBIRU
+LABEL=Top Repositories
+CATEGORY=dashboard
+URI=pb://PUTIHBIRU/dashboard/top_repositories
+ROUTE=./pb-menu-index.html?menu=dashboard%2Ftop_repositories
+ROOT=./
+PROTOCOL=pb://

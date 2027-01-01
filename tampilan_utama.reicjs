@@ -1,0 +1,55 @@
+{% case include.nomor %}
+{% when 0 %}
+{% raw %}
+<script id="pb-ekosistem-direktori-runtime">
+
+(()=>{const root=document.getElementById('pb-ekosistem-direktori');if(!root||root.dataset.ready==='yes')return;root.dataset.ready='yes';const input=root.querySelector('#pbEkosistemCari'),count=root.querySelector('#pbEkosistemJumlah'),cards=[...root.querySelectorAll('[data-pb-ekosistem-item]')],groups=[...root.querySelectorAll('.pb-ekosistem-group')];const apply=()=>{const q=(input.value||'').trim().toLocaleLowerCase('id');let visible=0;cards.forEach(card=>{const show=!q||card.textContent.toLocaleLowerCase('id').includes(q);card.hidden=!show;if(show)visible++});groups.forEach(group=>{group.hidden=!group.querySelector('[data-pb-ekosistem-item]:not([hidden])')});count.textContent=visible+' dari '+cards.length+' item ditampilkan'};input.addEventListener('input',apply);const homeSearch=document.getElementById('homeSearchInput');if(homeSearch){homeSearch.addEventListener('input',()=>{input.value=homeSearch.value;apply()})}})();
+
+</script>
+{% endraw %}
+{% when 1 %}
+{% raw %}
+<script id="pb1500FileCatalogRuntime">
+
+(()=>{const root=document.getElementById('pb1500FileCatalog');if(!root||root.dataset.ready==='yes')return;root.dataset.ready='yes';
+const utama=["akun","akses","administrasi","alamat","analitik","aplikasi","arsip","aset","audit","bahasa","berkas","bisnis","cadangan","citra","data","dasbor","database","dokumen","domain","dukungan","ekspor","entri","galeri","gambar","hak","halaman","identitas","indeks","informasi","integrasi","jaringan","katalog","keamanan","konfigurasi","konten","layanan","log","media","mesin","modul","monitor","navigasi","notifikasi","operasi","pengguna","perpustakaan","proses","proyek","ruang","sistem"],fungsi=["utama","pengelola","pencatat","pemeriksa","pengatur","penyimpan","pemantau","pencarian","penghubung","penerbit","pembaca","penulis","pengolah","pengirim","penerima","pemulih","pencadangan","pemindai","pelindung","penguji","perancang","penyusun","penghitung","penyaring","penampil","pengarah","pengindeks","pengarsip","pengendali","pelayanan"],ekstensi=[".reic",".reicss",".reicjs",".reicg",".reicdb",".ae",".ea",".aeea",".ieje",".nz",".html",".css",".js",".php",".sql",".xml",".yml",".md",".svg",".png",".webp",".txt",".ini",".conf",".log",".wasm",".json",".toml",".csv",".pdf"];
+const internal=new Set(ekstensi.slice(0,10));const data=[];
+for(let a=0;a<utama.length;a++)for(let b=0;b<fungsi.length;b++){const ext=ekstensi[(a*fungsi.length+b)%ekstensi.length];data.push({name:utama[a]+'_'+fungsi[b]+ext,ext,kind:internal.has(ext)?'internal':'external'});}
+const search=root.querySelector('#pb1500Search'),type=root.querySelector('#pb1500Type'),grid=root.querySelector('#pb1500Grid'),status=root.querySelector('#pb1500Status'),prev=root.querySelector('#pb1500Prev'),next=root.querySelector('#pb1500Next');let page=0;const pageSize=50;
+const filtered=()=>data.filter(x=>(type.value==='all'||x.kind===type.value)&&(!search.value||x.name.toLocaleLowerCase('id').includes(search.value.trim().toLocaleLowerCase('id'))));
+function render(){const rows=filtered(),pages=Math.max(1,Math.ceil(rows.length/pageSize));page=Math.min(page,pages-1);const shown=rows.slice(page*pageSize,(page+1)*pageSize);grid.innerHTML=shown.map(x=>'<article class="pb1500-item"><span class="pb1500-icon" aria-hidden="true">▤</span><span class="pb1500-name"><b>'+x.name+'</b><small>'+x.ext+' · '+(x.kind==='internal'?'Ekstensi internal':'Ekstensi eksternal')+'</small></span><span class="pb1500-kind '+x.kind+'">'+(x.kind==='internal'?'INTERNAL':'EKSTERNAL')+'</span></article>').join('');status.textContent=rows.length?'Menampilkan '+(page*pageSize+1)+'–'+(page*pageSize+shown.length)+' dari '+rows.length+' entri':'Tidak ada berkas yang cocok';prev.disabled=page===0;next.disabled=page>=pages-1;root.querySelector('#pb1500Total').textContent=rows.length.toLocaleString('id-ID')+' / 1.500 ENTRI';}
+search.addEventListener('input',()=>{page=0;render()});type.addEventListener('change',()=>{page=0;render()});prev.addEventListener('click',()=>{page=Math.max(0,page-1);render()});next.addEventListener('click',()=>{page++;render()});render();
+})();
+
+</script>
+{% endraw %}
+{% when 2 %}
+{% raw %}
+<script type="module">
+
+(async()=>{try{const tanggapan=await fetch("./DEWASA/mesin_pencarian.ieje",{cache:"no-cache"});if(!tanggapan.ok)throw new Error("Berkas mesin DEWASA tidak ditemukan");const sumber=await tanggapan.text();const alamat=URL.createObjectURL(new Blob([sumber],{type:"text/javascript"}));try{await import(alamat)}finally{URL.revokeObjectURL(alamat)}}catch(kesalahan){console.error("DEWASA gagal dimuat:",kesalahan)}})();
+
+</script>
+{% endraw %}
+{% when 3 %}
+{% raw %}
+<script type="module">
+
+(async()=>{
+  try{
+    const dasar=new URL("./konfigurasi_tampilan/",window.location.href);
+    window.PB_TATA_LETAK_BASE=dasar.href;
+    const jawaban=await fetch(new URL("mesin_tampilan.ieje",dasar),{cache:"no-cache"});
+    if(!jawaban.ok) throw new Error("Mesin tata letak tidak dapat dibaca: HTTP "+jawaban.status);
+    const kode=await jawaban.text();
+    const alamat=URL.createObjectURL(new Blob([kode],{type:"text/javascript"}));
+    try{await import(alamat)}finally{URL.revokeObjectURL(alamat)}
+  }catch(kesalahan){
+    document.documentElement.dataset.pbKonfigurasiTampilan="gagal";
+    console.error("PlanetBintang: penerapan tata letak terpadu gagal.",kesalahan);
+  }
+})();
+
+</script>
+{% endraw %}
+{% endcase %}

@@ -1,0 +1,5 @@
+FUNGSI penyaringan_identitas
+MASUKAN data_perangkat, keadaan_sistem
+LANGKAH periksa(data_perangkat)
+LANGKAH hasilkan_status(keadaan_sistem)
+KELUARAN hasil_pemeriksaan

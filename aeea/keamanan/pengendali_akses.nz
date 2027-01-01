@@ -1,0 +1,9 @@
+KEAMANAN_LIKS
+NAMA=pengendali_akses
+BAHASA=Indonesia
+PRINSIP=hak_akses_minimum
+PEMERIKSAAN=identitas,peran,izin,masukan
+RAHASIA=jangan_tampilkan_jangan_catat
+SESI=masa_berlaku_terbatas
+PERUBAHAN=catat_pelaku_waktu_dan_hasil
+KEGAGALAN=tolak_dengan_aman

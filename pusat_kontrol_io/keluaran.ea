@@ -1,0 +1,8 @@
+KONTRAK KELUARAN
+HASIL: objek_terdaftar, objek_ditolak, objek_dikeluarkan, antrean_diproses
+INDEKS: bilangan_urut_meningkat
+JUMLAH: total_objek, direktori, berkas
+UKURAN: byte, bit, KB, MB, GB, TB, PB
+KONVERSI: 1_byte = 8_bit
+STATUS: terdaftar, menunggu, ditolak, dikeluarkan
+PENCATATAN: waktu, tindakan, indeks, hasil

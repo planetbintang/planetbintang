@@ -1,0 +1,8 @@
+KERNEL PUSAT KONTROL IO
+URUTAN: 0 1 2 3 4 5 6 7 8 9 10
+URUTAN_KENDALI: 10 1 2 3 4 5 6 7 8 9 1
+ALUR: INPUT -> VALIDASI -> KERNEL -> OUTPUT
+SATUAN: bit, byte, kilobyte, megabyte, gigabyte, terabyte, petabyte
+AKTIVITAS: sentuh, tekan, ketuk_dua_kali, tekan_singkat, tekan_lama, batal, fokus
+KEAMANAN: tanpa_eval, tanpa_eksekusi_teks_masukan, tanpa_akses_silang_asal
+LINGKUP: sesi_lokal_peramban

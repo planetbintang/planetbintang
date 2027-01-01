@@ -1,0 +1,8 @@
+[aplikasi]
+id=liks.dasbor
+name=Pusat Sistem LIKS
+version=1.0.0
+entry=index.html
+runtime=liks_extension_runtime
+modules=peladen_web,basis_data,sisi_server,penyimpanan,pemantauan
+locale=id-ID

@@ -1,0 +1,11 @@
+IRVZ::PENGATURAN_LAYANAN
+nama_layanan=irvz
+alamat_dengar=127.0.0.1
+port=8080
+mode=aman
+batas_masukan=1048576
+batas_koneksi=128
+catatan_log=../pencatatan/peristiwa.ea
+direktori_data=../penyimpanan/data
+aktifkan_pemantauan=ya
+aktifkan_pemulihan=ya

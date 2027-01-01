@@ -1,0 +1,15 @@
+PLANETBINTANG — INTEGRASI TERPADU
+Tujuan: menyatukan penemuan, pemetaan, penghubungan, penghitungan, dan validasi jalur sistem di repositori .L.
+Pelestarian: jangan menghapus atau mengganti kode lama; lapisan ini menambahkan indeks, aturan, dan referensi.
+Pemindaian: telusuri pohon berkas repositori secara rekursif; kecualikan .git, cache sementara, dan keluaran hasil pindai.
+Setiap berkas dicatat dengan jalur relatif, ekstensi, ukuran bila tersedia, sidik berkas bila tersedia, dan status akses.
+Hubungkan sistem melalui referensi jalur relatif; tautan hanya dianggap aktif setelah pemeriksaan keberadaan.
+Rumus: jumlah S=a+b+c; kuadrat Q=n²; perkalian P=a×b; gabungan H=S+Q+P.
+Skor cakupan = referensi valid / referensi ditemukan × 100. Jika penyebut nol, hasil 0 dan status KOSONG.
+Status relasi: TERHUBUNG, TIDAK_DITEMUKAN, TIDAK_DAPAT_DIAKSES, PERLU_VALIDASI.
+Jumlah paket: 500 berkas pada dua komit berturut-turut.
+Komposisi ekstensi: 167 .aeea, 167 .ieje, 166 .nz.
+Folder integrasi: jalur_penghubung, mesin_aritmatika, mesin_perhitungan, pemetaan_berkas, penghubung_sistem, pusat_kendali, validasi_integrasi.
+Manifest jalur harus dihasilkan dari pohon repositori aktual saat runtime; jangan mengarang jalur yang belum ditemukan.
+Semua operasi tulis bersifat tambah-saja kecuali ada persetujuan eksplisit.
+Rujukan cabang: io; akar repositori: /.L/.

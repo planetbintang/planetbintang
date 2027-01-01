@@ -1,0 +1,8 @@
+{
+  "name": "planetbintang-protokol-pb",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/selftest.mjs"
+  }
+}

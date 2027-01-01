@@ -1,0 +1,167 @@
+{
+  "schema": "pb-cloud-features/v1",
+  "target": 1000,
+  "perGroup": 50,
+  "groups": [
+    {
+      "id": "dashboard",
+      "name": "Dashboard",
+      "category": "Dashboard & Analytics",
+      "target": 50,
+      "status": "foundation",
+      "requiresBackend": true
+    },
+    {
+      "id": "datacenter",
+      "name": "Data Center",
+      "category": "Data Center Infrastructure",
+      "target": 50,
+      "status": "foundation",
+      "requiresBackend": true
+    },
+    {
+      "id": "cloud",
+      "name": "Cloud Computing",
+      "category": "Cloud Computing",
+      "target": 50,
+      "status": "foundation",
+      "requiresBackend": true
+    },
+    {
+      "id": "server",
+      "name": "Server Management",
+      "category": "Server Management",
+      "target": 50,
+      "status": "foundation",
+      "requiresBackend": true
+    },
+    {
+      "id": "virtualization",
+      "name": "Virtualization",
+      "category": "Virtualization",
+      "target": 50,
+      "status": "foundation",
+      "requiresBackend": true
+    },
+    {
+      "id": "network",
+      "name": "Network Center",
+      "category": "Network & Routing",
+      "target": 50,
+      "status": "foundation",
+      "requiresBackend": true
+    },
+    {
+      "id": "ipmanagement",
+      "name": "IP Management",
+      "category": "IP & DNS",
+      "target": 50,
+      "status": "foundation",
+      "requiresBackend": true
+    },
+    {
+      "id": "dns",
+      "name": "DNS Management",
+      "category": "IP & DNS",
+      "target": 50,
+      "status": "foundation",
+      "requiresBackend": true
+    },
+    {
+      "id": "domain",
+      "name": "Domain Management",
+      "category": "Domain & Hosting",
+      "target": 50,
+      "status": "foundation",
+      "requiresBackend": true
+    },
+    {
+      "id": "storage",
+      "name": "Storage Center",
+      "category": "Storage & Database",
+      "target": 50,
+      "status": "foundation",
+      "requiresBackend": true
+    },
+    {
+      "id": "database",
+      "name": "Database Center",
+      "category": "Storage & Database",
+      "target": 50,
+      "status": "foundation",
+      "requiresBackend": true
+    },
+    {
+      "id": "kubernetes",
+      "name": "Kubernetes",
+      "category": "Container & Kubernetes",
+      "target": 50,
+      "status": "foundation",
+      "requiresBackend": true
+    },
+    {
+      "id": "monitoring",
+      "name": "Monitoring",
+      "category": "Monitoring & Observability",
+      "target": 50,
+      "status": "foundation",
+      "requiresBackend": true
+    },
+    {
+      "id": "security",
+      "name": "Security Center",
+      "category": "Security & Authentication",
+      "target": 50,
+      "status": "foundation",
+      "requiresBackend": true
+    },
+    {
+      "id": "backup",
+      "name": "Backup & Recovery",
+      "category": "Backup & Recovery",
+      "target": 50,
+      "status": "foundation",
+      "requiresBackend": true
+    },
+    {
+      "id": "power",
+      "name": "Power Management",
+      "category": "Power & Cooling",
+      "target": 50,
+      "status": "foundation",
+      "requiresBackend": true
+    },
+    {
+      "id": "cooling",
+      "name": "Cooling Management",
+      "category": "Power & Cooling",
+      "target": 50,
+      "status": "foundation",
+      "requiresBackend": true
+    },
+    {
+      "id": "billing",
+      "name": "Billing Center",
+      "category": "Billing & Subscription",
+      "target": 50,
+      "status": "foundation",
+      "requiresBackend": true
+    },
+    {
+      "id": "api",
+      "name": "API Management",
+      "category": "API & Integration",
+      "target": 50,
+      "status": "foundation",
+      "requiresBackend": true
+    },
+    {
+      "id": "configuration",
+      "name": "System Configuration",
+      "category": "System Configuration",
+      "target": 50,
+      "status": "foundation",
+      "requiresBackend": true
+    }
+  ]
+}

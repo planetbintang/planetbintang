@@ -1,0 +1,35 @@
+# BERKAS BOOT LIKS 13339
+# Bahasa: Indonesia
+# Partisi: SERVICE
+# Kelompok: layanan_baterai
+# Fungsi: pengelolaan_sesi
+# Jenis: IEJE
+[naskah]
+nama_sistem = "BOOT LIKS"
+nama_layanan = "layanan_baterai"
+nama_operasi = "pengelolaan_sesi"
+peran_berkas = "penghubung dan penerjemah antarbagian"
+status_awal = "siap_diperiksa"
+versi_aturan = "1"
+pemetaan_masuk = validasi
+pemetaan_keluar = normalisasi
+kegagalan_hubung = coba_pulih
+[masukan]
+permintaan = "data_layanan_yang_sah"
+identitas = "wajib_diperiksa"
+parameter = "periksa_tipe_dan_batas"
+[kendali]
+langkah_01 = "periksa_ketersediaan_layanan"
+langkah_02 = "periksa_konfigurasi_dan_izin"
+langkah_03 = "jalankan_pengelolaan_sesi"
+langkah_04 = "catat_hasil_dan_waktu"
+langkah_05 = "kembalikan_status"
+[ketentuan]
+berkas_asal = "jangan_diubah_tanpa_otorisasi"
+data_rusak = "hentikan_dan_laporkan"
+operasi_ganda = "cegah_dengan_kunci_permintaan"
+pemulihan = "gunakan_titik_pulih_terakhir"
+[keluaran]
+berhasil = "status_selesai"
+gagal = "status_gagal_dengan_keterangan"
+catatan = "wajib_disimpan"

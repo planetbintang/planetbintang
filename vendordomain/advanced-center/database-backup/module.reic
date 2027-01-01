@@ -1,0 +1,7 @@
+MODULE 458 · Database Backup
+ROOT: system-administration/database-backup
+LAYOUT: Jadwal dan riwayat
+APPEARANCE: Backup manager
+FUNCTION: Mengelola jadwal dan riwayat backup database.
+COMPONENTS: module-header, status-metrics, metadata-form, tenant-record-table, audit-context, export-action
+DATA SOURCE: authenticated VendorDomain Hosting API

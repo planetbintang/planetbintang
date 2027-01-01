@@ -1,0 +1,21 @@
+PENYIMPANAN_LIKS
+NAMA=pengelola_data
+BAHASA=Indonesia
+JENIS=penyimpanan_utama
+AKAR=liks/penyimpanan
+DATA=akun,pengaturan,sesi,catatan,indeks,arsip
+ATURAN_AKSES=berdasarkan_peran
+ATURAN_TULIS=validasi_sebelum_simpan
+ATURAN_BACA=periksa_hak_akses
+PROSEDUR=simpan_data
+  TERIMA=permintaan_data
+  PERIKSA=hak_akses
+  PERIKSA=kelengkapan_data
+  JIKA semua_pemeriksaan_lulus
+    SIMPAN=permintaan_data
+    CATAT=perubahan_berhasil
+  JIKA_TIDAK
+    TOLAK=permintaan_data
+    CATAT=perubahan_ditolak
+  AKHIR_JIKA
+AKHIR_PROSEDUR

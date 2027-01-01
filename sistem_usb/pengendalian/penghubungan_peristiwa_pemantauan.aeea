@@ -1,0 +1,10 @@
+JENIS=KOMPONEN_USB
+NAMA=penghubungan_peristiwa_pemantauan
+BIDANG=pengendalian
+STATUS=AKTIF
+TUJUAN=Menjalankan penghubungan peristiwa pada sistem USB.
+MASUKAN=KONDISI_PERANGKAT, DATA_VALID
+KELUARAN=HASIL_OPERASI
+IZIN=PERSETUJUAN_PENGGUNA
+VALIDASI=WAJIB_SEBELUM_OPERASI
+CATATAN=Operasi dibatasi pada kemampuan peramban dan izin perangkat.

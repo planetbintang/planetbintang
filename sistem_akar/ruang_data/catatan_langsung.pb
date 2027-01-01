@@ -1,0 +1,1 @@
+{"identitas":"catatan_langsung","sistem":"PLANETBINTANG","akar":".","fungsi":"pencatatan_peristiwa","algoritma":"operasi_biner","aktif":true,"standar":"bahasa_indonesia","skema":"pb://","versi":"1.0.0"}

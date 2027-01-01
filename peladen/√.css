@@ -1,0 +1,4 @@
+/* Compatibility entrypoint: final PB Modal Engine styles are loaded after legacy CSS. */
+#pb-os-shell{position:fixed;inset:0;z-index:19980;pointer-events:none;color:#123e62;font-family:Inter,system-ui,sans-serif}
+#pb-os-shell button,#pb-os-shell input{font:inherit}
+#pb-os-shell .pbos-toolbar,#pb-os-shell .pbos-drawer,#pb-os-shell .pbos-status-note{pointer-events:auto}

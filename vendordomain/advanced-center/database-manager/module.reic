@@ -1,0 +1,7 @@
+MODULE 457 · Database Manager
+ROOT: system-administration/database-manager
+LAYOUT: Daftar database dan tabel
+APPEARANCE: Database console
+FUNCTION: Mengelola inventaris database dan tabel.
+COMPONENTS: module-header, status-metrics, metadata-form, tenant-record-table, audit-context, export-action
+DATA SOURCE: authenticated VendorDomain Hosting API

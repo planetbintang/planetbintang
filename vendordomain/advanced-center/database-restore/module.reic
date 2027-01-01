@@ -1,0 +1,7 @@
+MODULE 459 · Database Restore
+ROOT: system-administration/database-restore
+LAYOUT: Daftar cadangan
+APPEARANCE: Restore wizard
+FUNCTION: Mencatat validasi dan permintaan pemulihan backup.
+COMPONENTS: module-header, status-metrics, metadata-form, tenant-record-table, audit-context, export-action
+DATA SOURCE: authenticated VendorDomain Hosting API

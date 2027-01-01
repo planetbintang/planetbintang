@@ -1,0 +1,2 @@
+/** REIC Database Engine: pure readiness adapter. Side effects belong in an authorized runtime service. */
+export function prepare22Work(input = {}) { const required=["requestId","operation","scope","authorization"]; const missing=required.filter((key)=>input[key]===undefined||input[key]===null||input[key]===""); return {systemId:22,system:"REIC Database Engine",ready:missing.length===0,missing,requiresRuntime:true}; }

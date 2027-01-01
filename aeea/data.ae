@@ -1,0 +1,14 @@
+LIKS-DATA/1
+name=Kontrak Data Inti PlanetBintang LIKS
+version=1.1
+engine=adapter-selected
+encoding=utf-8
+schema-version=1
+transactions=required
+prepared-statements=required
+migrations=versioned
+backup=scheduled-and-verified
+private-data-root=penyimpanan/pribadi
+public-data-root=publik
+secrets=environment-only
+entities=users,sessions,applications,services,files,audit_events,settings

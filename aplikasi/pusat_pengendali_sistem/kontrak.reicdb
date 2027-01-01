@@ -1,0 +1,9 @@
+REIC-DATA/1
+entity=layanan
+fields=id:string,nama:string,keterangan:string,status:enum(tersedia,terhenti),waktuPeriksa:datetime
+storage=browser-memory
+persistence=none
+validation=id-required,nama-required,status-enum
+entity=catatan
+fields=waktu:datetime,pesan:string,tingkat:enum(info,peringatan,gagal)
+retention=30

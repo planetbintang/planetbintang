@@ -1,0 +1,1 @@
+{"identitas":"situs_tertutup","sistem":"PLANETBINTANG","akar":".","fungsi":"pemetaan","algoritma":"validasi_berlapis","aktif":true,"standar":"bahasa_indonesia","skema":"pb://","versi":"1.0.0"}

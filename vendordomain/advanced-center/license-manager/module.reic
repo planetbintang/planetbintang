@@ -1,0 +1,7 @@
+MODULE 474 · License Manager
+ROOT: system-administration/license-manager
+LAYOUT: Tabel lisensi
+APPEARANCE: Status dan masa berlaku
+FUNCTION: Mengelola metadata lisensi dan masa berlaku; tidak menyimpan kunci lisensi.
+COMPONENTS: module-header, status-metrics, metadata-form, tenant-record-table, audit-context, export-action
+DATA SOURCE: authenticated VendorDomain Hosting API

@@ -1,0 +1,61 @@
+/* PEMUAT PERAMBAN ROOT AEEA — satu akar proyek untuk jalur ./ dan /. */
+(function(global){
+"use strict";
+var dokumen=global.document;if(!dokumen)return;
+if(dokumen.documentElement.getAttribute("data-pb-runtime")==="aktif"||global.__PB_ROOT_LOADER__)return;
+global.__PB_ROOT_LOADER__=true;
+var lokasi=global.location;
+var segmen=lokasi.pathname.split("/").filter(Boolean),indeks=segmen.indexOf(".L");
+var akarProyek=lokasi.origin+(indeks>=0?"/.L/":"/");
+var dasarAEEA=new URL("aeea/",akarProyek);
+global.PlanetBintangAkarProyek=akarProyek;
+function alamat(jalur,mode){
+ var nilai=String(jalur||"").trim();if(!nilai)throw new Error("Jalur berkas kosong.");
+ if(mode==="akar"||nilai.charAt(0)==="/")return new URL(nilai.replace(/^\/+/, ""),akarProyek).href;
+ return new URL(nilai,dasarAEEA).href;
+}
+global.PlanetBintangAlamat=function(jalur,mode){return alamat(jalur,mode);};
+function ambil(jalur){
+ var utama=alamat(jalur),cadangan=alamat("aeea/"+String(jalur).replace(/^(\.\/)+/,"").replace(/^\/+/, ""),"akar");
+ function minta(url){if(global.fetch)return global.fetch(url,{credentials:"same-origin",cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status+" pada "+url);return r.text();});
+ return new Promise(function(ok,fail){var x=new XMLHttpRequest();x.open("GET",url,true);x.onreadystatechange=function(){if(x.readyState!==4)return;if(x.status>=200&&x.status<300)ok(x.responseText);else fail(new Error("HTTP "+x.status+" pada "+url));};x.onerror=function(){fail(new Error("Jaringan gagal: "+url));};x.send();});}
+ return minta(utama).catch(function(galat){if(cadangan===utama)throw galat;return minta(cadangan);});
+}
+function muatGaya(jalur){return ambil(jalur).then(function(isi){var gaya=dokumen.createElement("style");gaya.setAttribute("data-pb-extension",".reicss");gaya.textContent=isi;(dokumen.head||dokumen.documentElement).appendChild(gaya);});}
+function bersihkanMarkup(akar){
+ Array.prototype.forEach.call(akar.querySelectorAll("script,iframe,object,embed,base,meta[http-equiv]"),function(e){e.remove();});
+ Array.prototype.forEach.call(akar.querySelectorAll("*"),function(e){Array.prototype.slice.call(e.attributes||[]).forEach(function(a){var n=a.name.toLowerCase(),v=String(a.value||"").trim().toLowerCase();if(n.indexOf("on")===0||((n==="href"||n==="src"||n==="xlink:href"||n==="formaction")&&/^(javascript|vbscript):/.test(v)))e.removeAttribute(a.name);});});
+ return akar;
+}
+function muatTampilan(jalur){return ambil(jalur).then(function(isi){if(!global.DOMParser)throw new Error("DOMParser tidak tersedia.");var hasil=new DOMParser().parseFromString(isi,"text/html"),sumber=bersihkanMarkup(hasil.body||hasil.documentElement),wadah=dokumen.getElementById("pb-app-view");if(!wadah){wadah=dokumen.createElement("div");wadah.id="pb-app-view";dokumen.body.appendChild(wadah);}wadah.replaceChildren();while(sumber.firstChild)wadah.appendChild(dokumen.importNode?dokumen.importNode(sumber.firstChild,true):sumber.firstChild);return true;});}
+function muatFungsi(jalur){return ambil(jalur).then(function(isi){var blob=new Blob([isi+"\n//# sourceURL=planetbintang-"+jalur.replace(/[^a-z0-9_.-]/gi,"_")],{type:"text/javascript"}),url=URL.createObjectURL(blob);return new Promise(function(ok,fail){var s=dokumen.createElement("script");s.src=url;s.async=false;s.setAttribute("data-pb-extension",".reicjs");s.onload=function(){URL.revokeObjectURL(url);ok();};s.onerror=function(){URL.revokeObjectURL(url);fail(new Error("Pemuatan fungsi gagal: "+jalur));};dokumen.head.appendChild(s);});});}
+function gagal(e){
+ var root=global.PlanetBintangRootBus;if(root){root.setState("gagal");root.report("RUNTIME_GAGAL",e&&e.message||String(e));}
+ var status=dokumen.getElementById("pb-runtime-status");if(status)status.textContent="PLANETBINTANG · PEMUATAN GAGAL";
+ var wadah=dokumen.getElementById("pb-app-view");if(wadah){var panel=dokumen.createElement("section");panel.className="pb-runtime-error";panel.setAttribute("role","alert");panel.textContent="Sistem belum dapat dimuat. "+(e&&e.message||String(e));wadah.appendChild(panel);}
+ if(global.console&&console.error)console.error("[PlanetBintang ROOT]",e);
+}
+function mulai(){
+ var status=dokumen.getElementById("pb-runtime-status");
+ if(!status){status=dokumen.createElement("div");status.id="pb-runtime-status";status.className="pb-runtime-status";status.setAttribute("role","status");status.setAttribute("aria-live","polite");status.textContent="PLANETBINTANG · MENYIAPKAN ROOT BUS";(dokumen.body||dokumen.documentElement).appendChild(status);}
+ if(!dokumen.getElementById("pb-app-view")){var wadah=dokumen.createElement("div");wadah.id="pb-app-view";(dokumen.body||dokumen.documentElement).appendChild(wadah);}
+ ambil("konfigurasi/peramban.aeea").then(function(isi){
+  var pengaturan=JSON.parse(isi);global.PlanetBintangRootConfig=pengaturan;
+  return muatFungsi(pengaturan.bus)
+   .then(function(){var root=global.PlanetBintangRootBus;if(!root||typeof root.emit!=="function"||typeof root.setState!=="function")throw new Error("ROOT BUS tidak menyediakan kontrak komunikasi.");root.emit("runtime.loading",{pusat:"AEEA",akar:akarProyek,jalur:["./","/"]});})
+   .then(function(){return pengaturan.kompatibilitas?muatFungsi(pengaturan.kompatibilitas):null;})
+   .then(function(){return pengaturan.adaptorLintasJendela?muatFungsi(pengaturan.adaptorLintasJendela):null;})
+   .then(function(){return pengaturan.integrasi?muatFungsi(pengaturan.integrasi):null;})
+   .then(function(){return global.PlanetBintangRootIntegrasi||null;})
+   .then(function(){return pengaturan.pemetaan?ambil(pengaturan.pemetaan).then(function(teks){global.PlanetBintangRootMap=JSON.parse(teks);}):null;})
+   .then(function(){return muatGaya(pengaturan.gaya);})
+   .then(function(){return muatTampilan(pengaturan.tampilan);})
+   .then(function(){return muatFungsi(pengaturan.fungsi);})
+   .then(function(){return pengaturan.gayaTambahan?muatGaya(pengaturan.gayaTambahan):null;})
+   .then(function(){return pengaturan.diagnostik?muatFungsi(pengaturan.diagnostik):null;})
+   .then(function(){return pengaturan.pusatProtokol?muatFungsi(pengaturan.pusatProtokol):null;})
+   .then(function(){var root=global.PlanetBintangRootBus;if(root){root.setState("aktif");root.emit("runtime.ready",{pusat:"AEEA",versi:pengaturan.versi||"2.1.0",lapisan:9,akar:akarProyek});}});
+ }).then(function(){status.textContent="PLANETBINTANG · ROOT BUS AKTIF";dokumen.documentElement.setAttribute("data-pb-runtime","aktif");dokumen.dispatchEvent(new CustomEvent("pb:runtime-ready",{detail:{versi:"2.1.0",pusat:"AEEA",akar:akarProyek}}));}).catch(gagal);
+}
+if(dokumen.body)mulai();else dokumen.addEventListener("DOMContentLoaded",mulai,{once:true});
+})(window);

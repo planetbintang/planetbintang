@@ -1,0 +1,9 @@
+{
+  "id": 21,
+  "key": "local-storage",
+  "name": "Penyimpanan lokal",
+  "selector": "[data-local-storage],.local-storage",
+  "description": "Audit penyimpanan preferensi/draft lokal, namespace, kuota, dan ketersediaan browser.",
+  "nonDestructive": true,
+  "backendVerified": false
+}

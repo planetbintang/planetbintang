@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f8fc"><meta name="description" content="Panel administrasi server, hosting, domain, DNS, basis data, keamanan, dan layanan PlanetBintang.">
+<title>Panel Server PlanetBintang</title><link rel="stylesheet" href="gaya.css">
+</head>
+<body>
+<div class="kerangka">
+<aside class="sisi" id="sisi">
+  <a class="merek" href="#ringkasan"><span class="lambang">PB</span><span><b>PLANETBINTANG</b><small>PANEL SERVER</small></span></a>
+  <div class="identitas"><span class="titik-hijau"></span><span id="statusRuntime">Runtime .L siap</span></div>
+  <nav id="navigasi" aria-label="Navigasi panel">
+    <button class="kelompok" data-kelompok="utama">UTAMA</button>
+    <a class="tautan aktif" href="#ringkasan" data-halaman="ringkasan"><i>▦</i> Ringkasan</a>
+    <a class="tautan" href="#pemantauan" data-halaman="pemantauan"><i>◷</i> Pemantauan</a>
+    <button class="kelompok" data-kelompok="hosting">HOSTING DAN WEB</button>
+    <a class="tautan" href="#situs" data-halaman="situs"><i>▣</i> Situs web</a>
+    <a class="tautan" href="#domain" data-halaman="domain"><i>◎</i> Domain</a>
+    <a class="tautan" href="#dns" data-halaman="dns"><i>⌁</i> DNS</a>
+    <a class="tautan" href="#sertifikat" data-halaman="sertifikat"><i>♧</i> Sertifikat SSL</a>
+    <a class="tautan" href="#aplikasi" data-halaman="aplikasi"><i>▤</i> Aplikasi</a>
+    <button class="kelompok" data-kelompok="server">SERVER</button>
+    <a class="tautan" href="#layanan" data-halaman="layanan"><i>▥</i> Layanan</a>
+    <a class="tautan" href="#sumberdaya" data-halaman="sumberdaya"><i>▧</i> Sumber daya</a>
+    <a class="tautan" href="#terminal" data-halaman="terminal"><i>⌘</i> Terminal</a>
+    <a class="tautan" href="#jadwal" data-halaman="jadwal"><i>◴</i> Penjadwal</a>
+    <button class="kelompok" data-kelompok="data">DATA DAN AKSES</button>
+    <a class="tautan" href="#basisdata" data-halaman="basisdata"><i>▦</i> Basis data</a>
+    <a class="tautan" href="#berkas" data-halaman="berkas"><i>▰</i> Pengelola berkas</a>
+    <a class="tautan" href="#ftp" data-halaman="ftp"><i>⇅</i> FTP dan SSH</a>
+    <a class="tautan" href="#email" data-halaman="email"><i>✉</i> Email</a>
+    <button class="kelompok" data-kelompok="pengamanan">PENGAMANAN</button>
+    <a class="tautan" href="#keamanan" data-halaman="keamanan"><i>⬡</i> Keamanan</a>
+    <a class="tautan" href="#cadangan" data-halaman="cadangan"><i>◫</i> Cadangan</a>
+    <a class="tautan" href="#catatan" data-halaman="catatan"><i>≡</i> Catatan sistem</a>
+    <button class="kelompok" data-kelompok="administrasi">ADMINISTRASI</button>
+    <a class="tautan" href="#pengguna" data-halaman="pengguna"><i>♙</i> Pengguna</a>
+    <a class="tautan" href="#tagihan" data-halaman="tagihan"><i>▤</i> Paket dan kuota</a>
+    <a class="tautan" href="#pengaturan" data-halaman="pengaturan"><i>⚙</i> Pengaturan</a>
+  </nav>
+  <div class="sisi-bawah"><span>MESIN</span><b>PlanetBintang .L</b><small>Panel administrasi terpadu</small></div>
+</aside>
+<main class="utama">
+<header class="atas"><button class="ikon-tombol" id="tombolSisi" aria-label="Buka navigasi">☰</button><div class="jejak">PlanetBintang <span>/</span> <b id="judulJejak">Ringkasan</b></div><div class="atas-kanan"><span class="status-chip"><i></i> Antarmuka aktif</span><button class="ikon-tombol" id="tombolSegarkan" title="Segarkan">↻</button><button class="akun">PB</button></div></header>
+<div class="isi">
+<section class="sambutan"><div><p class="alis">PUSAT KENDALI INFRASTRUKTUR</p><h1 id="judulHalaman">Ringkasan server</h1><p id="uraianHalaman">Pantau layanan hosting, domain, dan kesehatan infrastruktur dari satu tempat.</p></div><div class="tanggal" id="waktuKini"></div></section>
+<div id="isiHalaman" aria-live="polite"></div>
+<footer>PlanetBintang .L · Panel Server · Antarmuka statis memerlukan layanan backend terautentikasi untuk operasi server nyata.</footer>
+</div>
+</main>
+</div>
+<div class="pemberitahuan" id="pemberitahuan" role="status"></div>
+<dialog id="dialogForm"><form method="dialog" id="formData"><div class="dialog-atas"><h2 id="judulDialog">Tambah data</h2><button class="ikon-tombol" value="batal" aria-label="Tutup">×</button></div><div id="bidangForm" class="bidang-form"></div><div class="dialog-bawah"><button class="tombol sekunder" value="batal">Batal</button><button class="tombol utama-tombol" id="simpanData" value="simpan">Simpan data</button></div></form></dialog>
+<script src="konfigurasi.js"></script><script src="mesin.js"></script>
+</body></html>

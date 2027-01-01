@@ -1,0 +1,16 @@
+LAPISAN_TAMPILAN_LIKS
+NAMA=lapisan_tampilan
+BAHASA=Indonesia
+JENIS=lapisan_antarmuka_dan_penghubung
+SUMBER=liks/inti/indeks.aeea
+LAYANAN=liks/layanan/pengatur_layanan.aeea
+PENYIMPANAN=liks/penyimpanan/pengelola_data.ae
+PUBLIKASI=liks/publikasi/ruang_publik.ea
+TAMPILAN=beranda,pengelola_berkas,pengelola_basis_data,pengaturan,pemantauan
+ATURAN=pertahankan_tampilan_lama
+PROSEDUR=muat_tampilan
+  BACA=konfigurasi_tampilan
+  HUBUNGKAN=layanan_aktif
+  TAMPILKAN=status_layanan
+  TAMPILKAN=pesan_kesalahan_yang_aman
+AKHIR_PROSEDUR

@@ -1,0 +1,15 @@
+{
+  "name": "Planetbintang Root System",
+  "short_name": "PB Root",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0981D1",
+  "description": "Planetbintang Root System — dashboard workspace dan File Manager dengan logo resmi Planetbintang.",
+  "icons": [
+    {"src":"./media/brand/planetbintang-logo.svg","sizes":"192x192","type":"image/svg+xml","purpose":"any"},
+    {"src":"./media/brand/planetbintang-logo.svg","sizes":"512x512","type":"image/svg+xml","purpose":"any"},
+    {"src":"./media/brand/planetbintang-logo.svg","sizes":"1024x1024","type":"image/svg+xml","purpose":"any"}
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "planetbintang.desktop-environment",
+  "name": "Desktop Environment",
+  "version": "1.0.0",
+  "applicationNumber": 71,
+  "repository": "planetbintang/.L",
+  "branch": "io",
+  "entry": "vmdesktopreic/desktop-environment.js",
+  "styles": "vmdesktopreic/desktop-environment.css",
+  "integration": {
+    "shell": "vmdesktopreic/desktop-shell.js",
+    "kernel": "vmdesktopreic/reic-os-core.js",
+    "storage": "IndexedDB via REICDB",
+    "processes": "REICProcessManager"
+  },
+  "fileTypes": [
+    "html",
+    "css",
+    "js",
+    "json",
+    "md",
+    "svg"
+  ],
+  "capabilities": [
+    "desktop-session-inspection",
+    "process-monitoring",
+    "runtime-status",
+    "session-persistence"
+  ],
+  "execution": "browser-runtime",
+  "notes": "Menggunakan kembali komponen desktop REIC yang telah ada; tidak membuat berkas ekstensi kosong atau duplikat."
+}

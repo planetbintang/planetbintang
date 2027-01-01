@@ -1,0 +1,35 @@
+{
+  "nama": "Root Bus PlanetBintang",
+  "versi": "1.0.0",
+  "peran": "pusat_penghubung_sistem",
+  "mesin": "AEEA",
+  "jalur_runtime": "waktu_jalan/root_bus.reicjs",
+  "kernel": "inti/root_bus.nz",
+  "kanal": [
+    "root.status",
+    "root.error",
+    "runtime.loading",
+    "runtime.ready",
+    "runtime.failed",
+    "system.registered",
+    "system.health",
+    "protocol.detected",
+    "protocol.adapted",
+    "security.warning",
+    "storage.request",
+    "service.request"
+  ],
+  "kebijakan": {
+    "eksekusi_kode_dinamis": false,
+    "asal_sama_diutamakan": true,
+    "validasi_nama_layanan": true,
+    "batas_pendengar_per_kanal": 128,
+    "catat_kesalahan": true,
+    "gagal_tertutup": true
+  },
+  "kompatibilitas": {
+    "mesin_peramban": ["Chromium", "Gecko", "WebKit"],
+    "komunikasi": ["HTTP", "HTTPS", "WebSocket", "WebSocket Secure"],
+    "lingkungan": ["Desktop", "Tablet", "Seluler", "WebView"]
+  }
+}

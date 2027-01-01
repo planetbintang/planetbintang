@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Live Code | PlanetBintang</title><link rel="stylesheet" href="assets/livecode.css"><script defer src="assets/livecode.js"></script></head>
+<body><header><b>PB <span>PLANETBINTANG</span></b><nav><button data-view="dashboard">Dashboard</button><button data-view="editor">Live Editor</button><button data-view="explorer">File Explorer</button><button data-view="preview">Preview</button><button data-view="terminal">Terminal</button><button data-view="git">Git Manager</button><button data-view="deployment">Deployment</button></nav><button id="save">Simpan</button><button id="run">▶ Run</button></header>
+<aside><h3>WORKSPACE</h3><div id="menu"></div></aside><main><section id="dashboard"><h1>PlanetBintang Live Code</h1><p>Integrated browser development workspace · repository planetbintang/.L · branch io</p><div class="cards"><article><small>WORKSPACE</small><h2>PB IDE</h2><p>Browser-first</p></article><article><small>EDITOR</small><h2>Monaco ready</h2><p>Fallback editor tersedia</p></article><article><small>RUNTIME</small><h2>HTML · CSS · JS</h2><p>Sandbox preview</p></article><article><small>GITHUB</small><h2>Backend required</h2><p>Token tidak disimpan di frontend</p></article></div><h2>Quick start</h2><button data-view="editor">Buka editor</button><button data-view="explorer">Kelola file</button><button data-view="preview">Lihat preview</button></section>
+<section id="editor" hidden><h1>Live Code Editor</h1><div class="work"><div><h3>FILES</h3><div id="files"></div><button id="newfile">＋ File</button></div><div class="edit"><div id="tabs"></div><textarea id="code" spellcheck="false"></textarea><small id="saveState">Tersimpan lokal</small></div></div></section>
+<section id="explorer" hidden><h1>File Explorer</h1><div id="allfiles"></div></section>
+<section id="preview" hidden><h1>Preview Studio</h1><iframe id="frame" sandbox="allow-scripts"></iframe></section>
+<section id="terminal" hidden><h1>Terminal</h1><p>Terminal browser terbatas. Ketik help.</p><pre id="out">PB Terminal ready</pre><form id="term"><input id="cmd" placeholder="help"><button>Jalankan</button></form></section>
+<section id="git" hidden><h1>Git Manager</h1><p>Target: planetbintang/.L · branch io</p><p>Sinkronisasi commit memerlukan backend terautentikasi. Token GitHub tidak boleh disimpan pada JavaScript frontend.</p><p id="gitstatus">Status: backend belum dikonfigurasi.</p></section>
+<section id="deployment" hidden><h1>Deployment Manager</h1><p>GitHub Pages: https://planetbintang.github.io/.L/livecode/</p><p>Perubahan pada branch sumber Pages dipublikasikan otomatis oleh GitHub Pages. Pemeriksaan ketersediaan dijadwalkan setiap lima menit; cron bukan jaminan publikasi ulang.</p></section>
+<section id="documentation" hidden><h1>Documentation</h1><p>HTML/CSS/JS berjalan pada browser sandbox. Python, Node.js server, REIC runtime, terminal server, dan database produksi memerlukan backend terisolasi.</p></section>
+<section id="runtime" hidden><h1>Runtime Manager</h1><p>Aktif: browser HTML, CSS, JavaScript. Server runtime belum tersedia.</p></section>
+<section id="compiler" hidden><h1>Compiler Manager</h1><button id="validate">Validasi file</button><pre id="validation"></pre></section>
+<section id="debugger" hidden><h1>Debugger</h1><pre id="logs"></pre></section>
+<section id="api" hidden><h1>API Studio</h1><input id="url" placeholder="https://example.com/api"><button id="testapi">GET</button><pre id="apiresult"></pre></section>
+<section id="backend" hidden><h1>Backend Studio</h1><p>Hubungkan backend server yang aman untuk menjalankan API dan proses.</p></section>
+<section id="database" hidden><h1>Database Studio</h1><p>Database produksi memerlukan layanan backend; tidak tersedia pada hosting Pages.</p></section>
+<section id="build" hidden><h1>Build Manager</h1><button id="buildcheck">Validasi workspace</button><pre id="buildresult"></pre></section>
+<section id="frameworks" hidden><h1>Framework Manager</h1><p>React, Vue, Angular, Next.js memerlukan dependency manager dan bundler.</p></section>
+<section id="html" hidden><h1>HTML Studio</h1><button data-file="index.html">Edit index.html</button></section>
+<section id="css" hidden><h1>CSS Studio</h1><button data-file="styles.css">Edit styles.css</button></section>
+<section id="javascript" hidden><h1>JavaScript Studio</h1><button data-file="app.js">Edit app.js</button></section>
+<section id="reic" hidden><h1>REIC Studio</h1><p>Custom REIC runtime belum dikonfigurasi.</p></section>
+<div class="console"><b>OUTPUT / CONSOLE</b><pre id="console">Live Code siap.</pre></div></main></body></html>

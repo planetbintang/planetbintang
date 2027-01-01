@@ -1,0 +1,103 @@
+/* PEMERIKSA KETAHANAN PERAMBAN PLANETBINTANG
+   Memeriksa kemampuan nyata peramban tanpa menghentikan fungsi utama.
+   Seluruh definisi pemeriksaan dibaca dari berkas AEEA. */
+(function (global) {
+  "use strict";
+  var dokumen = global.document;
+  if (!dokumen || dokumen.getElementById("pb-ketahanan")) return;
+  var dasar = new URL("./", global.location.href);
+  var alamat = function (jalur) { return new URL(jalur.replace(/^aeea\//, ""), dasar).toString(); };
+  function ambil(url) {
+    if (global.fetch) return global.fetch(url, { credentials: "same-origin", cache: "no-cache" }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.text();
+    });
+    return Promise.reject(new Error("Fetch tidak tersedia untuk pemeriksaan."));
+  }
+  function nilai(jalur) {
+    try {
+      var bagian = jalur.split(".");
+      var objek = global;
+      for (var i = 0; i < bagian.length; i++) {
+        if (bagian[i] === "document") objek = dokumen;
+        else if (bagian[i] === "navigator") objek = global.navigator;
+        else if (bagian[i] === "location") objek = global.location;
+        else if (bagian[i] === "screen") objek = global.screen;
+        else if (bagian[i] === "history") objek = global.history;
+        else if (bagian[i] === "performance") objek = global.performance;
+        else if (bagian[i] === "crypto") objek = global.crypto;
+        else if (bagian[i] === "CSS") objek = global.CSS;
+        else if (bagian[i] === "Element") objek = global.Element;
+        else if (bagian[i] === "HTMLCanvasElement") objek = global.HTMLCanvasElement;
+        else if (bagian[i] === "HTMLAudioElement") objek = global.HTMLAudioElement;
+        else if (bagian[i] === "HTMLVideoElement") objek = global.HTMLVideoElement;
+        else if (bagian[i] === "SVGElement") objek = global.SVGElement;
+        else if (bagian[i] === "HTMLFormElement") objek = global.HTMLFormElement;
+        else if (bagian[i] === "File") objek = global.File;
+        else if (bagian[i] === "DataTransfer") objek = global.DataTransfer;
+        else if (bagian[i] === "InputEvent") objek = global.InputEvent;
+        else if (bagian[i] === "SubmitEvent") objek = global.SubmitEvent;
+        else if (bagian[i] === "HTMLSelectElement") objek = global.HTMLSelectElement;
+        else if (bagian[i] === "HTMLTextAreaElement") objek = global.HTMLTextAreaElement;
+        else if (bagian[i] === "HTMLButtonElement") objek = global.HTMLButtonElement;
+        else if (bagian[i] === "HTMLScriptElement") objek = global.HTMLScriptElement;
+        else if (bagian[i] === "Element.prototype") objek = global.Element && global.Element.prototype;
+        else if (bagian[i] === "HTMLScriptElement.supports") objek = global.HTMLScriptElement && global.HTMLScriptElement.supports;
+        else if (bagian[i] === "HTMLCanvasElement") objek = global.HTMLCanvasElement;
+        else objek = objek == null ? undefined : objek[bagian[i]];
+      }
+      return objek !== undefined && objek !== null;
+    } catch (_) { return false; }
+  }
+  function tampilkan(hasil) {
+    var panel = dokumen.createElement("section");
+    panel.id = "pb-ketahanan";
+    panel.setAttribute("aria-live", "polite");
+    panel.className = "pb-ketahanan";
+    var judul = dokumen.createElement("h2");
+    judul.textContent = "PEMERIKSAAN KETAHANAN PERAMBAN";
+    var ringkasan = dokumen.createElement("p");
+    var tersedia = hasil.filter(function (x) { return x.tersedia; }).length;
+    ringkasan.textContent = tersedia + " dari " + hasil.length + " kemampuan tersedia. Fitur opsional yang tidak tersedia tidak menghentikan sistem.";
+    var daftar = dokumen.createElement("details");
+    var kepala = dokumen.createElement("summary");
+    kepala.textContent = "Lihat hasil pemeriksaan";
+    var isi = dokumen.createElement("ul");
+    hasil.forEach(function (x) {
+      var baris = dokumen.createElement("li");
+      baris.textContent = (x.tersedia ? "TERSEDIA · " : "TIDAK TERSEDIA · ") + x.kategori + " · " + x.nama;
+      baris.setAttribute("data-tersedia", x.tersedia ? "ya" : "tidak");
+      isi.appendChild(baris);
+    });
+    daftar.appendChild(kepala);
+    daftar.appendChild(isi);
+    panel.appendChild(judul);
+    panel.appendChild(ringkasan);
+    panel.appendChild(daftar);
+    (dokumen.getElementById("pb-app-view") || dokumen.body).appendChild(panel);
+    dokumen.documentElement.setAttribute("data-pb-ketahanan", "selesai");
+  }
+  ambil(alamat("aeea/ketahanan_peramban/daftar.aeea"))
+    .then(function (teks) {
+      var daftar = JSON.parse(teks);
+      var hasil = new Array(daftar.kasus.length);
+      var berikutnya = 0;
+      function pekerja() {
+        var posisi = berikutnya++;
+        if (posisi >= daftar.kasus.length) return Promise.resolve();
+        var jalur = daftar.kasus[posisi];
+        return ambil(alamat(jalur)).then(function (isi) {
+          var kasus = JSON.parse(isi);
+          hasil[posisi] = { nama: kasus.nama, kategori: kasus.kategori, tersedia: nilai(kasus.jalur) };
+        }).catch(function () {
+          hasil[posisi] = { nama: jalur, kategori: "pemeriksaan", tersedia: false };
+        }).then(pekerja);
+      }
+      var jumlahPekerja = Math.min(12, daftar.kasus.length);
+      return Promise.all(Array.from({ length: jumlahPekerja }, pekerja)).then(function () { return hasil; });
+    })
+    .then(tampilkan)
+    .catch(function (kesalahan) {
+      if (global.console && console.warn) console.warn("[PlanetBintang Ketahanan]", kesalahan);
+    });
+}(window));

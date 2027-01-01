@@ -1,7 +1,11 @@
-title: "Knowledge Base Otomatis"
-description: "File pengetahuan yang di-generate otomatis setiap 5 menit"
-theme: minima
-show_excerpts: true
-markdown: kramdown
-plugins:
-  - jekyll-feed
+# The .L repository is a static dashboard. Documentation remains in GitHub
+# and in File Manager, but GitHub Pages must not render GitBook Liquid tags.
+exclude:
+  - "*.md"
+  - datadokumen
+  - documentation
+  - dokumen
+  - imported-content
+  - gitbook-docs.yaml
+  - scripts
+  - server.py

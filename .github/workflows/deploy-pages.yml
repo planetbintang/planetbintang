@@ -1,0 +1,171 @@
+name: Deploy Planetbintang REIC to GitHub Pages
+
+on:
+  push:
+    branches:
+      - io
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Do not cancel an active production deployment.
+# The workflow center coalesces pending pushes so the newest commit is next.
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout exact workflow SHA
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+
+      - name: Verify checkout matches workflow SHA
+        shell: bash
+        run: |
+          set -euo pipefail
+          actual="$(git rev-parse HEAD)"
+          expected="${GITHUB_SHA}"
+          test "$actual" = "$expected" || {
+            echo "::error::Pages build checked out $actual but workflow SHA is $expected."
+            exit 1
+          }
+          echo "Verified exact Pages source SHA: $actual"
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Build homepage from internal AEEA, REICSS, and REICJS sources
+        run: python3 scripts/bangun_tampilan_utama.py
+
+      - name: Build and verify browser pages from canonical REIC files
+        run: python3 scripts/build-reic-pages.py
+
+      - name: Apply shared CARTON design to every HTML page
+        run: python3 scripts/apply-carton-theme.py
+
+      - name: Set up Node.js for site-wide theme rollout
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Apply retro white-blue theme to every generated HTML page
+        run: node scripts/apply-site-theme.mjs
+
+      - name: Build VendorDomain feature workspaces and shared KetikLab theme
+        run: node vendordomain/features/build-feature-pages.mjs
+
+      - name: Verify VendorDomain HTML output is current
+        run: node vendordomain/features/build-feature-pages.mjs --check
+
+      - name: Build privacy-minimal snapshot freshness status
+        run: python3 scripts/build-public-monitor-status.py
+
+      - name: Validate live monitor and required static route outputs
+        run: python3 scripts/validate-live-monitor.py --require-output
+
+      - name: Validate production feature catalog and GitHub Operations
+        run: python3 scripts/validate-production-surface.py
+
+      - name: Set up Node.js for VendorDomain validation
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Verify VendorDomain Billing & Payment 351–375
+        working-directory: vendordomain/backend
+        run: npm run verify:billing
+
+      - name: Verify Support & Customer Service 426–450
+        working-directory: vendordomain/backend
+        run: |
+          npm run verify:support
+          node --check ../support-customer-service/support.js
+          node ../support-customer-service/verify-support.mjs
+
+      - name: Validate VendorDomain feature routes and layer bundles
+        run: node vendordomain/features/verify-feature-system.mjs --require-html
+
+      - name: Validate root REIC and Pages markers
+        run: |
+          test -s tampilan_utama.aeea
+          test -s tampilan_utama.reicss
+          test -s tampilan_utama.reicjs
+          test -s index.html
+          test -f .nojekyll
+
+      - name: Configure GALERI public API endpoint
+        env:
+          GALERI_API_URL: ${{ secrets.GALERI_API_URL }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          url = os.environ.get("GALERI_API_URL", "").strip().rstrip("/")
+          if url and not url.startswith("https://"):
+              raise SystemExit("GALERI_API_URL must use HTTPS")
+          Path("galeri/api-config.js").write_text(
+              "window.PB_GALERI_API_URL = " + json.dumps(url) + ";\\n",
+              encoding="utf-8"
+          )
+          print("GALERI API endpoint configured:", "yes" if url else "not configured (manual API entry remains available)")
+          PY
+
+      - name: Validate GALERI public browse and account application
+        run: |
+          test -s galeri/index.html
+          test -s galeri/cariilustrasiindonesia.html
+          grep -q 'id="menus"' galeri/index.html
+          grep -q 'id="accountPanel"' galeri/cariilustrasiindonesia.html
+          grep -q 'id="postForm"' galeri/cariilustrasiindonesia.html
+          grep -q '/api/v1/public/media?limit=100' galeri/cariilustrasiindonesia.html
+          python3 - <<'PY'
+          import re, subprocess, tempfile
+          from pathlib import Path
+          for relative in ('galeri/index.html', 'galeri/cariilustrasiindonesia.html'):
+              html = Path(relative).read_text(encoding='utf-8')
+              blocks = re.finditer(r'<script\b([^>]*)>([\s\S]*?)</script\s*>', html, re.I)
+              checked = 0
+              for index, match in enumerate(blocks, 1):
+                  attrs, code = match.groups()
+                  if not code.strip():
+                      continue
+                  kind = re.search(r'\btype\s*=\s*["\']([^"\']+)', attrs, re.I)
+                  suffix = '.mjs' if kind and kind.group(1).lower() == 'module' else '.js'
+                  with tempfile.NamedTemporaryFile('w', suffix=suffix, encoding='utf-8') as script:
+                      script.write(code)
+                      script.flush()
+                      result = subprocess.run(['node', '--check', script.name], text=True, capture_output=True)
+                  if result.returncode:
+                      raise SystemExit(f'{relative} inline script {index} has invalid syntax:\n{result.stderr}')
+                  checked += 1
+              if not checked:
+                  raise SystemExit(f'{relative} has no inline JavaScript to validate')
+              print(f'{relative}: {checked} inline script(s) valid')
+          PY
+
+      - name: Upload complete static site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: .
+          include-hidden-files: true
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          timeout: 3600000
+          error_count: 50
+          reporting_interval: 15000

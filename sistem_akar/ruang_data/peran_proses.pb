@@ -1,0 +1,1 @@
+{"identitas":"peran_proses","sistem":"PLANETBINTANG","akar":".","fungsi":"pengelolaan_data","algoritma":"pemetaan_deterministik","aktif":true,"standar":"bahasa_indonesia","skema":"pb://","versi":"1.0.0"}

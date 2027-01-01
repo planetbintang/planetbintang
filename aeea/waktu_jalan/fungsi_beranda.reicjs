@@ -1,0 +1,65 @@
+/* FUNGSI ANTARMUKA BERANDA AEEA PLANETBINTANG */
+(function (global) {
+  "use strict";
+  var doc = global.document;
+  if (!doc) return;
+
+  var layanan = [
+    ["PUSAT SISTEM", "Pengelolaan layanan inti dan koneksi antarsistem."],
+    ["PENGELOLA DOMAIN", "Pemeriksaan domain dan pengaturan nama."],
+    ["JARINGAN DNS", "Pemantauan jalur DNS dan status resolusi."],
+    ["PENYIMPANAN", "Penghubung data internal dan sumber daya publik."],
+    ["KEAMANAN", "Penerapan kebijakan akses dan pemeriksaan berkas."],
+    ["RUNTIME AEEA", "Pemuatan antarmuka, gaya, dan fungsi ekstensi."]
+  ];
+  var ekstensi = [
+    [".aeea", "Struktur antarmuka dan definisi aplikasi."],
+    [".reicss", "Gaya tampilan yang dimuat melalui jembatan REIC."],
+    [".reicjs", "Fungsi aplikasi yang dijalankan melalui runtime REIC."]
+  ];
+
+  function kartu(akar, judul, uraian, kelas) {
+    if (!akar) return;
+    var elemen = doc.createElement("article");
+    elemen.className = kelas || "pb-runtime-card";
+    var nama = doc.createElement("strong");
+    nama.textContent = judul;
+    var keterangan = doc.createElement("p");
+    keterangan.textContent = uraian;
+    elemen.appendChild(nama);
+    elemen.appendChild(keterangan);
+    akar.appendChild(elemen);
+  }
+
+  function gambarLayanan() {
+    var akar = doc.getElementById("services");
+    if (!akar) return;
+    akar.textContent = "";
+    layanan.forEach(function (item) { kartu(akar, item[0], item[1], "service-card"); });
+  }
+
+  function gambarEkstensi() {
+    var akar = doc.getElementById("extensions");
+    if (!akar) return;
+    akar.textContent = "";
+    ekstensi.forEach(function (item) { kartu(akar, item[0], item[1], "extension-card"); });
+  }
+
+  function periksa() {
+    var keadaan = doc.getElementById("state");
+    if (keadaan) keadaan.textContent = "AKTIF · " + new Date().toLocaleTimeString("id-ID");
+    gambarLayanan();
+    gambarEkstensi();
+  }
+
+  function mulai() {
+    var tahun = doc.getElementById("year");
+    var tombol = doc.getElementById("refresh");
+    if (tahun) tahun.textContent = String(new Date().getFullYear());
+    if (tombol) tombol.addEventListener("click", periksa);
+    periksa();
+    doc.documentElement.setAttribute("data-pb-application", "aktif");
+  }
+
+  mulai();
+}(window));

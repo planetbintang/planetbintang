@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Pusat kendali masukan dan keluaran PlanetBintang">
+<title>Pusat Kontrol IO | PlanetBintang</title>
+<link rel="stylesheet" href="tampilan.css">
+</head>
+<body>
+<header class="kepala">
+  <div><p class="merek">PLANETBINTANG / .L</p><h1>PUSAT KONTROL IO</h1><p class="ringkas">Pengendalian direktori, aplikasi, berkas, domain, host, sesi, dan aktivitas perangkat.</p></div>
+  <span id="statusKernel" class="status">KERNEL SIAP</span>
+</header>
+<main>
+<section class="ringkasan" aria-label="Ringkasan sistem">
+  <article><span>OBJEK TERDAFTAR</span><strong id="jumlahObjek">0</strong></article>
+  <article><span>JUMLAH DIREKTORI</span><strong id="jumlahDirektori">0</strong></article>
+  <article><span>JUMLAH BERKAS</span><strong id="jumlahBerkas">0</strong></article>
+  <article><span>UKURAN TERHITUNG</span><strong id="jumlahUkuran">0 B</strong></article>
+</section>
+<section class="panel">
+  <div class="judul"><div><p class="label">KENDALI MASUKAN DAN KELUARAN</p><h2>Registrasi objek</h2></div><span id="modeAktif" class="tag">SESI LANGSUNG</span></div>
+  <form id="formObjek" class="formulir">
+    <label>Jenis objek<select id="jenisObjek"><option value="aplikasi">Aplikasi</option><option value="berkas">Berkas</option><option value="direktori">Folder atau direktori</option><option value="domain">Domain</option><option value="host">Alamat host</option><option value="teks">Teks</option><option value="simbol">Simbol</option><option value="angka">Angka</option></select></label>
+    <label>Nama atau alamat<input id="namaObjek" maxlength="240" required placeholder="Nama aplikasi, jalur, domain, atau host"></label>
+    <label>Nilai atau isi<input id="nilaiObjek" maxlength="4096" placeholder="Teks, simbol, angka, atau keterangan"></label>
+    <label>Ukuran dalam byte<input id="ukuranObjek" type="number" min="0" max="9007199254740991" value="0"></label>
+    <button type="submit">MASUKKAN DATA</button>
+  </form>
+  <div class="baris-kendali"><label for="modeSesi">Mode sesi</label><select id="modeSesi"><option value="langsung">Langsung</option><option value="tidak_langsung">Tidak langsung</option></select><button id="prosesKeluaran" type="button" class="sekunder">PROSES KELUARAN</button></div>
+  <p id="pesanIO" class="pesan" role="status" aria-live="polite">Sistem siap menerima masukan.</p>
+</section>
+<section class="panel">
+  <div class="judul"><div><p class="label">DIREKTORI PUSAT</p><h2>Indeks seluruh objek</h2></div><input id="pencarian" class="cari" placeholder="Cari objek atau alamat..." aria-label="Cari objek"></div>
+  <div class="gulir"><table><thead><tr><th>Indeks</th><th>Jenis</th><th>Nama / alamat</th><th>Ukuran</th><th>Status</th><th>Tindakan</th></tr></thead><tbody id="daftarObjek"><tr><td colspan="6">Belum ada objek terdaftar.</td></tr></tbody></table></div>
+</section>
+<section class="dua-kolom">
+  <article class="panel"><p class="label">AKTIVITAS SENTUH</p><h2>Deteksi interaksi</h2><div class="uji-sentuh" id="bidangSentuh" tabindex="0" role="button" aria-label="Bidang pengujian sentuh">SENTUH / TEKAN DI SINI</div><p id="hasilSentuh" class="pesan">Menunggu aktivitas perangkat.</p></article>
+  <article class="panel"><p class="label">HITUNGAN DAN SATUAN</p><h2>Nilai sistem</h2><dl class="nilai"><div><dt>Total bit</dt><dd id="jumlahBit">0 bit</dd></div><div><dt>Total byte</dt><dd id="jumlahByte">0 byte</dd></div><div><dt>Indeks terakhir</dt><dd id="indeksTerakhir">0</dd></div><div><dt>Urutan kendali</dt><dd>012345678910 · 101234567891</dd></div></dl></article>
+</section>
+<section class="panel"><p class="label">KELUARAN SISTEM</p><h2>Catatan proses</h2><pre id="keluaran" aria-live="polite">Kernel IO aktif. Menunggu proses.</pre></section>
+
+<section class="panel">
+<div class="judul"><div><p class="label">PUSAT PEMANTAUAN TERPADU</p><h2>Kontrol seluruh sistem</h2></div><span class="tag" id="statusPemantauan">PEMANTAUAN LOKAL AKTIF</span></div>
+<div class="kartu-pantau"><article><span>DOMAIN TERDAFTAR</span><strong id="pantauDomain">0</strong></article><article><span>AKTIVITAS TERCATAT</span><strong id="pantauAktivitas">0</strong></article><article><span>TRANSFER TERAMATI</span><strong id="pantauLaju">0 B/s</strong></article><article><span>JAM SISTEM</span><strong id="pantauJam">00:00:00</strong></article></div>
+<div class="judul subjudul"><div><p class="label">GRAFIK AKTIVITAS</p><h2>Aktivitas menurut waktu</h2></div><span class="tag" id="pantauTanggal">—</span></div><div class="grafik"><canvas id="grafikPantau" height="130" aria-label="Grafik aktivitas menurut waktu"></canvas></div>
+<div class="judul subjudul"><div><p class="label">KALENDER DAN INDEKS WAKTU</p><h2>Sistem waktu</h2></div></div>
+<div class="waktu-grid"><div><strong id="pantauKalender">—</strong><span>TANGGAL KALENDER</span></div><div><strong id="pantauIndeksWaktu">0</strong><span>INDEKS DETIK HARI INI</span></div><div><strong id="pantauZona">—</strong><span>ZONA WAKTU</span></div></div>
+</section>
+<section class="panel"><div class="judul"><div><p class="label">DIREKTORI MASUK ↔ KELUAR</p><h2>Indeks aktivitas dan waktu</h2></div><span class="tag">DIREKTORI 1 ↔ 1</span></div>
+<div class="gulir"><table><thead><tr><th>Indeks</th><th>Waktu</th><th>Direktori</th><th>Arah</th><th>Aktivitas</th><th>Hasil</th></tr></thead><tbody id="tabelPantauAktivitas"><tr><td colspan="6">Menunggu aktivitas.</td></tr></tbody></table></div><p class="pesan">Setiap catatan memakai indeks dan jam HH:MM:SS, serta arah masuk atau keluar.</p></section>
+<section class="panel"><div class="judul"><div><p class="label">PEMBAGIAN PENYIMPANAN</p><h2>Ruang penyimpanan situs</h2></div><span class="tag">STORAGE API</span></div>
+<div class="batang-penyimpanan"><div id="barPenyimpanan"></div></div><div class="ruang-grid"><div><strong id="ruangPakai">0 B</strong><span>TERPAKAI</span></div><div><strong id="ruangSisa">—</strong><span>TERSISA</span></div><div><strong id="ruangKuota">—</strong><span>KUOTA</span></div></div></section>
+<section class="panel"><div class="judul"><div><p class="label">JARINGAN DAN PROTOKOL</p><h2>HTTP · HTTPS · laju data</h2></div><span class="tag" id="statusInternet">MEMANTAU</span></div>
+<div class="kartu-pantau"><article><span>BIT PER DETIK</span><strong id="pantauBit">0 bit/s</strong></article><article><span>MEGABYTE PER DETIK</span><strong id="pantauMB">0 MB/s</strong></article><article><span>GIGABYTE PER DETIK</span><strong id="pantauGB">0 GB/s</strong></article><article><span>INDEKS AKTIVITAS</span><strong id="pantauIndeks">0</strong></article></div>
+<p class="pesan">Laju dihitung dari transferSize sumber daya halaman yang dilaporkan peramban. Nilai ini bukan pengujian bandwidth seluruh perangkat atau jaringan.</p>
+<form id="formLayanan" class="formulir formulir-domain"><label>Alamat HTTP atau HTTPS<input id="alamatLayanan" placeholder="https://contoh.id" required></label><label>Nama layanan<input id="namaLayananPantau" placeholder="Nama layanan" required></label><button type="submit">DAFTARKAN</button></form>
+<div class="gulir"><table><thead><tr><th>Indeks</th><th>Layanan</th><th>Alamat</th><th>Protokol</th><th>Status</th></tr></thead><tbody id="tabelLayanan"><tr><td colspan="5">Belum ada layanan.</td></tr></tbody></table></div></section>
+
+<section class="panel sistem-kertas" id="sistemKertas">
+<div class="judul"><div><p class="label">SISTEM KERTAS · DEPAN ↔ BELAKANG</p><h2>Ruang kertas bertingkat</h2></div><span class="tag" id="statusKertas">KERTAS SIAP</span></div>
+<p class="pesan">Setiap kertas memiliki sisi luar untuk nama, ekstensi, dan ukuran; sisi dalam untuk isi, jenis isi, dan jumlah. Perpindahan dapat dilakukan dua arah atau hanya satu sisi.</p>
+<div class="kertas-ringkas" aria-label="Urutan kertas"><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><b>00000</b><span>0.1</span><span>0.2</span><span>0.3</span><span>0.4</span><span>0 → 0 → 0 → 0</span></div>
+<div class="kertas-grid">
+<form id="formKertas" class="formulir kertas-form">
+<label>Nama kertas luar<input id="namaKertas" maxlength="120" required placeholder="Nama kertas"></label>
+<label>Ekstensi luar<select id="ekstensiKertas"><option>.aeea</option><option>.ae</option><option>.ea</option><option>.ieje</option><option>.nz</option></select></label>
+<label>Isi kertas dalam<textarea id="isiKertas" rows="3" maxlength="12000" placeholder="Isi teks, simbol, angka, atau objek"></textarea></label>
+<label>Jenis isi<select id="jenisIsiKertas"><option value="teks">Teks</option><option value="simbol">Simbol</option><option value="angka">Angka</option><option value="objek">Objek</option><option value="campuran">Campuran</option></select></label>
+<label>Jumlah<input id="jumlahIsiKertas" type="number" min="0" step="1" value="1"></label>
+<label>Indeks induk<select id="indukKertas"><option value="">Kertas utama</option></select></label>
+<button type="submit">BUAT KERTAS</button>
+</form>
+<div class="kertas-sisi">
+<div class="kertas-luar"><p class="label">DEPAN · LUAR</p><strong>NAMA KERTAS</strong><span>EKSTENSI · UKURAN</span><div id="pratinjauLuar">Belum dipilih</div></div>
+<div class="kertas-dalam"><p class="label">BELAKANG · DALAM</p><strong>ISI KERTAS</strong><span>EKSTENSI · JENIS ISI · JUMLAH</span><div id="pratinjauDalam">Belum dipilih</div></div>
+</div>
+</div>
+<div class="kertas-kendali">
+<label>Indeks kertas<select id="pilihKertas"><option value="">Pilih kertas</option></select></label>
+<label>Ruang perpindahan<select id="arahKertas"><option value="dua">LUAR ↔ DALAM</option><option value="dalam">DALAM SAJA</option><option value="luar">LUAR SAJA</option></select></label>
+<label>Aturan susunan<select id="aturanKertas"><option value="1">1 + 1 · ALL 1 = 1</option><option value="1.1">1 + 1.1 · SUB 1 = 1.1</option><option value="1.2">1 + 1.2 · SUB SUB = 1.2</option></select></label>
+<label>Posisi<select id="posisiKertas"><option value="depan">1 DI DEPAN</option><option value="belakang">1 DI BELAKANG</option><option value="atas">+ DI ATAS</option><option value="bawah">+ DI BAWAH</option><option value="bawah_tambah">+ DIBAWAH → ⬜</option><option value="atas_kurang">− DI ATAS</option><option value="bawah_kurang">− DI BAWAH</option></select></label>
+</div>
+<div class="kertas-tombol"><button id="pindahKertas" type="button">PINDAHKAN LUAR ↔ DALAM</button><button id="inputSimbolKertas" type="button" class="sekunder">√ INPUT SIMBOL</button><button id="balikInputKertas" type="button" class="sekunder">☑️ TENGAH ↔ INPUT</button><button id="terbitKertas" type="button" class="sekunder">TERBITKAN PUBLIK</button><button id="eksporKertas" type="button" class="sekunder">EKSPOR KERTAS</button></div>
+<div class="kertas-tengah"><button id="inputKertasKiri" type="button" class="sekunder">INPUT ⬅️ ☑️ TENGAH</button><strong id="statusAlurKertas">INPUT = INPUT</strong><button id="inputKertasKanan" type="button" class="sekunder">TENGAH ☑️ ➡️ INPUT</button></div>
+<div class="gulir"><table><thead><tr><th>Indeks</th><th>Induk</th><th>Nama luar</th><th>Ekstensi</th><th>Jenis dalam</th><th>Jumlah</th><th>Ukuran</th><th>Publikasi</th><th>Aksi</th></tr></thead><tbody id="daftarKertas"><tr><td colspan="9">Belum ada kertas.</td></tr></tbody></table></div>
+<p id="pesanKertas" class="pesan" role="status" aria-live="polite">Inti direktori kertas menunggu masukan.</p>
+
+<div class="pengaturan-kertas" id="pengaturanTampilanKertas">
+<div class="judul subjudul"><div><p class="label">MANAJEMEN TAMPILAN DAN TRANSPORT</p><h2>Pembagian kepala · tubuh · kaki</h2></div><span class="tag" id="statusTampilanKertas">PENGATURAN SIAP</span></div>
+<p class="pesan">Atur setiap bagian kertas secara mandiri. Perubahan diterapkan pada kertas terpilih dan disimpan bersama data kertas.</p>
+<div class="bagian-kertas-grid">
+<label>Kepala: posisi<select id="posisiKepala"><option value="atas">ATAS</option><option value="kiri">KIRI</option><option value="tengah">TENGAH</option><option value="kanan">KANAN</option></select></label>
+<label>Kepala: ukuran teks<input id="ukuranKepala" type="number" min="8" max="96" value="18"></label>
+<label>Tubuh: posisi<select id="posisiTubuh"><option value="tengah">TENGAH</option><option value="kiri">KIRI</option><option value="atas">ATAS</option><option value="kanan">KANAN</option><option value="bawah">BAWAH</option></select></label>
+<label>Tubuh: ukuran<input id="ukuranTubuh" type="number" min="8" max="96" value="14"></label>
+<label>Kaki: posisi<select id="posisiKaki"><option value="bawah">BAWAH</option><option value="kiri">KIRI</option><option value="tengah">TENGAH</option><option value="kanan">KANAN</option></select></label>
+<label>Kaki: ukuran teks<input id="ukuranKaki" type="number" min="8" max="96" value="12"></label>
+<label>Lebar kertas (px)<input id="lebarKertas" type="number" min="160" max="1600" value="640"></label>
+<label>Tinggi minimum (px)<input id="tinggiKertas" type="number" min="160" max="2400" value="420"></label>
+<label>Cahaya (0–200%)<input id="cahayaKertas" type="range" min="0" max="200" value="100"></label>
+<label>Warna latar<input id="warnaLatarKertas" type="color" value="#ffffff"></label>
+<label>Warna teks<input id="warnaTeksKertas" type="color" value="#18324b"></label>
+<label>Sudut kertas<select id="sudutKertas"><option value="persegi">PERSEGI</option><option value="lancip">LANCIP</option></select></label>
+<label>Manajemen transport<select id="transportKertas"><option value="diam">TETAP</option><option value="atas_bawah">KEPALA → TUBUH → KAKI</option><option value="bawah_atas">KAKI → TUBUH → KEPALA</option><option value="kiri_kanan">KIRI → TENGAH → KANAN</option><option value="kanan_kiri">KANAN → TENGAH → KIRI</option></select></label>
+</div>
+<div class="judul subjudul"><div><p class="label">KOMPONEN KERTAS</p><h2>Susunan isi dan media</h2></div></div>
+<div class="komponen-kertas-grid">
+<label>Jenis komponen<select id="jenisKomponenKertas"><option value="teks">TEKS</option><option value="simbol">SIMBOL</option><option value="angka">ANGKA</option><option value="objek">OBJEK</option><option value="gambar">GAMBAR</option><option value="video">VIDEO</option><option value="film">FILM</option><option value="tabel">TABEL KOLOM · BARIS · GARIS</option></select></label>
+<label>Bagian tujuan<select id="bagianKomponenKertas"><option value="tubuh">TUBUH</option><option value="kepala">KEPALA</option><option value="kaki">KAKI</option></select></label>
+<label>Isi / teks / alamat media<input id="isiKomponenKertas" maxlength="2000" placeholder="Teks, simbol, angka, atau URL media"></label>
+<label>Kolom tabel<input id="kolomKomponenKertas" type="number" min="1" max="24" value="1"></label>
+<label>Baris tabel<input id="barisKomponenKertas" type="number" min="1" max="200" value="1"></label>
+<button id="tambahKomponenKertas" type="button">TAMBAH KOMPONEN</button>
+</div>
+<div class="pratinjau-kertas-lengkap" id="pratinjauKertasLengkap">
+<div class="kepala_kertas" id="pratinjauKepala"><strong>KEPALA KERTAS</strong></div>
+<div class="tubuh_kertas" id="pratinjauTubuh">TUBUH KERTAS · KOMPONEN</div>
+<div class="kaki_kertas" id="pratinjauKaki">KAKI KERTAS</div>
+</div>
+<div class="kertas-tombol"><button id="simpanTampilanKertas" type="button">SIMPAN PENGATURAN TAMPILAN</button><button id="resetTampilanKertas" type="button" class="sekunder">ATUR ULANG TAMPILAN</button></div>
+<div class="judul subjudul"><div><p class="label">PEMANTAUAN DAN PELACAKAN</p><h2>Riwayat perubahan tampilan</h2></div><span class="tag" id="jumlahJejakTampilan">0 JEJAK</span></div>
+<div class="gulir"><table><thead><tr><th>Indeks</th><th>Waktu</th><th>Bagian</th><th>Perubahan</th><th>Hasil</th></tr></thead><tbody id="jejakTampilanKertas"><tr><td colspan="5">Belum ada perubahan.</td></tr></tbody></table></div>
+<p class="pesan" id="pesanTampilanKertas" role="status" aria-live="polite">Pilih kertas untuk mengatur tata letaknya.</p>
+</div>
+
+</section>
+
+
+<section class="panel" id="pusatAktivitas">
+<div class="judul"><div><p class="label">MESIN AKTIVITAS DAN PELACAKAN</p><h2>Tempat · Ruangan · Halaman</h2></div><span class="tag" id="statusMesinAktivitas">MESIN AKTIF</span></div>
+<div class="aktivitas_ringkasan"><article><span>PERISTIWA</span><strong id="jumlahPeristiwa">0</strong></article><article><span>SENTUHAN</span><strong id="jumlahSentuhan">0</strong></article><article><span>TEKANAN</span><strong id="jumlahTekanan">0</strong></article><article><span>RUANG TERDAFTAR</span><strong id="jumlahRuangAktivitas">0</strong></article></div>
+<form id="formRuangAktivitas" class="formulir aktivitas_form">
+<label>Jenis ruang<select id="jenisRuangAktivitas"><option value="tempat">Tempat</option><option value="ruangan">Ruangan</option><option value="halaman">Halaman</option></select></label>
+<label>Nama tempat / ruangan / halaman<input id="namaRuangAktivitas" maxlength="160" required placeholder="Nama ruang atau halaman"></label>
+<label>Induk tempat<input id="indukRuangAktivitas" maxlength="160" placeholder="Nama tempat induk bila ada"></label>
+<label>Alamat atau identitas<input id="alamatRuangAktivitas" maxlength="500" placeholder="ID, jalur, atau URL halaman"></label>
+<button type="submit">DAFTARKAN RUANG</button>
+</form>
+<div class="aktivitas_kendali">
+<label>Ruang aktif<select id="pilihRuangAktivitas"><option value="">Ruang utama</option></select></label>
+<label>Filter aktivitas<select id="filterJenisAktivitas"><option value="">Semua aktivitas</option><option>buka</option><option>baca</option><option>tulis</option><option>ubah</option><option>simpan</option><option>hapus</option><option>pindah</option><option>geser</option><option>sentuh</option><option>tekan</option><option>satu_sentuh</option><option>dua_sentuh</option><option>sentuh_berjangka</option><option>tekan_berjangka</option></select></label>
+<label>Batas waktu tekan (ms)<input id="batasWaktuTekan" type="number" min="150" max="3000" value="550"></label>
+<button id="eksporJejakAktivitas" type="button" class="sekunder">EKSPOR RIWAYAT</button><button id="muatAturanAktivitas" type="button" class="sekunder">MUAT 140 BERKAS ATURAN</button>
+</div>
+<div class="aktivitas_papan" id="bidangPelacakanAktivitas" tabindex="0" role="region" aria-label="Bidang pencatatan aktivitas"><strong>BIDANG PELACAKAN AKTIVITAS</strong><span>Sentuh, tekan, geser, klik, atau lakukan interaksi di area ini untuk mencatat jenis peristiwa dan durasinya.</span></div>
+<div class="gulir"><table><thead><tr><th>Indeks</th><th>Waktu</th><th>Jenis ruang</th><th>Ruang</th><th>Aktivitas</th><th>Durasi</th><th>Hasil</th></tr></thead><tbody id="tabelJejakAktivitas"><tr><td colspan="7">Menunggu aktivitas.</td></tr></tbody></table></div>
+<p class="pesan" id="pesanMesinAktivitas">Pelacakan berjalan pada interaksi halaman ini. Operasi berkas eksternal dicatat jika dipanggil melalui API integrasi.</p>
+</section>
+</main>
+<section class="panel konsol-terpadu" id="pusatKendaliTerpadu"><div class="judul"><div><p class="label">PLANETBINTANG · PUSAT PENGENDALIAN GLOBAL</p><h2>Konsol seluruh sistem dan pelacakan</h2></div><span class="tag" id="statusKendaliTerpadu">MENYIAPKAN SISTEM</span></div><p class="pesan">Satu titik kendali untuk masukan, keluaran, tempat, ruangan, halaman, domain, direktori, penyimpanan, jaringan, kalender, indeks, dan aktivitas. Pemantauan peramban berlaku pada halaman aktif.</p><div class="kendali_kartu"><article><span>SISTEM TERHUBUNG</span><strong id="kendaliJumlahSistem">0</strong></article><article><span>ATURAN TERBACA</span><strong id="kendaliJumlahAturan">0</strong></article><article><span>AKTIVITAS TERCATAT</span><strong id="kendaliJumlahAktivitas">0</strong></article><article><span>INDEKS WAKTU</span><strong id="kendaliIndeksWaktu">0</strong></article></div><div class="kendali_dua"><div class="kendali_bagian"><h3>Masukan dan keluaran terpadu</h3><form id="formKendaliTerpadu" class="kendali_form"><label>Jenis data<select id="kendaliJenis"><option value="teks">Teks</option><option value="angka">Angka</option><option value="simbol">Simbol</option><option value="berkas">Berkas</option><option value="direktori">Direktori</option><option value="domain">Domain</option><option value="aplikasi">Aplikasi</option></select></label><label>Nama atau direktori<input id="kendaliNama" maxlength="240" required></label><label>Isi masukan<textarea id="kendaliNilai" rows="3" maxlength="12000"></textarea></label><label>Ukuran byte<input id="kendaliUkuran" type="number" min="0" step="1" value="0"></label><button type="submit">KIRIM MASUKAN</button></form><div class="kendali_tombol"><button type="button" class="sekunder" id="kendaliKeluarkan">PROSES KELUARAN</button><button type="button" class="sekunder" id="kendaliSegarkan">SEGARKAN STATUS</button><button type="button" class="sekunder" id="kendaliEkspor">EKSPOR JEJAK</button></div><p class="pesan" id="pesanKendaliTerpadu" role="status">Menunggu masukan pusat.</p></div><div class="kendali_bagian"><h3>Indeks, kueri, dan pencarian direktori</h3><label class="kendali_label">Kueri sistem<input id="kendaliKueri" type="search" placeholder="Cari tempat, ruangan, domain, aktivitas, atau indeks"></label><div class="kendali_tabel"><table><thead><tr><th>Indeks</th><th>Sistem</th><th>Lokasi atau sumber</th><th>Status</th></tr></thead><tbody id="tabelIndeksTerpadu"><tr><td colspan="4">Memuat indeks…</td></tr></tbody></table></div></div></div><div class="kendali_bagian"><div class="judul"><div><p class="label">GRAFIK DAN WAKTU</p><h3>Peristiwa, laju, dan kalender</h3></div><span class="tag" id="kendaliWaktuLengkap">—</span></div><div class="kendali_grafik"><canvas id="grafikKendaliTerpadu" height="150"></canvas></div><div class="kendali_kartu kendali_kartu_kecil"><article><span>BIT PER DETIK</span><strong id="kendaliBitDetik">0</strong></article><article><span>MB PER DETIK</span><strong id="kendaliMbDetik">0</strong></article><article><span>GB PER DETIK</span><strong id="kendaliGbDetik">0</strong></article><article><span>HTTP / HTTPS</span><strong id="kendaliProtokol">—</strong></article></div></div><div class="kendali_bagian"><div class="judul"><h3>Riwayat pusat kendali</h3><span class="tag" id="kendaliJumlahJejak">0 CATATAN</span></div><div class="kendali_tabel"><table><thead><tr><th>Indeks</th><th>Jam</th><th>Sistem</th><th>Arah</th><th>Aktivitas</th><th>Hasil</th></tr></thead><tbody id="tabelJejakTerpadu"><tr><td colspan="6">Belum ada catatan.</td></tr></tbody></table></div></div></section>
+<footer>PLANETBINTANG · KERNEL IO · PENGELOLAAN TERKENDALI</footer>
+<script src="alat_javascript.js" defer></script><script src="pemantauan.js" defer></script><script src="kertas.js" defer></script><script src="tata_kertas.js" defer></script><script src="aktivitas.js" defer></script><script src="integrasi_aktivitas.js" defer></script>
+<script src="kendali_terpadu.js" defer></script>
+</body>
+</html>

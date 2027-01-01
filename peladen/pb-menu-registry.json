@@ -1,0 +1,3011 @@
+{
+  "schema": "pb-menu-registry/v1",
+  "account": "PUTIHBIRU",
+  "root": ".",
+  "protocol": "pb://PUTIHBIRU/",
+  "generated_at": "2026-12-15T18:14:41.315Z",
+  "generation_requested_at": "2026-12-16T00:50:00+07:00",
+  "count": 375,
+  "menus": [
+    {
+      "category": "global_navigation",
+      "label": "Home",
+      "file": ":/.home",
+      "path": ":/.home",
+      "uri": "pb://PUTIHBIRU/global_navigation/home",
+      "route": "./:/.home"
+    },
+    {
+      "category": "global_navigation",
+      "label": "Search",
+      "file": ":/.search",
+      "path": ":/.search",
+      "uri": "pb://PUTIHBIRU/global_navigation/search",
+      "route": "./:/.search"
+    },
+    {
+      "category": "global_navigation",
+      "label": "Notifications",
+      "file": ":/.notifications",
+      "path": ":/.notifications",
+      "uri": "pb://PUTIHBIRU/global_navigation/notifications",
+      "route": "./:/.notifications"
+    },
+    {
+      "category": "global_navigation",
+      "label": "Create",
+      "file": ":/.create",
+      "path": ":/.create",
+      "uri": "pb://PUTIHBIRU/global_navigation/create",
+      "route": "./:/.create"
+    },
+    {
+      "category": "global_navigation",
+      "label": "Profile",
+      "file": ":/.profile",
+      "path": ":/.profile",
+      "uri": "pb://PUTIHBIRU/global_navigation/profile",
+      "route": "./:/.profile"
+    },
+    {
+      "category": "global_navigation",
+      "label": "Product",
+      "file": ":/.product",
+      "path": ":/.product",
+      "uri": "pb://PUTIHBIRU/global_navigation/product",
+      "route": "./:/.product"
+    },
+    {
+      "category": "global_navigation",
+      "label": "Solutions",
+      "file": ":/.solutions",
+      "path": ":/.solutions",
+      "uri": "pb://PUTIHBIRU/global_navigation/solutions",
+      "route": "./:/.solutions"
+    },
+    {
+      "category": "global_navigation",
+      "label": "Resources",
+      "file": ":/.resources",
+      "path": ":/.resources",
+      "uri": "pb://PUTIHBIRU/global_navigation/resources",
+      "route": "./:/.resources"
+    },
+    {
+      "category": "global_navigation",
+      "label": "Open Source",
+      "file": ":/.open_source",
+      "path": ":/.open_source",
+      "uri": "pb://PUTIHBIRU/global_navigation/open_source",
+      "route": "./:/.open_source"
+    },
+    {
+      "category": "global_navigation",
+      "label": "Enterprise",
+      "file": ":/.enterprise",
+      "path": ":/.enterprise",
+      "uri": "pb://PUTIHBIRU/global_navigation/enterprise",
+      "route": "./:/.enterprise"
+    },
+    {
+      "category": "global_navigation",
+      "label": "Pricing",
+      "file": ":/.pricing",
+      "path": ":/.pricing",
+      "uri": "pb://PUTIHBIRU/global_navigation/pricing",
+      "route": "./:/.pricing"
+    },
+    {
+      "category": "global_navigation",
+      "label": "Sign In",
+      "file": ":/.sign_in",
+      "path": ":/.sign_in",
+      "uri": "pb://PUTIHBIRU/global_navigation/sign_in",
+      "route": "./:/.sign_in"
+    },
+    {
+      "category": "global_navigation",
+      "label": "Sign Up",
+      "file": ":/.sign_up",
+      "path": ":/.sign_up",
+      "uri": "pb://PUTIHBIRU/global_navigation/sign_up",
+      "route": "./:/.sign_up"
+    },
+    {
+      "category": "dashboard",
+      "label": "Dashboard",
+      "file": ":/.dashboard",
+      "path": ":/.dashboard",
+      "uri": "pb://PUTIHBIRU/dashboard/dashboard",
+      "route": "./:/.dashboard"
+    },
+    {
+      "category": "dashboard",
+      "label": "Feed",
+      "file": ":/.feed",
+      "path": ":/.feed",
+      "uri": "pb://PUTIHBIRU/dashboard/feed",
+      "route": "./:/.feed"
+    },
+    {
+      "category": "dashboard",
+      "label": "Recent Activity",
+      "file": ":/.recent_activity",
+      "path": ":/.recent_activity",
+      "uri": "pb://PUTIHBIRU/dashboard/recent_activity",
+      "route": "./:/.recent_activity"
+    },
+    {
+      "category": "dashboard",
+      "label": "Your Repositories",
+      "file": ":/.your_repositories",
+      "path": ":/.your_repositories",
+      "uri": "pb://PUTIHBIRU/dashboard/your_repositories",
+      "route": "./:/.your_repositories"
+    },
+    {
+      "category": "dashboard",
+      "label": "Top Repositories",
+      "file": ":/.top_repositories",
+      "path": ":/.top_repositories",
+      "uri": "pb://PUTIHBIRU/dashboard/top_repositories",
+      "route": "./:/.top_repositories"
+    },
+    {
+      "category": "dashboard",
+      "label": "Your Teams",
+      "file": ":/.your_teams",
+      "path": ":/.your_teams",
+      "uri": "pb://PUTIHBIRU/dashboard/your_teams",
+      "route": "./:/.your_teams"
+    },
+    {
+      "category": "dashboard",
+      "label": "Recommended Repositories",
+      "file": ":/.recommended_repositories",
+      "path": ":/.recommended_repositories",
+      "uri": "pb://PUTIHBIRU/dashboard/recommended_repositories",
+      "route": "./:/.recommended_repositories"
+    },
+    {
+      "category": "dashboard",
+      "label": "Agent Sessions",
+      "file": ":/.agent_sessions",
+      "path": ":/.agent_sessions",
+      "uri": "pb://PUTIHBIRU/dashboard/agent_sessions",
+      "route": "./:/.agent_sessions"
+    },
+    {
+      "category": "dashboard",
+      "label": "Recent Pull Requests",
+      "file": ":/.recent_pull_requests",
+      "path": ":/.recent_pull_requests",
+      "uri": "pb://PUTIHBIRU/dashboard/recent_pull_requests",
+      "route": "./:/.recent_pull_requests"
+    },
+    {
+      "category": "dashboard",
+      "label": "Recent Issues",
+      "file": ":/.recent_issues",
+      "path": ":/.recent_issues",
+      "uri": "pb://PUTIHBIRU/dashboard/recent_issues",
+      "route": "./:/.recent_issues"
+    },
+    {
+      "category": "search",
+      "label": "Search Repositories",
+      "file": ":/.search_repositories",
+      "path": ":/.search_repositories",
+      "uri": "pb://PUTIHBIRU/search/search_repositories",
+      "route": "./:/.search_repositories"
+    },
+    {
+      "category": "search",
+      "label": "Search Code",
+      "file": ":/.search_code",
+      "path": ":/.search_code",
+      "uri": "pb://PUTIHBIRU/search/search_code",
+      "route": "./:/.search_code"
+    },
+    {
+      "category": "search",
+      "label": "Search Issues",
+      "file": ":/.search_issues",
+      "path": ":/.search_issues",
+      "uri": "pb://PUTIHBIRU/search/search_issues",
+      "route": "./:/.search_issues"
+    },
+    {
+      "category": "search",
+      "label": "Search Pull Requests",
+      "file": ":/.search_pull_requests",
+      "path": ":/.search_pull_requests",
+      "uri": "pb://PUTIHBIRU/search/search_pull_requests",
+      "route": "./:/.search_pull_requests"
+    },
+    {
+      "category": "search",
+      "label": "Search Users",
+      "file": ":/.search_users",
+      "path": ":/.search_users",
+      "uri": "pb://PUTIHBIRU/search/search_users",
+      "route": "./:/.search_users"
+    },
+    {
+      "category": "search",
+      "label": "Search Organizations",
+      "file": ":/.search_organizations",
+      "path": ":/.search_organizations",
+      "uri": "pb://PUTIHBIRU/search/search_organizations",
+      "route": "./:/.search_organizations"
+    },
+    {
+      "category": "search",
+      "label": "Search Discussions",
+      "file": ":/.search_discussions",
+      "path": ":/.search_discussions",
+      "uri": "pb://PUTIHBIRU/search/search_discussions",
+      "route": "./:/.search_discussions"
+    },
+    {
+      "category": "search",
+      "label": "Search Commits",
+      "file": ":/.search_commits",
+      "path": ":/.search_commits",
+      "uri": "pb://PUTIHBIRU/search/search_commits",
+      "route": "./:/.search_commits"
+    },
+    {
+      "category": "search",
+      "label": "Search Packages",
+      "file": ":/.search_packages",
+      "path": ":/.search_packages",
+      "uri": "pb://PUTIHBIRU/search/search_packages",
+      "route": "./:/.search_packages"
+    },
+    {
+      "category": "search",
+      "label": "Advanced Search",
+      "file": ":/.advanced_search",
+      "path": ":/.advanced_search",
+      "uri": "pb://PUTIHBIRU/search/advanced_search",
+      "route": "./:/.advanced_search"
+    },
+    {
+      "category": "notifications",
+      "label": "All Notifications",
+      "file": ":/.all_notifications",
+      "path": ":/.all_notifications",
+      "uri": "pb://PUTIHBIRU/notifications/all_notifications",
+      "route": "./:/.all_notifications"
+    },
+    {
+      "category": "notifications",
+      "label": "Participating",
+      "file": ":/.participating",
+      "path": ":/.participating",
+      "uri": "pb://PUTIHBIRU/notifications/participating",
+      "route": "./:/.participating"
+    },
+    {
+      "category": "notifications",
+      "label": "Mentions",
+      "file": ":/.mentions",
+      "path": ":/.mentions",
+      "uri": "pb://PUTIHBIRU/notifications/mentions",
+      "route": "./:/.mentions"
+    },
+    {
+      "category": "notifications",
+      "label": "Assignments",
+      "file": ":/.assignments",
+      "path": ":/.assignments",
+      "uri": "pb://PUTIHBIRU/notifications/assignments",
+      "route": "./:/.assignments"
+    },
+    {
+      "category": "notifications",
+      "label": "Reviews",
+      "file": ":/.reviews",
+      "path": ":/.reviews",
+      "uri": "pb://PUTIHBIRU/notifications/reviews",
+      "route": "./:/.reviews"
+    },
+    {
+      "category": "notifications",
+      "label": "Subscriptions",
+      "file": ":/.subscriptions",
+      "path": ":/.subscriptions",
+      "uri": "pb://PUTIHBIRU/notifications/subscriptions",
+      "route": "./:/.subscriptions"
+    },
+    {
+      "category": "notifications",
+      "label": "Saved Notifications",
+      "file": ":/.saved_notifications",
+      "path": ":/.saved_notifications",
+      "uri": "pb://PUTIHBIRU/notifications/saved_notifications",
+      "route": "./:/.saved_notifications"
+    },
+    {
+      "category": "notifications",
+      "label": "Notification Settings",
+      "file": ":/.notification_settings",
+      "path": ":/.notification_settings",
+      "uri": "pb://PUTIHBIRU/notifications/notification_settings",
+      "route": "./:/.notification_settings"
+    },
+    {
+      "category": "create",
+      "label": "New Repository",
+      "file": ":/.new_repository",
+      "path": ":/.new_repository",
+      "uri": "pb://PUTIHBIRU/create/new_repository",
+      "route": "./:/.new_repository"
+    },
+    {
+      "category": "administration",
+      "label": "Import Repository",
+      "file": ":/.import_repository",
+      "path": ":/.import_repository",
+      "uri": "pb://PUTIHBIRU/administration/import_repository",
+      "route": "./:/.import_repository"
+    },
+    {
+      "category": "repository",
+      "label": "New Issue",
+      "file": ":/.new_issue",
+      "path": ":/.new_issue",
+      "uri": "pb://PUTIHBIRU/repository/new_issue",
+      "route": "./:/.new_issue"
+    },
+    {
+      "category": "create",
+      "label": "New Gist",
+      "file": ":/.new_gist",
+      "path": ":/.new_gist",
+      "uri": "pb://PUTIHBIRU/create/new_gist",
+      "route": "./:/.new_gist"
+    },
+    {
+      "category": "create",
+      "label": "New Organization",
+      "file": ":/.new_organization",
+      "path": ":/.new_organization",
+      "uri": "pb://PUTIHBIRU/create/new_organization",
+      "route": "./:/.new_organization"
+    },
+    {
+      "category": "repository",
+      "label": "New Project",
+      "file": ":/.new_project",
+      "path": ":/.new_project",
+      "uri": "pb://PUTIHBIRU/repository/new_project",
+      "route": "./:/.new_project"
+    },
+    {
+      "category": "repository",
+      "label": "Code",
+      "file": ":/.code",
+      "path": ":/.code",
+      "uri": "pb://PUTIHBIRU/repository/code",
+      "route": "./:/.code"
+    },
+    {
+      "category": "repository",
+      "label": "Branches",
+      "file": ":/.branches",
+      "path": ":/.branches",
+      "uri": "pb://PUTIHBIRU/repository/branches",
+      "route": "./:/.branches"
+    },
+    {
+      "category": "repository",
+      "label": "Tags",
+      "file": ":/.tags",
+      "path": ":/.tags",
+      "uri": "pb://PUTIHBIRU/repository/tags",
+      "route": "./:/.tags"
+    },
+    {
+      "category": "repository",
+      "label": "Commits",
+      "file": ":/.commits",
+      "path": ":/.commits",
+      "uri": "pb://PUTIHBIRU/repository/commits",
+      "route": "./:/.commits"
+    },
+    {
+      "category": "repository",
+      "label": "Releases",
+      "file": ":/.releases",
+      "path": ":/.releases",
+      "uri": "pb://PUTIHBIRU/repository/releases",
+      "route": "./:/.releases"
+    },
+    {
+      "category": "repository",
+      "label": "File History",
+      "file": ":/.file_history",
+      "path": ":/.file_history",
+      "uri": "pb://PUTIHBIRU/repository/file_history",
+      "route": "./:/.file_history"
+    },
+    {
+      "category": "repository",
+      "label": "Readme",
+      "file": ":/.readme",
+      "path": ":/.readme",
+      "uri": "pb://PUTIHBIRU/repository/readme",
+      "route": "./:/.readme"
+    },
+    {
+      "category": "repository",
+      "label": "License",
+      "file": ":/.license",
+      "path": ":/.license",
+      "uri": "pb://PUTIHBIRU/repository/license",
+      "route": "./:/.license"
+    },
+    {
+      "category": "repository",
+      "label": "Gitignore",
+      "file": ":/.gitignore",
+      "path": ":/.gitignore",
+      "uri": "pb://PUTIHBIRU/repository/gitignore",
+      "route": "./:/.gitignore"
+    },
+    {
+      "category": "repository",
+      "label": "Source Code",
+      "file": ":/.source_code",
+      "path": ":/.source_code",
+      "uri": "pb://PUTIHBIRU/repository/source_code",
+      "route": "./:/.source_code"
+    },
+    {
+      "category": "repository",
+      "label": "Download Zip",
+      "file": ":/.download_zip",
+      "path": ":/.download_zip",
+      "uri": "pb://PUTIHBIRU/repository/download_zip",
+      "route": "./:/.download_zip"
+    },
+    {
+      "category": "repository",
+      "label": "Go To File",
+      "file": ":/.go_to_file",
+      "path": ":/.go_to_file",
+      "uri": "pb://PUTIHBIRU/repository/go_to_file",
+      "route": "./:/.go_to_file"
+    },
+    {
+      "category": "repository",
+      "label": "Add File",
+      "file": ":/.add_file",
+      "path": ":/.add_file",
+      "uri": "pb://PUTIHBIRU/repository/add_file",
+      "route": "./:/.add_file"
+    },
+    {
+      "category": "repository",
+      "label": "Create New File",
+      "file": ":/.create_new_file",
+      "path": ":/.create_new_file",
+      "uri": "pb://PUTIHBIRU/repository/create_new_file",
+      "route": "./:/.create_new_file"
+    },
+    {
+      "category": "repository",
+      "label": "Upload Files",
+      "file": ":/.upload_files",
+      "path": ":/.upload_files",
+      "uri": "pb://PUTIHBIRU/repository/upload_files",
+      "route": "./:/.upload_files"
+    },
+    {
+      "category": "repository",
+      "label": "Edit Files",
+      "file": ":/.edit_files",
+      "path": ":/.edit_files",
+      "uri": "pb://PUTIHBIRU/repository/edit_files",
+      "route": "./:/.edit_files"
+    },
+    {
+      "category": "repository",
+      "label": "Delete Files",
+      "file": ":/.delete_files",
+      "path": ":/.delete_files",
+      "uri": "pb://PUTIHBIRU/repository/delete_files",
+      "route": "./:/.delete_files"
+    },
+    {
+      "category": "repository",
+      "label": "Issues",
+      "file": ":/.issues",
+      "path": ":/.issues",
+      "uri": "pb://PUTIHBIRU/repository/issues",
+      "route": "./:/.issues"
+    },
+    {
+      "category": "repository",
+      "label": "Open Issues",
+      "file": ":/.open_issues",
+      "path": ":/.open_issues",
+      "uri": "pb://PUTIHBIRU/repository/open_issues",
+      "route": "./:/.open_issues"
+    },
+    {
+      "category": "repository",
+      "label": "Closed Issues",
+      "file": ":/.closed_issues",
+      "path": ":/.closed_issues",
+      "uri": "pb://PUTIHBIRU/repository/closed_issues",
+      "route": "./:/.closed_issues"
+    },
+    {
+      "category": "repository",
+      "label": "Assigned To Me",
+      "file": ":/.assigned_to_me",
+      "path": ":/.assigned_to_me",
+      "uri": "pb://PUTIHBIRU/repository/assigned_to_me",
+      "route": "./:/.assigned_to_me"
+    },
+    {
+      "category": "repository",
+      "label": "Created By Me",
+      "file": ":/.created_by_me",
+      "path": ":/.created_by_me",
+      "uri": "pb://PUTIHBIRU/repository/created_by_me",
+      "route": "./:/.created_by_me"
+    },
+    {
+      "category": "repository",
+      "label": "Labels",
+      "file": ":/.labels",
+      "path": ":/.labels",
+      "uri": "pb://PUTIHBIRU/repository/labels",
+      "route": "./:/.labels"
+    },
+    {
+      "category": "repository",
+      "label": "Milestones",
+      "file": ":/.milestones",
+      "path": ":/.milestones",
+      "uri": "pb://PUTIHBIRU/repository/milestones",
+      "route": "./:/.milestones"
+    },
+    {
+      "category": "repository",
+      "label": "Issue Forms",
+      "file": ":/.issue_forms",
+      "path": ":/.issue_forms",
+      "uri": "pb://PUTIHBIRU/repository/issue_forms",
+      "route": "./:/.issue_forms"
+    },
+    {
+      "category": "repository",
+      "label": "Issue Templates",
+      "file": ":/.issue_templates",
+      "path": ":/.issue_templates",
+      "uri": "pb://PUTIHBIRU/repository/issue_templates",
+      "route": "./:/.issue_templates"
+    },
+    {
+      "category": "repository",
+      "label": "Assignees",
+      "file": ":/.assignees",
+      "path": ":/.assignees",
+      "uri": "pb://PUTIHBIRU/repository/assignees",
+      "route": "./:/.assignees"
+    },
+    {
+      "category": "repository",
+      "label": "Sub Issues",
+      "file": ":/.sub_issues",
+      "path": ":/.sub_issues",
+      "uri": "pb://PUTIHBIRU/repository/sub_issues",
+      "route": "./:/.sub_issues"
+    },
+    {
+      "category": "repository",
+      "label": "Linked Issues",
+      "file": ":/.linked_issues",
+      "path": ":/.linked_issues",
+      "uri": "pb://PUTIHBIRU/repository/linked_issues",
+      "route": "./:/.linked_issues"
+    },
+    {
+      "category": "repository",
+      "label": "Saved Views",
+      "file": ":/.saved_views",
+      "path": ":/.saved_views",
+      "uri": "pb://PUTIHBIRU/repository/saved_views",
+      "route": "./:/.saved_views"
+    },
+    {
+      "category": "repository",
+      "label": "Pull Requests",
+      "file": ":/.pull_requests",
+      "path": ":/.pull_requests",
+      "uri": "pb://PUTIHBIRU/repository/pull_requests",
+      "route": "./:/.pull_requests"
+    },
+    {
+      "category": "repository",
+      "label": "New Pull Request",
+      "file": ":/.new_pull_request",
+      "path": ":/.new_pull_request",
+      "uri": "pb://PUTIHBIRU/repository/new_pull_request",
+      "route": "./:/.new_pull_request"
+    },
+    {
+      "category": "repository",
+      "label": "Draft Pull Requests",
+      "file": ":/.draft_pull_requests",
+      "path": ":/.draft_pull_requests",
+      "uri": "pb://PUTIHBIRU/repository/draft_pull_requests",
+      "route": "./:/.draft_pull_requests"
+    },
+    {
+      "category": "repository",
+      "label": "Merged Pull Requests",
+      "file": ":/.merged_pull_requests",
+      "path": ":/.merged_pull_requests",
+      "uri": "pb://PUTIHBIRU/repository/merged_pull_requests",
+      "route": "./:/.merged_pull_requests"
+    },
+    {
+      "category": "repository",
+      "label": "Review Requests",
+      "file": ":/.review_requests",
+      "path": ":/.review_requests",
+      "uri": "pb://PUTIHBIRU/repository/review_requests",
+      "route": "./:/.review_requests"
+    },
+    {
+      "category": "repository",
+      "label": "Reviewers",
+      "file": ":/.reviewers",
+      "path": ":/.reviewers",
+      "uri": "pb://PUTIHBIRU/repository/reviewers",
+      "route": "./:/.reviewers"
+    },
+    {
+      "category": "repository",
+      "label": "Conversation",
+      "file": ":/.conversation",
+      "path": ":/.conversation",
+      "uri": "pb://PUTIHBIRU/repository/conversation",
+      "route": "./:/.conversation"
+    },
+    {
+      "category": "repository",
+      "label": "Files Changed",
+      "file": ":/.files_changed",
+      "path": ":/.files_changed",
+      "uri": "pb://PUTIHBIRU/repository/files_changed",
+      "route": "./:/.files_changed"
+    },
+    {
+      "category": "repository",
+      "label": "Checks",
+      "file": ":/.checks",
+      "path": ":/.checks",
+      "uri": "pb://PUTIHBIRU/repository/checks",
+      "route": "./:/.checks"
+    },
+    {
+      "category": "repository",
+      "label": "Merge Queue",
+      "file": ":/.merge_queue",
+      "path": ":/.merge_queue",
+      "uri": "pb://PUTIHBIRU/repository/merge_queue",
+      "route": "./:/.merge_queue"
+    },
+    {
+      "category": "repository",
+      "label": "Auto Merge",
+      "file": ":/.auto_merge",
+      "path": ":/.auto_merge",
+      "uri": "pb://PUTIHBIRU/repository/auto_merge",
+      "route": "./:/.auto_merge"
+    },
+    {
+      "category": "repository",
+      "label": "Conflict Resolution",
+      "file": ":/.conflict_resolution",
+      "path": ":/.conflict_resolution",
+      "uri": "pb://PUTIHBIRU/repository/conflict_resolution",
+      "route": "./:/.conflict_resolution"
+    },
+    {
+      "category": "repository",
+      "label": "Actions",
+      "file": ":/.actions",
+      "path": ":/.actions",
+      "uri": "pb://PUTIHBIRU/repository/actions",
+      "route": "./:/.actions"
+    },
+    {
+      "category": "repository",
+      "label": "All Workflows",
+      "file": ":/.all_workflows",
+      "path": ":/.all_workflows",
+      "uri": "pb://PUTIHBIRU/repository/all_workflows",
+      "route": "./:/.all_workflows"
+    },
+    {
+      "category": "repository",
+      "label": "Workflow Runs",
+      "file": ":/.workflow_runs",
+      "path": ":/.workflow_runs",
+      "uri": "pb://PUTIHBIRU/repository/workflow_runs",
+      "route": "./:/.workflow_runs"
+    },
+    {
+      "category": "repository",
+      "label": "Workflow Files",
+      "file": ":/.workflow_files",
+      "path": ":/.workflow_files",
+      "uri": "pb://PUTIHBIRU/repository/workflow_files",
+      "route": "./:/.workflow_files"
+    },
+    {
+      "category": "repository",
+      "label": "New Workflow",
+      "file": ":/.new_workflow",
+      "path": ":/.new_workflow",
+      "uri": "pb://PUTIHBIRU/repository/new_workflow",
+      "route": "./:/.new_workflow"
+    },
+    {
+      "category": "repository",
+      "label": "Workflow Templates",
+      "file": ":/.workflow_templates",
+      "path": ":/.workflow_templates",
+      "uri": "pb://PUTIHBIRU/repository/workflow_templates",
+      "route": "./:/.workflow_templates"
+    },
+    {
+      "category": "repository",
+      "label": "Scheduled Workflows",
+      "file": ":/.scheduled_workflows",
+      "path": ":/.scheduled_workflows",
+      "uri": "pb://PUTIHBIRU/repository/scheduled_workflows",
+      "route": "./:/.scheduled_workflows"
+    },
+    {
+      "category": "repository",
+      "label": "Manual Dispatch",
+      "file": ":/.manual_dispatch",
+      "path": ":/.manual_dispatch",
+      "uri": "pb://PUTIHBIRU/repository/manual_dispatch",
+      "route": "./:/.manual_dispatch"
+    },
+    {
+      "category": "repository",
+      "label": "Run History",
+      "file": ":/.run_history",
+      "path": ":/.run_history",
+      "uri": "pb://PUTIHBIRU/repository/run_history",
+      "route": "./:/.run_history"
+    },
+    {
+      "category": "repository",
+      "label": "Failed Runs",
+      "file": ":/.failed_runs",
+      "path": ":/.failed_runs",
+      "uri": "pb://PUTIHBIRU/repository/failed_runs",
+      "route": "./:/.failed_runs"
+    },
+    {
+      "category": "repository",
+      "label": "Successful Runs",
+      "file": ":/.successful_runs",
+      "path": ":/.successful_runs",
+      "uri": "pb://PUTIHBIRU/repository/successful_runs",
+      "route": "./:/.successful_runs"
+    },
+    {
+      "category": "repository",
+      "label": "Job Logs",
+      "file": ":/.job_logs",
+      "path": ":/.job_logs",
+      "uri": "pb://PUTIHBIRU/repository/job_logs",
+      "route": "./:/.job_logs"
+    },
+    {
+      "category": "repository",
+      "label": "Artifacts",
+      "file": ":/.artifacts",
+      "path": ":/.artifacts",
+      "uri": "pb://PUTIHBIRU/repository/artifacts",
+      "route": "./:/.artifacts"
+    },
+    {
+      "category": "repository",
+      "label": "Caches",
+      "file": ":/.caches",
+      "path": ":/.caches",
+      "uri": "pb://PUTIHBIRU/repository/caches",
+      "route": "./:/.caches"
+    },
+    {
+      "category": "repository",
+      "label": "Variables",
+      "file": ":/.variables",
+      "path": ":/.variables",
+      "uri": "pb://PUTIHBIRU/repository/variables",
+      "route": "./:/.variables"
+    },
+    {
+      "category": "repository",
+      "label": "Secrets",
+      "file": ":/.secrets",
+      "path": ":/.secrets",
+      "uri": "pb://PUTIHBIRU/repository/secrets",
+      "route": "./:/.secrets"
+    },
+    {
+      "category": "repository",
+      "label": "Environments",
+      "file": ":/.environments",
+      "path": ":/.environments",
+      "uri": "pb://PUTIHBIRU/repository/environments",
+      "route": "./:/.environments"
+    },
+    {
+      "category": "repository",
+      "label": "Deployment History",
+      "file": ":/.deployment_history",
+      "path": ":/.deployment_history",
+      "uri": "pb://PUTIHBIRU/repository/deployment_history",
+      "route": "./:/.deployment_history"
+    },
+    {
+      "category": "repository",
+      "label": "Runners",
+      "file": ":/.runners",
+      "path": ":/.runners",
+      "uri": "pb://PUTIHBIRU/repository/runners",
+      "route": "./:/.runners"
+    },
+    {
+      "category": "repository",
+      "label": "Projects",
+      "file": ":/.projects",
+      "path": ":/.projects",
+      "uri": "pb://PUTIHBIRU/repository/projects",
+      "route": "./:/.projects"
+    },
+    {
+      "category": "repository",
+      "label": "Board View",
+      "file": ":/.board_view",
+      "path": ":/.board_view",
+      "uri": "pb://PUTIHBIRU/repository/board_view",
+      "route": "./:/.board_view"
+    },
+    {
+      "category": "repository",
+      "label": "Table View",
+      "file": ":/.table_view",
+      "path": ":/.table_view",
+      "uri": "pb://PUTIHBIRU/repository/table_view",
+      "route": "./:/.table_view"
+    },
+    {
+      "category": "repository",
+      "label": "Roadmap View",
+      "file": ":/.roadmap_view",
+      "path": ":/.roadmap_view",
+      "uri": "pb://PUTIHBIRU/repository/roadmap_view",
+      "route": "./:/.roadmap_view"
+    },
+    {
+      "category": "repository",
+      "label": "Fields",
+      "file": ":/.fields",
+      "path": ":/.fields",
+      "uri": "pb://PUTIHBIRU/repository/fields",
+      "route": "./:/.fields"
+    },
+    {
+      "category": "repository",
+      "label": "Status",
+      "file": ":/.status",
+      "path": ":/.status",
+      "uri": "pb://PUTIHBIRU/repository/status",
+      "route": "./:/.status"
+    },
+    {
+      "category": "repository",
+      "label": "Priority",
+      "file": ":/.priority",
+      "path": ":/.priority",
+      "uri": "pb://PUTIHBIRU/repository/priority",
+      "route": "./:/.priority"
+    },
+    {
+      "category": "repository",
+      "label": "Iterations",
+      "file": ":/.iterations",
+      "path": ":/.iterations",
+      "uri": "pb://PUTIHBIRU/repository/iterations",
+      "route": "./:/.iterations"
+    },
+    {
+      "category": "repository",
+      "label": "Automation",
+      "file": ":/.automation",
+      "path": ":/.automation",
+      "uri": "pb://PUTIHBIRU/repository/automation",
+      "route": "./:/.automation"
+    },
+    {
+      "category": "repository",
+      "label": "Workflows",
+      "file": ":/.workflows",
+      "path": ":/.workflows",
+      "uri": "pb://PUTIHBIRU/repository/workflows",
+      "route": "./:/.workflows"
+    },
+    {
+      "category": "repository",
+      "label": "Wiki",
+      "file": ":/.wiki",
+      "path": ":/.wiki",
+      "uri": "pb://PUTIHBIRU/repository/wiki",
+      "route": "./:/.wiki"
+    },
+    {
+      "category": "repository",
+      "label": "Wiki Pages",
+      "file": ":/.wiki_pages",
+      "path": ":/.wiki_pages",
+      "uri": "pb://PUTIHBIRU/repository/wiki_pages",
+      "route": "./:/.wiki_pages"
+    },
+    {
+      "category": "repository",
+      "label": "New Page",
+      "file": ":/.new_page",
+      "path": ":/.new_page",
+      "uri": "pb://PUTIHBIRU/repository/new_page",
+      "route": "./:/.new_page"
+    },
+    {
+      "category": "repository",
+      "label": "Edit Page",
+      "file": ":/.edit_page",
+      "path": ":/.edit_page",
+      "uri": "pb://PUTIHBIRU/repository/edit_page",
+      "route": "./:/.edit_page"
+    },
+    {
+      "category": "repository",
+      "label": "Page History",
+      "file": ":/.page_history",
+      "path": ":/.page_history",
+      "uri": "pb://PUTIHBIRU/repository/page_history",
+      "route": "./:/.page_history"
+    },
+    {
+      "category": "repository",
+      "label": "Documentation",
+      "file": ":/.documentation",
+      "path": ":/.documentation",
+      "uri": "pb://PUTIHBIRU/repository/documentation",
+      "route": "./:/.documentation"
+    },
+    {
+      "category": "repository",
+      "label": "Architecture",
+      "file": ":/.architecture",
+      "path": ":/.architecture",
+      "uri": "pb://PUTIHBIRU/repository/architecture",
+      "route": "./:/.architecture"
+    },
+    {
+      "category": "repository",
+      "label": "Installation Guide",
+      "file": ":/.installation_guide",
+      "path": ":/.installation_guide",
+      "uri": "pb://PUTIHBIRU/repository/installation_guide",
+      "route": "./:/.installation_guide"
+    },
+    {
+      "category": "repository",
+      "label": "Api Documentation",
+      "file": ":/.api_documentation",
+      "path": ":/.api_documentation",
+      "uri": "pb://PUTIHBIRU/repository/api_documentation",
+      "route": "./:/.api_documentation"
+    },
+    {
+      "category": "repository",
+      "label": "Configuration Guide",
+      "file": ":/.configuration_guide",
+      "path": ":/.configuration_guide",
+      "uri": "pb://PUTIHBIRU/repository/configuration_guide",
+      "route": "./:/.configuration_guide"
+    },
+    {
+      "category": "repository",
+      "label": "Security",
+      "file": ":/.security",
+      "path": ":/.security",
+      "uri": "pb://PUTIHBIRU/repository/security",
+      "route": "./:/.security"
+    },
+    {
+      "category": "repository",
+      "label": "Security Overview",
+      "file": ":/.security_overview",
+      "path": ":/.security_overview",
+      "uri": "pb://PUTIHBIRU/repository/security_overview",
+      "route": "./:/.security_overview"
+    },
+    {
+      "category": "repository",
+      "label": "Security Policy",
+      "file": ":/.security_policy",
+      "path": ":/.security_policy",
+      "uri": "pb://PUTIHBIRU/repository/security_policy",
+      "route": "./:/.security_policy"
+    },
+    {
+      "category": "repository",
+      "label": "Security Advisories",
+      "file": ":/.security_advisories",
+      "path": ":/.security_advisories",
+      "uri": "pb://PUTIHBIRU/repository/security_advisories",
+      "route": "./:/.security_advisories"
+    },
+    {
+      "category": "repository",
+      "label": "Private Vulnerability Reporting",
+      "file": ":/.private_vulnerability_reporting",
+      "path": ":/.private_vulnerability_reporting",
+      "uri": "pb://PUTIHBIRU/repository/private_vulnerability_reporting",
+      "route": "./:/.private_vulnerability_reporting"
+    },
+    {
+      "category": "repository",
+      "label": "Dependabot Alerts",
+      "file": ":/.dependabot_alerts",
+      "path": ":/.dependabot_alerts",
+      "uri": "pb://PUTIHBIRU/repository/dependabot_alerts",
+      "route": "./:/.dependabot_alerts"
+    },
+    {
+      "category": "repository",
+      "label": "Dependabot Security Updates",
+      "file": ":/.dependabot_security_updates",
+      "path": ":/.dependabot_security_updates",
+      "uri": "pb://PUTIHBIRU/repository/dependabot_security_updates",
+      "route": "./:/.dependabot_security_updates"
+    },
+    {
+      "category": "repository",
+      "label": "Dependency Graph",
+      "file": ":/.dependency_graph",
+      "path": ":/.dependency_graph",
+      "uri": "pb://PUTIHBIRU/repository/dependency_graph",
+      "route": "./:/.dependency_graph"
+    },
+    {
+      "category": "repository",
+      "label": "Dependency Review",
+      "file": ":/.dependency_review",
+      "path": ":/.dependency_review",
+      "uri": "pb://PUTIHBIRU/repository/dependency_review",
+      "route": "./:/.dependency_review"
+    },
+    {
+      "category": "repository",
+      "label": "Code Scanning",
+      "file": ":/.code_scanning",
+      "path": ":/.code_scanning",
+      "uri": "pb://PUTIHBIRU/repository/code_scanning",
+      "route": "./:/.code_scanning"
+    },
+    {
+      "category": "repository",
+      "label": "Secret Scanning",
+      "file": ":/.secret_scanning",
+      "path": ":/.secret_scanning",
+      "uri": "pb://PUTIHBIRU/repository/secret_scanning",
+      "route": "./:/.secret_scanning"
+    },
+    {
+      "category": "repository",
+      "label": "Push Protection",
+      "file": ":/.push_protection",
+      "path": ":/.push_protection",
+      "uri": "pb://PUTIHBIRU/repository/push_protection",
+      "route": "./:/.push_protection"
+    },
+    {
+      "category": "repository",
+      "label": "Supply Chain Security",
+      "file": ":/.supply_chain_security",
+      "path": ":/.supply_chain_security",
+      "uri": "pb://PUTIHBIRU/repository/supply_chain_security",
+      "route": "./:/.supply_chain_security"
+    },
+    {
+      "category": "repository",
+      "label": "Codeql",
+      "file": ":/.codeql",
+      "path": ":/.codeql",
+      "uri": "pb://PUTIHBIRU/repository/codeql",
+      "route": "./:/.codeql"
+    },
+    {
+      "category": "repository",
+      "label": "Insights",
+      "file": ":/.insights",
+      "path": ":/.insights",
+      "uri": "pb://PUTIHBIRU/repository/insights",
+      "route": "./:/.insights"
+    },
+    {
+      "category": "repository",
+      "label": "Pulse",
+      "file": ":/.pulse",
+      "path": ":/.pulse",
+      "uri": "pb://PUTIHBIRU/repository/pulse",
+      "route": "./:/.pulse"
+    },
+    {
+      "category": "repository",
+      "label": "Contributors",
+      "file": ":/.contributors",
+      "path": ":/.contributors",
+      "uri": "pb://PUTIHBIRU/repository/contributors",
+      "route": "./:/.contributors"
+    },
+    {
+      "category": "repository",
+      "label": "Community Standards",
+      "file": ":/.community_standards",
+      "path": ":/.community_standards",
+      "uri": "pb://PUTIHBIRU/repository/community_standards",
+      "route": "./:/.community_standards"
+    },
+    {
+      "category": "repository",
+      "label": "Traffic",
+      "file": ":/.traffic",
+      "path": ":/.traffic",
+      "uri": "pb://PUTIHBIRU/repository/traffic",
+      "route": "./:/.traffic"
+    },
+    {
+      "category": "repository",
+      "label": "Code Frequency",
+      "file": ":/.code_frequency",
+      "path": ":/.code_frequency",
+      "uri": "pb://PUTIHBIRU/repository/code_frequency",
+      "route": "./:/.code_frequency"
+    },
+    {
+      "category": "repository",
+      "label": "Network",
+      "file": ":/.network",
+      "path": ":/.network",
+      "uri": "pb://PUTIHBIRU/repository/network",
+      "route": "./:/.network"
+    },
+    {
+      "category": "repository",
+      "label": "Forks",
+      "file": ":/.forks",
+      "path": ":/.forks",
+      "uri": "pb://PUTIHBIRU/repository/forks",
+      "route": "./:/.forks"
+    },
+    {
+      "category": "repository",
+      "label": "Popular Paths",
+      "file": ":/.popular_paths",
+      "path": ":/.popular_paths",
+      "uri": "pb://PUTIHBIRU/repository/popular_paths",
+      "route": "./:/.popular_paths"
+    },
+    {
+      "category": "repository",
+      "label": "Referrers",
+      "file": ":/.referrers",
+      "path": ":/.referrers",
+      "uri": "pb://PUTIHBIRU/repository/referrers",
+      "route": "./:/.referrers"
+    },
+    {
+      "category": "repository",
+      "label": "Clones",
+      "file": ":/.clones",
+      "path": ":/.clones",
+      "uri": "pb://PUTIHBIRU/repository/clones",
+      "route": "./:/.clones"
+    },
+    {
+      "category": "repository",
+      "label": "Participation",
+      "file": ":/.participation",
+      "path": ":/.participation",
+      "uri": "pb://PUTIHBIRU/repository/participation",
+      "route": "./:/.participation"
+    },
+    {
+      "category": "repository",
+      "label": "Settings",
+      "file": ":/.settings",
+      "path": ":/.settings",
+      "uri": "pb://PUTIHBIRU/repository/settings",
+      "route": "./:/.settings"
+    },
+    {
+      "category": "repository",
+      "label": "General",
+      "file": ":/.general",
+      "path": ":/.general",
+      "uri": "pb://PUTIHBIRU/repository/general",
+      "route": "./:/.general"
+    },
+    {
+      "category": "repository",
+      "label": "Collaborators",
+      "file": ":/.collaborators",
+      "path": ":/.collaborators",
+      "uri": "pb://PUTIHBIRU/repository/collaborators",
+      "route": "./:/.collaborators"
+    },
+    {
+      "category": "repository",
+      "label": "Teams",
+      "file": ":/.teams",
+      "path": ":/.teams",
+      "uri": "pb://PUTIHBIRU/repository/teams",
+      "route": "./:/.teams"
+    },
+    {
+      "category": "repository",
+      "label": "Manage Access",
+      "file": ":/.manage_access",
+      "path": ":/.manage_access",
+      "uri": "pb://PUTIHBIRU/repository/manage_access",
+      "route": "./:/.manage_access"
+    },
+    {
+      "category": "organization",
+      "label": "Outside Collaborators",
+      "file": ":/.outside_collaborators",
+      "path": ":/.outside_collaborators",
+      "uri": "pb://PUTIHBIRU/organization/outside_collaborators",
+      "route": "./:/.outside_collaborators"
+    },
+    {
+      "category": "repository",
+      "label": "Repository Roles",
+      "file": ":/.repository_roles",
+      "path": ":/.repository_roles",
+      "uri": "pb://PUTIHBIRU/repository/repository_roles",
+      "route": "./:/.repository_roles"
+    },
+    {
+      "category": "repository",
+      "label": "Branch Protection Rules",
+      "file": ":/.branch_protection_rules",
+      "path": ":/.branch_protection_rules",
+      "uri": "pb://PUTIHBIRU/repository/branch_protection_rules",
+      "route": "./:/.branch_protection_rules"
+    },
+    {
+      "category": "repository",
+      "label": "Rulesets",
+      "file": ":/.rulesets",
+      "path": ":/.rulesets",
+      "uri": "pb://PUTIHBIRU/repository/rulesets",
+      "route": "./:/.rulesets"
+    },
+    {
+      "category": "repository",
+      "label": "Webhooks",
+      "file": ":/.webhooks",
+      "path": ":/.webhooks",
+      "uri": "pb://PUTIHBIRU/repository/webhooks",
+      "route": "./:/.webhooks"
+    },
+    {
+      "category": "repository",
+      "label": "Pages",
+      "file": ":/.pages",
+      "path": ":/.pages",
+      "uri": "pb://PUTIHBIRU/repository/pages",
+      "route": "./:/.pages"
+    },
+    {
+      "category": "repository",
+      "label": "Deploy Keys",
+      "file": ":/.deploy_keys",
+      "path": ":/.deploy_keys",
+      "uri": "pb://PUTIHBIRU/repository/deploy_keys",
+      "route": "./:/.deploy_keys"
+    },
+    {
+      "category": "repository",
+      "label": "Custom Properties",
+      "file": ":/.custom_properties",
+      "path": ":/.custom_properties",
+      "uri": "pb://PUTIHBIRU/repository/custom_properties",
+      "route": "./:/.custom_properties"
+    },
+    {
+      "category": "repository",
+      "label": "Integrations",
+      "file": ":/.integrations",
+      "path": ":/.integrations",
+      "uri": "pb://PUTIHBIRU/repository/integrations",
+      "route": "./:/.integrations"
+    },
+    {
+      "category": "repository",
+      "label": "Github Apps",
+      "file": ":/.github_apps",
+      "path": ":/.github_apps",
+      "uri": "pb://PUTIHBIRU/repository/github_apps",
+      "route": "./:/.github_apps"
+    },
+    {
+      "category": "repository",
+      "label": "Installed Apps",
+      "file": ":/.installed_apps",
+      "path": ":/.installed_apps",
+      "uri": "pb://PUTIHBIRU/repository/installed_apps",
+      "route": "./:/.installed_apps"
+    },
+    {
+      "category": "repository",
+      "label": "Danger Zone",
+      "file": ":/.danger_zone",
+      "path": ":/.danger_zone",
+      "uri": "pb://PUTIHBIRU/repository/danger_zone",
+      "route": "./:/.danger_zone"
+    },
+    {
+      "category": "repository",
+      "label": "Change Visibility",
+      "file": ":/.change_visibility",
+      "path": ":/.change_visibility",
+      "uri": "pb://PUTIHBIRU/repository/change_visibility",
+      "route": "./:/.change_visibility"
+    },
+    {
+      "category": "repository",
+      "label": "Transfer Repository",
+      "file": ":/.transfer_repository",
+      "path": ":/.transfer_repository",
+      "uri": "pb://PUTIHBIRU/repository/transfer_repository",
+      "route": "./:/.transfer_repository"
+    },
+    {
+      "category": "repository",
+      "label": "Archive Repository",
+      "file": ":/.archive_repository",
+      "path": ":/.archive_repository",
+      "uri": "pb://PUTIHBIRU/repository/archive_repository",
+      "route": "./:/.archive_repository"
+    },
+    {
+      "category": "repository",
+      "label": "Delete Repository",
+      "file": ":/.delete_repository",
+      "path": ":/.delete_repository",
+      "uri": "pb://PUTIHBIRU/repository/delete_repository",
+      "route": "./:/.delete_repository"
+    },
+    {
+      "category": "organization",
+      "label": "Organization Overview",
+      "file": ":/.organization_overview",
+      "path": ":/.organization_overview",
+      "uri": "pb://PUTIHBIRU/organization/organization_overview",
+      "route": "./:/.organization_overview"
+    },
+    {
+      "category": "organization",
+      "label": "Organization Repositories",
+      "file": ":/.organization_repositories",
+      "path": ":/.organization_repositories",
+      "uri": "pb://PUTIHBIRU/organization/organization_repositories",
+      "route": "./:/.organization_repositories"
+    },
+    {
+      "category": "organization",
+      "label": "Public Repositories",
+      "file": ":/.public_repositories",
+      "path": ":/.public_repositories",
+      "uri": "pb://PUTIHBIRU/organization/public_repositories",
+      "route": "./:/.public_repositories"
+    },
+    {
+      "category": "organization",
+      "label": "Private Repositories",
+      "file": ":/.private_repositories",
+      "path": ":/.private_repositories",
+      "uri": "pb://PUTIHBIRU/organization/private_repositories",
+      "route": "./:/.private_repositories"
+    },
+    {
+      "category": "organization",
+      "label": "Internal Repositories",
+      "file": ":/.internal_repositories",
+      "path": ":/.internal_repositories",
+      "uri": "pb://PUTIHBIRU/organization/internal_repositories",
+      "route": "./:/.internal_repositories"
+    },
+    {
+      "category": "organization",
+      "label": "Archived Repositories",
+      "file": ":/.archived_repositories",
+      "path": ":/.archived_repositories",
+      "uri": "pb://PUTIHBIRU/organization/archived_repositories",
+      "route": "./:/.archived_repositories"
+    },
+    {
+      "category": "organization",
+      "label": "Organization Teams",
+      "file": ":/.organization_teams",
+      "path": ":/.organization_teams",
+      "uri": "pb://PUTIHBIRU/organization/organization_teams",
+      "route": "./:/.organization_teams"
+    },
+    {
+      "category": "organization",
+      "label": "Create Team",
+      "file": ":/.create_team",
+      "path": ":/.create_team",
+      "uri": "pb://PUTIHBIRU/organization/create_team",
+      "route": "./:/.create_team"
+    },
+    {
+      "category": "organization",
+      "label": "Team Members",
+      "file": ":/.team_members",
+      "path": ":/.team_members",
+      "uri": "pb://PUTIHBIRU/organization/team_members",
+      "route": "./:/.team_members"
+    },
+    {
+      "category": "organization",
+      "label": "Team Permissions",
+      "file": ":/.team_permissions",
+      "path": ":/.team_permissions",
+      "uri": "pb://PUTIHBIRU/organization/team_permissions",
+      "route": "./:/.team_permissions"
+    },
+    {
+      "category": "organization",
+      "label": "Nested Teams",
+      "file": ":/.nested_teams",
+      "path": ":/.nested_teams",
+      "uri": "pb://PUTIHBIRU/organization/nested_teams",
+      "route": "./:/.nested_teams"
+    },
+    {
+      "category": "organization",
+      "label": "Organization Members",
+      "file": ":/.organization_members",
+      "path": ":/.organization_members",
+      "uri": "pb://PUTIHBIRU/organization/organization_members",
+      "route": "./:/.organization_members"
+    },
+    {
+      "category": "organization",
+      "label": "Owners",
+      "file": ":/.owners",
+      "path": ":/.owners",
+      "uri": "pb://PUTIHBIRU/organization/owners",
+      "route": "./:/.owners"
+    },
+    {
+      "category": "account_settings",
+      "label": "Pending Invitations",
+      "file": ":/.pending_invitations",
+      "path": ":/.pending_invitations",
+      "uri": "pb://PUTIHBIRU/account_settings/pending_invitations",
+      "route": "./:/.pending_invitations"
+    },
+    {
+      "category": "organization",
+      "label": "Organization Projects",
+      "file": ":/.organization_projects",
+      "path": ":/.organization_projects",
+      "uri": "pb://PUTIHBIRU/organization/organization_projects",
+      "route": "./:/.organization_projects"
+    },
+    {
+      "category": "organization",
+      "label": "Organization Security",
+      "file": ":/.organization_security",
+      "path": ":/.organization_security",
+      "uri": "pb://PUTIHBIRU/organization/organization_security",
+      "route": "./:/.organization_security"
+    },
+    {
+      "category": "organization",
+      "label": "Organization Insights",
+      "file": ":/.organization_insights",
+      "path": ":/.organization_insights",
+      "uri": "pb://PUTIHBIRU/organization/organization_insights",
+      "route": "./:/.organization_insights"
+    },
+    {
+      "category": "organization",
+      "label": "Organization Settings",
+      "file": ":/.organization_settings",
+      "path": ":/.organization_settings",
+      "uri": "pb://PUTIHBIRU/organization/organization_settings",
+      "route": "./:/.organization_settings"
+    },
+    {
+      "category": "organization",
+      "label": "Member Privileges",
+      "file": ":/.member_privileges",
+      "path": ":/.member_privileges",
+      "uri": "pb://PUTIHBIRU/organization/member_privileges",
+      "route": "./:/.member_privileges"
+    },
+    {
+      "category": "organization",
+      "label": "Repository Defaults",
+      "file": ":/.repository_defaults",
+      "path": ":/.repository_defaults",
+      "uri": "pb://PUTIHBIRU/organization/repository_defaults",
+      "route": "./:/.repository_defaults"
+    },
+    {
+      "category": "organization",
+      "label": "Authentication",
+      "file": ":/.authentication",
+      "path": ":/.authentication",
+      "uri": "pb://PUTIHBIRU/organization/authentication",
+      "route": "./:/.authentication"
+    },
+    {
+      "category": "organization",
+      "label": "Audit Log",
+      "file": ":/.audit_log",
+      "path": ":/.audit_log",
+      "uri": "pb://PUTIHBIRU/organization/audit_log",
+      "route": "./:/.audit_log"
+    },
+    {
+      "category": "organization",
+      "label": "Organization Policies",
+      "file": ":/.organization_policies",
+      "path": ":/.organization_policies",
+      "uri": "pb://PUTIHBIRU/organization/organization_policies",
+      "route": "./:/.organization_policies"
+    },
+    {
+      "category": "account_settings",
+      "label": "Public Profile",
+      "file": ":/.public_profile",
+      "path": ":/.public_profile",
+      "uri": "pb://PUTIHBIRU/account_settings/public_profile",
+      "route": "./:/.public_profile"
+    },
+    {
+      "category": "account_settings",
+      "label": "Profile Information",
+      "file": ":/.profile_information",
+      "path": ":/.profile_information",
+      "uri": "pb://PUTIHBIRU/account_settings/profile_information",
+      "route": "./:/.profile_information"
+    },
+    {
+      "category": "account_settings",
+      "label": "Account",
+      "file": ":/.account",
+      "path": ":/.account",
+      "uri": "pb://PUTIHBIRU/account_settings/account",
+      "route": "./:/.account"
+    },
+    {
+      "category": "account_settings",
+      "label": "Account Information",
+      "file": ":/.account_information",
+      "path": ":/.account_information",
+      "uri": "pb://PUTIHBIRU/account_settings/account_information",
+      "route": "./:/.account_information"
+    },
+    {
+      "category": "account_settings",
+      "label": "Username",
+      "file": ":/.username",
+      "path": ":/.username",
+      "uri": "pb://PUTIHBIRU/account_settings/username",
+      "route": "./:/.username"
+    },
+    {
+      "category": "account_settings",
+      "label": "Email Addresses",
+      "file": ":/.email_addresses",
+      "path": ":/.email_addresses",
+      "uri": "pb://PUTIHBIRU/account_settings/email_addresses",
+      "route": "./:/.email_addresses"
+    },
+    {
+      "category": "account_settings",
+      "label": "Password",
+      "file": ":/.password",
+      "path": ":/.password",
+      "uri": "pb://PUTIHBIRU/account_settings/password",
+      "route": "./:/.password"
+    },
+    {
+      "category": "account_settings",
+      "label": "Account Security",
+      "file": ":/.account_security",
+      "path": ":/.account_security",
+      "uri": "pb://PUTIHBIRU/account_settings/account_security",
+      "route": "./:/.account_security"
+    },
+    {
+      "category": "account_settings",
+      "label": "Account Preferences",
+      "file": ":/.account_preferences",
+      "path": ":/.account_preferences",
+      "uri": "pb://PUTIHBIRU/account_settings/account_preferences",
+      "route": "./:/.account_preferences"
+    },
+    {
+      "category": "account_settings",
+      "label": "Appearance",
+      "file": ":/.appearance",
+      "path": ":/.appearance",
+      "uri": "pb://PUTIHBIRU/account_settings/appearance",
+      "route": "./:/.appearance"
+    },
+    {
+      "category": "account_settings",
+      "label": "Light Mode",
+      "file": ":/.light_mode",
+      "path": ":/.light_mode",
+      "uri": "pb://PUTIHBIRU/account_settings/light_mode",
+      "route": "./:/.light_mode"
+    },
+    {
+      "category": "account_settings",
+      "label": "Dark Mode",
+      "file": ":/.dark_mode",
+      "path": ":/.dark_mode",
+      "uri": "pb://PUTIHBIRU/account_settings/dark_mode",
+      "route": "./:/.dark_mode"
+    },
+    {
+      "category": "account_settings",
+      "label": "System Theme",
+      "file": ":/.system_theme",
+      "path": ":/.system_theme",
+      "uri": "pb://PUTIHBIRU/account_settings/system_theme",
+      "route": "./:/.system_theme"
+    },
+    {
+      "category": "account_settings",
+      "label": "Accessibility",
+      "file": ":/.accessibility",
+      "path": ":/.accessibility",
+      "uri": "pb://PUTIHBIRU/account_settings/accessibility",
+      "route": "./:/.accessibility"
+    },
+    {
+      "category": "account_settings",
+      "label": "Keyboard Shortcuts",
+      "file": ":/.keyboard_shortcuts",
+      "path": ":/.keyboard_shortcuts",
+      "uri": "pb://PUTIHBIRU/account_settings/keyboard_shortcuts",
+      "route": "./:/.keyboard_shortcuts"
+    },
+    {
+      "category": "account_settings",
+      "label": "Screen Reader",
+      "file": ":/.screen_reader",
+      "path": ":/.screen_reader",
+      "uri": "pb://PUTIHBIRU/account_settings/screen_reader",
+      "route": "./:/.screen_reader"
+    },
+    {
+      "category": "account_settings",
+      "label": "Focus Indicators",
+      "file": ":/.focus_indicators",
+      "path": ":/.focus_indicators",
+      "uri": "pb://PUTIHBIRU/account_settings/focus_indicators",
+      "route": "./:/.focus_indicators"
+    },
+    {
+      "category": "account_settings",
+      "label": "Email Notifications",
+      "file": ":/.email_notifications",
+      "path": ":/.email_notifications",
+      "uri": "pb://PUTIHBIRU/account_settings/email_notifications",
+      "route": "./:/.email_notifications"
+    },
+    {
+      "category": "account_settings",
+      "label": "Web Notifications",
+      "file": ":/.web_notifications",
+      "path": ":/.web_notifications",
+      "uri": "pb://PUTIHBIRU/account_settings/web_notifications",
+      "route": "./:/.web_notifications"
+    },
+    {
+      "category": "account_settings",
+      "label": "Watching",
+      "file": ":/.watching",
+      "path": ":/.watching",
+      "uri": "pb://PUTIHBIRU/account_settings/watching",
+      "route": "./:/.watching"
+    },
+    {
+      "category": "account_settings",
+      "label": "Notification Delivery",
+      "file": ":/.notification_delivery",
+      "path": ":/.notification_delivery",
+      "uri": "pb://PUTIHBIRU/account_settings/notification_delivery",
+      "route": "./:/.notification_delivery"
+    },
+    {
+      "category": "account_settings",
+      "label": "Billing And Licensing",
+      "file": ":/.billing_and_licensing",
+      "path": ":/.billing_and_licensing",
+      "uri": "pb://PUTIHBIRU/account_settings/billing_and_licensing",
+      "route": "./:/.billing_and_licensing"
+    },
+    {
+      "category": "account_settings",
+      "label": "Plans",
+      "file": ":/.plans",
+      "path": ":/.plans",
+      "uri": "pb://PUTIHBIRU/account_settings/plans",
+      "route": "./:/.plans"
+    },
+    {
+      "category": "account_settings",
+      "label": "Usage",
+      "file": ":/.usage",
+      "path": ":/.usage",
+      "uri": "pb://PUTIHBIRU/account_settings/usage",
+      "route": "./:/.usage"
+    },
+    {
+      "category": "account_settings",
+      "label": "Billing Information",
+      "file": ":/.billing_information",
+      "path": ":/.billing_information",
+      "uri": "pb://PUTIHBIRU/account_settings/billing_information",
+      "route": "./:/.billing_information"
+    },
+    {
+      "category": "account_settings",
+      "label": "Payment Methods",
+      "file": ":/.payment_methods",
+      "path": ":/.payment_methods",
+      "uri": "pb://PUTIHBIRU/account_settings/payment_methods",
+      "route": "./:/.payment_methods"
+    },
+    {
+      "category": "account_settings",
+      "label": "Invoices",
+      "file": ":/.invoices",
+      "path": ":/.invoices",
+      "uri": "pb://PUTIHBIRU/account_settings/invoices",
+      "route": "./:/.invoices"
+    },
+    {
+      "category": "account_settings",
+      "label": "Spending Limits",
+      "file": ":/.spending_limits",
+      "path": ":/.spending_limits",
+      "uri": "pb://PUTIHBIRU/account_settings/spending_limits",
+      "route": "./:/.spending_limits"
+    },
+    {
+      "category": "account_settings",
+      "label": "Primary Email",
+      "file": ":/.primary_email",
+      "path": ":/.primary_email",
+      "uri": "pb://PUTIHBIRU/account_settings/primary_email",
+      "route": "./:/.primary_email"
+    },
+    {
+      "category": "account_settings",
+      "label": "Backup Email",
+      "file": ":/.backup_email",
+      "path": ":/.backup_email",
+      "uri": "pb://PUTIHBIRU/account_settings/backup_email",
+      "route": "./:/.backup_email"
+    },
+    {
+      "category": "account_settings",
+      "label": "Verified Addresses",
+      "file": ":/.verified_addresses",
+      "path": ":/.verified_addresses",
+      "uri": "pb://PUTIHBIRU/account_settings/verified_addresses",
+      "route": "./:/.verified_addresses"
+    },
+    {
+      "category": "account_settings",
+      "label": "Email Privacy",
+      "file": ":/.email_privacy",
+      "path": ":/.email_privacy",
+      "uri": "pb://PUTIHBIRU/account_settings/email_privacy",
+      "route": "./:/.email_privacy"
+    },
+    {
+      "category": "account_settings",
+      "label": "Two Factor Authentication",
+      "file": ":/.two_factor_authentication",
+      "path": ":/.two_factor_authentication",
+      "uri": "pb://PUTIHBIRU/account_settings/two_factor_authentication",
+      "route": "./:/.two_factor_authentication"
+    },
+    {
+      "category": "account_settings",
+      "label": "Passkeys",
+      "file": ":/.passkeys",
+      "path": ":/.passkeys",
+      "uri": "pb://PUTIHBIRU/account_settings/passkeys",
+      "route": "./:/.passkeys"
+    },
+    {
+      "category": "account_settings",
+      "label": "Ssh Keys",
+      "file": ":/.ssh_keys",
+      "path": ":/.ssh_keys",
+      "uri": "pb://PUTIHBIRU/account_settings/ssh_keys",
+      "route": "./:/.ssh_keys"
+    },
+    {
+      "category": "account_settings",
+      "label": "Gpg Keys",
+      "file": ":/.gpg_keys",
+      "path": ":/.gpg_keys",
+      "uri": "pb://PUTIHBIRU/account_settings/gpg_keys",
+      "route": "./:/.gpg_keys"
+    },
+    {
+      "category": "account_settings",
+      "label": "Recovery Codes",
+      "file": ":/.recovery_codes",
+      "path": ":/.recovery_codes",
+      "uri": "pb://PUTIHBIRU/account_settings/recovery_codes",
+      "route": "./:/.recovery_codes"
+    },
+    {
+      "category": "account_settings",
+      "label": "Sessions",
+      "file": ":/.sessions",
+      "path": ":/.sessions",
+      "uri": "pb://PUTIHBIRU/account_settings/sessions",
+      "route": "./:/.sessions"
+    },
+    {
+      "category": "account_settings",
+      "label": "Authentication Logs",
+      "file": ":/.authentication_logs",
+      "path": ":/.authentication_logs",
+      "uri": "pb://PUTIHBIRU/account_settings/authentication_logs",
+      "route": "./:/.authentication_logs"
+    },
+    {
+      "category": "account_settings",
+      "label": "Organization Membership",
+      "file": ":/.organization_membership",
+      "path": ":/.organization_membership",
+      "uri": "pb://PUTIHBIRU/account_settings/organization_membership",
+      "route": "./:/.organization_membership"
+    },
+    {
+      "category": "account_settings",
+      "label": "Authorized Oauth Apps",
+      "file": ":/.authorized_oauth_apps",
+      "path": ":/.authorized_oauth_apps",
+      "uri": "pb://PUTIHBIRU/account_settings/authorized_oauth_apps",
+      "route": "./:/.authorized_oauth_apps"
+    },
+    {
+      "category": "account_settings",
+      "label": "Authorized Github Apps",
+      "file": ":/.authorized_github_apps",
+      "path": ":/.authorized_github_apps",
+      "uri": "pb://PUTIHBIRU/account_settings/authorized_github_apps",
+      "route": "./:/.authorized_github_apps"
+    },
+    {
+      "category": "account_settings",
+      "label": "Personal Access Tokens",
+      "file": ":/.personal_access_tokens",
+      "path": ":/.personal_access_tokens",
+      "uri": "pb://PUTIHBIRU/account_settings/personal_access_tokens",
+      "route": "./:/.personal_access_tokens"
+    },
+    {
+      "category": "account_settings",
+      "label": "Developer Settings",
+      "file": ":/.developer_settings",
+      "path": ":/.developer_settings",
+      "uri": "pb://PUTIHBIRU/account_settings/developer_settings",
+      "route": "./:/.developer_settings"
+    },
+    {
+      "category": "account_settings",
+      "label": "Oauth Apps",
+      "file": ":/.oauth_apps",
+      "path": ":/.oauth_apps",
+      "uri": "pb://PUTIHBIRU/account_settings/oauth_apps",
+      "route": "./:/.oauth_apps"
+    },
+    {
+      "category": "account_settings",
+      "label": "Github Apps Settings",
+      "file": ":/.github_apps_settings",
+      "path": ":/.github_apps_settings",
+      "uri": "pb://PUTIHBIRU/account_settings/github_apps_settings",
+      "route": "./:/.github_apps_settings"
+    },
+    {
+      "category": "pages",
+      "label": "Pages Overview",
+      "file": ":/.pages_overview",
+      "path": ":/.pages_overview",
+      "uri": "pb://PUTIHBIRU/pages/pages_overview",
+      "route": "./:/.pages_overview"
+    },
+    {
+      "category": "pages",
+      "label": "Create Github Pages Site",
+      "file": ":/.create_github_pages_site",
+      "path": ":/.create_github_pages_site",
+      "uri": "pb://PUTIHBIRU/pages/create_github_pages_site",
+      "route": "./:/.create_github_pages_site"
+    },
+    {
+      "category": "pages",
+      "label": "Deploy From Branch",
+      "file": ":/.deploy_from_branch",
+      "path": ":/.deploy_from_branch",
+      "uri": "pb://PUTIHBIRU/pages/deploy_from_branch",
+      "route": "./:/.deploy_from_branch"
+    },
+    {
+      "category": "pages",
+      "label": "Github Actions Deployment",
+      "file": ":/.github_actions_deployment",
+      "path": ":/.github_actions_deployment",
+      "uri": "pb://PUTIHBIRU/pages/github_actions_deployment",
+      "route": "./:/.github_actions_deployment"
+    },
+    {
+      "category": "pages",
+      "label": "Source Branch",
+      "file": ":/.source_branch",
+      "path": ":/.source_branch",
+      "uri": "pb://PUTIHBIRU/pages/source_branch",
+      "route": "./:/.source_branch"
+    },
+    {
+      "category": "pages",
+      "label": "Source Folder",
+      "file": ":/.source_folder",
+      "path": ":/.source_folder",
+      "uri": "pb://PUTIHBIRU/pages/source_folder",
+      "route": "./:/.source_folder"
+    },
+    {
+      "category": "pages",
+      "label": "Custom Domain",
+      "file": ":/.custom_domain",
+      "path": ":/.custom_domain",
+      "uri": "pb://PUTIHBIRU/pages/custom_domain",
+      "route": "./:/.custom_domain"
+    },
+    {
+      "category": "pages",
+      "label": "Dns Configuration",
+      "file": ":/.dns_configuration",
+      "path": ":/.dns_configuration",
+      "uri": "pb://PUTIHBIRU/pages/dns_configuration",
+      "route": "./:/.dns_configuration"
+    },
+    {
+      "category": "pages",
+      "label": "Https Enforcement",
+      "file": ":/.https_enforcement",
+      "path": ":/.https_enforcement",
+      "uri": "pb://PUTIHBIRU/pages/https_enforcement",
+      "route": "./:/.https_enforcement"
+    },
+    {
+      "category": "pages",
+      "label": "Build And Deployment",
+      "file": ":/.build_and_deployment",
+      "path": ":/.build_and_deployment",
+      "uri": "pb://PUTIHBIRU/pages/build_and_deployment",
+      "route": "./:/.build_and_deployment"
+    },
+    {
+      "category": "pages",
+      "label": "Pages Workflow",
+      "file": ":/.pages_workflow",
+      "path": ":/.pages_workflow",
+      "uri": "pb://PUTIHBIRU/pages/pages_workflow",
+      "route": "./:/.pages_workflow"
+    },
+    {
+      "category": "pages",
+      "label": "Published Site",
+      "file": ":/.published_site",
+      "path": ":/.published_site",
+      "uri": "pb://PUTIHBIRU/pages/published_site",
+      "route": "./:/.published_site"
+    },
+    {
+      "category": "pages",
+      "label": "Pages Settings",
+      "file": ":/.pages_settings",
+      "path": ":/.pages_settings",
+      "uri": "pb://PUTIHBIRU/pages/pages_settings",
+      "route": "./:/.pages_settings"
+    },
+    {
+      "category": "marketplace",
+      "label": "Marketplace",
+      "file": ":/.marketplace",
+      "path": ":/.marketplace",
+      "uri": "pb://PUTIHBIRU/marketplace/marketplace",
+      "route": "./:/.marketplace"
+    },
+    {
+      "category": "marketplace",
+      "label": "Explore Marketplace",
+      "file": ":/.explore_marketplace",
+      "path": ":/.explore_marketplace",
+      "uri": "pb://PUTIHBIRU/marketplace/explore_marketplace",
+      "route": "./:/.explore_marketplace"
+    },
+    {
+      "category": "marketplace",
+      "label": "Marketplace Categories",
+      "file": ":/.marketplace_categories",
+      "path": ":/.marketplace_categories",
+      "uri": "pb://PUTIHBIRU/marketplace/marketplace_categories",
+      "route": "./:/.marketplace_categories"
+    },
+    {
+      "category": "marketplace",
+      "label": "Marketplace Actions",
+      "file": ":/.marketplace_actions",
+      "path": ":/.marketplace_actions",
+      "uri": "pb://PUTIHBIRU/marketplace/marketplace_actions",
+      "route": "./:/.marketplace_actions"
+    },
+    {
+      "category": "marketplace",
+      "label": "Marketplace Apps",
+      "file": ":/.marketplace_apps",
+      "path": ":/.marketplace_apps",
+      "uri": "pb://PUTIHBIRU/marketplace/marketplace_apps",
+      "route": "./:/.marketplace_apps"
+    },
+    {
+      "category": "marketplace",
+      "label": "Code Quality",
+      "file": ":/.code_quality",
+      "path": ":/.code_quality",
+      "uri": "pb://PUTIHBIRU/marketplace/code_quality",
+      "route": "./:/.code_quality"
+    },
+    {
+      "category": "marketplace",
+      "label": "Continuous Integration",
+      "file": ":/.continuous_integration",
+      "path": ":/.continuous_integration",
+      "uri": "pb://PUTIHBIRU/marketplace/continuous_integration",
+      "route": "./:/.continuous_integration"
+    },
+    {
+      "category": "marketplace",
+      "label": "Deployment",
+      "file": ":/.deployment",
+      "path": ":/.deployment",
+      "uri": "pb://PUTIHBIRU/marketplace/deployment",
+      "route": "./:/.deployment"
+    },
+    {
+      "category": "marketplace",
+      "label": "Monitoring",
+      "file": ":/.monitoring",
+      "path": ":/.monitoring",
+      "uri": "pb://PUTIHBIRU/marketplace/monitoring",
+      "route": "./:/.monitoring"
+    },
+    {
+      "category": "marketplace",
+      "label": "Security Tools",
+      "file": ":/.security_tools",
+      "path": ":/.security_tools",
+      "uri": "pb://PUTIHBIRU/marketplace/security_tools",
+      "route": "./:/.security_tools"
+    },
+    {
+      "category": "marketplace",
+      "label": "Project Management",
+      "file": ":/.project_management",
+      "path": ":/.project_management",
+      "uri": "pb://PUTIHBIRU/marketplace/project_management",
+      "route": "./:/.project_management"
+    },
+    {
+      "category": "marketplace",
+      "label": "Publishing",
+      "file": ":/.publishing",
+      "path": ":/.publishing",
+      "uri": "pb://PUTIHBIRU/marketplace/publishing",
+      "route": "./:/.publishing"
+    },
+    {
+      "category": "marketplace",
+      "label": "Testing",
+      "file": ":/.testing",
+      "path": ":/.testing",
+      "uri": "pb://PUTIHBIRU/marketplace/testing",
+      "route": "./:/.testing"
+    },
+    {
+      "category": "marketplace",
+      "label": "Utilities",
+      "file": ":/.utilities",
+      "path": ":/.utilities",
+      "uri": "pb://PUTIHBIRU/marketplace/utilities",
+      "route": "./:/.utilities"
+    },
+    {
+      "category": "marketplace",
+      "label": "Featured Apps",
+      "file": ":/.featured_apps",
+      "path": ":/.featured_apps",
+      "uri": "pb://PUTIHBIRU/marketplace/featured_apps",
+      "route": "./:/.featured_apps"
+    },
+    {
+      "category": "marketplace",
+      "label": "Featured Actions",
+      "file": ":/.featured_actions",
+      "path": ":/.featured_actions",
+      "uri": "pb://PUTIHBIRU/marketplace/featured_actions",
+      "route": "./:/.featured_actions"
+    },
+    {
+      "category": "marketplace",
+      "label": "Manage Apps",
+      "file": ":/.manage_apps",
+      "path": ":/.manage_apps",
+      "uri": "pb://PUTIHBIRU/marketplace/manage_apps",
+      "route": "./:/.manage_apps"
+    },
+    {
+      "category": "marketplace",
+      "label": "Publish An App",
+      "file": ":/.publish_an_app",
+      "path": ":/.publish_an_app",
+      "uri": "pb://PUTIHBIRU/marketplace/publish_an_app",
+      "route": "./:/.publish_an_app"
+    },
+    {
+      "category": "copilot",
+      "label": "Copilot Chat",
+      "file": ":/.copilot_chat",
+      "path": ":/.copilot_chat",
+      "uri": "pb://PUTIHBIRU/copilot/copilot_chat",
+      "route": "./:/.copilot_chat"
+    },
+    {
+      "category": "copilot",
+      "label": "Copilot Coding Agent",
+      "file": ":/.copilot_coding_agent",
+      "path": ":/.copilot_coding_agent",
+      "uri": "pb://PUTIHBIRU/copilot/copilot_coding_agent",
+      "route": "./:/.copilot_coding_agent"
+    },
+    {
+      "category": "copilot",
+      "label": "Copilot Cloud Agent",
+      "file": ":/.copilot_cloud_agent",
+      "path": ":/.copilot_cloud_agent",
+      "uri": "pb://PUTIHBIRU/copilot/copilot_cloud_agent",
+      "route": "./:/.copilot_cloud_agent"
+    },
+    {
+      "category": "copilot",
+      "label": "Copilot Code Review",
+      "file": ":/.copilot_code_review",
+      "path": ":/.copilot_code_review",
+      "uri": "pb://PUTIHBIRU/copilot/copilot_code_review",
+      "route": "./:/.copilot_code_review"
+    },
+    {
+      "category": "copilot",
+      "label": "Copilot Cli",
+      "file": ":/.copilot_cli",
+      "path": ":/.copilot_cli",
+      "uri": "pb://PUTIHBIRU/copilot/copilot_cli",
+      "route": "./:/.copilot_cli"
+    },
+    {
+      "category": "copilot",
+      "label": "Copilot Extensions",
+      "file": ":/.copilot_extensions",
+      "path": ":/.copilot_extensions",
+      "uri": "pb://PUTIHBIRU/copilot/copilot_extensions",
+      "route": "./:/.copilot_extensions"
+    },
+    {
+      "category": "copilot",
+      "label": "Copilot Models",
+      "file": ":/.copilot_models",
+      "path": ":/.copilot_models",
+      "uri": "pb://PUTIHBIRU/copilot/copilot_models",
+      "route": "./:/.copilot_models"
+    },
+    {
+      "category": "copilot",
+      "label": "Copilot Spaces",
+      "file": ":/.copilot_spaces",
+      "path": ":/.copilot_spaces",
+      "uri": "pb://PUTIHBIRU/copilot/copilot_spaces",
+      "route": "./:/.copilot_spaces"
+    },
+    {
+      "category": "copilot",
+      "label": "Copilot Sessions",
+      "file": ":/.copilot_sessions",
+      "path": ":/.copilot_sessions",
+      "uri": "pb://PUTIHBIRU/copilot/copilot_sessions",
+      "route": "./:/.copilot_sessions"
+    },
+    {
+      "category": "copilot",
+      "label": "Copilot Usage",
+      "file": ":/.copilot_usage",
+      "path": ":/.copilot_usage",
+      "uri": "pb://PUTIHBIRU/copilot/copilot_usage",
+      "route": "./:/.copilot_usage"
+    },
+    {
+      "category": "copilot",
+      "label": "Copilot Settings",
+      "file": ":/.copilot_settings",
+      "path": ":/.copilot_settings",
+      "uri": "pb://PUTIHBIRU/copilot/copilot_settings",
+      "route": "./:/.copilot_settings"
+    },
+    {
+      "category": "copilot",
+      "label": "Copilot Billing",
+      "file": ":/.copilot_billing",
+      "path": ":/.copilot_billing",
+      "uri": "pb://PUTIHBIRU/copilot/copilot_billing",
+      "route": "./:/.copilot_billing"
+    },
+    {
+      "category": "copilot",
+      "label": "Ai Model Management",
+      "file": ":/.ai_model_management",
+      "path": ":/.ai_model_management",
+      "uri": "pb://PUTIHBIRU/copilot/ai_model_management",
+      "route": "./:/.ai_model_management"
+    },
+    {
+      "category": "copilot",
+      "label": "Agent Management",
+      "file": ":/.agent_management",
+      "path": ":/.agent_management",
+      "uri": "pb://PUTIHBIRU/copilot/agent_management",
+      "route": "./:/.agent_management"
+    },
+    {
+      "category": "gist",
+      "label": "Your Gists",
+      "file": ":/.your_gists",
+      "path": ":/.your_gists",
+      "uri": "pb://PUTIHBIRU/gist/your_gists",
+      "route": "./:/.your_gists"
+    },
+    {
+      "category": "gist",
+      "label": "Public Gists",
+      "file": ":/.public_gists",
+      "path": ":/.public_gists",
+      "uri": "pb://PUTIHBIRU/gist/public_gists",
+      "route": "./:/.public_gists"
+    },
+    {
+      "category": "gist",
+      "label": "Secret Gists",
+      "file": ":/.secret_gists",
+      "path": ":/.secret_gists",
+      "uri": "pb://PUTIHBIRU/gist/secret_gists",
+      "route": "./:/.secret_gists"
+    },
+    {
+      "category": "gist",
+      "label": "Create Gist",
+      "file": ":/.create_gist",
+      "path": ":/.create_gist",
+      "uri": "pb://PUTIHBIRU/gist/create_gist",
+      "route": "./:/.create_gist"
+    },
+    {
+      "category": "gist",
+      "label": "Edit Gist",
+      "file": ":/.edit_gist",
+      "path": ":/.edit_gist",
+      "uri": "pb://PUTIHBIRU/gist/edit_gist",
+      "route": "./:/.edit_gist"
+    },
+    {
+      "category": "gist",
+      "label": "Delete Gist",
+      "file": ":/.delete_gist",
+      "path": ":/.delete_gist",
+      "uri": "pb://PUTIHBIRU/gist/delete_gist",
+      "route": "./:/.delete_gist"
+    },
+    {
+      "category": "gist",
+      "label": "Fork Gist",
+      "file": ":/.fork_gist",
+      "path": ":/.fork_gist",
+      "uri": "pb://PUTIHBIRU/gist/fork_gist",
+      "route": "./:/.fork_gist"
+    },
+    {
+      "category": "gist",
+      "label": "Star Gist",
+      "file": ":/.star_gist",
+      "path": ":/.star_gist",
+      "uri": "pb://PUTIHBIRU/gist/star_gist",
+      "route": "./:/.star_gist"
+    },
+    {
+      "category": "gist",
+      "label": "Revision History",
+      "file": ":/.revision_history",
+      "path": ":/.revision_history",
+      "uri": "pb://PUTIHBIRU/gist/revision_history",
+      "route": "./:/.revision_history"
+    },
+    {
+      "category": "gist",
+      "label": "Embed Gist",
+      "file": ":/.embed_gist",
+      "path": ":/.embed_gist",
+      "uri": "pb://PUTIHBIRU/gist/embed_gist",
+      "route": "./:/.embed_gist"
+    },
+    {
+      "category": "gist",
+      "label": "Raw Files",
+      "file": ":/.raw_files",
+      "path": ":/.raw_files",
+      "uri": "pb://PUTIHBIRU/gist/raw_files",
+      "route": "./:/.raw_files"
+    },
+    {
+      "category": "packages",
+      "label": "Packages Overview",
+      "file": ":/.packages_overview",
+      "path": ":/.packages_overview",
+      "uri": "pb://PUTIHBIRU/packages/packages_overview",
+      "route": "./:/.packages_overview"
+    },
+    {
+      "category": "packages",
+      "label": "Container Registry",
+      "file": ":/.container_registry",
+      "path": ":/.container_registry",
+      "uri": "pb://PUTIHBIRU/packages/container_registry",
+      "route": "./:/.container_registry"
+    },
+    {
+      "category": "packages",
+      "label": "Docker Images",
+      "file": ":/.docker_images",
+      "path": ":/.docker_images",
+      "uri": "pb://PUTIHBIRU/packages/docker_images",
+      "route": "./:/.docker_images"
+    },
+    {
+      "category": "packages",
+      "label": "Npm Packages",
+      "file": ":/.npm_packages",
+      "path": ":/.npm_packages",
+      "uri": "pb://PUTIHBIRU/packages/npm_packages",
+      "route": "./:/.npm_packages"
+    },
+    {
+      "category": "packages",
+      "label": "Ruby Gems",
+      "file": ":/.ruby_gems",
+      "path": ":/.ruby_gems",
+      "uri": "pb://PUTIHBIRU/packages/ruby_gems",
+      "route": "./:/.ruby_gems"
+    },
+    {
+      "category": "packages",
+      "label": "Maven Packages",
+      "file": ":/.maven_packages",
+      "path": ":/.maven_packages",
+      "uri": "pb://PUTIHBIRU/packages/maven_packages",
+      "route": "./:/.maven_packages"
+    },
+    {
+      "category": "packages",
+      "label": "Gradle Packages",
+      "file": ":/.gradle_packages",
+      "path": ":/.gradle_packages",
+      "uri": "pb://PUTIHBIRU/packages/gradle_packages",
+      "route": "./:/.gradle_packages"
+    },
+    {
+      "category": "packages",
+      "label": "Nuget Packages",
+      "file": ":/.nuget_packages",
+      "path": ":/.nuget_packages",
+      "uri": "pb://PUTIHBIRU/packages/nuget_packages",
+      "route": "./:/.nuget_packages"
+    },
+    {
+      "category": "packages",
+      "label": "Package Versions",
+      "file": ":/.package_versions",
+      "path": ":/.package_versions",
+      "uri": "pb://PUTIHBIRU/packages/package_versions",
+      "route": "./:/.package_versions"
+    },
+    {
+      "category": "packages",
+      "label": "Package Settings",
+      "file": ":/.package_settings",
+      "path": ":/.package_settings",
+      "uri": "pb://PUTIHBIRU/packages/package_settings",
+      "route": "./:/.package_settings"
+    },
+    {
+      "category": "packages",
+      "label": "Package Access",
+      "file": ":/.package_access",
+      "path": ":/.package_access",
+      "uri": "pb://PUTIHBIRU/packages/package_access",
+      "route": "./:/.package_access"
+    },
+    {
+      "category": "packages",
+      "label": "Package Permissions",
+      "file": ":/.package_permissions",
+      "path": ":/.package_permissions",
+      "uri": "pb://PUTIHBIRU/packages/package_permissions",
+      "route": "./:/.package_permissions"
+    },
+    {
+      "category": "packages",
+      "label": "Package Publishing",
+      "file": ":/.package_publishing",
+      "path": ":/.package_publishing",
+      "uri": "pb://PUTIHBIRU/packages/package_publishing",
+      "route": "./:/.package_publishing"
+    },
+    {
+      "category": "packages",
+      "label": "Package Deletion",
+      "file": ":/.package_deletion",
+      "path": ":/.package_deletion",
+      "uri": "pb://PUTIHBIRU/packages/package_deletion",
+      "route": "./:/.package_deletion"
+    },
+    {
+      "category": "codespaces",
+      "label": "Your Codespaces",
+      "file": ":/.your_codespaces",
+      "path": ":/.your_codespaces",
+      "uri": "pb://PUTIHBIRU/codespaces/your_codespaces",
+      "route": "./:/.your_codespaces"
+    },
+    {
+      "category": "codespaces",
+      "label": "Create Codespace",
+      "file": ":/.create_codespace",
+      "path": ":/.create_codespace",
+      "uri": "pb://PUTIHBIRU/codespaces/create_codespace",
+      "route": "./:/.create_codespace"
+    },
+    {
+      "category": "codespaces",
+      "label": "Active Codespaces",
+      "file": ":/.active_codespaces",
+      "path": ":/.active_codespaces",
+      "uri": "pb://PUTIHBIRU/codespaces/active_codespaces",
+      "route": "./:/.active_codespaces"
+    },
+    {
+      "category": "codespaces",
+      "label": "Stopped Codespaces",
+      "file": ":/.stopped_codespaces",
+      "path": ":/.stopped_codespaces",
+      "uri": "pb://PUTIHBIRU/codespaces/stopped_codespaces",
+      "route": "./:/.stopped_codespaces"
+    },
+    {
+      "category": "codespaces",
+      "label": "Repository Codespaces",
+      "file": ":/.repository_codespaces",
+      "path": ":/.repository_codespaces",
+      "uri": "pb://PUTIHBIRU/codespaces/repository_codespaces",
+      "route": "./:/.repository_codespaces"
+    },
+    {
+      "category": "codespaces",
+      "label": "Codespace Templates",
+      "file": ":/.codespace_templates",
+      "path": ":/.codespace_templates",
+      "uri": "pb://PUTIHBIRU/codespaces/codespace_templates",
+      "route": "./:/.codespace_templates"
+    },
+    {
+      "category": "codespaces",
+      "label": "Development Containers",
+      "file": ":/.development_containers",
+      "path": ":/.development_containers",
+      "uri": "pb://PUTIHBIRU/codespaces/development_containers",
+      "route": "./:/.development_containers"
+    },
+    {
+      "category": "codespaces",
+      "label": "Machine Types",
+      "file": ":/.machine_types",
+      "path": ":/.machine_types",
+      "uri": "pb://PUTIHBIRU/codespaces/machine_types",
+      "route": "./:/.machine_types"
+    },
+    {
+      "category": "codespaces",
+      "label": "Port Forwarding",
+      "file": ":/.port_forwarding",
+      "path": ":/.port_forwarding",
+      "uri": "pb://PUTIHBIRU/codespaces/port_forwarding",
+      "route": "./:/.port_forwarding"
+    },
+    {
+      "category": "codespaces",
+      "label": "Codespaces Secrets",
+      "file": ":/.codespaces_secrets",
+      "path": ":/.codespaces_secrets",
+      "uri": "pb://PUTIHBIRU/codespaces/codespaces_secrets",
+      "route": "./:/.codespaces_secrets"
+    },
+    {
+      "category": "codespaces",
+      "label": "Environment Variables",
+      "file": ":/.environment_variables",
+      "path": ":/.environment_variables",
+      "uri": "pb://PUTIHBIRU/codespaces/environment_variables",
+      "route": "./:/.environment_variables"
+    },
+    {
+      "category": "codespaces",
+      "label": "Codespaces Settings",
+      "file": ":/.codespaces_settings",
+      "path": ":/.codespaces_settings",
+      "uri": "pb://PUTIHBIRU/codespaces/codespaces_settings",
+      "route": "./:/.codespaces_settings"
+    },
+    {
+      "category": "codespaces",
+      "label": "Codespaces Usage And Billing",
+      "file": ":/.codespaces_usage_and_billing",
+      "path": ":/.codespaces_usage_and_billing",
+      "uri": "pb://PUTIHBIRU/codespaces/codespaces_usage_and_billing",
+      "route": "./:/.codespaces_usage_and_billing"
+    },
+    {
+      "category": "developer_tools",
+      "label": "Github Cli",
+      "file": ":/.github_cli",
+      "path": ":/.github_cli",
+      "uri": "pb://PUTIHBIRU/developer_tools/github_cli",
+      "route": "./:/.github_cli"
+    },
+    {
+      "category": "developer_tools",
+      "label": "Git",
+      "file": ":/.git_menu",
+      "path": ":/.git_menu",
+      "uri": "pb://PUTIHBIRU/developer_tools/git",
+      "route": "./:/.git_menu"
+    },
+    {
+      "category": "developer_tools",
+      "label": "Github Api",
+      "file": ":/.github_api",
+      "path": ":/.github_api",
+      "uri": "pb://PUTIHBIRU/developer_tools/github_api",
+      "route": "./:/.github_api"
+    },
+    {
+      "category": "developer_tools",
+      "label": "Rest Api",
+      "file": ":/.rest_api",
+      "path": ":/.rest_api",
+      "uri": "pb://PUTIHBIRU/developer_tools/rest_api",
+      "route": "./:/.rest_api"
+    },
+    {
+      "category": "developer_tools",
+      "label": "Graphql Api",
+      "file": ":/.graphql_api",
+      "path": ":/.graphql_api",
+      "uri": "pb://PUTIHBIRU/developer_tools/graphql_api",
+      "route": "./:/.graphql_api"
+    },
+    {
+      "category": "developer_tools",
+      "label": "Api Explorer",
+      "file": ":/.api_explorer",
+      "path": ":/.api_explorer",
+      "uri": "pb://PUTIHBIRU/developer_tools/api_explorer",
+      "route": "./:/.api_explorer"
+    },
+    {
+      "category": "developer_tools",
+      "label": "Webhooks Developer",
+      "file": ":/.webhooks_developer",
+      "path": ":/.webhooks_developer",
+      "uri": "pb://PUTIHBIRU/developer_tools/webhooks_developer",
+      "route": "./:/.webhooks_developer"
+    },
+    {
+      "category": "developer_tools",
+      "label": "Github Desktop",
+      "file": ":/.github_desktop",
+      "path": ":/.github_desktop",
+      "uri": "pb://PUTIHBIRU/developer_tools/github_desktop",
+      "route": "./:/.github_desktop"
+    },
+    {
+      "category": "developer_tools",
+      "label": "Github Mobile",
+      "file": ":/.github_mobile",
+      "path": ":/.github_mobile",
+      "uri": "pb://PUTIHBIRU/developer_tools/github_mobile",
+      "route": "./:/.github_mobile"
+    },
+    {
+      "category": "developer_tools",
+      "label": "Octokit",
+      "file": ":/.octokit",
+      "path": ":/.octokit",
+      "uri": "pb://PUTIHBIRU/developer_tools/octokit",
+      "route": "./:/.octokit"
+    },
+    {
+      "category": "developer_tools",
+      "label": "Actions Toolkit",
+      "file": ":/.actions_toolkit",
+      "path": ":/.actions_toolkit",
+      "uri": "pb://PUTIHBIRU/developer_tools/actions_toolkit",
+      "route": "./:/.actions_toolkit"
+    },
+    {
+      "category": "developer_tools",
+      "label": "Github Sdk",
+      "file": ":/.github_sdk",
+      "path": ":/.github_sdk",
+      "uri": "pb://PUTIHBIRU/developer_tools/github_sdk",
+      "route": "./:/.github_sdk"
+    },
+    {
+      "category": "support_community",
+      "label": "Github Docs",
+      "file": ":/.github_docs",
+      "path": ":/.github_docs",
+      "uri": "pb://PUTIHBIRU/support_community/github_docs",
+      "route": "./:/.github_docs"
+    },
+    {
+      "category": "support_community",
+      "label": "Github Support",
+      "file": ":/.github_support",
+      "path": ":/.github_support",
+      "uri": "pb://PUTIHBIRU/support_community/github_support",
+      "route": "./:/.github_support"
+    },
+    {
+      "category": "support_community",
+      "label": "Github Community",
+      "file": ":/.github_community",
+      "path": ":/.github_community",
+      "uri": "pb://PUTIHBIRU/support_community/github_community",
+      "route": "./:/.github_community"
+    },
+    {
+      "category": "support_community",
+      "label": "Discussions",
+      "file": ":/.discussions",
+      "path": ":/.discussions",
+      "uri": "pb://PUTIHBIRU/support_community/discussions",
+      "route": "./:/.discussions"
+    },
+    {
+      "category": "support_community",
+      "label": "Github Skills",
+      "file": ":/.github_skills",
+      "path": ":/.github_skills",
+      "uri": "pb://PUTIHBIRU/support_community/github_skills",
+      "route": "./:/.github_skills"
+    },
+    {
+      "category": "support_community",
+      "label": "Github Education",
+      "file": ":/.github_education",
+      "path": ":/.github_education",
+      "uri": "pb://PUTIHBIRU/support_community/github_education",
+      "route": "./:/.github_education"
+    },
+    {
+      "category": "support_community",
+      "label": "Student Developer Pack",
+      "file": ":/.student_developer_pack",
+      "path": ":/.student_developer_pack",
+      "uri": "pb://PUTIHBIRU/support_community/student_developer_pack",
+      "route": "./:/.student_developer_pack"
+    },
+    {
+      "category": "support_community",
+      "label": "Campus Experts",
+      "file": ":/.campus_experts",
+      "path": ":/.campus_experts",
+      "uri": "pb://PUTIHBIRU/support_community/campus_experts",
+      "route": "./:/.campus_experts"
+    },
+    {
+      "category": "support_community",
+      "label": "Github Sponsors",
+      "file": ":/.github_sponsors",
+      "path": ":/.github_sponsors",
+      "uri": "pb://PUTIHBIRU/support_community/github_sponsors",
+      "route": "./:/.github_sponsors"
+    },
+    {
+      "category": "support_community",
+      "label": "Github Status",
+      "file": ":/.github_status",
+      "path": ":/.github_status",
+      "uri": "pb://PUTIHBIRU/support_community/github_status",
+      "route": "./:/.github_status"
+    },
+    {
+      "category": "support_community",
+      "label": "Contact Sales",
+      "file": ":/.contact_sales",
+      "path": ":/.contact_sales",
+      "uri": "pb://PUTIHBIRU/support_community/contact_sales",
+      "route": "./:/.contact_sales"
+    },
+    {
+      "category": "support_community",
+      "label": "Contact Support",
+      "file": ":/.contact_support",
+      "path": ":/.contact_support",
+      "uri": "pb://PUTIHBIRU/support_community/contact_support",
+      "route": "./:/.contact_support"
+    },
+    {
+      "category": "support_community",
+      "label": "Feedback",
+      "file": ":/.feedback",
+      "path": ":/.feedback",
+      "uri": "pb://PUTIHBIRU/support_community/feedback",
+      "route": "./:/.feedback"
+    },
+    {
+      "category": "support_community",
+      "label": "Report Abuse",
+      "file": ":/.report_abuse",
+      "path": ":/.report_abuse",
+      "uri": "pb://PUTIHBIRU/support_community/report_abuse",
+      "route": "./:/.report_abuse"
+    },
+    {
+      "category": "support_community",
+      "label": "Security Reporting",
+      "file": ":/.security_reporting",
+      "path": ":/.security_reporting",
+      "uri": "pb://PUTIHBIRU/support_community/security_reporting",
+      "route": "./:/.security_reporting"
+    },
+    {
+      "category": "administration",
+      "label": "Repository Management",
+      "file": ":/.repository_management",
+      "path": ":/.repository_management",
+      "uri": "pb://PUTIHBIRU/administration/repository_management",
+      "route": "./:/.repository_management"
+    },
+    {
+      "category": "administration",
+      "label": "Create Repository",
+      "file": ":/.create_repository",
+      "path": ":/.create_repository",
+      "uri": "pb://PUTIHBIRU/administration/create_repository",
+      "route": "./:/.create_repository"
+    },
+    {
+      "category": "administration",
+      "label": "Fork Repository",
+      "file": ":/.fork_repository",
+      "path": ":/.fork_repository",
+      "uri": "pb://PUTIHBIRU/administration/fork_repository",
+      "route": "./:/.fork_repository"
+    },
+    {
+      "category": "administration",
+      "label": "Clone Repository",
+      "file": ":/.clone_repository",
+      "path": ":/.clone_repository",
+      "uri": "pb://PUTIHBIRU/administration/clone_repository",
+      "route": "./:/.clone_repository"
+    },
+    {
+      "category": "administration",
+      "label": "Archive Repository Admin",
+      "file": ":/.archive_repository_admin",
+      "path": ":/.archive_repository_admin",
+      "uri": "pb://PUTIHBIRU/administration/archive_repository_admin",
+      "route": "./:/.archive_repository_admin"
+    },
+    {
+      "category": "administration",
+      "label": "Transfer Repository Admin",
+      "file": ":/.transfer_repository_admin",
+      "path": ":/.transfer_repository_admin",
+      "uri": "pb://PUTIHBIRU/administration/transfer_repository_admin",
+      "route": "./:/.transfer_repository_admin"
+    },
+    {
+      "category": "administration",
+      "label": "Delete Repository Admin",
+      "file": ":/.delete_repository_admin",
+      "path": ":/.delete_repository_admin",
+      "uri": "pb://PUTIHBIRU/administration/delete_repository_admin",
+      "route": "./:/.delete_repository_admin"
+    },
+    {
+      "category": "administration",
+      "label": "Branch Management",
+      "file": ":/.branch_management",
+      "path": ":/.branch_management",
+      "uri": "pb://PUTIHBIRU/administration/branch_management",
+      "route": "./:/.branch_management"
+    },
+    {
+      "category": "administration",
+      "label": "Branch Protection",
+      "file": ":/.branch_protection",
+      "path": ":/.branch_protection",
+      "uri": "pb://PUTIHBIRU/administration/branch_protection",
+      "route": "./:/.branch_protection"
+    },
+    {
+      "category": "administration",
+      "label": "Merge Management",
+      "file": ":/.merge_management",
+      "path": ":/.merge_management",
+      "uri": "pb://PUTIHBIRU/administration/merge_management",
+      "route": "./:/.merge_management"
+    },
+    {
+      "category": "administration",
+      "label": "Deployment Management",
+      "file": ":/.deployment_management",
+      "path": ":/.deployment_management",
+      "uri": "pb://PUTIHBIRU/administration/deployment_management",
+      "route": "./:/.deployment_management"
+    },
+    {
+      "category": "administration",
+      "label": "Automation Management",
+      "file": ":/.automation_management",
+      "path": ":/.automation_management",
+      "uri": "pb://PUTIHBIRU/administration/automation_management",
+      "route": "./:/.automation_management"
+    },
+    {
+      "category": "administration",
+      "label": "Monitoring Management",
+      "file": ":/.monitoring_management",
+      "path": ":/.monitoring_management",
+      "uri": "pb://PUTIHBIRU/administration/monitoring_management",
+      "route": "./:/.monitoring_management"
+    },
+    {
+      "category": "administration",
+      "label": "Security Management",
+      "file": ":/.security_management",
+      "path": ":/.security_management",
+      "uri": "pb://PUTIHBIRU/administration/security_management",
+      "route": "./:/.security_management"
+    },
+    {
+      "category": "administration",
+      "label": "Collaboration Management",
+      "file": ":/.collaboration_management",
+      "path": ":/.collaboration_management",
+      "uri": "pb://PUTIHBIRU/administration/collaboration_management",
+      "route": "./:/.collaboration_management"
+    },
+    {
+      "category": "administration",
+      "label": "Storage Management",
+      "file": ":/.storage_management",
+      "path": ":/.storage_management",
+      "uri": "pb://PUTIHBIRU/administration/storage_management",
+      "route": "./:/.storage_management"
+    },
+    {
+      "category": "administration",
+      "label": "Api Management",
+      "file": ":/.api_management",
+      "path": ":/.api_management",
+      "uri": "pb://PUTIHBIRU/administration/api_management",
+      "route": "./:/.api_management"
+    },
+    {
+      "category": "administration",
+      "label": "Administration",
+      "file": ":/.administration",
+      "path": ":/.administration",
+      "uri": "pb://PUTIHBIRU/administration/administration",
+      "route": "./:/.administration"
+    },
+    {
+      "category": "administration",
+      "label": "Access Control",
+      "file": ":/.access_control",
+      "path": ":/.access_control",
+      "uri": "pb://PUTIHBIRU/administration/access_control",
+      "route": "./:/.access_control"
+    },
+    {
+      "category": "administration",
+      "label": "Billing Management",
+      "file": ":/.billing_management",
+      "path": ":/.billing_management",
+      "uri": "pb://PUTIHBIRU/administration/billing_management",
+      "route": "./:/.billing_management"
+    },
+    {
+      "category": "administration",
+      "label": "Audit Management",
+      "file": ":/.audit_management",
+      "path": ":/.audit_management",
+      "uri": "pb://PUTIHBIRU/administration/audit_management",
+      "route": "./:/.audit_management"
+    }
+  ]
+}

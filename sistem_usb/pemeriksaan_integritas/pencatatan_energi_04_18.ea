@@ -1,0 +1,9 @@
+LAYANAN=USB_LOKAL
+NAMA=pencatatan_energi_04_18
+DOMAIN=pemeriksaan_integritas
+MASUKAN=permintaan_terverifikasi
+OTORISASI=persetujuan_pengguna
+AKSI=baca_metadata;periksa_status;kelola_berkas_terpilih
+BATAS=tidak_mengakses_perangkat_tanpa_izin
+HASIL=hasil_terstruktur;status_layanan
+PENCATATAN=catat_waktu_dan_hasil

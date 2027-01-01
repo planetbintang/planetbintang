@@ -1,0 +1,200 @@
+/* PlanetBintang .L — full-viewport content with one five-item left navigation.
+   This file is intentionally loaded last; legacy styles remain intact. */
+:root{
+  --pb-full-ink:#103c64;
+  --pb-full-blue:#087fd8;
+  --pb-full-line:#cfe3f4;
+}
+html:has(body .pb-home-hero),body:has(.pb-home-hero){
+  width:100%;
+  min-width:320px;
+  min-height:100%;
+  margin:0!important;
+  overflow-x:hidden;
+  background:linear-gradient(135deg,#f8fcff 0%,#eaf5ff 52%,#fff 100%)!important;
+}
+body:has(.pb-home-hero)::before{
+  opacity:.12!important;
+  pointer-events:none!important;
+}
+/* Satu-satunya navigasi samping: lima tombol di kiri. */
+body:has(.pb-home-hero)>.pb-desktop-sidebar{
+  position:fixed!important;
+  z-index:1200!important;
+  top:50%!important;
+  left:12px!important;
+  right:auto!important;
+  bottom:auto!important;
+  transform:translateY(-50%)!important;
+  display:flex!important;
+  flex-direction:column!important;
+  width:clamp(174px,17vw,238px)!important;
+  max-height:calc(100dvh - 28px)!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  gap:7px!important;
+  margin:0!important;
+  padding:8px!important;
+  box-sizing:border-box!important;
+  background:rgba(255,255,255,.78)!important;
+  border:1px solid rgba(170,205,232,.78)!important;
+  box-shadow:0 10px 30px rgba(18,76,126,.12)!important;
+  backdrop-filter:blur(14px)!important;
+}
+body:has(.pb-home-hero)>.pb-desktop-sidebar>a{
+  box-sizing:border-box!important;
+  display:flex!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:54px!important;
+  height:54px!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:0!important;
+  padding:5px 8px!important;
+  border:1px solid #d4e7f6!important;
+  background:linear-gradient(110deg,#fff,#f0f8ff)!important;
+  color:#104a7c!important;
+  box-shadow:0 3px 9px rgba(22,91,145,.07)!important;
+  text-decoration:none!important;
+}
+body:has(.pb-home-hero)>.pb-desktop-sidebar>a span{
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 40px!important;
+  width:40px!important;
+  height:40px!important;
+  background:linear-gradient(145deg,#2698ee,#0861bd)!important;
+  color:#fff!important;
+  font-size:22px!important;
+}
+body:has(.pb-home-hero)>.pb-desktop-sidebar>a b{
+  min-width:0!important;
+  font-size:clamp(12px,1vw,15px)!important;
+  line-height:1.25!important;
+  font-weight:800!important;
+  overflow-wrap:anywhere!important;
+}
+body:has(.pb-home-hero)>.pb-desktop-sidebar>a:hover,
+body:has(.pb-home-hero)>.pb-desktop-sidebar>a:focus-visible{
+  border-color:#1688dc!important;
+  background:#fff!important;
+}
+/* Matikan navigasi samping/header alternatif agar tidak muncul menu kedua. */
+body:has(.pb-home-hero)>.topbar,
+body:has(.pb-home-hero)>.dashboard-sidebar,
+body:has(.pb-home-hero)>.pb-root-main-nav,
+body:has(.pb-home-hero)>.pb-sos-menu,
+body:has(.pb-home-hero)>.pb-right-sidebar,
+body:has(.pb-home-hero)>.right-sidebar,
+body:has(.pb-home-hero)>.right-menu,
+body:has(.pb-home-hero)>.sidebar-right{
+  display:none!important;
+}
+/* Area utama memakai seluruh lebar dan tinggi layar; sidebar berada di atas konten. */
+body:has(.pb-home-hero)>.shell{
+  position:relative!important;
+  z-index:1!important;
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  min-height:100dvh!important;
+  margin:0!important;
+  padding:0!important;
+}
+body:has(.pb-home-hero) .pb-home-hero{
+  box-sizing:border-box!important;
+  display:flex!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:clamp(390px,58dvh,680px)!important;
+  height:auto!important;
+  margin:0!important;
+  padding:clamp(34px,7vh,82px) clamp(18px,5vw,76px)!important;
+  justify-content:center!important;
+  align-items:center!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+body:has(.pb-home-hero) .pb-hero-copy{
+  width:min(900px,100%)!important;
+  max-width:900px!important;
+  margin-inline:auto!important;
+}
+body:has(.pb-home-hero) .pb-home-hero h1{
+  color:#123f68!important;
+  text-shadow:none!important;
+}
+body:has(.pb-home-hero) .pb-home-hero .pb-tagline{color:#087bc7!important}
+body:has(.pb-home-hero) .pb-home-hero .eyebrow{color:#2478b5!important}
+body:has(.pb-home-hero) .pb-home-hero .hero-description{color:#52728d!important}
+body:has(.pb-home-hero) .pb-hero-search{
+  width:min(720px,100%)!important;
+  max-width:720px!important;
+}
+body:has(.pb-home-hero) .pb-app-launcher,
+body:has(.pb-home-hero) .common-site-menu,
+body:has(.pb-home-hero) #repositories,
+body:has(.pb-home-hero) [data-system-page]{
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+}
+body:has(.pb-home-hero) .pb-app-launcher{
+  margin:0!important;
+  padding:clamp(18px,3vw,42px)!important;
+  background:rgba(255,255,255,.72)!important;
+  border-top:1px solid #d9eaf7!important;
+}
+body:has(.pb-home-hero) .pb-app-grid{
+  width:100%!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+}
+body:has(.pb-home-hero) .pb-app-card{
+  min-width:0!important;
+}
+body:has(.pb-home-hero) .common-site-menu-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+}
+@media(max-width:760px){
+  body:has(.pb-home-hero)>.pb-desktop-sidebar{
+    left:7px!important;
+    width:clamp(142px,38vw,176px)!important;
+    gap:5px!important;
+    padding:6px!important;
+  }
+  body:has(.pb-home-hero)>.pb-desktop-sidebar>a{
+    min-height:46px!important;
+    height:46px!important;
+    gap:7px!important;
+    padding:4px 5px!important;
+  }
+  body:has(.pb-home-hero)>.pb-desktop-sidebar>a span{
+    flex-basis:34px!important;
+    width:34px!important;
+    height:34px!important;
+    font-size:19px!important;
+  }
+  body:has(.pb-home-hero)>.pb-desktop-sidebar>a b{font-size:11px!important}
+  body:has(.pb-home-hero) .pb-home-hero{
+    min-height:54dvh!important;
+    padding:32px 12px!important;
+  }
+  body:has(.pb-home-hero) .pb-home-hero h1{font-size:clamp(30px,8vw,48px)!important}
+  body:has(.pb-home-hero) .pb-hero-search{min-height:52px!important}
+  body:has(.pb-home-hero) .pb-app-launcher{padding:14px 10px!important}
+  body:has(.pb-home-hero) .pb-app-grid,
+  body:has(.pb-home-hero) .common-site-menu-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:8px!important;
+  }
+}
+@media(max-width:380px){
+  body:has(.pb-home-hero)>.pb-desktop-sidebar{width:138px!important}
+  body:has(.pb-home-hero)>.pb-desktop-sidebar>a b{font-size:10px!important}
+}

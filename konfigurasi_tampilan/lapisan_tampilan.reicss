@@ -1,0 +1,44 @@
+/* Sistem satuan dan komponen visual bersama PlanetBintang .L. */
+:root{
+ --pb-satuan-inti:4px;--pb-ruang-1:4px;--pb-ruang-2:8px;--pb-ruang-3:12px;
+ --pb-ruang-4:16px;--pb-ruang-5:20px;--pb-ruang-6:24px;--pb-ruang-8:32px;
+ --pb-warna-latar:#f4faff;--pb-warna-permukaan:#fff;--pb-warna-teks:#12324a;
+ --pb-warna-utama:#087fc4;--pb-warna-garis:#d5e8f5;--pb-bayangan:0 8px 28px rgba(18,75,112,.08);
+ --pb-radius:0px;--pb-lebar-konten:100%;--pb-tinggi-kontrol:40px;
+}
+html[data-pb-konfigurasi-tampilan] body{background-color:var(--pb-warna-latar)}
+html[data-pb-konfigurasi-tampilan] :is(button,input,select,textarea,a,[role=button]){accent-color:var(--pb-warna-utama)}
+html[data-pb-konfigurasi-tampilan] :is(.card,.panel,.metric-card,.vm-home-card,.home-ai-card,.section-block,.workspace-card,.app-card){
+ box-sizing:border-box;min-width:0;border-color:var(--pb-warna-garis);
+}
+html[data-pb-konfigurasi-tampilan] :is(.card,.panel,.metric-card,.vm-home-card,.home-ai-card,.workspace-card,.app-card){
+ box-shadow:var(--pb-bayangan);
+}
+html[data-pb-konfigurasi-tampilan] :is(button,.button,.text-button,[role=button]){
+ min-height:var(--pb-tinggi-kontrol);border-radius:var(--pb-radius);
+}
+html[data-pb-konfigurasi-tampilan] :is(h1,h2,h3,h4,p,label,small,strong,span){overflow-wrap:anywhere}
+html[data-pb-konfigurasi-tampilan] :focus-visible{outline:2px solid #087fc4;outline-offset:2px}
+@media(max-width:760px){
+ html[data-pb-konfigurasi-tampilan] :is(.card,.panel,.metric-card,.vm-home-card,.home-ai-card){max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-pb-konfigurasi-tampilan] *,html[data-pb-konfigurasi-tampilan] *::before,html[data-pb-konfigurasi-tampilan] *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+
+/* Penyatuan kotak dan komponen lintas halaman. */
+html[data-pb-konfigurasi-tampilan] [data-pb-komponen]{
+ box-sizing:border-box;
+ min-width:0;
+}
+html[data-pb-konfigurasi-tampilan] [data-pb-komponen~="kartu"],
+html[data-pb-konfigurasi-tampilan] [data-pb-komponen~="panel"]{
+ border-color:var(--pb-warna-garis);
+ box-shadow:var(--pb-bayangan);
+}
+html[data-pb-konfigurasi-tampilan] [data-pb-komponen~="tombol"]{
+ min-height:var(--pb-tinggi-kontrol);
+}
+html[data-pb-konfigurasi-tampilan] [data-pb-komponen~="gambar"]{
+ max-width:100%;
+}

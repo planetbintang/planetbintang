@@ -1,0 +1,36 @@
+{
+  "name": "PlanetBintang Protocol Registry",
+  "version": "1.0.0",
+  "defaultScheme": "pb",
+  "base": "https://planetbintang.github.io/.L/",
+  "routes": {
+    "home": "./",
+    "dashboard": "./",
+    "github": "https://github.com/planetbintang",
+    "repository": "https://github.com/planetbintang/.L/tree/io",
+    "pages": "https://planetbintang.github.io/.L/",
+    "aireber": "./aireber/",
+    "vmdesktopreic": "./vmdesktopreic/",
+    "webaplikasi": "./webaplikasi/"
+  },
+  "schemePolicy": {
+    "pb": "resolve through the PlanetBintang registry",
+    "http": "open as a web URL",
+    "https": "open as a secure web URL",
+    "file": "native local-file permission required",
+    "ftp": "native client or approved gateway required",
+    "ftps": "native client or approved gateway required",
+    "sftp": "SSH/SFTP client or approved gateway required",
+    "smb": "authenticated SMB client or approved gateway required",
+    "ssh": "SSH client required",
+    "mailto": "delegate to configured mail application",
+    "tel": "delegate to device telephony application"
+  },
+  "security": {
+    "noCredentialStorage": true,
+    "noProtocolDowngrade": true,
+    "noCrossOriginProxy": true,
+    "noAutomaticLocalNetworkAccess": true,
+    "requireUserGestureForExternalNavigation": true
+  }
+}

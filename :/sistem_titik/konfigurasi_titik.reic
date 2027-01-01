@@ -1,0 +1,12 @@
+SISTEM TITIK DUA PLANETBINTANG
+Status: RUANG SISTEM TERHUBUNG KE MESIN INTI
+Mesin inti: ../../.planetbintang/sistem_titik/mesin_titik.js
+Antarmuka: index.html
+Penghubung: penghubung_titik.js
+Bahasa: id-ID
+
+Ruang titik dua merupakan direktori nyata pada akar repositori.
+Ruang ini menggunakan mesin inti yang sama dengan namespace .planetbintang.
+Tidak ada penyalinan mesin inti yang menyebabkan perbedaan versi.
+Penerjemahan alamat menggunakan validasi domain dan jalur.
+Perhitungan biner menggunakan BigInt untuk menjaga ketepatan bilangan besar.

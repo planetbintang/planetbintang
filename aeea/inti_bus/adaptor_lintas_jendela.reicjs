@@ -1,0 +1,95 @@
+/* ADAPTOR LINTAS JENDELA UNTUK PUSAT ROOT BUS AEEA */
+(function (global) {
+  "use strict";
+  var bus = global.PlanetBintangRootBus;
+  if (!bus) throw new Error("Root Bus AEEA belum dimuat.");
+  if (global.__PB_ROOT_BUS_CROSS_CONTEXT__) return;
+  global.__PB_ROOT_BUS_CROSS_CONTEXT__ = true;
+
+  var namaKanal = "planetbintang-root-bus-v1";
+  var asal = global.location && global.location.origin;
+  var sumber = "pb-" + Math.random().toString(36).slice(2, 12);
+  var batasMuatan = 65536;
+  var kanal = null;
+  var sudahDiterima = Object.create(null);
+  var awalanDiizinkan = ["root.", "system.", "runtime.", "protocol.", "service."];
+  var hitungDiterima = 0;
+
+  function bolehDikirim(topik) {
+    if (typeof topik !== "string") return false;
+    if (/^(auth|secret|credential|payment|token|session)([._:-]|$)/i.test(topik)) return false;
+    return awalanDiizinkan.some(function (awalan) { return topik.indexOf(awalan) === 0; });
+  }
+  function ukuran(pesan) {
+    try { return global.JSON.stringify(pesan).length; }
+    catch (galat) { return batasMuatan + 1; }
+  }
+  function siarkan(amplop) {
+    if (!kanal || !amplop || !bolehDikirim(amplop.kanal)) return;
+    var pesan = {
+      jenis: "PB_ROOT_BUS",
+      versi: "1.0.0",
+      asal: asal,
+      sumber: sumber,
+      id: sumber + ":" + String(amplop.urutan),
+      kanal: amplop.kanal,
+      muatan: amplop.muatan,
+      waktu: amplop.waktu
+    };
+    if (ukuran(pesan) > batasMuatan) {
+      bus.report("MUATAN_LINTAS_JENDELA_DITOLAK", "Ukuran pesan melewati batas.", { kanal: amplop.kanal });
+      return;
+    }
+    try { kanal.postMessage(pesan); }
+    catch (galat) { bus.report("SIARAN_LINTAS_JENDELA_GAGAL", galat.message || galat); }
+  }
+  function terima(peristiwa) {
+    var pesan = peristiwa && peristiwa.data;
+    if (!pesan || pesan.jenis !== "PB_ROOT_BUS" || pesan.versi !== "1.0.0") return;
+    if (pesan.asal !== asal || pesan.sumber === sumber || !bolehDikirim(pesan.kanal)) return;
+    if (typeof pesan.id !== "string" || sudahDiterima[pesan.id]) return;
+    if (ukuran(pesan) > batasMuatan) return;
+    sudahDiterima[pesan.id] = true;
+    hitungDiterima += 1;
+    if (hitungDiterima > 256) {
+      var kunci = Object.keys(sudahDiterima);
+      kunci.slice(0, 128).forEach(function (item) { delete sudahDiterima[item]; });
+      hitungDiterima = Object.keys(sudahDiterima).length;
+    }
+    global.__PB_ROOT_BUS_REMOTE_EMIT__ = true;
+    try { bus.emit(pesan.kanal, pesan.muatan); }
+    finally { global.__PB_ROOT_BUS_REMOTE_EMIT__ = false; }
+  }
+
+  if (typeof global.BroadcastChannel === "function" && asal && asal !== "null") {
+    try {
+      kanal = new global.BroadcastChannel(namaKanal);
+      kanal.onmessage = terima;
+      global.__PB_ROOT_BUS_TRANSPORT__ = siarkan;
+      bus.emit("root.transport.ready", { jenis: "BroadcastChannel", cakupan: "asal_sama" });
+    } catch (galat) {
+      bus.report("ADAPTOR_LINTAS_JENDELA_GAGAL", galat.message || galat);
+    }
+  } else {
+    bus.emit("root.transport.limited", {
+      alasan: "BroadcastChannel tidak tersedia atau asal tidak aman.",
+      cakupan: "dokumen_aktif"
+    });
+  }
+
+  bus.register("root.transport", {
+    versi: "1.0.0",
+    opis: "Adapter komunikasi lintas dokumen pada asal yang sama.",
+    kemampuan: ["broadcast_channel", "validasi_asal", "batas_muatan", "daftar_topik_aman"],
+    mulai: function () {
+      return { aktif: !!kanal, jenis: kanal ? "BroadcastChannel" : "lokal_saja" };
+    },
+    hentikan: function () {
+      if (kanal) kanal.close();
+      kanal = null;
+      global.__PB_ROOT_BUS_TRANSPORT__ = null;
+      return true;
+    },
+    periksa: function () { return { aktif: !!kanal, asal: asal, batasMuatan: batasMuatan }; }
+  });
+}(window));

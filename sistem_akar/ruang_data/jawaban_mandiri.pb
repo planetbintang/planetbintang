@@ -1,0 +1,1 @@
+{"identitas":"jawaban_mandiri","sistem":"PLANETBINTANG","akar":".","fungsi":"pengujian_sistem","algoritma":"operasi_biner","aktif":true,"standar":"bahasa_indonesia","skema":"pb://","versi":"1.0.0"}

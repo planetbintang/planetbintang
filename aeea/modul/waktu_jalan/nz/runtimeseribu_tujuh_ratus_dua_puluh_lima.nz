@@ -1,0 +1,9 @@
+LIKS-MODULE/1
+kind=system-policy-module
+contract=PlanetBintang-NZ
+execution=deny-by-default
+secrets=environment-only
+path-traversal=deny
+audit=enabled
+identity=derived-from-file-path
+status=scaffold

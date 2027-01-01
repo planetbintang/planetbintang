@@ -1,0 +1,18 @@
+PEMERIKSA_INTEGRITAS_LIKS
+NAMA=pemeriksa_integritas
+BAHASA=Indonesia
+PERIKSA=berkas_inti
+PERIKSA=izin_penyimpanan
+PERIKSA=rujukan_antar_layanan
+PERIKSA=rekaman_domain
+PERIKSA=zona_dns
+PERIKSA=jejak_audit
+PROSEDUR=jalankan_pemeriksaan
+  UNTUK setiap komponen DALAM daftar_komponen
+    UJI=keberadaan_komponen
+    UJI=kesesuaian_format
+    UJI=izin_akses
+    CATAT=hasil_pemeriksaan
+  AKHIR_UNTUK
+  SIMPAN=liks/penyimpanan/hasil_integritas.ae
+AKHIR_PROSEDUR

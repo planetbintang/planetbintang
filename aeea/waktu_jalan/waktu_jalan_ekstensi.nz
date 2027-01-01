@@ -1,0 +1,48 @@
+<?php
+declare(strict_types=1);
+/**
+ * PlanetBintang Extension Runtime
+ * Format file: UTF-8, section [name], key=value, comments begin with # or ;
+ * No eval/include of extension payloads. Values are data, never executable PHP.
+ */
+final class PBExtensionRuntime {
+    private const ALLOWED = ['aeea','ae','ea','ieje','nz'];
+    private string $root;
+    public function __construct(string $root) {
+        $real = realpath($root);
+        if ($real === false || !is_dir($real)) throw new RuntimeException('Direktori runtime tidak valid');
+        $this->root = rtrim($real, DIRECTORY_SEPARATOR);
+    }
+    public function load(string $relative): array {
+        $relative = str_replace('\\', '/', $relative);
+        if ($relative === '' || str_contains($relative, '..') || str_starts_with($relative, '/')) {
+            throw new InvalidArgumentException('Jalur ekstensi ditolak');
+        }
+        $extension = strtolower(pathinfo($relative, PATHINFO_EXTENSION));
+        if (!in_array($extension, self::ALLOWED, true)) throw new InvalidArgumentException('Ekstensi tidak didukung');
+        $path = realpath($this->root . DIRECTORY_SEPARATOR . $relative);
+        if ($path === false || !str_starts_with($path, $this->root . DIRECTORY_SEPARATOR) || !is_file($path)) {
+            throw new RuntimeException('File ekstensi tidak ditemukan atau di luar root');
+        }
+        if (filesize($path) > 2 * 1024 * 1024) throw new RuntimeException('File ekstensi melebihi batas 2 MiB');
+        $raw = file_get_contents($path);
+        if ($raw === false || !mb_check_encoding($raw, 'UTF-8')) throw new RuntimeException('Konten harus UTF-8');
+        return ['extension'=>$extension, 'path'=>$relative, 'data'=>$this->parse($raw)];
+    }
+    private function parse(string $raw): array {
+        $result = []; $section = 'default';
+        foreach (preg_split('/\r\n|\n|\r/', $raw) as $lineNo => $line) {
+            $line = trim($line);
+            if ($line === '' || str_starts_with($line, '#') || str_starts_with($line, ';')) continue;
+            if (preg_match('/^\[([A-Za-z0-9_.-]{1,80})\]$/', $line, $m)) {
+                $section = $m[1]; $result[$section] ??= []; continue;
+            }
+            $pos = strpos($line, '=');
+            if ($pos === false) throw new RuntimeException('Baris ' . ($lineNo+1) . ' bukan pasangan key=value');
+            $key = trim(substr($line, 0, $pos)); $value = trim(substr($line, $pos+1));
+            if (!preg_match('/^[A-Za-z][A-Za-z0-9_.-]{0,79}$/', $key)) throw new RuntimeException('Kunci tidak valid pada baris ' . ($lineNo+1));
+            $result[$section] ??= []; $result[$section][$key] = $value;
+        }
+        return $result;
+    }
+}

@@ -1,0 +1,63 @@
+/* PUSAT NEGOSIASI PROTOKOL PLANETBINTANG
+ * Satu antarmuka lintas peramban dengan deteksi kemampuan saat jalan.
+ * Adapter profil berada di direktori protokol dan tidak mengubah kebijakan keamanan peramban.
+ */
+(function(global){
+"use strict";
+var pb=global.PlanetBintang=global.PlanetBintang||{};
+var profil=[
+{id:"http",api:"fetch",uji:function(){return typeof global.fetch==="function"||typeof global.XMLHttpRequest==="function";},cadangan:"xhr"},
+{id:"https",api:"tls_peramban",uji:function(){return global.location&&global.location.protocol==="https:";},cadangan:null},
+{id:"websocket",api:"WebSocket",uji:function(){return typeof global.WebSocket==="function";},cadangan:null},
+{id:"sse",api:"EventSource",uji:function(){return typeof global.EventSource==="function";},cadangan:"fetch_stream"},
+{id:"webtransport",api:"WebTransport",uji:function(){return typeof global.WebTransport==="function";},cadangan:"websocket_terbatas"},
+{id:"service_worker",api:"ServiceWorker",uji:function(){return !!(global.navigator&&global.navigator.serviceWorker);},cadangan:null},
+{id:"indexeddb",api:"IndexedDB",uji:function(){return !!global.indexedDB;},cadangan:"local_storage_terbatas"},
+{id:"web_crypto",api:"WebCrypto",uji:function(){return !!(global.crypto&&global.crypto.subtle);},cadangan:null},
+{id:"worker",api:"Worker",uji:function(){return typeof global.Worker==="function";},cadangan:null},
+{id:"broadcast",api:"BroadcastChannel",uji:function(){return typeof global.BroadcastChannel==="function";},cadangan:"storage_event"},
+{id:"rtc",api:"RTCPeerConnection",uji:function(){return typeof global.RTCPeerConnection==="function";},cadangan:null},
+{id:"webassembly",api:"WebAssembly",uji:function(){return !!global.WebAssembly;},cadangan:null},
+{id:"webcodecs",api:"VideoDecoder",uji:function(){return typeof global.VideoDecoder==="function";},cadangan:null},
+{id:"clipboard",api:"Clipboard",uji:function(){return !!(global.navigator&&global.navigator.clipboard);},cadangan:"interaksi_pengguna"},
+{id:"geolocation",api:"Geolocation",uji:function(){return !!(global.navigator&&global.navigator.geolocation);},cadangan:null},
+{id:"media",api:"MediaDevices",uji:function(){return !!(global.navigator&&global.navigator.mediaDevices);},cadangan:null},
+{id:"abort",api:"AbortController",uji:function(){return typeof global.AbortController==="function";},cadangan:"batas_waktu_xhr"},
+{id:"dom_parser",api:"DOMParser",uji:function(){return typeof global.DOMParser==="function";},cadangan:null}
+];
+function periksa(){
+var hasil={};
+profil.forEach(function(p){var ada=false;try{ada=!!p.uji();}catch(e){ada=false;}
+hasil[p.id]={api:p.api,tersedia:ada,status:ada?"tersedia":"tidak_tersedia",cadangan:ada?null:p.cadangan};});
+return hasil;
+}
+function pilih(id){
+var daftar=periksa(),item=daftar[id];
+if(!item)return {berhasil:false,status:"profil_tidak_dikenal"};
+if(!item.tersedia)return {berhasil:false,status:"tidak_tersedia",cadangan:item.cadangan};
+return {berhasil:true,status:"tersedia",api:item.api};
+}
+function permintaan(url,opsi){
+opsi=opsi||{};
+if(typeof global.fetch==="function"){
+var pengendali=typeof global.AbortController==="function"?new global.AbortController():null;
+var salinan={},kunci;
+Object.keys(opsi).forEach(function(k){if(k!=="batasWaktu")salinan[k]=opsi[k];});
+if(pengendali)salinan.signal=pengendali.signal;
+var timer=pengendali?global.setTimeout(function(){pengendali.abort();},Number(opsi.batasWaktu||15000)):null;
+return global.fetch(url,salinan).then(function(r){if(!r.ok)throw new Error("Respons jaringan "+r.status);return r;}).then(function(r){if(timer!==null)global.clearTimeout(timer);return r;},function(e){if(timer!==null)global.clearTimeout(timer);throw e;});
+}
+return new Promise(function(resolve,reject){
+if(typeof global.XMLHttpRequest!=="function"){reject(new Error("Tidak ada pengangkut HTTP yang didukung."));return;}
+var x=new global.XMLHttpRequest();x.open(opsi.method||"GET",url,true);x.timeout=Number(opsi.batasWaktu||15000);
+Object.keys(opsi.headers||{}).forEach(function(k){x.setRequestHeader(k,opsi.headers[k]);});
+x.onload=function(){if(x.status>=200&&x.status<300)resolve({status:x.status,teks:function(){return Promise.resolve(x.responseText);}});else reject(new Error("Respons XHR "+x.status));};
+x.onerror=function(){reject(new Error("Kesalahan jaringan."));};x.ontimeout=function(){reject(new Error("Permintaan melewati batas waktu."));};x.send(opsi.body||null);
+});
+}
+function ringkasan(){return {nama:"PlanetBintang",versi:"1.1.0",waktu:new Date().toISOString(),asal:global.location?global.location.origin:"tidak_diketahui",kemampuan:periksa(),batasan:{tcp_udp_dns:"memerlukan_gerbang_server",grpc:"gunakan_grpc_web",cors:"diatur_server_tujuan",tls:"dikelola_peramban"}};}
+pb.Bus=global.PlanetBintangRootBus||null;
+pb.Protokol={periksa:periksa,pilih:pilih,permintaan:permintaan,ringkasan:ringkasan,profil:"protokol/",adapter:"aeea/protokol/",status:"siap"};
+if(pb.Bus){pb.Bus.emit("protocol.detected",ringkasan());pb.Bus.emit("protocol.adapted",{status:"siap",jumlahProfil:profil.length});}
+global.document.dispatchEvent(new global.CustomEvent("pb:protokol-siap",{detail:ringkasan()}));
+}(window));

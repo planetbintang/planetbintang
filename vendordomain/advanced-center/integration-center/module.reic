@@ -1,0 +1,9 @@
+VENDORDOMAIN MODULE 476
+NAME: Integration Center
+FUNCTION: Pusat integrasi layanan eksternal.
+LAYOUT: Katalog integrasi
+APPEARANCE: Integration console
+API: authenticated tenant-scoped /api/hosting/systems/476
+PERSISTENCE: PostgreSQL + File Manager REIC + audit
+MODE: metadata draft only; provider operations disabled until verified server adapter
+SECURITY: bearer session, tenant isolation, role enforcement, secret rejection

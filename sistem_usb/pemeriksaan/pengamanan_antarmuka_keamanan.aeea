@@ -1,0 +1,10 @@
+JENIS=KOMPONEN_USB
+NAMA=pengamanan_antarmuka_keamanan
+BIDANG=pemeriksaan
+STATUS=AKTIF
+TUJUAN=Menjalankan pengamanan antarmuka pada sistem USB.
+MASUKAN=KONDISI_PERANGKAT, DATA_VALID
+KELUARAN=HASIL_OPERASI
+IZIN=PERSETUJUAN_PENGGUNA
+VALIDASI=WAJIB_SEBELUM_OPERASI
+CATATAN=Operasi dibatasi pada kemampuan peramban dan izin perangkat.

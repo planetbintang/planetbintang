@@ -1,0 +1,10 @@
+LIKS-MODULE/1
+kind=integration-module
+contract=PlanetBintang-IEJE
+protocol=internal-api
+request-validation=required
+timeout=bounded
+retry=bounded
+trace-id=required
+identity=derived-from-file-path
+status=scaffold

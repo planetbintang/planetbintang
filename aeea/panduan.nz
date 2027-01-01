@@ -1,0 +1,27 @@
+# PlanetBintang AEEA
+
+AEEA adalah arsitektur aplikasi dan infrastruktur PlanetBintang untuk registri, pengelolaan domain, DNS, keamanan, layanan publik, runtime, penyimpanan, dan integrasi.
+
+## Susunan folder
+- aplikasi/ — aplikasi dan antarmuka.
+- aset/ — gaya tampilan dan aset pendukung.
+- konfigurasi/ — pengaturan inti dan layanan.
+- inti/ — kernel dan kebijakan sistem.
+- domain/, dns/, dnssec/ — pengelolaan domain dan DNS.
+- registri/, pendaftar/, pemilik/ — fungsi registri dan akun terkait.
+- integrasi/ — penghubung antarlayanan.
+- modul/ — modul peladen, basis data, dan layanan.
+- publik/ dan publikasi/ — sumber daya yang boleh diakses publik.
+- penyimpanan/ — katalog dan data terkelola.
+- pemasangan/ dan alat/ — perkakas pemasangan dan pengembangan.
+- waktu_jalan/ — pemuat ekstensi dan runtime.
+
+Ekstensi asli: .ae, .aeea, .ea, .ieje, dan .nz. Nama produk Apache, PHP, dan MariaDB tetap mengikuti nama resminya. Berkas .htaccess dipertahankan sebagai konfigurasi khusus Apache.
+
+## Pemasangan lokal
+Siapkan Apache, PHP 8.1+, dan MariaDB. Atur document root ke aeea/publik, aktifkan mbstring dan pdo_mysql, lalu buka /aeea/. Pemuat berada di waktu_jalan/pemuat.nz. Simpan kredensial basis data pada environment server.
+
+## Pembangkitan berkas
+Berkas hasil pembangkitan ditempatkan pada aeea/hasil_buatan/. Berkas yang telah ada tidak boleh ditimpa tanpa persetujuan.
+
+GitHub Pages hanya meng-host panel statis. Layanan PHP, Apache, dan MariaDB harus berjalan pada komputer lokal atau VPS.

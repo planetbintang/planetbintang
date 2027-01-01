@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087fe8"><title>PANDI.ID Registry · AEEA</title>
+<style>
+:root{color-scheme:light;--ink:#123b61;--blue:#087fe8;--line:#cfe3f3}*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#f7fbff,#e7f4ff);color:var(--ink);font:14px/1.6 Inter,system-ui,sans-serif}.top{padding:22px clamp(16px,4vw,48px);background:linear-gradient(110deg,#087fe8,#0648bd);color:#fff}.top small{font-weight:800;letter-spacing:.16em}.top h1{margin:7px 0;font-size:clamp(25px,4vw,42px)}.top p{margin:0;max-width:72ch;color:#e5f4ff}.wrap{max-width:1200px;margin:auto;padding:22px clamp(12px,3vw,30px)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.actions a,.actions button{padding:9px 12px;border:1px solid #cfe3f3;background:#fff;color:#075eaa;font:inherit;font-weight:800;text-decoration:none;cursor:pointer}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.card{padding:15px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 24px #12558a12}.card h2{margin:0 0 4px;font-size:16px}.card p{margin:0 0 10px;color:#5d7890}.card a{color:#075eaa;font-weight:800;text-decoration:none}.viewer{margin-top:18px;background:#fff;border:1px solid var(--line);padding:15px}.viewer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.viewer h2{margin:0}.viewer pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto;padding:14px;background:#f4f9fd;border:1px solid #dceaf5;color:#183e60;font:12px/1.6 ui-monospace,monospace}.state{color:#658098;font-size:12px}.foot{margin-top:18px;color:#658098;font-size:12px}
+</style>
+</head>
+<body>
+<header class="top"><small>AEEA · REGISTRY & DOMAIN SYSTEM</small><h1>PANDI.ID REGISTRY</h1><p>Panel penjelajah berkas registri domain dan DNS PlanetBintang. Pilih komponen untuk melihat sumber konfigurasi yang tersimpan.</p></header>
+<main class="wrap">
+<nav class="actions"><a href="../">AEEA RUNTIME</a><a href="../../">BERANDA .L</a><button id="refresh" type="button">SEGARKAN DATA</button></nav>
+<section class="grid" aria-label="Komponen registri">
+<article class="card"><h2>Registri Domain</h2><p>Definisi dan pengelolaan entri domain.</p><a href="./registri_domain.aeea" data-source="registri_domain.aeea">LIHAT SUMBER →</a></article>
+<article class="card"><h2>Pengelola DNS</h2><p>Komponen pengelolaan dan pemetaan DNS.</p><a href="./pengelola_dns.aeea" data-source="pengelola_dns.aeea">LIHAT SUMBER →</a></article>
+<article class="card"><h2>API Registri</h2><p>Kontrak antarmuka integrasi registri.</p><a href="./api_registri.ieje" data-source="api_registri.ieje">LIHAT SUMBER →</a></article>
+<article class="card"><h2>Arsitektur Registri</h2><p>Struktur dan aturan arsitektur sistem.</p><a href="./arsitektur_registri.nz" data-source="arsitektur_registri.nz">LIHAT SUMBER →</a></article>
+<article class="card"><h2>Data Domain</h2><p>Referensi penyimpanan data domain.</p><a href="./data_domain.ae" data-source="data_domain.ae">LIHAT SUMBER →</a></article>
+</section>
+<section class="viewer"><div class="viewer-head"><h2 id="sourceTitle">PRATINJAU SUMBER</h2><span class="state" id="sourceState" role="status">Pilih komponen di atas.</span></div><pre id="sourceContent">Isi berkas sistem akan ditampilkan di panel ini.</pre></section>
+<p class="foot">PANDI.ID · AEEA · Sumber ditampilkan dari berkas repositori yang tersedia pada cabang publikasi.</p>
+</main>
+<script>
+(()=>{'use strict';const output=document.getElementById('sourceContent'),title=document.getElementById('sourceTitle'),state=document.getElementById('sourceState');async function show(file){title.textContent=file;state.textContent='MEMUAT…';output.textContent='';try{const response=await fetch('./'+file,{cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);output.textContent=await response.text();state.textContent='SUMBER DIMUAT';}catch(error){output.textContent='Berkas tidak dapat dibaca melalui penampil ini. Gunakan tautan sumber langsung.';state.textContent=error.message;}}document.querySelectorAll('[data-source]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();show(link.dataset.source)}));document.getElementById('refresh').addEventListener('click',()=>{const file=title.textContent;if(file!=='PRATINJAU SUMBER')show(file);else state.textContent='Pilih komponen untuk memuat sumber.'});})();
+</script>
+<script src="/.planetbintang/layanan/mesin_layanan_terpadu.js" defer></script>
+</body></html>

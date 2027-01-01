@@ -1,0 +1,29 @@
+import { locale, applyLocale, translate } from "./bahasa/indonesia.reicjs";
+import { mountDesktop } from "./desktop-controller.reicjs";
+import { registerDefaultApps } from "./registry.reicjs";
+import { updateClock } from "./services/clock.reicjs";
+import { loadPreferences } from "./services/preferences.reicjs";
+import { WindowManager } from "./services/window-manager.reicjs";
+import { mountSearch } from "./services/search.reicjs";
+
+applyLocale();
+const status=document.querySelector("#runtime-status");
+const version=document.querySelector("#runtime-version");
+const runtime=window.REIC;
+if(!runtime){
+  if(status) status.textContent=translate("runtimeMissing");
+  throw new Error("REIC Runtime belum dimuat.");
+}
+const manager=new WindowManager({
+  area:document.querySelector("#window-area"),
+  dock:document.querySelector("#dock")
+});
+registerDefaultApps(manager);
+mountDesktop({manager,preferences:loadPreferences()});
+mountSearch(manager);
+updateClock();
+setInterval(updateClock,1000);
+if(status) status.textContent=translate("runtimeReady");
+if(version) version.textContent=runtime.version??"web";
+document.documentElement.dataset.reicReady="true";
+document.documentElement.dataset.reicLocale=locale.code;

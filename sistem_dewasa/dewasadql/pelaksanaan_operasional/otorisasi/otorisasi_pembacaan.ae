@@ -1,0 +1,21 @@
+KERANGKA=DEWASADQL
+KOMPONEN=otorisasi_pembacaan
+BIDANG=otorisasi
+KEMAMPUAN=pembacaan
+TUJUAN=menjalankan pembacaan pada bidang otorisasi melalui dewasadql.
+MASUKAN=permintaan_tervalidasi; identitas_terverifikasi; konfigurasi_aktif.
+PROSES=periksa_kebijakan; validasi_masukan; jalankan_pembacaan; catat_hasil.
+KELUARAN=hasil_terstruktur; status_operasi; catatan_audit.
+KEGAGALAN=tolak_masukan_tidak_sah; pulihkan_keadaan; catat_kesalahan.
+INTEGRASI=runtime_dewasa; pengendali_panel; mesin_kueri; antarmuka_utama.
+STATUS=siap_dijalankan_oleh_mesin_pelaksanaan.
+VERSI_PELAKSANAAN=1
+PELAKSANA=mesin_pelaksanaan
+OPERASI=otorisasi
+KONTRAK_MASUKAN=KUNCI_OPSIONAL
+LANGKAH_EKSEKUSI=BACA_RUANG_DATA; COCOKKAN_KUNCI; KEMBALIKAN_NILAI
+ATURAN_HASIL=hasilkan_objek_terstruktur_dan_catat_audit
+ATURAN_KEAMANAN=validasi_masukan_dan_tolak_akses_tanpa_hak
+PERSISTENSI=baca_saja_atau_memori_runtime
+FORMAT_BERKAS=ae
+KODE_JS=const KOMPONEN="otorisasi_pembacaan";const OPERASI="pembacaan";export async function jalankan({aksi,data,spesifikasi,jalankanBawaan}={}){if(typeof jalankanBawaan!=="function")throw Error("Mesin inti DEWASA tidak tersedia.");if(!data||typeof data!=="object"||Array.isArray(data))throw Error("Data masukan harus berupa objek.");return jalankanBawaan(String(aksi||OPERASI).toLowerCase(),data,spesifikasi||{});}

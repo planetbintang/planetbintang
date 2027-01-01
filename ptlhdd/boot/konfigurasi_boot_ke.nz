@@ -1,0 +1,9 @@
+PTL HDD — BOOT
+Jenis: komponen perangkat keras
+Tujuan: Rangkaian pengawalan awal dan pemilihan sumber mulai.
+Ruang lingkup: boot.
+Partisi kerja: ./
+Partisi akar: /
+Sumber mulai: USB, CD, NETWORK IP.
+Nomor kelompok: 01.
+Status awal: siap diperiksa.

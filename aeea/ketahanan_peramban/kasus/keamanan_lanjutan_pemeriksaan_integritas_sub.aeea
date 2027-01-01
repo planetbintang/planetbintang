@@ -1,0 +1,9 @@
+{
+  "nama": "pemeriksaan integritas sub",
+  "kategori": "keamanan",
+  "ekstensi": ".aeea",
+  "jalur": "window.SubtleCrypto",
+  "tingkat": "opsional",
+  "wajib": false,
+  "keterangan": "Pemeriksaan kemampuan peramban secara lokal. Ketidaktersediaan kemampuan opsional tidak menghentikan pemuatan sistem."
+}

@@ -1,0 +1,9 @@
+VENDORDOMAIN MODULE 485
+NAME: Third-Party API
+FUNCTION: Pengelolaan konektor API pihak ketiga.
+LAYOUT: Katalog API
+APPEARANCE: Konfigurasi konektor
+API: authenticated tenant-scoped /api/hosting/systems/485
+PERSISTENCE: PostgreSQL + File Manager REIC + audit
+MODE: metadata draft only; provider operations disabled until verified server adapter
+SECURITY: bearer session, tenant isolation, role enforcement, secret rejection

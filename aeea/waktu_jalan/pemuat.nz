@@ -1,0 +1,20 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__ . '/waktu_jalan_ekstensi.nz';
+$akar = dirname(__DIR__);
+$runtime = new PBExtensionRuntime($akar);
+$katalog = [
+    'aplikasi' => 'registri/gerbang.aeea',
+    'integrasi' => 'registri/layanan.ieje',
+    'kebijakan' => 'konfigurasi/peladen.nz',
+    'data' => 'penyimpanan/katalog.ae',
+    'publik' => 'publik/sambutan.ea'
+];
+$termuat = [];
+foreach ($katalog as $nama => $berkas) {
+    try { $termuat[$nama] = $runtime->load($berkas); }
+    catch (Throwable $galat) { error_log('[AEEA] '.$nama.': '.$galat->getMessage()); }
+}
+header('Content-Type: application/json; charset=utf-8');
+header('X-Content-Type-Options: nosniff');
+echo json_encode(['system'=>'PlanetBintang AEEA','loaded'=>array_keys($termuat),'extensions'=>['aeea','ae','ea','ieje','nz']], JSON_UNESCAPED_SLASHES|JSON_PRETTY_PRINT);

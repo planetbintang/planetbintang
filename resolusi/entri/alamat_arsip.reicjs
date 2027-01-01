@@ -1,0 +1,14 @@
+PLANETBINTANG_RESOLUTION_SCHEMA=PB_RSL
+bahasa=Indonesia
+bidang=entri
+nama=alamat_arsip
+jenis=reicjs
+status=aktif
+cakupan=seluruh_sistem_planetbintang
+tujuan=menyatukan_konfigurasi_dan_resolusi_layanan
+integrasi=inti_backend_frontend_basis_data_runtime_antarmuka
+kompatibilitas=pertahankan_kode_lama_dan_konfigurasi_yang_berlaku
+validasi=periksa_skema_rujukan_izin_dan_konsistensi
+pemulihan=gunakan_cadangan_terakhir_yang_valid
+publikasi=cabang_io
+catatan=konfigurasi_tidak_menghapus_fitur_lama

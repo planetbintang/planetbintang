@@ -1,0 +1,12 @@
+KONFIGURASI=USB
+NAMA=pemulihan_protokol_02_15
+KELOMPOK=pengaturan_partisi
+AKTIF=true
+IZIN=eksplisit
+BATAS_WAKTU=30
+BATASAN=akses_minimum;tanpa_format_ulang_otomatis
+VALIDASI=aktif
+PENCATATAN=aktif
+PEMULIHAN=aman
+BAHASA=id
+VERSI_SKEMA=1

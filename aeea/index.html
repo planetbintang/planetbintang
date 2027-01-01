@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087fe8">
+<meta name="description" content="Pusat sistem PlanetBintang dengan pemuatan ekstensi AEEA, REICSS, dan REICJS lintas peramban.">
+<title>Pusat Sistem PlanetBintang · AEEA</title>
+<style>
+html,body{margin:0;min-height:100%;background:#f3f9ff;color:#123b61;font:14px/1.6 system-ui,sans-serif}
+#pb-bootstrap{margin:24px;padding:16px;background:#fff;border:1px solid #cfe3f3}
+#pb-bootstrap[hidden]{display:none}
+</style>
+</head>
+<body>
+<main id="pb-bootstrap" role="status">PLANETBINTANG · MENYIAPKAN PUSAT PEMUATAN PERAMBAN…</main>
+<script>
+(function(){
+"use strict";
+var pesan=document.getElementById("pb-bootstrap");
+var alamat=new URL("./waktu_jalan/pemuatan_peramban.reicjs",document.baseURI);
+function gagal(teks){pesan.textContent="Pemuatan sistem belum berhasil: "+teks;}
+function jalankan(teks){
+ try{
+  var blob=new Blob([teks],{type:"text/javascript"});
+  var url=URL.createObjectURL(blob);
+  var skrip=document.createElement("script");
+  skrip.src=url;
+  skrip.onload=function(){URL.revokeObjectURL(url);pesan.hidden=true;};
+  skrip.onerror=function(){URL.revokeObjectURL(url);gagal("Peramban menolak berkas fungsi REICJS. Periksa kebijakan keamanan konten.");};
+  document.head.appendChild(skrip);
+ }catch(kesalahan){gagal(kesalahan.message||String(kesalahan));}
+}
+if(window.fetch){
+ fetch(alamat.href,{credentials:"same-origin",cache:"no-cache"})
+ .then(function(jawaban){if(!jawaban.ok)throw new Error("HTTP "+jawaban.status);return jawaban.text();})
+ .then(jalankan).catch(function(kesalahan){gagal(kesalahan.message);});
+}else{
+ var permintaan=new XMLHttpRequest();
+ permintaan.open("GET",alamat.href,true);
+ permintaan.onreadystatechange=function(){
+  if(permintaan.readyState!==4)return;
+  if(permintaan.status>=200&&permintaan.status<300)jalankan(permintaan.responseText);
+  else gagal("Permintaan berkas gagal: "+permintaan.status);
+ };
+ permintaan.onerror=function(){gagal("Jaringan tidak dapat mengambil berkas runtime.");};
+ permintaan.send();
+}
+}());
+</script>
+<noscript><p>Aktifkan JavaScript untuk menjalankan antarmuka AEEA dan ekstensi REIC PlanetBintang.</p></noscript>
+<script src="/.planetbintang/layanan/mesin_layanan_terpadu.js" defer></script>
+</body>
+</html>

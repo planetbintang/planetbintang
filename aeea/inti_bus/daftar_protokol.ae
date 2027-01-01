@@ -1,0 +1,17 @@
+PB-PROTOCOL-REGISTRY/1
+http=browser-fetch
+https=browser-fetch
+ws=browser-websocket
+wss=browser-websocket
+internal-event=custom-event
+aeea=aeea-document-adapter
+reicss=style-text-adapter
+reicjs=script-blob-adapter
+ae=data-schema-adapter
+ea=public-resource-adapter
+ieje=integration-adapter
+nz=policy-configuration-adapter
+reic=runtime-document-adapter
+reicdb=database-connector-required
+reicg=text-resource-adapter
+unsupported=reject-with-capability-error

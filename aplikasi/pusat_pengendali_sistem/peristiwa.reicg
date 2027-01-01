@@ -1,0 +1,6 @@
+REIC-EVENT/1
+event=system.scan;source=button#scan;handler=pindai
+event=system.refresh;source=button#refresh;handler=renderLayanan,pindai
+event=service.filter;source=input#filter;handler=renderLayanan
+event=log.clear;source=button#clear;handler=renderCatatan
+event=system.ready;source=runtime;handler=initial-render

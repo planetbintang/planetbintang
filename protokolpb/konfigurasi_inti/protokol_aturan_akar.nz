@@ -1,0 +1,338 @@
+{
+  "format": "planetbintang-konfigurasi",
+  "versi": 2,
+  "bahasa": "id",
+  "domain": "protokol",
+  "nama": "Protokol PB",
+  "jenis": "aturan_akar",
+  "keterangan": "Aturan dasar dan validasi tingkat akar.",
+  "konfigurasi": {
+    "nama": "Protokol PB",
+    "versi": "PB/1.0",
+    "skema_internal": "pb",
+    "rute_eksplisit": true,
+    "kompatibilitas_lama": true,
+    "validasi_pesan": true
+  },
+  "kendali": {
+    "sumber": "protokolpb/konfigurasi_inti",
+    "dikelola_oleh": "PLANETBINTANG",
+    "protokol": "PB/1.0",
+    "mode": "integrasi_internal",
+    "rahasia_dilarang": true,
+    "perubahan_memerlukan_validasi": true,
+    "konfigurasi_lama_dipertahankan": true
+  },
+  "kompatibilitas": {
+    "pertahankan_konfigurasi_lama": true,
+    "menimpa_konfigurasi_lama": false,
+    "ubah_hanya_jika_disetujui": true,
+    "versi_minimum": "PB/1.0",
+    "strategi_perubahan": "bertahap_dan_dapat_dibatalkan"
+  },
+  "kebijakan_peran": {
+    "baca": "terkendali",
+    "tulis": "hanya_pengelola_berwenang",
+    "hapus": "dilarang_tanpa_persetujuan",
+    "publikasi": "tidak_dipublikasikan_langsung",
+    "validasi_sebelum_pakai": true
+  },
+  "hubungan_komponen": [
+    {
+      "komponen": "pusat_planetbintang",
+      "alamat": "pb://root/pusat",
+      "arah": "induk",
+      "wajib": true
+    },
+    {
+      "komponen": "pb_root_bus",
+      "alamat": "pb://root/bus",
+      "arah": "inti",
+      "wajib": true
+    },
+    {
+      "komponen": "pb_router",
+      "alamat": "pb://inti/perutean",
+      "arah": "keluar_masuk",
+      "wajib": true
+    },
+    {
+      "komponen": "pb_executor",
+      "alamat": "pb://inti/pelaksana",
+      "arah": "pelaksanaan",
+      "wajib": true
+    },
+    {
+      "komponen": "pb_dispatcher",
+      "alamat": "pb://inti/pengarah",
+      "arah": "pengendali",
+      "wajib": true
+    },
+    {
+      "komponen": "rileway",
+      "alamat": "pb://gerbang/rileway",
+      "arah": "gerbang",
+      "wajib": false
+    },
+    {
+      "komponen": "penyimpanan",
+      "alamat": "pb://layanan/penyimpanan",
+      "arah": "layanan",
+      "wajib": false
+    },
+    {
+      "komponen": "pemantauan",
+      "alamat": "pb://layanan/pemantauan",
+      "arah": "layanan",
+      "wajib": false
+    }
+  ],
+  "aturan_operasional": [
+    {
+      "kode": "PB_PROTOKOL_NZ_01",
+      "sasaran": "versi protokol",
+      "kondisi": "pemeriksaan_1",
+      "tindakan": "tegakkan aturan inti",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "wajib",
+      "aktif": true
+    },
+    {
+      "kode": "PB_PROTOKOL_NZ_02",
+      "sasaran": "amplop pesan",
+      "kondisi": "pemeriksaan_2",
+      "tindakan": "tolak pelanggaran kebijakan",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "wajib",
+      "aktif": true
+    },
+    {
+      "kode": "PB_PROTOKOL_NZ_03",
+      "sasaran": "identitas permintaan",
+      "kondisi": "pemeriksaan_3",
+      "tindakan": "hentikan proses tidak sah",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "wajib",
+      "aktif": true
+    },
+    {
+      "kode": "PB_PROTOKOL_NZ_04",
+      "sasaran": "validasi skema",
+      "kondisi": "pemeriksaan_4",
+      "tindakan": "catat kejadian pemeriksaan",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "wajib",
+      "aktif": true
+    },
+    {
+      "kode": "PB_PROTOKOL_NZ_05",
+      "sasaran": "kompatibilitas versi",
+      "kondisi": "pemeriksaan_1",
+      "tindakan": "tegakkan aturan inti",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "wajib",
+      "aktif": true
+    },
+    {
+      "kode": "PB_PROTOKOL_NZ_06",
+      "sasaran": "kode hasil",
+      "kondisi": "pemeriksaan_2",
+      "tindakan": "tolak pelanggaran kebijakan",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "wajib",
+      "aktif": true
+    },
+    {
+      "kode": "PB_PROTOKOL_NZ_07",
+      "sasaran": "format alamat",
+      "kondisi": "pemeriksaan_3",
+      "tindakan": "hentikan proses tidak sah",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "terkendali",
+      "aktif": true
+    },
+    {
+      "kode": "PB_PROTOKOL_NZ_08",
+      "sasaran": "kontrak layanan",
+      "kondisi": "pemeriksaan_4",
+      "tindakan": "catat kejadian pemeriksaan",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "terkendali",
+      "aktif": true
+    },
+    {
+      "kode": "PB_PROTOKOL_NZ_09",
+      "sasaran": "penolakan pesan",
+      "kondisi": "pemeriksaan_1",
+      "tindakan": "tegakkan aturan inti",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "terkendali",
+      "aktif": true
+    },
+    {
+      "kode": "PB_PROTOKOL_NZ_10",
+      "sasaran": "pencatatan protokol",
+      "kondisi": "pemeriksaan_2",
+      "tindakan": "tolak pelanggaran kebijakan",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "terkendali",
+      "aktif": true
+    },
+    {
+      "kode": "PB_PROTOKOL_NZ_11",
+      "sasaran": "versi protokol",
+      "kondisi": "pemeriksaan_3",
+      "tindakan": "hentikan proses tidak sah",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "terkendali",
+      "aktif": true
+    },
+    {
+      "kode": "PB_PROTOKOL_NZ_12",
+      "sasaran": "amplop pesan",
+      "kondisi": "pemeriksaan_4",
+      "tindakan": "catat kejadian pemeriksaan",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "terkendali",
+      "aktif": true
+    },
+    {
+      "kode": "PB_PROTOKOL_NZ_13",
+      "sasaran": "identitas permintaan",
+      "kondisi": "pemeriksaan_1",
+      "tindakan": "tegakkan aturan inti",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "terkendali",
+      "aktif": true
+    },
+    {
+      "kode": "PB_PROTOKOL_NZ_14",
+      "sasaran": "validasi skema",
+      "kondisi": "pemeriksaan_2",
+      "tindakan": "tolak pelanggaran kebijakan",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "terkendali",
+      "aktif": true
+    },
+    {
+      "kode": "PB_PROTOKOL_NZ_15",
+      "sasaran": "kompatibilitas versi",
+      "kondisi": "pemeriksaan_3",
+      "tindakan": "hentikan proses tidak sah",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "terkendali",
+      "aktif": true
+    },
+    {
+      "kode": "PB_PROTOKOL_NZ_16",
+      "sasaran": "kode hasil",
+      "kondisi": "pemeriksaan_4",
+      "tindakan": "catat kejadian pemeriksaan",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "terkendali",
+      "aktif": true
+    },
+    {
+      "kode": "PB_PROTOKOL_NZ_17",
+      "sasaran": "format alamat",
+      "kondisi": "pemeriksaan_1",
+      "tindakan": "tegakkan aturan inti",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "terkendali",
+      "aktif": true
+    },
+    {
+      "kode": "PB_PROTOKOL_NZ_18",
+      "sasaran": "kontrak layanan",
+      "kondisi": "pemeriksaan_2",
+      "tindakan": "tolak pelanggaran kebijakan",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "terkendali",
+      "aktif": true
+    },
+    {
+      "kode": "PB_PROTOKOL_NZ_19",
+      "sasaran": "penolakan pesan",
+      "kondisi": "pemeriksaan_3",
+      "tindakan": "hentikan proses tidak sah",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "terkendali",
+      "aktif": true
+    },
+    {
+      "kode": "PB_PROTOKOL_NZ_20",
+      "sasaran": "pencatatan protokol",
+      "kondisi": "pemeriksaan_4",
+      "tindakan": "catat kejadian pemeriksaan",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "terkendali",
+      "aktif": true
+    },
+    {
+      "kode": "PB_PROTOKOL_NZ_21",
+      "sasaran": "versi protokol",
+      "kondisi": "pemeriksaan_1",
+      "tindakan": "tegakkan aturan inti",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "terkendali",
+      "aktif": true
+    },
+    {
+      "kode": "PB_PROTOKOL_NZ_22",
+      "sasaran": "amplop pesan",
+      "kondisi": "pemeriksaan_2",
+      "tindakan": "tolak pelanggaran kebijakan",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "terkendali",
+      "aktif": true
+    },
+    {
+      "kode": "PB_PROTOKOL_NZ_23",
+      "sasaran": "identitas permintaan",
+      "kondisi": "pemeriksaan_3",
+      "tindakan": "hentikan proses tidak sah",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "terkendali",
+      "aktif": true
+    },
+    {
+      "kode": "PB_PROTOKOL_NZ_24",
+      "sasaran": "validasi skema",
+      "kondisi": "pemeriksaan_4",
+      "tindakan": "catat kejadian pemeriksaan",
+      "hasil": "status_diperiksa_dan_dicatat",
+      "tingkat": "terkendali",
+      "aktif": true
+    }
+  ],
+  "pemeriksaan": {
+    "periksa_format": true,
+    "periksa_versi": true,
+    "periksa_identitas": true,
+    "periksa_kapabilitas": true,
+    "periksa_alamat": true,
+    "periksa_batas_muatan": true,
+    "periksa_batas_waktu": true,
+    "periksa_kebocoran_rahasia": true,
+    "periksa_ketergantungan": true,
+    "periksa_kesiapan_runtime": true,
+    "tindakan_gagal": "tolak_dan_catat",
+    "tindakan_berhasil": "izinkan_dengan_audit"
+  },
+  "pencatatan": {
+    "format": "catatan_terstruktur",
+    "bahasa": "id",
+    "sertakan_waktu": true,
+    "sertakan_identitas_permintaan": true,
+    "sertakan_hasil": true,
+    "sertakan_rahasia": false,
+    "penyamaran_data_pribadi": true
+  },
+  "pemulihan": {
+    "aktif": true,
+    "simpan_konfigurasi_terakhir_sah": true,
+    "pulihkan_otomatis_pada_kegagalan_validasi": false,
+    "perlu_persetujuan_untuk_perubahan_induk": true,
+    "strategi": "pulihkan_versi_sah_terakhir"
+  }
+}

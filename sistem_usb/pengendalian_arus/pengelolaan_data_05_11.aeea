@@ -1,0 +1,11 @@
+SISTEM=PLANETBINTANG_USB
+JENIS=KOMPONEN_AKTIF
+NAMA=pengelolaan_data_05_11
+BIDANG=pengendalian_arus
+STATUS=SIAP_DIEKSEKUSI
+MASUKAN=permintaan_perangkat,izin_pengguna
+PROSES=validasi_masukan;periksa_kondisi;jalankan_tindakan_terbatas
+KELUARAN=status,hasil_pemeriksaan,catatan
+KEAMANAN=izin_eksplisit;akses_minimum
+GALAT=tolak_masukan_tidak_valid;catat_kegagalan;pulihkan_keadaan
+INTEGRASI=mesin_usb;penyimpanan_lokal;antarmuka_pengguna

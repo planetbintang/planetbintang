@@ -1,0 +1,14 @@
+KEBIJAKAN_REGISTRI_LIKS
+NAMA=Kebijakan Registri
+MODEL=SHARED_REGISTRY
+PERAN=REGISTRI,PENDAFTAR,PEMILIK
+ATURAN=SATU_DOMAIN_SATU_PEMILIK_AKTIF
+ATURAN=PEMERIKSAAN_KEUNIKAN_DOMAIN
+ATURAN=PEMISAHAN_KEWENANGAN
+ATURAN=JEJAK_AUDIT_WAJIB
+STATUS_DOMAIN=tersedia,tertahan,aktif,ditangguhkan,kedaluwarsa,dihapus
+HAK_REGISTRI=atur_kebijakan,kelola_zona,kelola_pendaftar,audit
+HAK_PENDAFTAR=ajukan_domain,ubah_data_yang_diizinkan,perpanjang_domain,transfer_domain
+HAK_PEMILIK=lihat_domain,ubah_kontak,kelola_nameserver_melalui_pendaftar
+LARANGAN=akses_data_rahasia_tanpa_izin
+LARANGAN=ubah_kepemilikan_tanpa_verifikasi

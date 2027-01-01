@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PlanetBintang Development Monitor</title>
+<style>
+:root{color-scheme:light;--blue:#087fc7;--ink:#16324a;--muted:#668096;--line:#dceaf3;--paper:#f4f9fd}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Inter,system-ui,Arial,sans-serif}
+header{background:linear-gradient(120deg,#fff,#eaf6ff);border-bottom:1px solid var(--line);padding:28px max(20px,calc((100% - 1180px)/2))}
+header small{color:var(--blue);font-weight:800;letter-spacing:.12em}h1{margin:6px 0;font-size:clamp(24px,4vw,36px)}header p{margin:0;color:var(--muted)}
+main{max-width:1180px;margin:24px auto;padding:0 18px}.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+button{border:1px solid #b8d8ed;background:#fff;color:var(--blue);padding:9px 14px;font-weight:700;cursor:pointer}
+#updated{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card,.panel{background:#fff;border:1px solid var(--line);padding:18px;box-shadow:0 5px 20px #1c5a8010}
+.metric span{display:block;color:var(--muted);font-size:13px}.metric strong{font-size:28px;display:block;margin-top:5px;color:var(--blue);font-variant-numeric:tabular-nums}
+.panels{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;margin-top:14px}.panel h2{font-size:16px;margin:0 0 14px}.chart{height:270px;width:100%}
+.table-wrap{overflow:auto;margin-top:14px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:700}
+.status{font-weight:700;color:#087fc7}.error{color:#b45309}.foot{color:var(--muted);font-size:12px;margin:16px 0 28px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.panels{grid-template-columns:1fr}.chart{height:230px}}
+</style>
+</head>
+<body>
+<header><small>PLANETBINTANG / PUSAT PEMANTAUAN</small><h1>Development Monitor</h1><p>Grafik inventarisasi katalog, modul, file, dan status repositori.</p></header>
+<main>
+<div class="toolbar"><div id="updated">Memuat data tersimpan…</div><button id="refresh">PERBARUI DATA</button></div>
+<section class="grid">
+<div class="card metric"><span>Repositori ditemukan</span><strong id="repos">—</strong></div>
+<div class="card metric"><span>Repositori dipindai</span><strong id="scanned">—</strong></div>
+<div class="card metric"><span>File terdata</span><strong id="files">—</strong></div>
+<div class="card metric"><span>Folder terdata</span><strong id="dirs">—</strong></div>
+<div class="card metric"><span>File katalog</span><strong id="catalogs">—</strong></div>
+<div class="card metric"><span>File terkait modul</span><strong id="modules">—</strong></div>
+<div class="card metric"><span>Alur kerja</span><strong id="workflows">—</strong></div>
+<div class="card metric"><span>Repositori gagal/terbatas</span><strong id="failed">—</strong></div>
+</section>
+<section class="panels">
+<div class="panel"><h2>Tren hasil pemindaian per jam</h2><canvas id="trend" class="chart"></canvas></div>
+<div class="panel"><h2>Komposisi data terakhir</h2><canvas id="composition" class="chart"></canvas></div>
+</section>
+<section class="panel table-wrap"><h2>Rincian setiap repositori</h2><table><thead><tr><th>Repositori</th><th>Cabang</th><th>Status</th><th>File</th><th>Katalog</th><th>Modul</th><th>Alur kerja</th></tr></thead><tbody id="repos-table"><tr><td colspan="7">Belum ada data.</td></tr></tbody></table></section>
+<p class="foot">Riwayat disimpan di data/pembangunan/riwayat.jsonl pada cabang io. Hasil pemindaian adalah inventaris struktur kode, bukan bukti bahwa setiap modul sudah lulus uji fungsional. Repositori privat yang tidak dapat diakses akan ditandai terpisah.</p>
+</main>
+<script>
+const base='../data/pembangunan/';
+const fmt=n=>Number(n||0).toLocaleString('id-ID');
+function lineChart(canvas,rows){
+ const c=canvas.getContext('2d'),w=canvas.width=canvas.clientWidth*devicePixelRatio,h=canvas.height=canvas.clientHeight*devicePixelRatio;
+ c.clearRect(0,0,w,h);const pad=36*devicePixelRatio,keys=['files','catalog_files','module_related_files'];const vals=rows.flatMap(r=>keys.map(k=>Number(r[k]||0)));const max=Math.max(1,...vals);
+ c.font=11*devicePixelRatio+'px system-ui';c.strokeStyle='#e1edf5';c.fillStyle='#668096';
+ for(let i=0;i<5;i++){let y=pad+(h-pad*1.5)*i/4;c.beginPath();c.moveTo(pad,y);c.lineTo(w-10,y);c.stroke();c.fillText(fmt(Math.round(max*(1-i/4))),2,y+4)}
+ const colors=['#087fc7','#16a085','#8b72cb'];
+ keys.forEach((key,j)=>{c.beginPath();rows.forEach((r,i)=>{const x=pad+(w-pad-16)*i/Math.max(1,rows.length-1),y=h-pad-(h-pad*1.5)*Number(r[key]||0)/max;i?c.lineTo(x,y):c.moveTo(x,y)});c.strokeStyle=colors[j];c.lineWidth=2.5*devicePixelRatio;c.stroke()});
+}
+function doughnut(canvas,vals){
+ const c=canvas.getContext('2d'),w=canvas.width=canvas.clientWidth*devicePixelRatio,h=canvas.height=canvas.clientHeight*devicePixelRatio;
+ c.clearRect(0,0,w,h);const total=vals.reduce((a,b)=>a+b.v,0)||1;let a=-Math.PI/2;const colors=['#087fc7','#16a085','#8b72cb','#d4e4ee'];
+ vals.forEach((v,i)=>{const end=a+v.v/total*Math.PI*2;c.beginPath();c.arc(w*.34,h*.48,Math.min(w,h)*.32,a,end);c.arc(w*.34,h*.48,Math.min(w,h)*.20,end,a,true);c.closePath();c.fillStyle=colors[i%colors.length];c.fill();a=end});
+ c.font='bold 18px system-ui';c.fillStyle='#16324a';c.textAlign='center';c.fillText(fmt(total),w*.34,h*.5);
+ c.textAlign='left';c.font='12px system-ui';vals.forEach((v,i)=>{c.fillStyle=colors[i%colors.length];c.fillRect(w*.68,h*.24+i*32,10,10);c.fillStyle='#456176';c.fillText(v.k,w*.72,h*.24+i*32+10)});
+}
+async function load(){
+ const [a,b]=await Promise.all([fetch(base+'terakhir.json?ts='+Date.now()),fetch(base+'riwayat.jsonl?ts='+Date.now())]);
+ if(!a.ok)throw new Error('Data terakhir belum tersedia');const s=await a.json();const raw=await b.text();const hist=raw.trim().split(/\n/).filter(Boolean).map(x=>JSON.parse(x)).slice(-48);
+ const t=s.totals||{};for(const [id,val] of Object.entries({repos:s.repository_count,scanned:s.scanned_repositories,files:t.files,dirs:t.directories,catalogs:t.catalog_files,modules:t.module_related_files,workflows:t.workflow_files,failed:s.failed_repositories}))document.getElementById(id).textContent=fmt(val);
+ document.getElementById('updated').textContent='Pembaruan terakhir: '+new Date(s.timestamp).toLocaleString('id-ID')+' · '+s.partial_repositories+' repositori dipindai sebagian';
+ lineChart(document.getElementById('trend'),hist);doughnut(document.getElementById('composition'),[{k:'File',v:t.files||0},{k:'Katalog',v:t.catalog_files||0},{k:'Modul',v:t.module_related_files||0},{k:'Alur kerja',v:t.workflow_files||0}]);
+ document.getElementById('repos-table').innerHTML=(s.repositories||[]).map(r=>'<tr><td><a href="'+(r.url||('https://github.com/'+r.repository))+'" target="_blank" rel="noopener">'+r.repository+'</a></td><td>'+(r.branch||'—')+'</td><td class="'+(r.status==='inaccessible'?'error':'status')+'">'+r.status+'</td><td>'+fmt(r.files)+'</td><td>'+fmt(r.catalog_files)+'</td><td>'+fmt(r.module_related_files)+'</td><td>'+fmt(r.workflow_files)+'</td></tr>').join('');
+}
+document.getElementById('refresh').addEventListener('click',()=>load().catch(e=>document.getElementById('updated').textContent=e.message));
+load().catch(e=>document.getElementById('updated').textContent=e.message);
+window.addEventListener('resize',()=>load().catch(()=>{}));
+</script>
+</body></html>

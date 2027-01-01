@@ -1,0 +1,15 @@
+# Arsitektur Kendali Kamera
+
+Berkas ini merupakan kerangka dokumentasi berbahasa Indonesia untuk subsistem kamera.
+
+## Tanggung jawab
+- Mengelola konfigurasi dan status perangkat kamera.
+- Memisahkan kendali perangkat, pemrosesan gambar, penyimpanan, dan antarmuka.
+- Memastikan akses kamera mendapat izin pengguna.
+- Menghentikan aliran media saat perangkat tidak digunakan.
+
+## Integrasi
+Hubungkan modul ini dengan pengendali utama, layanan izin, pencatatan kejadian, dan pengelola penyimpanan.
+
+## Pengujian
+Uji izin ditolak, perangkat tidak tersedia, kamera aktif, kamera dihentikan, dan pemulihan setelah gangguan.

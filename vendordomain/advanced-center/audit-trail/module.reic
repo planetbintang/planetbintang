@@ -1,0 +1,7 @@
+MODULE 468 · Audit Trail
+ROOT: system-administration/audit-trail
+LAYOUT: Timeline dan tabel
+APPEARANCE: Audit history
+FUNCTION: Mencatat perubahan penting dan referensi audit.
+COMPONENTS: module-header, status-metrics, metadata-form, tenant-record-table, audit-context, export-action
+DATA SOURCE: authenticated VendorDomain Hosting API

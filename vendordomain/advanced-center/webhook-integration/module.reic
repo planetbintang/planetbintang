@@ -1,0 +1,9 @@
+VENDORDOMAIN MODULE 487
+NAME: Webhook Integration
+FUNCTION: Pengelolaan endpoint dan event webhook.
+LAYOUT: Endpoint dan event
+APPEARANCE: Webhook manager
+API: authenticated tenant-scoped /api/hosting/systems/487
+PERSISTENCE: PostgreSQL + File Manager REIC + audit
+MODE: metadata draft only; provider operations disabled until verified server adapter
+SECURITY: bearer session, tenant isolation, role enforcement, secret rejection

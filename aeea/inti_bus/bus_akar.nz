@@ -1,0 +1,24 @@
+PB-ROOT-BUS/1
+name=Pusat Root Bus PlanetBintang
+owner=AEEA
+scope=seluruh-sistem
+mode=universal-adapter
+default-policy=deny
+transport=http,https,ws,wss,internal-event
+extension=.aeea,.reicss,.reicjs,.ae,.ea,.ieje,.nz,.reic,.reicdb,.reicg
+browser-engine=chromium,gecko,webkit
+routing=registered-service-only
+authentication=provider-required
+authorization=least-privilege
+integrity=manifest-required
+logging=metadata-only
+secret-storage=external-environment
+retry=bounded
+timeout-ms=15000
+max-event-history=100
+
+root-runtime=waktu_jalan/root_bus.reicjs
+cross-context-adapter=adaptor_lintas_jendela.reicjs
+cross-context-transport=broadcast-channel-same-origin
+cross-context-payload-limit=65536
+cross-context-sensitive-data=deny

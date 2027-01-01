@@ -1,0 +1,39 @@
+/* BUS RUNTIME — dependensi, pemuatan, cache, pemulihan, pemantauan. */
+export class BusRuntime {
+  constructor(root, keamanan, opsi = {}) {
+    this.root = root; this.keamanan = keamanan; this.cache = new Map(); this.status = new Map();
+    this.batas = opsi.batas || 15000; this.urutan = [];
+  }
+  urutkan(tugas) {
+    const hasil = [], sementara = new Set(), tetap = new Set();
+    const kunjungi = nama => {
+      if (tetap.has(nama)) return;
+      if (sementara.has(nama)) throw new Error("Siklus dependensi ditemukan: " + nama);
+      const tugasIni = tugas[nama]; if (!tugasIni) throw new Error("Dependensi tidak ditemukan: " + nama);
+      sementara.add(nama);
+      for (const dep of tugasIni.dependensi || []) kunjungi(dep);
+      sementara.delete(nama); tetap.add(nama); hasil.push(nama);
+    };
+    Object.keys(tugas).forEach(kunjungi); return hasil;
+  }
+  async jalankan(tugas, konteks = {}) {
+    this.urutan = this.urutkan(tugas); const hasil = [];
+    for (const nama of this.urutan) {
+      this.status.set(nama, "memuat");
+      try {
+        const nilai = await Promise.race([
+          Promise.resolve().then(() => tugas[nama].jalankan(konteks)),
+          new Promise((_, gagal) => setTimeout(() => gagal(new Error("Waktu pemuatan habis.")), this.batas))
+        ]);
+        this.cache.set(nama, nilai); this.status.set(nama, "siap"); hasil.push({ nama, status: "siap" });
+      } catch (kesalahan) {
+        this.status.set(nama, "gagal"); hasil.push({ nama, status: "gagal", pesan: kesalahan.message });
+        if (tugas[nama].wajib) throw kesalahan;
+        if (typeof tugas[nama].pulihkan === "function") await tugas[nama].pulihkan(kesalahan, konteks);
+      }
+    }
+    return hasil;
+  }
+  pantau() { return { status: Object.fromEntries(this.status), cache: [...this.cache.keys()], urutan: [...this.urutan] }; }
+  bersihkan(nama) { if (nama) { this.cache.delete(nama); this.status.delete(nama); } else { this.cache.clear(); this.status.clear(); } }
+}

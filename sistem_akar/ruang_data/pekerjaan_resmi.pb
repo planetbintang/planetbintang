@@ -1,0 +1,1 @@
+{"identitas":"pekerjaan_resmi","sistem":"PLANETBINTANG","akar":".","fungsi":"pemetaan","algoritma":"operasi_biner","aktif":true,"standar":"bahasa_indonesia","skema":"pb://","versi":"1.0.0"}

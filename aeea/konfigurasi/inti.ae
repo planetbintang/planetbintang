@@ -1,0 +1,11 @@
+[system]
+name=LIKS
+vendor=PlanetBintang
+version=1.0.0
+target_files=14000
+extensions=aeea,ae,ea,ieje,nz
+web_engine=Apache
+backend_engine=PHP
+database_engine=MariaDB
+preserve_existing_files=true
+automation_workflows=false

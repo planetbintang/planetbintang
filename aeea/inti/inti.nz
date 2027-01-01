@@ -1,0 +1,14 @@
+LIKS-KERNEL/1
+name=PlanetBintang LIKS
+version=1.0
+mode=hosted-runtime
+extensions=.aeea,.ae,.ea,.ieje,.nz
+execution=deny-by-default
+public-root=publik
+private-root=penyimpanan/pribadi
+secrets-source=environment
+logging=audit
+health-route=/health
+path-traversal=deny
+unsigned-extension=deny
+production-debug=false

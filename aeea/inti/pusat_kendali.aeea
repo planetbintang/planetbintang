@@ -1,0 +1,25 @@
+PUSAT_KENDALI_LIKS
+NAMA=pusat_kendali
+BAHASA=Indonesia
+VERSI=1
+ARSITEKTUR=LAYANAN_TERPISAH
+KOMPONEN=registri,pendaftar,pemilik,domain,dns,publikasi,keamanan,keuangan,penyimpanan,tampilan,pemantauan
+URUTAN_MUAT=konfigurasi,penyimpanan,keamanan,registri,dns,publikasi,tampilan
+PROSEDUR=mulai_sistem
+  PERIKSA=konfigurasi
+  PERIKSA=ruang_penyimpanan
+  PERIKSA=izin_akses
+  MUAT=layanan_registri
+  MUAT=layanan_domain
+  MUAT=layanan_dns
+  MUAT=layanan_publikasi
+  CATAT=liks/penyimpanan/riwayat_layanan.ae
+  KEMBALIKAN=STATUS_SIAP
+AKHIR_PROSEDUR
+PROSEDUR=hentikan_sistem
+  HENTIKAN=layanan_publikasi
+  HENTIKAN=layanan_dns
+  HENTIKAN=layanan_domain
+  SIMPAN=seluruh_perubahan
+  KEMBALIKAN=STATUS_AMAN
+AKHIR_PROSEDUR

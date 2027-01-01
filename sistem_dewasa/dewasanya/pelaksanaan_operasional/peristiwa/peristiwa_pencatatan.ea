@@ -1,0 +1,21 @@
+KERANGKA=DEWASANYA
+KOMPONEN=peristiwa_pencatatan
+BIDANG=peristiwa
+KEMAMPUAN=pencatatan
+TUJUAN=menjalankan pencatatan pada bidang peristiwa melalui dewasanya.
+MASUKAN=permintaan_tervalidasi; identitas_terverifikasi; konfigurasi_aktif.
+PROSES=periksa_kebijakan; validasi_masukan; jalankan_pencatatan; catat_hasil.
+KELUARAN=hasil_terstruktur; status_operasi; catatan_audit.
+KEGAGALAN=tolak_masukan_tidak_sah; pulihkan_keadaan; catat_kesalahan.
+INTEGRASI=runtime_dewasa; pengendali_panel; mesin_kueri; antarmuka_utama.
+STATUS=siap_dijalankan_oleh_mesin_pelaksanaan.
+VERSI_PELAKSANAAN=1
+PELAKSANA=mesin_pelaksanaan
+OPERASI=peristiwa
+KONTRAK_MASUKAN=DATA_DAN_KONFIGURASI
+LANGKAH_EKSEKUSI=VALIDASI_MASUKAN; JALANKAN_PENCATATAN; KEMBALIKAN_HASIL
+ATURAN_HASIL=hasilkan_objek_terstruktur_dan_catat_audit
+ATURAN_KEAMANAN=validasi_masukan_dan_tolak_akses_tanpa_hak
+PERSISTENSI=baca_saja_atau_memori_runtime
+FORMAT_BERKAS=ea
+KODE_JS=const KOMPONEN="peristiwa_pencatatan";const OPERASI="pencatatan";export async function jalankan({aksi,data,spesifikasi,jalankanBawaan}={}){if(typeof jalankanBawaan!=="function")throw Error("Mesin inti DEWASA tidak tersedia.");if(!data||typeof data!=="object"||Array.isArray(data))throw Error("Data masukan harus berupa objek.");return jalankanBawaan(String(aksi||OPERASI).toLowerCase(),data,spesifikasi||{});}

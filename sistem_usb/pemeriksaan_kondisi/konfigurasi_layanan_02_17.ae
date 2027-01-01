@@ -1,0 +1,9 @@
+REKAMAN=DATA_USB
+NAMA=konfigurasi_layanan_02_17
+RUANG=pemeriksaan_kondisi
+KUNCI=identitas_perangkat
+ATRIBUT=status,waktu,kapasitas,hasil
+VALIDASI=tipe_data_wajib;nilai_tidak_negatif;identitas_unik
+OPERASI=baca;tambah;ubah;arsipkan
+KETENTUAN=periksa_izin_sebelum_perubahan
+PEMULIHAN=batalkan_transaksi_gagal;pertahankan_data_asli

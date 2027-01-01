@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Import All Repositories — PlanetBintang File Manager</title>
+<style>
+:root{color-scheme:light;--blue:#0981d1;--ink:#16324b;--muted:#63788a;--line:#dce8f1;--panel:#fff;--bg:#f3f8fc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Segoe UI,sans-serif}
+main{max-width:1000px;margin:32px auto;padding:0 18px}.head,.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 28px #16324b0b}
+h1{margin:0 0 6px;font-size:26px}.muted{color:var(--muted)}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-top:18px}
+label{display:grid;gap:6px;flex:1;min-width:220px;font-weight:600}input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit}
+button{border:0;border-radius:10px;background:var(--blue);color:white;padding:12px 18px;font-weight:700;cursor:pointer}button.secondary{background:#e9f3fa;color:#14527d}button:disabled{opacity:.5;cursor:not-allowed}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}.metric{background:#f6fafe;border:1px solid var(--line);border-radius:12px;padding:14px}.metric strong{display:block;font-size:24px}
+.progress{height:10px;background:#e6eff6;border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;width:0;background:var(--blue)}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{color:var(--muted)}
+#log{white-space:pre-wrap;max-height:220px;overflow:auto;background:#f7fafc;padding:12px;border-radius:10px;color:#31536d}
+@media(max-width:600px){main{margin:14px auto}.head,.panel{padding:16px}h1{font-size:21px}}
+</style>
+</head>
+<body><main>
+<section class="head">
+<p class="muted">PLANETBINTANG / FILE MANAJER</p>
+<h1>Import All Repositories</h1>
+<p class="muted">Impor bertahap ke penyimpanan server privat. Struktur folder dipertahankan; file rahasia dan file yang sudah ada tidak akan ditimpa.</p>
+<div class="row">
+<label>Admin token aplikasi (hanya tersimpan di memori halaman)
+<input id="token" type="password" autocomplete="off" placeholder="Masukkan token admin server"></label>
+<label>ID pekerjaan (kosongkan untuk pekerjaan baru)
+<input id="job" inputmode="numeric" placeholder="Otomatis saat mulai"></label>
+</div>
+<div class="row">
+<button id="start">Inventarisasi & Mulai Impor</button>
+<button id="step" class="secondary" disabled>Proses Batch Berikutnya</button>
+<button id="status" class="secondary" disabled>Lihat Progres</button>
+</div>
+<p id="message" class="muted" role="status">Menunggu konfigurasi server.</p>
+</section>
+<section class="panel" style="margin-top:18px">
+<h2>Progres pekerjaan</h2><div class="progress"><span id="bar"></span></div>
+<div class="cards">
+<div class="metric">Repositori selesai<strong id="done">0</strong></div>
+<div class="metric">Total repositori<strong id="total">0</strong></div>
+<div class="metric">File tersalin<strong id="files">0</strong></div>
+<div class="metric">Dilewati<strong id="skipped">0</strong></div>
+<div class="metric">File rahasia<strong id="secrets">0</strong></div>
+<div class="metric">Gagal<strong id="failed">0</strong></div>
+</div>
+<div style="overflow:auto"><table><thead><tr><th>Repositori</th><th>Akses</th><th>Status</th><th>File</th></tr></thead><tbody id="repos"><tr><td colspan="4" class="muted">Belum ada data.</td></tr></tbody></table></div>
+<h3>Aktivitas</h3><div id="log" aria-live="polite">Belum ada aktivitas.</div>
+</section>
+</main>
+<script>
+(() => {
+const $=id=>document.getElementById(id);
+let token='',jobId=0,busy=false;
+function say(s){$('message').textContent=s}
+async function api(action,extra={}) {
+  if(!token) throw new Error('Masukkan token admin aplikasi.');
+  const response=await fetch('import-all-repositories.php',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({action,job_id:jobId,...extra})});
+  const data=await response.json().catch(()=>({error:'Respons server bukan JSON.'}));
+  if(!response.ok||!data.ok) throw new Error(data.error||'Permintaan gagal.');
+  return data;
+}
+function render(data){
+ const j=data.job||{},r=data.repositories||[];
+ jobId=Number(j.id||jobId);$('job').value=jobId||'';
+ const total=Number(j.total_repositories||0),done=Number(j.completed_repositories||0);
+ $('done').textContent=done;$('total').textContent=total;$('files').textContent=j.imported_files||0;
+ $('skipped').textContent=j.skipped_files||0;$('secrets').textContent=j.secret_files||0;$('failed').textContent=j.failed_repositories||0;
+ $('bar').style.width=(total?Math.min(100,done/total*100):0)+'%';
+ $('repos').innerHTML=r.length?r.map(x=>'<tr><td>'+esc(x.repository_full_name)+'</td><td>'+esc(x.visibility)+'</td><td>'+esc(x.status)+'</td><td>'+Number(x.imported_files||0)+' / '+Number(x.total_files||0)+'</td></tr>').join(''):'<tr><td colspan="4">Belum ada repositori.</td></tr>';
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+$('token').addEventListener('input',e=>{token=e.target.value;});
+$('job').addEventListener('input',e=>{jobId=Number(e.target.value)||0;});
+$('start').onclick=async()=>{if(busy)return;busy=true;try{const d=await api('start');jobId=d.job_id;$('job').value=jobId;$('step').disabled=false;$('status').disabled=false;say(d.message+' Job #'+jobId);await refresh();}catch(e){say(e.message)}finally{busy=false}};
+async function refresh(){const d=await api('status');render(d);$('log').textContent='Status pekerjaan #'+jobId+': '+(d.job.status||'unknown')+'\nRepositori selesai: '+(d.job.completed_repositories||0)+' / '+(d.job.total_repositories||0);}
+$('status').onclick=async()=>{try{await refresh();say('Progres diperbarui.')}catch(e){say(e.message)}};
+$('step').onclick=async()=>{if(busy)return;busy=true;$('step').disabled=true;try{const d=await api('process',{file_limit:20});say(d.message||('Batch selesai: '+d.repository));await refresh();if(d.done){$('step').disabled=true;say('Impor selesai. Periksa repositori yang memiliki peringatan.')}else $('step').disabled=false;}catch(e){say(e.message);$('step').disabled=false;}finally{busy=false}};
+})();
+</script></body></html>

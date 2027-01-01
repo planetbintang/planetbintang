@@ -1,0 +1,1 @@
+{"identitas":"pemetaan_cabang","sistem":"PLANETBINTANG","akar":".","fungsi":"pengelolaan_data","algoritma":"validasi_berlapis","aktif":true,"standar":"bahasa_indonesia","skema":"pb://","versi":"1.0.0"}

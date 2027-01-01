@@ -1,0 +1,14 @@
+JENIS=ATURAN MESIN PERHITUNGAN
+NAMA=rumus_pangkat_utama_pemulihan
+MASUKAN=jumlah_berkas,jumlah_folder,jumlah_rujukan,status_valid
+PENJUMLAHAN=total = berkas + folder + rujukan
+PERKALIAN=skor = jumlah_berkas * bobot_validasi
+KUADRAT=indeks_kuadrat = jumlah_rujukan ^ 2
+BINER=valid=1;tidak_valid=0
+ARITMATIKA=hasil = (berkas + folder) * bobot + rujukan
+CHECKSUM=hash_kriptografis_pada_konten_berkas
+VALIDASI=hasil_harus_terhingga_dan_tidak_negatif
+BATAS=operasi_hanya_di_dalam_akar_repositori
+KELUARAN=nilai_perhitungan_dan_status_validasi
+URUTAN=10
+AKHIR=selesai

@@ -1,0 +1,1 @@
+{"identitas":"cache_keluaran","sistem":"PLANETBINTANG","akar":".","fungsi":"validasi","algoritma":"pemetaan_deterministik","aktif":true,"standar":"bahasa_indonesia","skema":"pb://","versi":"1.0.0"}

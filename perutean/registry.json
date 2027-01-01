@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "system": "PB PROTOCOL — PUTIH BIRU PLANETBINTANG",
+  "mode": "pb-control-namespace-and-web-allowlist",
+  "protocolPolicy": {
+    "primaryControlScheme": "pb://",
+    "webSchemes": ["http://", "https://"],
+    "separateSchemes": ["file:///", "ftp://", "smb://", "ws://", "wss://", "mailto:", "tel:", "data:", "blob:"],
+    "neverTranslateSchemes": true,
+    "allowRawSockets": false,
+    "allowPublicInternetScanning": false,
+    "allowUnregisteredTargets": false
+  },
+  "pbRoutes": {
+    "system": {"enabled": true, "type": "internal", "pathPrefix": "./"},
+    "routing": {"enabled": true, "type": "internal", "pathPrefix": "./routing/"},
+    "pages": {"enabled": true, "type": "web", "baseUrl": "https://planetbintang.github.io/.L/", "pathPrefix": "/.L"},
+    "github": {"enabled": true, "type": "web", "baseUrl": "https://github.com/planetbintang/.L/", "pathPrefix": "/planetbintang/.L"},
+    "browser": {"enabled": true, "type": "internal", "pathPrefix": "./"},
+    "extensions": {"enabled": true, "type": "internal", "pathPrefix": "./routing/"},
+    "core": {"enabled": true, "type": "internal", "pathPrefix": "./pb-core/"},
+    "protocol": {"enabled": true, "type": "internal", "pathPrefix": "./protocol/", "description": "PlanetBintang Protocol Manager"},
+    "putihbiru": {"enabled": true, "type": "internal", "pathPrefix": "./", "description": "Namespace akun dan menu PUTIHBIRU; diselesaikan oleh PB Global Router."}
+  },
+  "routes": [
+    {"id":"pages-https","name":"PlanetBintang Pages","enabled":true,"hostPattern":"^(?:[a-z0-9-]+\\.)*planetbintang\\.github\\.io$","port":443,"protocol":"https","pathPattern":"^/\\.L(?:/.*)?$","target":"https://planetbintang.github.io/.L/","owner":"planetbintang"},
+    {"id":"github-https","name":"GitHub repository","enabled":true,"hostPattern":"^github\\.com$","port":443,"protocol":"https","pathPattern":"^/planetbintang/\\.L(?:/.*)?$","target":"https://github.com/planetbintang/.L/","owner":"planetbintang"}
+  ],
+  "protocolIdentity": {
+    "name": "PB Protocol",
+    "brand": "Putih Biru PlanetBintang",
+    "scheme": "pb://",
+    "purpose": "Logical addressing and routing namespace for registered PlanetBintang services",
+    "visualIdentity": {"background":"#FFFFFF","primary":"#0981D1","text":"#17324B"}
+  }
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087fc5">
+<meta name="description" content="Katalog kata kunci pengembangan PlanetBintang untuk aplikasi web, SaaS, AI, dashboard, dan sistem bisnis.">
+<title>Katalog Pengembangan — PlanetBintang</title>
+<style>
+:root{color-scheme:light;--blue:#087fc5;--blue2:#eaf6ff;--ink:#123653;--muted:#60788d;--line:#cfe3f2;--paper:#fff;--bg:#f3f9fd}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(115deg,#064c7c,#078bd1);color:#fff;padding:28px max(20px,calc((100vw - 1180px)/2));}
+.brand{font-size:12px;font-weight:800;letter-spacing:.16em;opacity:.9}h1{font-size:clamp(26px,4vw,42px);line-height:1.12;margin:10px 0}header p{max-width:720px;margin:0;color:#e6f5ff}
+main{max-width:1180px;margin:24px auto;padding:0 18px 60px}.toolbar{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:12px;margin-bottom:16px}
+input,select{width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--line);border-radius:0;background:#fff;color:var(--ink);font:inherit;outline:none}input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #087fc51c}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 20px}.stat{background:#fff;border:1px solid var(--line);padding:8px 12px;font-size:13px}.stat b{color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{background:var(--paper);border:1px solid var(--line);padding:16px;min-width:0;display:flex;flex-direction:column;gap:10px}.card h2{font-size:16px;line-height:1.3;margin:0}.card p{font-size:13px;color:var(--muted);margin:0}.terms{display:flex;flex-wrap:wrap;gap:6px}.term{border:1px solid #d5e8f5;background:var(--blue2);color:#075b91;padding:4px 7px;font-size:12px;line-height:1.4}.aliases{font-size:12px;color:#72879a}.card-foot{margin-top:auto;padding-top:8px;border-top:1px solid #e7f0f6;color:#55748b;font-size:11px;letter-spacing:.04em}
+.empty{display:none;padding:28px;text-align:center;background:#fff;border:1px dashed var(--line);color:var(--muted)}.note{margin-top:22px;background:#eaf6ff;border-left:3px solid var(--blue);padding:14px 16px;color:#315a76;font-size:13px}
+footer{max-width:1180px;margin:auto;padding:0 18px 28px;color:#71879a;font-size:12px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.toolbar{grid-template-columns:1fr}.grid{grid-template-columns:1fr}header{padding:24px 18px}main{margin-top:16px}}
+</style>
+</head>
+<body>
+<header><div class="brand">PLANETBINTANG / .L / KNOWLEDGE INDEX</div><h1>Katalog Pengembangan</h1><p>Indeks istilah terstruktur untuk menemukan pola pembangunan situs, aplikasi, SaaS, alat bisnis, dan sistem berbasis AI. Gunakan pencarian untuk menyaring kategori dan istilah terkait.</p></header>
+<main>
+<div class="toolbar"><input id="q" type="search" placeholder="Cari aplikasi, fitur, kategori, atau kata kunci…" aria-label="Cari kata kunci"><select id="category" aria-label="Filter kategori"><option value="">Semua kategori</option></select></div>
+<div class="stats"><span class="stat"><b id="total">12</b> kategori</span><span class="stat"><b id="visible">12</b> kategori ditampilkan</span><span class="stat">Bahasa utama: <b>Indonesia</b> + istilah teknis Inggris</span></div>
+<section class="grid" id="grid" aria-live="polite"></section>
+<div class="empty" id="empty">Tidak ada kategori atau kata kunci yang cocok. Coba istilah yang lebih umum.</div>
+<div class="note"><b>Normalisasi istilah:</b> variasi salah ketik dipetakan ke istilah baku, misalnya <i>lovabel → lovable</i>, <i>dashbord → dashboard</i>, <i>saas buider → SaaS builder</i>, <i>emloyee app → employee app</i>, dan <i>invoce app → invoice app</i>. Variasi bahasa tetap dapat dicari tanpa menggandakan entri utama. Katalog ini merupakan indeks istilah; bukan klaim bahwa layanan eksternal sudah terhubung.</div>
+</main>
+<footer>PlanetBintang .L · Katalog Pengembangan · Berkas lokal repositori · Branch io</footer>
+<script>
+const catalog=[
+{id:"web",name:"Aplikasi Web",desc:"Situs, aplikasi web responsif, portal, dan antarmuka berbasis browser.",terms:["web application","web app","website builder","web design","landing page","multi-page website","responsive website","frontend","backend","full-stack","progressive web app","PWA"],aliases:["website","situs web","aplikasi browser"]},
+{id:"saas",name:"SaaS Builder",desc:"Produk perangkat lunak berlangganan, multi-tenant, dan pengelolaan akun.",terms:["SaaS builder","SaaS platform","subscription app","multi-tenant","user management","billing portal","pricing plans","usage limits","onboarding","workspace"],aliases:["saas buider","SaaS builder app","software as a service"]},
+{id:"crm",name:"CRM & Penjualan",desc:"Hubungan pelanggan, prospek, pipeline, komunikasi, dan tindak lanjut.",terms:["CRM","customer relationship management","sales pipeline","lead management","contact management","deal tracker","customer support","help desk","ticketing","sales dashboard"],aliases:["customer database","sales CRM"]},
+{id:"dashboard",name:"Dashboard & Analitik",desc:"Panel kendali, metrik, visualisasi data, laporan, dan pemantauan.",terms:["dashboard","admin dashboard","analytics dashboard","KPI","reporting","data visualization","monitoring","activity feed","charts","business intelligence"],aliases:["dashbord","control panel","panel kendali"]},
+{id:"portal",name:"Portal Klien",desc:"Area privat pelanggan untuk dokumen, status proyek, tagihan, dan layanan.",terms:["client portal","customer portal","vendor portal","partner portal","member portal","document sharing","project status","secure login","self-service"],aliases:["client area","customer workspace"]},
+{id:"hr",name:"SDM & Karyawan",desc:"Pengelolaan karyawan, rekrutmen, jadwal, cuti, dan administrasi SDM.",terms:["HR app","employee app","HRIS","employee management","recruitment","applicant tracking","attendance","leave management","shift scheduling","payroll","performance review"],aliases:["emloyee app","human resources","staff management"]},
+{id:"finance",name:"Keuangan & Faktur",desc:"Tagihan, pembayaran, anggaran, arus kas, dan pencatatan keuangan.",terms:["finance app","invoice app","invoicing","expense tracking","budget planner","payment tracking","accounts payable","accounts receivable","cash flow","financial reporting"],aliases:["invoce app","billing app","accounting software"]},
+{id:"app",name:"Pengembangan Aplikasi",desc:"Pembuatan aplikasi mobile, desktop, API, dan sistem lintas platform.",terms:["app development","mobile app","desktop app","cross-platform","API integration","authentication","database design","app prototype","app builder","release management"],aliases:["application development","mobile application"]},
+{id:"game",name:"Game Browser",desc:"Permainan interaktif berbasis web, mekanika permainan, dan papan skor.",terms:["browser game","HTML5 game","web game","game builder","game mechanics","leaderboard","multiplayer","game UI","2D game","puzzle game"],aliases:["online browser game","web-based game"]},
+{id:"ai",name:"AI Builder",desc:"Asisten AI, chatbot, alur kerja AI, pencarian semantik, dan integrasi model.",terms:["AI builder","AI app builder","AI agent","chatbot","AI assistant","LLM integration","prompt workflow","RAG","semantic search","knowledge base","automation agent"],aliases:["artificial intelligence app","AI workflow"]},
+{id:"internal",name:"Alat Internal",desc:"Sistem operasional tim, otomasi proses, inventaris, dan alur persetujuan.",terms:["internal tools","operations dashboard","workflow automation","approval workflow","inventory management","task management","team workspace","process tracking","asset management"],aliases:["business tools","back-office app"]},
+{id:"design",name:"Desain & Prototipe",desc:"Rancangan antarmuka, sistem desain, komponen, dan prototipe interaktif.",terms:["UI design","UX design","design system","component library","wireframe","interactive prototype","visual builder","style guide","accessibility","responsive layout"],aliases:["web design","interface design","lovable"]}
+];
+const grid=document.getElementById("grid"),q=document.getElementById("q"),category=document.getElementById("category");
+const normalize=s=>s.toLocaleLowerCase("id").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+catalog.forEach(c=>{const o=document.createElement("option");o.value=c.id;o.textContent=c.name;category.append(o)});
+function render(){const query=normalize(q.value),chosen=category.value;const found=catalog.filter(c=>(!chosen||c.id===chosen)&&normalize([c.name,c.desc,...c.terms,...c.aliases].join(" ")).includes(query));grid.replaceChildren();found.forEach(c=>{const el=document.createElement("article");el.className="card";const h=document.createElement("h2");h.textContent=c.name;const p=document.createElement("p");p.textContent=c.desc;const terms=document.createElement("div");terms.className="terms";c.terms.forEach(t=>{const s=document.createElement("span");s.className="term";s.textContent=t;terms.append(s)});const a=document.createElement("div");a.className="aliases";a.textContent="Istilah terkait: "+c.aliases.join(" · ");const f=document.createElement("div");f.className="card-foot";f.textContent=c.terms.length+" istilah baku · "+c.aliases.length+" alias pencarian";el.append(h,p,terms,a,f);grid.append(el)});document.getElementById("visible").textContent=found.length;document.getElementById("empty").style.display=found.length?"none":"block"}
+q.addEventListener("input",render);category.addEventListener("change",render);render();
+</script>
+</body>
+</html>

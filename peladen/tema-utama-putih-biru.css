@@ -1,0 +1,83 @@
+/* Tema utama PlanetBintang .L — putih biru menyeluruh */
+:root{
+ --pb-putih:#ffffff;--pb-biru:#087bc1;--pb-biru-tua:#075b91;
+ --pb-biru-muda:#eaf5fc;--pb-garis:#c7dfef;--pb-teks:#163b56;
+ --pb-teks-redup:#58758b;--pb-bayang:0 8px 24px rgba(14,83,125,.08);
+ color-scheme:light;
+}
+html:has(body) {background:#f4f9fd!important}
+body:has(.pb-home-hero){
+ color:var(--pb-teks)!important;
+ background:linear-gradient(180deg,#fff 0%,#f5faff 58%,#eaf5fc 100%)!important;
+ background-attachment:scroll!important;
+}
+body:has(.pb-home-hero)::before{opacity:.18!important;background:
+ radial-gradient(circle at 12% 16%,rgba(8,123,193,.12) 0 2px,transparent 9px),
+ radial-gradient(circle at 84% 26%,rgba(8,123,193,.10) 0 3px,transparent 11px)!important}
+body:has(.pb-home-hero) .topbar{
+ background:rgba(255,255,255,.97)!important;color:var(--pb-teks)!important;
+ border:1px solid var(--pb-garis)!important;box-shadow:var(--pb-bayang)!important;
+ backdrop-filter:blur(16px)
+}
+body:has(.pb-home-hero) .brand-wordmark strong,
+body:has(.pb-home-hero) .brand-wordmark small{color:var(--pb-biru-tua)!important;text-shadow:none!important}
+body:has(.pb-home-hero) .brand{border-color:var(--pb-garis)!important}
+body:has(.pb-home-hero) .main-nav a,
+body:has(.pb-home-hero) .main-nav summary,
+body:has(.pb-home-hero) .topbar-actions,
+body:has(.pb-home-hero) .topbar-actions button{color:var(--pb-biru-tua)!important;text-shadow:none!important}
+body:has(.pb-home-hero) .main-nav a:hover,
+body:has(.pb-home-hero) .main-nav summary:hover{background:var(--pb-biru-muda)!important;color:var(--pb-biru)!important}
+body:has(.pb-home-hero) .nav-dropdown-menu,
+body:has(.pb-home-hero) .nav-dropdown-menu a{background:#fff!important;color:var(--pb-teks)!important;border-color:var(--pb-garis)!important;text-shadow:none!important}
+body:has(.pb-home-hero) main,
+body:has(.pb-home-hero) .page-shell,
+body:has(.pb-home-hero) .content-shell{color:var(--pb-teks)!important}
+body:has(.pb-home-hero) .pb-home-hero,
+body:has(.pb-home-hero) .hero,
+body:has(.pb-home-hero) .vm-home-showcase,
+body:has(.pb-home-hero) .home-ai-gallery .home-ai-card,
+body:has(.pb-home-hero) .vm-home-card,
+body:has(.pb-home-hero) .common-site-menu-card,
+body:has(.pb-home-hero) .metric-card,
+body:has(.pb-home-hero) .workspace-section{
+ background:#fff!important;color:var(--pb-teks)!important;
+ border:1px solid var(--pb-garis)!important;box-shadow:var(--pb-bayang)!important
+}
+body:has(.pb-home-hero) .vm-home-showcase h2,
+body:has(.pb-home-hero) .vm-home-card h3,
+body:has(.pb-home-hero) .home-ai-card-label b,
+body:has(.pb-home-hero) .common-site-menu-card b,
+body:has(.pb-home-hero) .hero h1,
+body:has(.pb-home-hero) .hero h2{color:var(--pb-biru-tua)!important;text-shadow:none!important}
+body:has(.pb-home-hero) .vm-home-showcase p,
+body:has(.pb-home-hero) .vm-home-note,
+body:has(.pb-home-hero) .vm-home-card p,
+body:has(.pb-home-hero) .hero-description,
+body:has(.pb-home-hero) .common-site-menu-card small{color:var(--pb-teks-redup)!important}
+body:has(.pb-home-hero) .vm-home-tags span{
+ background:var(--pb-biru-muda)!important;border:1px solid var(--pb-garis)!important;color:var(--pb-biru-tua)!important
+}
+body:has(.pb-home-hero) a,
+body:has(.pb-home-hero) .vm-home-card-foot{color:var(--pb-biru)!important}
+body:has(.pb-home-hero) button,
+body:has(.pb-home-hero) .button,
+body:has(.pb-home-hero) .btn-primary{
+ background:var(--pb-biru)!important;border-color:var(--pb-biru)!important;color:#fff!important;text-shadow:none!important
+}
+body:has(.pb-home-hero) input,
+body:has(.pb-home-hero) select,
+body:has(.pb-home-hero) textarea{
+ background:#fff!important;color:var(--pb-teks)!important;border-color:var(--pb-garis)!important
+}
+body:has(.pb-home-hero) .search-source-heading,
+body:has(.pb-home-hero) .search-source-note{background:#eaf5fc!important;color:var(--pb-teks)!important}
+body:has(.pb-home-hero) .search-source-choice,
+body:has(.pb-home-hero) #searchSourceOpen{background:#fff!important;color:var(--pb-biru-tua)!important;border-color:var(--pb-garis)!important}
+body:has(.pb-home-hero) .search-source-choice.is-active{background:var(--pb-biru)!important;color:#fff!important}
+body:has(.pb-home-hero) .metric-label{color:var(--pb-teks-redup)!important}
+body:has(.pb-home-hero) .metric-card strong{color:var(--pb-biru-tua)!important}
+@media(max-width:760px){
+ body:has(.pb-home-hero) .topbar{background:#fff!important;border-radius:0!important}
+ body:has(.pb-home-hero) .main-nav{justify-content:flex-start!important}
+}

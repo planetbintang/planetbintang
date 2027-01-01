@@ -1,0 +1,1 @@
+(()=>{'use strict';const a=window.PlanetBintangContinuation??={modules:[],checks:[],reports:[]};a.modules.push({stage:21,part:'validator'});a.validators??={};a.validators[21]=()=>{const f=[];try{const k='__pb_probe__';localStorage.setItem(k,'1');localStorage.removeItem(k)}catch(e){f.push('localStorage tidak tersedia atau diblokir')};return f}})();

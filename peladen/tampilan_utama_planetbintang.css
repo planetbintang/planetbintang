@@ -1,0 +1,318 @@
+/* Tampilan utama PlanetBintang .L — penyegaran visual terpadu desktop dan seluler. */
+:root{
+  --pb-tinta:#103b68;--pb-biru:#087bd8;--pb-biru-gelap:#0754b5;
+  --pb-garis:#c9e2f7;--pb-latar:#f3f9ff;--pb-kartu:#fff;
+  --pb-bayang:0 5px 16px rgba(19,82,139,.10);
+}
+html:has(body .pb-home-hero),body:has(.pb-home-hero){
+  background:linear-gradient(135deg,#f7fbff 0%,#eaf5ff 48%,#fff 100%)!important;
+  color:var(--pb-tinta)!important;overflow-x:hidden;min-width:320px;
+}
+body:has(.pb-home-hero)::before{opacity:.12!important;pointer-events:none}
+body:has(.pb-home-hero)>.topbar{display:flex!important}
+body:has(.pb-home-hero)>.shell{
+  width:auto!important;max-width:none!important;margin:0!important;
+  padding:18px clamp(14px,2vw,30px) 34px clamp(285px,20vw,310px)!important;
+}
+body:has(.pb-home-hero) .topbar{
+  position:relative!important;z-index:30!important;display:flex!important;flex-wrap:wrap!important;
+  align-items:center!important;gap:12px!important;min-height:76px!important;
+  margin:10px 14px 12px 284px!important;padding:10px 16px!important;
+  border:1px solid #c9e2f7!important;border-radius:5px!important;
+  background:linear-gradient(110deg,#fff,#eaf5ff)!important;
+  box-shadow:var(--pb-bayang)!important;color:var(--pb-tinta)!important;
+}
+body:has(.pb-home-hero) .brand-wordmark strong{color:#0756b2!important}
+body:has(.pb-home-hero) .brand-wordmark small{color:#315d86!important}
+body:has(.pb-home-hero) .main-nav{display:flex!important;flex-wrap:wrap!important;gap:5px!important;min-width:0}
+body:has(.pb-home-hero) .main-nav a,
+body:has(.pb-home-hero) .main-nav summary{
+  display:flex!important;align-items:center!important;min-height:36px!important;padding:7px 10px!important;
+  border:1px solid #c7e1f6!important;background:linear-gradient(#fff,#edf6ff)!important;
+  color:#104b80!important;text-shadow:none!important;font-size:11px!important;font-weight:850!important;
+}
+body:has(.pb-home-hero) .main-nav a:hover,
+body:has(.pb-home-hero) .main-nav summary:hover{background:#087bd8!important;color:#fff!important}
+body:has(.pb-home-hero) .topbar-search{background:#fff!important;border:1px solid #b9d8f1!important}
+body:has(.pb-home-hero) .topbar-search input{color:#123f69!important}
+body:has(.pb-home-hero) .icon-button{background:#087bd8!important;color:#fff!important;border:1px solid #087bd8!important}
+body:has(.pb-home-hero) .pb-home-hero{
+  position:relative!important;isolation:isolate!important;display:flex!important;align-items:center!important;
+  justify-content:flex-start!important;min-height:250px!important;margin:0 0 12px!important;
+  padding:clamp(24px,4vw,54px)!important;overflow:hidden!important;text-align:left!important;
+  border:1px solid #8dcaff!important;border-radius:5px!important;
+  background:radial-gradient(circle at 70% 45%,rgba(95,194,255,.9),transparent 24%),
+    radial-gradient(circle at 86% 20%,rgba(5,67,157,.9),transparent 38%),
+    linear-gradient(110deg,#fff 0%,#d9efff 42%,#087bd8 100%)!important;
+  box-shadow:0 8px 24px rgba(18,92,155,.14)!important;
+}
+body:has(.pb-home-hero) .pb-home-hero:after{
+  content:"";position:absolute;z-index:-1;right:8%;top:-38%;width:360px;aspect-ratio:1;
+  border:2px solid rgba(255,255,255,.65);border-radius:50%;
+  box-shadow:0 0 0 18px rgba(255,255,255,.10),0 0 0 42px rgba(255,255,255,.08),inset 0 0 40px rgba(255,255,255,.28);
+}
+body:has(.pb-home-hero) .pb-hero-copy{align-items:flex-start!important;text-align:left!important;width:min(760px,100%)!important}
+body:has(.pb-home-hero) .pb-home-hero .eyebrow{color:#0872c7!important}
+body:has(.pb-home-hero) .pb-home-hero h1{color:#0754b5!important;text-shadow:none!important;font-size:clamp(36px,5vw,64px)!important}
+body:has(.pb-home-hero) .pb-home-hero .pb-tagline{color:#075fc0!important;letter-spacing:0!important}
+body:has(.pb-home-hero) .pb-home-hero .hero-description{color:#173f67!important;max-width:60ch}
+body:has(.pb-home-hero) .pb-home-hero .hero-logo{display:none!important}
+body:has(.pb-home-hero) .pb-hero-search{width:min(620px,100%)!important;min-height:48px!important;border:1px solid #9fc9ec!important;border-radius:4px!important;background:#fff!important;box-shadow:0 4px 12px rgba(14,78,135,.10)!important}
+body:has(.pb-home-hero) .pb-hero-search input{color:#123f69!important}
+body:has(.pb-home-hero) .pb-hero-search .home-search-submit{background:#087bd8!important;color:#fff!important}
+body:has(.pb-home-hero) .pb-app-launcher,
+body:has(.pb-home-hero) #pbCenterHub,
+body:has(.pb-home-hero) .common-site-menu{
+  width:100%!important;max-width:none!important;margin:0 0 14px!important;padding:14px!important;
+  border:1px solid var(--pb-garis)!important;border-radius:5px!important;
+  background:linear-gradient(145deg,#fff,#f1f8ff)!important;color:var(--pb-tinta)!important;
+  box-shadow:var(--pb-bayang)!important;
+}
+body:has(.pb-home-hero) .pb-section-head h2,
+body:has(.pb-home-hero) .pb-main-menu-heading h2,
+body:has(.pb-home-hero) #pbCenterHub h2,
+body:has(.pb-home-hero) .common-site-menu-heading h2{color:#104b80!important}
+body:has(.pb-home-hero) .pb-app-grid{
+  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  gap:9px!important;align-items:stretch!important;
+}
+body:has(.pb-home-hero) .pb-app-card{
+  display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;
+  gap:10px!important;min-width:0!important;min-height:112px!important;padding:12px!important;
+  text-align:left!important;border:1px solid #c7e1f6!important;border-radius:5px!important;
+  background:linear-gradient(145deg,#fff,#edf6ff)!important;color:#123f69!important;
+  box-shadow:0 3px 10px rgba(17,81,137,.08)!important;
+}
+body:has(.pb-home-hero) .pb-app-card:hover{transform:translateY(-2px)!important;border-color:#1689e8!important;box-shadow:0 8px 18px rgba(17,81,137,.14)!important}
+body:has(.pb-home-hero) .pb-app-icon{
+  flex:0 0 54px!important;width:54px!important;height:54px!important;margin:0!important;
+  border-radius:5px!important;background:linear-gradient(145deg,#31a5f5,#0758bc)!important;
+  color:#fff!important;font-size:27px!important;
+}
+body:has(.pb-home-hero) .pb-app-card b{color:#103b68!important;font-size:13px!important;line-height:1.3!important}
+body:has(.pb-home-hero) .pb-app-card small{color:#476987!important;font-size:11px!important;line-height:1.4!important}
+body:has(.pb-home-hero) .pb-dashboard-cards{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;margin:0 0 16px!important}
+body:has(.pb-home-hero) .pb-info-card{
+  min-width:0!important;min-height:170px!important;padding:13px!important;
+  border:1px solid #c9e2f7!important;border-radius:5px!important;
+  background:#fff!important;color:#123f69!important;box-shadow:var(--pb-bayang)!important;
+}
+body:has(.pb-home-hero) .pb-info-card h2{color:#fff!important;background:#087bd8!important;border:0!important;padding:9px!important;margin:-13px -13px 12px!important}
+body:has(.pb-home-hero) .pb-info-card p{color:#234d73!important}
+body:has(.pb-home-hero) .common-site-menu-grid{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:9px!important;
+}
+body:has(.pb-home-hero) .common-site-menu-card{
+  min-width:0!important;min-height:108px!important;padding:12px!important;
+  border:1px solid #c9e2f7!important;border-radius:5px!important;
+  background:linear-gradient(145deg,#fff,#edf6ff)!important;color:#123f69!important;
+  box-shadow:0 3px 10px rgba(17,81,137,.07)!important;
+}
+body:has(.pb-home-hero) .common-site-menu-card b{color:#103b68!important}
+body:has(.pb-home-hero) .common-site-menu-card small{color:#476987!important;line-height:1.45!important}
+body:has(.pb-home-hero) .common-site-menu-icon{color:#087bd8!important}
+body:has(.pb-home-hero) .pb-desktop-sidebar{z-index:1200!important}
+body:has(.pb-home-hero) .footer{background:#075bbb!important;color:#fff!important;border:1px solid #8ccaff!important;border-radius:5px!important}
+body:has(.pb-home-hero) .footer a,body:has(.pb-home-hero) .footer-brand{color:#fff!important}
+@media(max-width:1180px){
+ body:has(.pb-home-hero) .pb-app-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ body:has(.pb-home-hero) .common-site-menu-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:760px){
+ body:has(.pb-home-hero)>.shell{padding:12px 10px 100px 10px!important}
+ body:has(.pb-home-hero)>.topbar{margin:8px 8px 10px!important;padding:9px!important}
+ body:has(.pb-home-hero) .topbar{gap:8px!important}
+ body:has(.pb-home-hero) .brand{border:0!important;padding:0!important}
+ body:has(.pb-home-hero) .brand-wordmark strong{font-size:17px!important}
+ body:has(.pb-home-hero) .brand-wordmark small{font-size:11px!important}
+ body:has(.pb-home-hero) .main-nav{width:100%!important;overflow-x:auto!important;flex-wrap:nowrap!important;justify-content:flex-start!important}
+ body:has(.pb-home-hero) .main-nav a,body:has(.pb-home-hero) .main-nav summary{white-space:nowrap!important;font-size:10px!important}
+ body:has(.pb-home-hero) .topbar-search-wrap{max-width:none!important;flex:1 1 100%!important}
+ body:has(.pb-home-hero) .pb-home-hero{min-height:260px!important;padding:22px 16px!important}
+ body:has(.pb-home-hero) .pb-home-hero:after{right:-110px;width:260px}
+ body:has(.pb-home-hero) .pb-home-hero h1{font-size:clamp(32px,9vw,46px)!important}
+ body:has(.pb-home-hero) .pb-home-hero .pb-tagline{font-size:17px!important}
+ body:has(.pb-home-hero) .pb-home-hero .hero-description{font-size:13px!important}
+ body:has(.pb-home-hero) .pb-app-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ body:has(.pb-home-hero) .pb-app-card{min-height:100px!important;padding:9px!important;gap:8px!important}
+ body:has(.pb-home-hero) .pb-app-icon{flex-basis:42px!important;width:42px!important;height:42px!important;font-size:21px!important}
+ body:has(.pb-home-hero) .pb-app-card b{font-size:12px!important}
+ body:has(.pb-home-hero) .pb-app-card small{font-size:10px!important}
+ body:has(.pb-home-hero) .pb-dashboard-cards{grid-template-columns:1fr!important}
+ body:has(.pb-home-hero) .common-site-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body:has(.pb-home-hero) .pb-desktop-sidebar{bottom:12px!important;left:10px!important;right:10px!important;top:auto!important}
+}
+@media(max-width:390px){
+ body:has(.pb-home-hero) .pb-app-grid,body:has(.pb-home-hero) .common-site-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body:has(.pb-home-hero) .pb-app-card{flex-direction:column!important;align-items:flex-start!important;min-height:116px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body:has(.pb-home-hero) .pb-app-card{transition:none!important}
+}
+
+
+/* Identitas resmi PlanetBintang: lencana mendatar, lambang PB melingkar, dan bingkai empat sudut. */
+body:has(.pb-home-hero) .pb-logo-kiri-atas{
+  position:fixed!important;
+  top:12px!important;
+  left:14px!important;
+  z-index:1600!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  width:min(520px,calc(100vw - 28px))!important;
+  min-height:116px!important;
+  padding:12px 26px 12px 124px!important;
+  border:4px solid #fff!important;
+  border-radius:30px!important;
+  background:
+    linear-gradient(155deg,rgba(255,255,255,.28),transparent 32%),
+    linear-gradient(112deg,#087fe8 0%,#0754c8 48%,#063cae 100%)!important;
+  box-shadow:0 8px 26px rgba(0,39,130,.34),
+    inset 0 2px 0 rgba(255,255,255,.72),
+    inset 0 -3px 0 rgba(0,25,105,.24)!important;
+  color:#fff!important;
+  text-decoration:none!important;
+  box-sizing:border-box!important;
+  overflow:visible!important;
+}
+body:has(.pb-home-hero) .pb-logo-kiri-atas img{
+  position:absolute!important;
+  left:-5px!important;
+  top:50%!important;
+  transform:translateY(-50%)!important;
+  display:block!important;
+  width:118px!important;
+  height:118px!important;
+  flex:none!important;
+  padding:5px!important;
+  object-fit:contain!important;
+  border:5px solid #fff!important;
+  border-radius:50%!important;
+  background:radial-gradient(circle at 30% 24%,#19baff 0%,#0878e6 35%,#063cae 78%)!important;
+  box-shadow:0 5px 20px rgba(0,34,125,.38),
+    inset 0 1px 5px rgba(255,255,255,.65)!important;
+}
+body:has(.pb-home-hero) .pb-logo-kiri-atas span{
+  display:block!important;
+  min-width:0!important;
+  color:#fff!important;
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:clamp(19px,2.25vw,32px)!important;
+  font-weight:900!important;
+  letter-spacing:.025em!important;
+  line-height:1.08!important;
+  white-space:nowrap!important;
+  text-shadow:0 2px 4px rgba(0,25,105,.38)!important;
+}
+body:has(.pb-home-hero) .pb-logo-kiri-atas:focus-visible{
+  outline:3px solid #19baff!important;
+  outline-offset:5px!important;
+}
+@media(max-width:760px){
+  body:has(.pb-home-hero) .pb-logo-kiri-atas{
+    top:8px!important;
+    left:8px!important;
+    width:min(300px,calc(100vw - 16px))!important;
+    min-height:70px!important;
+    padding:7px 13px 7px 76px!important;
+    border-width:2px!important;
+    border-radius:19px!important;
+  }
+  body:has(.pb-home-hero) .pb-logo-kiri-atas img{
+    left:-3px!important;
+    width:72px!important;
+    height:72px!important;
+    padding:3px!important;
+    border-width:3px!important;
+  }
+  body:has(.pb-home-hero) .pb-logo-kiri-atas span{
+    font-size:clamp(13px,4vw,19px)!important;
+    letter-spacing:.01em!important;
+  }
+}
+@media(max-width:360px){
+  body:has(.pb-home-hero) .pb-logo-kiri-atas{
+    min-height:62px!important;
+    padding-left:66px!important;
+  }
+  body:has(.pb-home-hero) .pb-logo-kiri-atas img{
+    width:64px!important;
+    height:64px!important;
+  }
+  body:has(.pb-home-hero) .pb-logo-kiri-atas span{font-size:12px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  body:has(.pb-home-hero) .pb-logo-kiri-atas{scroll-behavior:auto!important}
+}
+
+
+/* Penyelesaian lencana utama: satu sudut kiri atas tegas, tiga sudut lainnya lengkung. */
+body:has(.pb-home-hero) .pb-logo-kiri-atas{
+  top:12px!important;
+  left:14px!important;
+  width:min(540px,calc(100vw - 28px))!important;
+  min-height:122px!important;
+  padding:12px 28px 12px 132px!important;
+  border:4px solid #fff!important;
+  border-radius:0 34px 34px 62px!important;
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.34),transparent 28%),
+    linear-gradient(112deg,#0789ed 0%,#075bcf 50%,#063ba8 100%)!important;
+  box-shadow:
+    0 9px 28px rgba(0,38,126,.32),
+    0 0 0 1px rgba(94,190,255,.55),
+    inset 0 2px 0 rgba(255,255,255,.82),
+    inset 0 -3px 0 rgba(0,27,106,.22)!important;
+}
+body:has(.pb-home-hero) .pb-logo-kiri-atas img{
+  left:-5px!important;
+  width:122px!important;
+  height:122px!important;
+  border:5px solid #fff!important;
+  border-radius:50%!important;
+  background:radial-gradient(circle at 32% 22%,#48c5ff 0%,#087ce5 38%,#053da9 82%)!important;
+  box-shadow:
+    0 5px 22px rgba(0,30,115,.38),
+    0 0 0 2px rgba(141,219,255,.8),
+    inset 0 2px 7px rgba(255,255,255,.62)!important;
+}
+body:has(.pb-home-hero) .pb-logo-kiri-atas span{
+  color:#fff!important;
+  font-size:clamp(20px,2.3vw,33px)!important;
+  font-weight:900!important;
+  letter-spacing:.035em!important;
+  text-shadow:0 2px 5px rgba(0,24,98,.42)!important;
+}
+@media(max-width:760px){
+  body:has(.pb-home-hero) .pb-logo-kiri-atas{
+    top:8px!important;
+    left:8px!important;
+    width:min(310px,calc(100vw - 16px))!important;
+    min-height:72px!important;
+    padding:7px 14px 7px 78px!important;
+    border-width:2px!important;
+    border-radius:0 20px 20px 38px!important;
+  }
+  body:has(.pb-home-hero) .pb-logo-kiri-atas img{
+    left:-3px!important;
+    width:74px!important;
+    height:74px!important;
+    border-width:3px!important;
+  }
+  body:has(.pb-home-hero) .pb-logo-kiri-atas span{
+    font-size:clamp(13px,4vw,19px)!important;
+    letter-spacing:.015em!important;
+  }
+}
+@media(max-width:360px){
+  body:has(.pb-home-hero) .pb-logo-kiri-atas{
+    min-height:64px!important;
+    padding-left:68px!important;
+    border-radius:0 17px 17px 34px!important;
+  }
+  body:has(.pb-home-hero) .pb-logo-kiri-atas img{
+    width:66px!important;
+    height:66px!important;
+  }
+}

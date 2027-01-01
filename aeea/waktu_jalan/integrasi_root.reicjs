@@ -1,0 +1,92 @@
+/* PENGHUBUNG ROOT — menyatukan enam BUS dan sembilan lapisan sistem. */
+(function(global){
+"use strict";
+if(global.__PB_ROOT_INTEGRASI__)return;
+global.__PB_ROOT_INTEGRASI__=true;
+var root=global.PlanetBintangRootBus;
+if(!root)throw new Error("ROOT BUS AEEA belum tersedia.");
+var lokasi=global.location;
+var bagian=lokasi.pathname.split("/").filter(Boolean),posisi=bagian.indexOf(".L");
+var akarProyek=lokasi.origin+(posisi>=0?"/.L/":"/");
+var akarAEEA=new URL("aeea/",akarProyek);
+function alamat(jalur,mode){
+ var nilai=String(jalur||"").trim();if(!nilai)throw new Error("Jalur kosong.");
+ var tujuan;
+ if(mode==="aeea")tujuan=new URL(nilai,akarAEEA);
+ else if(mode==="akar"||nilai.charAt(0)==="/")tujuan=new URL(nilai.charAt(0)==="/"?nilai.slice(1):nilai,akarProyek);
+ else tujuan=new URL(nilai,lokasi.href);
+ var dasar=new URL(akarProyek);
+ if(tujuan.origin!==dasar.origin||tujuan.pathname.indexOf(dasar.pathname)!==0)throw new Error("Jalur keluar dari akar proyek ditolak.");
+ return tujuan.href;
+}
+var sistem={nama:"BUS SISTEM",jenis:["reic","reicss","reicjs","reicdb","reicg","ae","ea","ieje","nz"],lapisan:new Map(),
+ daftar:function(nama,metadata){if(this.jenis.indexOf(nama)<0)throw new Error("Lapisan tidak dikenal: "+nama);var data=Object.assign({nama:nama,versi:"1.0.0",status:"terdaftar"},metadata||{});this.lapisan.set(nama,data);root.emit("system.registered",data);return data;},
+ daftarSemua:function(){return Array.from(this.lapisan.values());}
+};
+var protokol={nama:"BUS PROTOKOL",daftar:new Map(),
+ dukung:function(nama,handler,versi){if(typeof handler!=="function")throw new TypeError("Pengolah protokol tidak sah.");this.daftar.set(String(nama).toLowerCase(),{handler:handler,versi:versi||"1"});},
+ negosiasi:function(daftar){return (daftar||[]).filter(function(n){return protokol.daftar.has(String(n).toLowerCase());});},
+ kirim:function(nama,pesan,konteks){var p=this.daftar.get(String(nama).toLowerCase());if(!p)throw new Error("Protokol tidak terdaftar: "+nama);return p.handler(pesan,konteks||{});}
+};
+var peramban={nama:"BUS PERAMBAN",
+ deteksi:function(){var ua=navigator.userAgent||"",mesin=/Firefox\//i.test(ua)?"Gecko":/(Chrome|Chromium|CriOS|Edg)/i.test(ua)?"Chromium":/AppleWebKit/i.test(ua)?"WebKit":"Tidak dikenal";return {mesin:mesin,seluler:/Android|iPhone|iPad|Mobile/i.test(ua),fitur:{fetch:!!global.fetch,pekerja:typeof Worker==="function",penyimpanan:!!global.indexedDB,cache:!!global.caches,modul:"noModule" in document.createElement("script")}};}
+};
+var keamanan={nama:"BUS KEAMANAN",izin:new Map(),
+ tetapkan:function(layanan,daftar){this.izin.set(layanan,new Set(daftar||[]));},
+ periksa:function(layanan,tindakan){var set=this.izin.get(layanan);if(!set||!set.has(tindakan)){root.report("IZIN_DITOLAK","Akses tidak diizinkan",{layanan:layanan,tindakan:tindakan});throw new Error("Izin tidak diberikan.");}return true;},
+ validasiAlamat:function(nilai){var u=new URL(nilai,lokasi.href);if(u.origin!==lokasi.origin||!/^https?:$/.test(u.protocol))throw new Error("Alamat harus berasal dari situs yang sama.");return u.href;}
+};
+var runtime={nama:"BUS RUNTIME",status:new Map(),cache:new Map(),
+ urutkan:function(tugas){var hasil=[],aktif=new Set(),selesai=new Set();function kunjungi(n){if(selesai.has(n))return;if(aktif.has(n))throw new Error("Siklus dependensi: "+n);if(!tugas[n])throw new Error("Dependensi hilang: "+n);aktif.add(n);(tugas[n].dependensi||[]).forEach(kunjungi);aktif.delete(n);selesai.add(n);hasil.push(n);}Object.keys(tugas).forEach(kunjungi);return hasil;},
+ jalankan:async function(tugas,konteks){var urutan=this.urutkan(tugas),hasil=[];for(var i=0;i<urutan.length;i++){var n=urutan[i],item=tugas[n];this.status.set(n,"memuat");try{var nilai=await item.jalankan(konteks||{});this.cache.set(n,nilai);this.status.set(n,"siap");hasil.push({nama:n,status:"siap"});}catch(e){this.status.set(n,"gagal");hasil.push({nama:n,status:"gagal",pesan:e.message});root.report("RUNTIME_GAGAL",e.message,{nama:n});if(item.wajib)throw e;if(item.pulihkan)await item.pulihkan(e,konteks||{});}}return hasil;},
+ pantau:function(){return {status:Object.fromEntries(this.status),cache:Array.from(this.cache.keys())};}
+};
+var bus={sistem:sistem,protokol:protokol,peramban:peramban,keamanan:keamanan,runtime:runtime};
+global.PlanetBintangAEEA=bus;
+global.PlanetBintangAlamat=alamat;
+if(!root.getService("bus.sistem"))root.register("bus.sistem",{versi:"2.0.0",opis:"Penghubung sembilan lapisan sistem",kemampuan:["registrasi","inventaris"]});
+if(!root.getService("bus.protokol"))root.register("bus.protokol",{versi:"2.0.0",opis:"Negosiasi dan pengiriman protokol",kemampuan:["negosiasi","kirim"]});
+if(!root.getService("bus.peramban"))root.register("bus.peramban",{versi:"2.0.0",opis:"Adaptasi Chromium Gecko WebKit dan seluler",kemampuan:["deteksi","strategi"]});
+if(!root.getService("bus.keamanan"))root.register("bus.keamanan",{versi:"2.0.0",opis:"Validasi izin dan asal",kemampuan:["validasi","audit"]});
+if(!root.getService("bus.runtime"))root.register("bus.runtime",{versi:"2.0.0",opis:"Dependensi cache dan pemulihan",kemampuan:["urutkan","jalankan","pantau"]});
+sistem.jenis.forEach(function(nama){sistem.daftar(nama,{jalurRelatif:"../root_bus_aeea/",jalurAkar:alamat("root_bus_aeea/","akar"),status:"terpetakan"});});
+
+async function muatModul(jalur){
+ var url=new URL("root_bus_aeea/"+jalur,akarProyek);
+ var tanggapan=await fetch(url.href,{credentials:"same-origin",cache:"no-cache"});
+ if(!tanggapan.ok)throw new Error("Lapisan sumber tidak tersedia: "+jalur+" ("+tanggapan.status+")");
+ var blob=URL.createObjectURL(new Blob([await tanggapan.text()],{type:"text/javascript"}));
+ try{return await import(blob);}finally{URL.revokeObjectURL(blob);}
+}
+async function integrasikanSumber(){
+ var nama=["inti.reicjs","registrasi.reicjs","protokol.reicjs","peramban.reicjs","keamanan.reicjs","runtime.reicjs"];
+ var hasil=await Promise.all(nama.map(muatModul));
+ var inti=hasil[0].rootBusAEEA;
+ var daftar=new hasil[1].BusSistem(inti);
+ var pesan=new hasil[2].BusProtokol(inti);
+ var mesin=new hasil[3].BusPeramban();
+ var aman=new hasil[4].BusKeamanan(inti);
+ var jalan=new hasil[5].BusRuntime(inti,aman);
+ var penghubung={
+  reic:{inisialisasi:function(){return daftar.daftarSemua();}},
+  reicss:{inisialisasi:function(){return mesin.deteksi();}},
+  reicjs:{inisialisasi:function(){return inti.ringkasan();}},
+  reicdb:{inisialisasi:function(){return {validasi:"aktif",izin:"minimum"};}},
+  reicg:{inisialisasi:function(){return {panduan:"root_bus_aeea/panduan.reicg"};}},
+  ae:{inisialisasi:function(){return {konfigurasi:"root_bus_aeea/pengaturan.aeea"};}},
+  ea:{inisialisasi:function(){return {sumber:"konfigurasi_bersama"};}},
+  ieje:{inisialisasi:function(){return jalan.pantau();}},
+  nz:{inisialisasi:function(){return {kebijakan:"inti_terdaftar"};}}
+ };
+ Object.keys(penghubung).forEach(function(n){if(!daftar.kontrak.has(n))daftar.pasang(n,penghubung[n],"2.0.0");});
+ global.PlanetBintangAEEAModul={inti:inti,sistem:daftar,protokol:pesan,peramban:mesin,keamanan:aman,runtime:jalan,versi:"2.0.0"};
+ global.PlanetBintangAEEA.sumber=global.PlanetBintangAEEAModul;
+ var siap=await daftar.siapkanSemua({akarRelatif:"./",akarAbsolut:akarProyek});
+ root.emit("system.health",{sumberModul:"aktif",lapisan:siap});
+ return siap;
+}
+global.PlanetBintangRootIntegrasi=integrasikanSumber().catch(function(e){global.__PB_ROOT_INTEGRASI__=false;root.report("LAPISAN_MODUL_TIDAK_TERMUAT",e.message);throw e;});
+
+root.emit("system.health",{integrasi:"lengkap",bus:Object.keys(bus),lapisan:sistem.daftarSemua(),peramban:peramban.deteksi(),jalur:{relatif:"./",akar:"/",akarProyek:akarProyek}});
+root.setState("aktif");
+})(window);

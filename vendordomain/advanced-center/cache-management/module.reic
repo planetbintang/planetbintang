@@ -1,0 +1,7 @@
+MODULE 461 · Cache Management
+ROOT: system-administration/cache-management
+LAYOUT: Panel cache
+APPEARANCE: Kapasitas dan status
+FUNCTION: Mengelola metadata kapasitas dan status cache.
+COMPONENTS: module-header, status-metrics, metadata-form, tenant-record-table, audit-context, export-action
+DATA SOURCE: authenticated VendorDomain Hosting API

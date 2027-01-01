@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "project": "planetbintang/.L",
+  "branch": "io",
+  "modules": [
+    {
+      "id": "dashboard",
+      "path": "integrasi/dashboard"
+    },
+    {
+      "id": "integration",
+      "path": "integrasi/integration"
+    },
+    {
+      "id": "orchestrator",
+      "path": "integrasi/orchestrator"
+    },
+    {
+      "id": "projectmanager",
+      "path": "integrasi/projectmanager"
+    },
+    {
+      "id": "codegenerator",
+      "path": "integrasi/codegenerator"
+    },
+    {
+      "id": "filemanager",
+      "path": "integrasi/filemanager"
+    },
+    {
+      "id": "backend",
+      "path": "integrasi/backend"
+    },
+    {
+      "id": "database",
+      "path": "integrasi/database"
+    },
+    {
+      "id": "agents",
+      "path": "integrasi/agents"
+    },
+    {
+      "id": "workflows",
+      "path": "integrasi/workflows"
+    },
+    {
+      "id": "testing",
+      "path": "integrasi/testing"
+    },
+    {
+      "id": "security",
+      "path": "integrasi/security"
+    },
+    {
+      "id": "deployment",
+      "path": "integrasi/deployment"
+    }
+  ],
+  "externalSystems": [
+    {
+      "id": "chatgpt",
+      "path": "chatgpt",
+      "status": "adapter-contract"
+    },
+    {
+      "id": "aicair",
+      "path": "aicair",
+      "status": "existing-system-adapter"
+    },
+    {
+      "id": "livecode",
+      "path": "livecode",
+      "status": "workspace-contract"
+    }
+  ]
+}

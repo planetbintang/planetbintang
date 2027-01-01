@@ -1,0 +1,15 @@
+PENGAWAS_SISTEM_LIKS
+NAMA=pengawas_sistem
+BAHASA=Indonesia
+PERIKSA=layanan,penyimpanan,publikasi,tampilan,keamanan
+PROSEDUR=periksa_kesehatan
+  UNTUK setiap komponen DALAM daftar_komponen
+    BACA=status_komponen
+    JIKA status_komponen_tidak_siap
+      CATAT=liks/pemantauan/catatan_layanan.ae
+      TANDAI=PERLU_PENANGANAN
+    JIKA_TIDAK
+      TANDAI=SIAP
+    AKHIR_JIKA
+  AKHIR_UNTUK
+AKHIR_PROSEDUR

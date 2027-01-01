@@ -1,0 +1,68 @@
+/* Mesin inti tata letak PlanetBintang .L. */
+const dasar=new URL("./",window.PB_TATA_LETAK_BASE||location.href);
+const berkasLama=["susunan_utama.aeea","identitas_warna.aeea","kartu_utama.aeea","kartu_ringkasan.aeea","kisi_aplikasi.aeea","ruang_konten.aeea","judul_halaman.aeea","teks_pendukung.aeea","bingkai_kartu.aeea","navigasi_utama.aeea","tata_layar.aeea","bit_satu.ae","bit_dua.ae","bit_empat.ae","bit_delapan.ae","bit_duabelas.ae","bit_enambelas.ae","bit_duapuluhdua.ae","bit_tigapuluhdua.ae","bit_tigapuluhsembilan.ae","bit_enampuluhempat.ae","bit_delapanpuluhenam.ae","warna_latar.ea","warna_permukaan.ea","warna_garis.ea","warna_teks.ea","warna_aksen.ea","warna_tautan.ea","warna_fokus.ea","warna_hover.ea","warna_status.ea","warna_panel.ea","warna_bayangan.ea","penerapan_kisi.ieje","penerapan_ukuran.ieje","penerapan_urutan.ieje","penerapan_kartu.ieje","penerapan_responsif.ieje","penerapan_telepon.ieje","penerapan_layar_kecil.ieje","penerapan_interaksi.ieje","penerapan_aksesibilitas.ieje","penerapan_kontras.ieje","aturan_bit_utama.nz","aturan_bit_dasar.nz","aturan_bit_lanjutan.nz","aturan_bit_rangkaian.nz","aturan_bit_acak.nz","aturan_bit_berurut.nz","aturan_nilai_nol.nz","aturan_nilai_satu.nz","aturan_kepadatan.nz","aturan_batas_kartu.nz","aturan_keutuhan.nz"];
+const berkasInti=["tata_letak.reic","satuan_tampilan.reicdb","aturan_tampilan.nj","panduan_tampilan.reicg","lapisan_tampilan.reicss","mesin_tampilan.reicjs"];
+const sumber=[];
+const laporan={dibaca:0,gagal:[],format:{},komponen:0,validasi:"menunggu"};
+async function baca(nama){
+ const hasil=await fetch(new URL(nama,dasar),{cache:"no-cache"});
+ if(!hasil.ok)throw new Error("HTTP "+hasil.status);
+ return hasil.text();
+}
+function bersihkan(teks){
+ return teks.split(/\r?\n/).filter(baris=>
+  !/^\s*inti_proses\./.test(baris)&&
+  !/^\s*(?:proses|catatan|status)\.[\w.]+\s*=/.test(baris)
+ ).join("\n");
+}
+for(const nama of berkasLama){
+ try{
+  const isi=await baca(nama);
+  sumber.push("/* "+nama+" */\n"+bersihkan(isi));
+  laporan.format[nama.split(".").pop()]=true;
+  laporan.dibaca++;
+ }catch(galat){
+  laporan.gagal.push(nama);
+  console.warn("Konfigurasi lama tidak tersedia:",nama,galat);
+ }
+}
+for(const nama of berkasInti){
+ try{
+  const isi=await baca(nama);
+  const jenis=nama.split(".").pop();
+  laporan.format[jenis]=true;
+  if(jenis==="reicss")sumber.push("/* "+nama+" */\n"+isi);
+  if(jenis==="reicdb"){
+   const data=JSON.parse(isi);
+   if(data.satuanDasar!=="4px"||!Array.isArray(data.komponen))throw new Error("Peta komponen atau satuan dasar tidak sah");
+   laporan.komponen=data.komponen.length;
+   document.documentElement.dataset.pbJumlahKomponen=String(data.komponen.length);
+   document.documentElement.dataset.pbVersiTataLetak=data.versi;
+  }
+  if(jenis==="nj"){
+   const aturan=Object.fromEntries(isi.split(/\r?\n/).filter(baris=>/^[\w.]+=/.test(baris)).map(baris=>{
+    const posisi=baris.indexOf("=");return [baris.slice(0,posisi),baris.slice(posisi+1)];
+   }));
+   if(aturan["wajib.satuan"]!=="4px"||aturan["wajib.pelestarian"]!=="aktif")throw new Error("Aturan inti tata letak tidak terpenuhi");
+   laporan.validasi="lulus";
+  }
+  if(jenis==="reic"&&!/^versi=terpadu/m.test(isi))throw new Error("Manifes tata letak tidak sesuai");
+  if(jenis==="reicg"&&!isi.includes("Format REICJS"))throw new Error("Panduan format tidak lengkap");
+  laporan.dibaca++;
+ }catch(galat){
+  laporan.gagal.push(nama);
+  console.error("Berkas inti tampilan gagal:",nama,galat);
+ }
+}
+const wajib=["aeea","ae","ea","ieje","nz","nj","reic","reicss","reicjs","reicdb","reicg"];
+laporan.formatLengkap=wajib.every(jenis=>laporan.format[jenis]===true);
+if(!laporan.formatLengkap)laporan.gagal.push("kelengkapan_format");
+const lembar=document.createElement("style");
+lembar.id="pb-konfigurasi-tampilan-terpadu";
+lembar.textContent=sumber.join("\n");
+document.head.append(lembar);
+document.documentElement.dataset.pbKonfigurasiTampilan=laporan.gagal.length?"sebagian":"aktif";
+document.documentElement.dataset.pbFormatTampilan=wajib.join(" ");
+window.PB_TATA_LETAK={status:document.documentElement.dataset.pbKonfigurasiTampilan,laporan};
+window.dispatchEvent(new CustomEvent("pb:tata-letak-siap",{detail:laporan}));
+console.info("PlanetBintang: mesin tata letak terpadu",laporan);

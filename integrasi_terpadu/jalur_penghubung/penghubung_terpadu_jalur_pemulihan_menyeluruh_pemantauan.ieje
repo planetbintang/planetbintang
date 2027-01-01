@@ -1,0 +1,13 @@
+JENIS=JALUR PENGHUBUNG SISTEM
+NAMA=jalur_pemulihan_menyeluruh_pemantauan
+SUMBER=../../
+TUJUAN=../pusat_kendali/
+RUTE=indeks_sistem -> pemeriksaan_berkas -> validasi -> layanan
+MODE=tautan_rel_dan_resolusi_lokasi
+PEMERIKSAAN=pastikan_sumber_dan_tujuan_tersedia
+KEGAGALAN=catat_status_dan_coba_rujukan_cadangan
+KEAMANAN=tolak_jalur_keluar_dari_akar_repositori
+SINKRON=perbarui_indeks_setelah_perubahan
+HASIL=jalur_terhubung_atau_status_gagal
+URUTAN=29
+AKHIR=selesai

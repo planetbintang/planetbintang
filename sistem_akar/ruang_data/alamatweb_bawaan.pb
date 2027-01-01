@@ -1,0 +1,1 @@
+{"identitas":"alamatweb_bawaan","sistem":"PLANETBINTANG","akar":".","fungsi":"pencatatan_peristiwa","algoritma":"pemetaan_deterministik","aktif":true,"standar":"bahasa_indonesia","skema":"pb://","versi":"1.0.0"}

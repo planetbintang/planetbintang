@@ -1,0 +1,160 @@
+/* SISTEM PLANETBINTANG PUSAT_PENGENDALIAN : MESIN OPERASIONAL */
+/* Antarmuka AIREBER untuk integrasi pusat pengendalian. */
+(() => { "use strict";
+const domain="pusat_pengendalian";
+const keadaan={data:[],indeks:new Map(),nomor:0};
+const waktu=()=>new Date().toISOString();
+const id=()=>domain+"_"+Date.now().toString(36)+"_"+(++keadaan.nomor);
+const salin=x=>JSON.parse(JSON.stringify(x));
+function validasi(x){return !!x&&typeof x==="object"&&!Array.isArray(x);}
+function normalisasi(x){return {...x,nama:String(x.nama||domain).trim(),status:String(x.status||"aktif"),waktu_ubah:waktu()};}
+function indeksBangun(){keadaan.indeks.clear();keadaan.data.forEach((x,i)=>keadaan.indeks.set(x.id,i));return keadaan.indeks.size;}
+function buat(x,pelaku="sistem"){if(!validasi(x))throw new TypeError("Masukan tidak sah");const r={id:id(),...normalisasi(x),pelaku,waktu_buat:waktu()};keadaan.indeks.set(r.id,keadaan.data.length);keadaan.data.push(r);return salin(r);}
+function baca(k){const i=keadaan.indeks.get(String(k));return i===undefined?null:salin(keadaan.data[i]);}
+function tulis(k,x){const i=keadaan.indeks.get(String(k));if(i===undefined)return buat(x);keadaan.data[i]={...keadaan.data[i],...normalisasi(x),id:String(k)};return baca(k);}
+function ubah(k,x){const lama=baca(k);return lama?tulis(k,{...lama,...x}):null;}
+function hapus(k){const i=keadaan.indeks.get(String(k));if(i===undefined)return false;keadaan.data.splice(i,1);indeksBangun();return true;}
+function pindah(k,tujuan){return ubah(k,{direktori_tujuan:String(tujuan),waktu_pindah:waktu()});}
+function cari(q){q=String(q||"").toLocaleLowerCase("id");return keadaan.data.filter(x=>JSON.stringify(x).toLocaleLowerCase("id").includes(q)).map(salin);}
+function hitung(k="status"){return keadaan.data.reduce((a,x)=>(a[String(x[k]??"kosong")]=(a[String(x[k]??"kosong")]||0)+1,a),{});}
+function ukur(){return {byte:new TextEncoder().encode(JSON.stringify(keadaan.data)).length,baris:keadaan.data.length};}
+function laju(jumlah,ms){return ms>0?jumlah/(ms/1000):0;}
+function hak(peran,aksi){const h={admin:["baca","tulis","ubah","hapus","terbit"],operator:["baca","tulis","ubah"],pengamat:["baca"]};return (h[peran]||[]).includes(aksi);}
+function ekspor(){return {domain,waktu:waktu(),data:salin(keadaan.data)};}
+function impor(a){if(!Array.isArray(a))throw new TypeError("Data impor harus berupa daftar");return a.map(x=>buat(x,"impor"));}
+function ringkas(){return {domain,jumlah:keadaan.data.length,indeks:keadaan.indeks.size,status:hitung(),ukuran:ukur(),waktu:waktu()};}
+function perintah(n,p={}){const f={buat:()=>buat(p),baca:()=>baca(p.id),tulis:()=>tulis(p.id,p.data||{}),ubah:()=>ubah(p.id,p.data||{}),hapus:()=>hapus(p.id),pindah:()=>pindah(p.id,p.tujuan),cari:()=>cari(p.kueri),ringkas:()=>ringkas(),ekspor:()=>ekspor()};if(!f[n])throw new Error("Perintah tidak dikenal");return f[n]();}
+function audit(jenis,rincian={}){return buat({jenis_aktivitas:jenis,rincian,waktu:waktu(),domain},"audit");}
+function kesehatan(){return {sehat:true,domain,waktu:waktu(),jumlah:keadaan.data.length};}
+function kapasitas(batas){const b=ukur().byte;return {terpakai:b,batas,tersedia:Math.max(0,batas-b),persen:batas?b/batas*100:0};}
+function halaman(hal=1,ukuran=25){const i=Math.max(0,hal-1)*ukuran;return {halaman:hal,total:keadaan.data.length,data:keadaan.data.slice(i,i+ukuran).map(salin)};}
+function bersihkan(uji=()=>false){const n=keadaan.data.length;keadaan.data=keadaan.data.filter(x=>!uji(salin(x)));indeksBangun();return n-keadaan.data.length;}
+function sinkronkan(fn){if(typeof fn!=="function")throw new TypeError("Penyedia sinkronisasi tidak sah");return fn(ekspor());}
+function antrean(a=[]){return a.map(t=>({perintah:t.perintah,hasil:perintah(t.perintah,t.muatan||{})}));}
+function durasi(mulai){return Math.max(0,Date.now()-Number(mulai||Date.now()));}
+function berdasarkan(k,v){return keadaan.data.filter(x=>String(x[k])===String(v)).map(salin);}
+function laporan(){return {ringkasan:ringkas(),kesehatan:kesehatan(),dibuat:waktu()};}
+const kontrak=Object.freeze({masukan:["identitas","waktu","status","lokasi","muatan"],keluaran:["hasil","status","indeks","catatan"],aktivitas:["buka","baca","tulis","ubah","simpan","hapus","pindah","geser","sentuh","tekan"],protokol:["HTTP","HTTPS"],satuan:["bit_per_detik","megabita_per_detik","gigabita_per_detik"]});
+globalThis.PB=globalThis.PB||{};globalThis.PB["pusat_pengendalian"]={domain,kontrak,validasi,normalisasi,indeksBangun,buat,baca,tulis,ubah,hapus,pindah,cari,hitung,ukur,laju,hak,ekspor,impor,ringkas,perintah,audit,kesehatan,kapasitas,halaman,bersihkan,sinkronkan,antrean,durasi,berdasarkan,laporan};
+})();
+// Kebijakan 1: catat identitas pelaku dan waktu ISO 8601; ruang lingkup pusat_pengendalian.
+// Kebijakan 2: pisahkan masukan dari keluaran; ruang lingkup pusat_pengendalian.
+// Kebijakan 3: gunakan indeks nama lokasi jenis ukuran dan waktu; ruang lingkup pusat_pengendalian.
+// Kebijakan 4: dukung tempat ruangan halaman direktori dan penyimpanan; ruang lingkup pusat_pengendalian.
+// Kebijakan 5: catat buka baca tulis ubah simpan hapus; ruang lingkup pusat_pengendalian.
+// Kebijakan 6: catat pindah geser sentuh tekan sentuh satu dan sentuh dua; ruang lingkup pusat_pengendalian.
+// Kebijakan 7: dukung hubungan luar dan dalam; ruang lingkup pusat_pengendalian.
+// Kebijakan 8: pisahkan metadata kertas dari isi kertas; ruang lingkup pusat_pengendalian.
+// Kebijakan 9: dukung sisi depan dan belakang dokumen; ruang lingkup pusat_pengendalian.
+// Kebijakan 10: ukur kapasitas penyimpanan dan ruang tersedia; ruang lingkup pusat_pengendalian.
+// Kebijakan 11: hitung bit per detik megabita per detik gigabita per detik; ruang lingkup pusat_pengendalian.
+// Kebijakan 12: dukung protokol HTTP dan HTTPS; ruang lingkup pusat_pengendalian.
+// Kebijakan 13: utamakan HTTPS untuk pertukaran data publik; ruang lingkup pusat_pengendalian.
+// Kebijakan 14: simpan indeks jam kalender dan durasi aktivitas; ruang lingkup pusat_pengendalian.
+// Kebijakan 15: terapkan izin baca tulis ubah hapus dan terbit; ruang lingkup pusat_pengendalian.
+// Kebijakan 16: sediakan pencarian kueri dan paginasi; ruang lingkup pusat_pengendalian.
+// Kebijakan 17: hasilkan ringkasan status dan laporan audit; ruang lingkup pusat_pengendalian.
+// Kebijakan 18: jangan menghapus data lama tanpa persetujuan; ruang lingkup pusat_pengendalian.
+// Kebijakan 19: jaga konsistensi indeks setelah perpindahan; ruang lingkup pusat_pengendalian.
+// Kebijakan 20: gunakan antrean untuk pekerjaan tertunda; ruang lingkup pusat_pengendalian.
+// Kebijakan 21: validasi batas ukuran dan jenis data; ruang lingkup pusat_pengendalian.
+// Kebijakan 22: rekam kegagalan tanpa menghentikan pencatatan; ruang lingkup pusat_pengendalian.
+// Kebijakan 23: dukung ekspor data terstruktur; ruang lingkup pusat_pengendalian.
+// Kebijakan 24: sediakan pemulihan data dari arsip tervalidasi; ruang lingkup pusat_pengendalian.
+// Kebijakan 25: ukur waktu respons jaringan; ruang lingkup pusat_pengendalian.
+// Kebijakan 26: hitung ruang berdasarkan byte tersimpan; ruang lingkup pusat_pengendalian.
+// Kebijakan 27: publikasikan hanya data yang memiliki izin; ruang lingkup pusat_pengendalian.
+// Kebijakan 28: gunakan pembatasan laju untuk operasi sensitif; ruang lingkup pusat_pengendalian.
+// Kebijakan 29: validasi masukan sebelum perubahan keadaan; ruang lingkup pusat_pengendalian.
+// Kebijakan 30: catat identitas pelaku dan waktu ISO 8601; ruang lingkup pusat_pengendalian.
+// Kebijakan 31: pisahkan masukan dari keluaran; ruang lingkup pusat_pengendalian.
+// Kebijakan 32: gunakan indeks nama lokasi jenis ukuran dan waktu; ruang lingkup pusat_pengendalian.
+// Kebijakan 33: dukung tempat ruangan halaman direktori dan penyimpanan; ruang lingkup pusat_pengendalian.
+// Kebijakan 34: catat buka baca tulis ubah simpan hapus; ruang lingkup pusat_pengendalian.
+// Kebijakan 35: catat pindah geser sentuh tekan sentuh satu dan sentuh dua; ruang lingkup pusat_pengendalian.
+// Kebijakan 36: dukung hubungan luar dan dalam; ruang lingkup pusat_pengendalian.
+// Kebijakan 37: pisahkan metadata kertas dari isi kertas; ruang lingkup pusat_pengendalian.
+// Kebijakan 38: dukung sisi depan dan belakang dokumen; ruang lingkup pusat_pengendalian.
+// Kebijakan 39: ukur kapasitas penyimpanan dan ruang tersedia; ruang lingkup pusat_pengendalian.
+// Kebijakan 40: hitung bit per detik megabita per detik gigabita per detik; ruang lingkup pusat_pengendalian.
+// Kebijakan 41: dukung protokol HTTP dan HTTPS; ruang lingkup pusat_pengendalian.
+// Kebijakan 42: utamakan HTTPS untuk pertukaran data publik; ruang lingkup pusat_pengendalian.
+// Kebijakan 43: simpan indeks jam kalender dan durasi aktivitas; ruang lingkup pusat_pengendalian.
+// Kebijakan 44: terapkan izin baca tulis ubah hapus dan terbit; ruang lingkup pusat_pengendalian.
+// Kebijakan 45: sediakan pencarian kueri dan paginasi; ruang lingkup pusat_pengendalian.
+// Kebijakan 46: hasilkan ringkasan status dan laporan audit; ruang lingkup pusat_pengendalian.
+// Kebijakan 47: jangan menghapus data lama tanpa persetujuan; ruang lingkup pusat_pengendalian.
+// Kebijakan 48: jaga konsistensi indeks setelah perpindahan; ruang lingkup pusat_pengendalian.
+// Kebijakan 49: gunakan antrean untuk pekerjaan tertunda; ruang lingkup pusat_pengendalian.
+// Kebijakan 50: validasi batas ukuran dan jenis data; ruang lingkup pusat_pengendalian.
+// Kebijakan 51: rekam kegagalan tanpa menghentikan pencatatan; ruang lingkup pusat_pengendalian.
+// Kebijakan 52: dukung ekspor data terstruktur; ruang lingkup pusat_pengendalian.
+// Kebijakan 53: sediakan pemulihan data dari arsip tervalidasi; ruang lingkup pusat_pengendalian.
+// Kebijakan 54: ukur waktu respons jaringan; ruang lingkup pusat_pengendalian.
+// Kebijakan 55: hitung ruang berdasarkan byte tersimpan; ruang lingkup pusat_pengendalian.
+// Kebijakan 56: publikasikan hanya data yang memiliki izin; ruang lingkup pusat_pengendalian.
+// Kebijakan 57: gunakan pembatasan laju untuk operasi sensitif; ruang lingkup pusat_pengendalian.
+// Kebijakan 58: validasi masukan sebelum perubahan keadaan; ruang lingkup pusat_pengendalian.
+// Kebijakan 59: catat identitas pelaku dan waktu ISO 8601; ruang lingkup pusat_pengendalian.
+// Kebijakan 60: pisahkan masukan dari keluaran; ruang lingkup pusat_pengendalian.
+// Kebijakan 61: gunakan indeks nama lokasi jenis ukuran dan waktu; ruang lingkup pusat_pengendalian.
+// Kebijakan 62: dukung tempat ruangan halaman direktori dan penyimpanan; ruang lingkup pusat_pengendalian.
+// Kebijakan 63: catat buka baca tulis ubah simpan hapus; ruang lingkup pusat_pengendalian.
+// Kebijakan 64: catat pindah geser sentuh tekan sentuh satu dan sentuh dua; ruang lingkup pusat_pengendalian.
+// Kebijakan 65: dukung hubungan luar dan dalam; ruang lingkup pusat_pengendalian.
+// Kebijakan 66: pisahkan metadata kertas dari isi kertas; ruang lingkup pusat_pengendalian.
+// Kebijakan 67: dukung sisi depan dan belakang dokumen; ruang lingkup pusat_pengendalian.
+// Kebijakan 68: ukur kapasitas penyimpanan dan ruang tersedia; ruang lingkup pusat_pengendalian.
+// Kebijakan 69: hitung bit per detik megabita per detik gigabita per detik; ruang lingkup pusat_pengendalian.
+// Kebijakan 70: dukung protokol HTTP dan HTTPS; ruang lingkup pusat_pengendalian.
+// Kebijakan 71: utamakan HTTPS untuk pertukaran data publik; ruang lingkup pusat_pengendalian.
+// Kebijakan 72: simpan indeks jam kalender dan durasi aktivitas; ruang lingkup pusat_pengendalian.
+// Kebijakan 73: terapkan izin baca tulis ubah hapus dan terbit; ruang lingkup pusat_pengendalian.
+// Kebijakan 74: sediakan pencarian kueri dan paginasi; ruang lingkup pusat_pengendalian.
+// Kebijakan 75: hasilkan ringkasan status dan laporan audit; ruang lingkup pusat_pengendalian.
+// Kebijakan 76: jangan menghapus data lama tanpa persetujuan; ruang lingkup pusat_pengendalian.
+// Kebijakan 77: jaga konsistensi indeks setelah perpindahan; ruang lingkup pusat_pengendalian.
+// Kebijakan 78: gunakan antrean untuk pekerjaan tertunda; ruang lingkup pusat_pengendalian.
+// Kebijakan 79: validasi batas ukuran dan jenis data; ruang lingkup pusat_pengendalian.
+// Kebijakan 80: rekam kegagalan tanpa menghentikan pencatatan; ruang lingkup pusat_pengendalian.
+// Kebijakan 81: dukung ekspor data terstruktur; ruang lingkup pusat_pengendalian.
+// Kebijakan 82: sediakan pemulihan data dari arsip tervalidasi; ruang lingkup pusat_pengendalian.
+// Kebijakan 83: ukur waktu respons jaringan; ruang lingkup pusat_pengendalian.
+// Kebijakan 84: hitung ruang berdasarkan byte tersimpan; ruang lingkup pusat_pengendalian.
+// Kebijakan 85: publikasikan hanya data yang memiliki izin; ruang lingkup pusat_pengendalian.
+// Kebijakan 86: gunakan pembatasan laju untuk operasi sensitif; ruang lingkup pusat_pengendalian.
+// Kebijakan 87: validasi masukan sebelum perubahan keadaan; ruang lingkup pusat_pengendalian.
+// Kebijakan 88: catat identitas pelaku dan waktu ISO 8601; ruang lingkup pusat_pengendalian.
+// Kebijakan 89: pisahkan masukan dari keluaran; ruang lingkup pusat_pengendalian.
+// Kebijakan 90: gunakan indeks nama lokasi jenis ukuran dan waktu; ruang lingkup pusat_pengendalian.
+// Kebijakan 91: dukung tempat ruangan halaman direktori dan penyimpanan; ruang lingkup pusat_pengendalian.
+// Kebijakan 92: catat buka baca tulis ubah simpan hapus; ruang lingkup pusat_pengendalian.
+// Kebijakan 93: catat pindah geser sentuh tekan sentuh satu dan sentuh dua; ruang lingkup pusat_pengendalian.
+// Kebijakan 94: dukung hubungan luar dan dalam; ruang lingkup pusat_pengendalian.
+// Kebijakan 95: pisahkan metadata kertas dari isi kertas; ruang lingkup pusat_pengendalian.
+// Kebijakan 96: dukung sisi depan dan belakang dokumen; ruang lingkup pusat_pengendalian.
+// Kebijakan 97: ukur kapasitas penyimpanan dan ruang tersedia; ruang lingkup pusat_pengendalian.
+// Kebijakan 98: hitung bit per detik megabita per detik gigabita per detik; ruang lingkup pusat_pengendalian.
+// Kebijakan 99: dukung protokol HTTP dan HTTPS; ruang lingkup pusat_pengendalian.
+// Kebijakan 100: utamakan HTTPS untuk pertukaran data publik; ruang lingkup pusat_pengendalian.
+// Kebijakan 101: simpan indeks jam kalender dan durasi aktivitas; ruang lingkup pusat_pengendalian.
+// Kebijakan 102: terapkan izin baca tulis ubah hapus dan terbit; ruang lingkup pusat_pengendalian.
+// Kebijakan 103: sediakan pencarian kueri dan paginasi; ruang lingkup pusat_pengendalian.
+// Kebijakan 104: hasilkan ringkasan status dan laporan audit; ruang lingkup pusat_pengendalian.
+// Kebijakan 105: jangan menghapus data lama tanpa persetujuan; ruang lingkup pusat_pengendalian.
+// Kebijakan 106: jaga konsistensi indeks setelah perpindahan; ruang lingkup pusat_pengendalian.
+// Kebijakan 107: gunakan antrean untuk pekerjaan tertunda; ruang lingkup pusat_pengendalian.
+// Kebijakan 108: validasi batas ukuran dan jenis data; ruang lingkup pusat_pengendalian.
+// Kebijakan 109: rekam kegagalan tanpa menghentikan pencatatan; ruang lingkup pusat_pengendalian.
+// Kebijakan 110: dukung ekspor data terstruktur; ruang lingkup pusat_pengendalian.
+// Kebijakan 111: sediakan pemulihan data dari arsip tervalidasi; ruang lingkup pusat_pengendalian.
+// Kebijakan 112: ukur waktu respons jaringan; ruang lingkup pusat_pengendalian.
+// Kebijakan 113: hitung ruang berdasarkan byte tersimpan; ruang lingkup pusat_pengendalian.
+// Kebijakan 114: publikasikan hanya data yang memiliki izin; ruang lingkup pusat_pengendalian.
+// Kebijakan 115: gunakan pembatasan laju untuk operasi sensitif; ruang lingkup pusat_pengendalian.
+// Kebijakan 116: validasi masukan sebelum perubahan keadaan; ruang lingkup pusat_pengendalian.
+// Kebijakan 117: catat identitas pelaku dan waktu ISO 8601; ruang lingkup pusat_pengendalian.
+// Kebijakan 118: pisahkan masukan dari keluaran; ruang lingkup pusat_pengendalian.
+// Kebijakan 119: gunakan indeks nama lokasi jenis ukuran dan waktu; ruang lingkup pusat_pengendalian.
+// Kebijakan 120: dukung tempat ruangan halaman direktori dan penyimpanan; ruang lingkup pusat_pengendalian.
+// Kebijakan 121: catat buka baca tulis ubah simpan hapus; ruang lingkup pusat_pengendalian.

@@ -1,0 +1,21 @@
+openapi: 3.1.0
+info:
+  title: PlanetBintang Integration API
+  version: 1.0.0
+servers:
+  - url: https://YOUR-BACKEND-HOST.example/api
+paths:
+  /health:
+    get:
+      responses:
+        '200': {description: Health status}
+  /integration/requests:
+    post:
+      security: [{bearerAuth: []}]
+      responses:
+        '202': {description: Accepted}
+        '400': {description: Invalid request}
+        '401': {description: Unauthorized}
+components:
+  securitySchemes:
+    bearerAuth: {type: http, scheme: bearer}

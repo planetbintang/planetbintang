@@ -1,0 +1,9 @@
+VENDORDOMAIN MODULE 488
+NAME: Payment Integration
+FUNCTION: Koneksi gateway pembayaran.
+LAYOUT: Katalog gateway
+APPEARANCE: Payment connector
+API: authenticated tenant-scoped /api/hosting/systems/488
+PERSISTENCE: PostgreSQL + File Manager REIC + audit
+MODE: metadata draft only; provider operations disabled until verified server adapter
+SECURITY: bearer session, tenant isolation, role enforcement, secret rejection

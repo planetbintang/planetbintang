@@ -1,0 +1,25 @@
+{
+  "schema": "PB.VENDORDOMAIN.SYSTEM/1",
+  "id": 6,
+  "code": "006",
+  "slug": "widget-statistik",
+  "name": "Widget Statistik",
+  "description": "Widget statistik tenant dengan grafik aktivitas, status sumber data, filter periode, dan ekspor CSV.",
+  "route": "/vendordomain/pages/006-widget-statistik.html",
+  "files": [
+    "index.reic",
+    "layout.reic",
+    "screen.reicss",
+    "tokens.reicss",
+    "controller.reicjs",
+    "service.reicjs",
+    "schema.reicdb",
+    "seed.reicdb",
+    "manifest.reicg",
+    "tests.reicg"
+  ],
+  "active": true,
+  "tenantScoped": true,
+  "providerMode": "read-only-api",
+  "dataPolicy": "no-synthetic-metrics"
+}

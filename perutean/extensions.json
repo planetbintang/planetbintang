@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "system": "PLANETBINTANG EXTENSION REGISTRY",
+  "policy": {
+    "defaultAction": "download-or-runtime-required",
+    "executeUnknown": false,
+    "executeUntrustedScripts": false,
+    "requireRuntimeForServerLanguages": true,
+    "preserveOriginalExtension": true
+  },
+  "handlers": {
+    "browser-page": {
+      "label": "Halaman browser",
+      "action": "navigate-same-origin",
+      "extensions": [
+        "html",
+        "htm"
+      ]
+    },
+    "web-style": {
+      "label": "Stylesheet",
+      "action": "load-as-resource-only",
+      "extensions": [
+        "css"
+      ]
+    },
+    "web-script": {
+      "label": "JavaScript",
+      "action": "module-or-script-resource; never eval uploaded text",
+      "extensions": [
+        "js",
+        "mjs"
+      ]
+    },
+    "structured-data": {
+      "label": "Data terstruktur",
+      "action": "preview-text",
+      "extensions": [
+        "json",
+        "xml",
+        "yaml",
+        "yml",
+        "toml",
+        "csv"
+      ]
+    },
+    "documentation": {
+      "label": "Dokumentasi",
+      "action": "preview-text",
+      "extensions": [
+        "md",
+        "txt",
+        "rst",
+        "log"
+      ]
+    },
+    "image": {
+      "label": "Gambar",
+      "action": "browser-image-preview",
+      "extensions": [
+        "png",
+        "jpg",
+        "jpeg",
+        "gif",
+        "webp",
+        "avif",
+        "bmp",
+        "ico"
+      ]
+    },
+    "vector": {
+      "label": "Vektor",
+      "action": "sanitized-preview",
+      "extensions": [
+        "svg"
+      ]
+    },
+    "audio": {
+      "label": "Audio",
+      "action": "browser-media-player",
+      "extensions": [
+        "mp3",
+        "wav",
+        "ogg",
+        "m4a",
+        "flac"
+      ]
+    },
+    "video": {
+      "label": "Video",
+      "action": "browser-media-player",
+      "extensions": [
+        "mp4",
+        "webm",
+        "ogv",
+        "mov"
+      ]
+    },
+    "font": {
+      "label": "Font",
+      "action": "font-resource-only",
+      "extensions": [
+        "woff",
+        "woff2",
+        "ttf",
+        "otf"
+      ]
+    },
+    "wasm": {
+      "label": "WebAssembly",
+      "action": "runtime-required; explicit trusted module loading",
+      "extensions": [
+        "wasm"
+      ]
+    },
+    "archive": {
+      "label": "Arsip",
+      "action": "download-or-server-extract",
+      "extensions": [
+        "zip",
+        "tar",
+        "gz",
+        "7z",
+        "rar"
+      ]
+    },
+    "server-runtime": {
+      "label": "Runtime server",
+      "action": "server-runtime-required",
+      "extensions": [
+        "php",
+        "py",
+        "rb",
+        "go",
+        "rs",
+        "java",
+        "jar",
+        "cs",
+        "dll",
+        "exe",
+        "sh",
+        "bash",
+        "ps1"
+      ]
+    },
+    "database": {
+      "label": "Database",
+      "action": "database-engine-required",
+      "extensions": [
+        "db",
+        "sqlite",
+        "sqlite3",
+        "sql"
+      ]
+    },
+    "planetbintang": {
+      "label": "Ekstensi PlanetBintang",
+      "action": "registered-plugin-runtime-required",
+      "extensions": [
+        "reic",
+        "reicss",
+        "reicjs",
+        "reicdb",
+        "reicg",
+        "ae",
+        "ea",
+        "aeea",
+        "ieje",
+        "nz"
+      ]
+    }
+  },
+  "unknown": {
+    "label": "Ekstensi belum dikenal",
+    "action": "download-or-register-runtime",
+    "execute": false
+  }
+}

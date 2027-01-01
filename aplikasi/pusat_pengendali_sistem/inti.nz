@@ -1,0 +1,9 @@
+PB-NZ/1
+application=pb.app.001
+core=REIC
+runtime=ECMAScript-Module
+filesystem=GitHub-Pages-static
+network=disabled-by-default
+storage=memory
+capabilities=render,filter,scan,local-log
+security=no-secret-storage,no-dynamic-eval

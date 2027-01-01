@@ -1,0 +1,40 @@
+name: PlanetBintang Shared Configuration Integration
+on:
+  push:
+    branches: [io]
+    paths-ignore:
+      - "planetbintang-config.js"
+      - "planetbintang-config.html"
+      - "aireber/system/registry.json"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: planetbintang-config-integration-io
+  cancel-in-progress: true
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: io
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Integrate shared client into dashboard entry pages
+        run: node aireber/scripts/integrate-planetbintang-config.mjs
+      - name: Refresh system registry
+        run: node aireber/scripts/sync-planetbintang-registry.mjs
+      - name: Commit generated integrations
+        run: |
+          if git diff --quiet; then
+            echo "No generated integration changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Apply PlanetBintang shared configuration integration"
+          git push origin HEAD:io

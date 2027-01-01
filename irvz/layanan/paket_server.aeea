@@ -1,0 +1,10 @@
+IRVZ::PAKET_SERVER
+nama=IRVZ
+versi=1.0.0
+jenis=paket_server
+bahasa=Indonesia
+komponen=inti;konfigurasi;layanan;penyimpanan;jaringan;keamanan;pemantauan;pemulihan
+perintah=periksa;mulai;hentikan;status;validasi
+konfigurasi=../konfigurasi/pengaturan_layanan.ae
+penyimpanan=../penyimpanan/indeks_paket.ae
+inti=../inti/mesin_server.nz

@@ -1,0 +1,16 @@
+# Standar Bahasa Indonesia PlanetBintang .L
+
+Bahasa utama seluruh produk, menu, tombol, label, pesan kesalahan, pemberitahuan, bantuan, dokumentasi, dan panduan pengguna adalah Bahasa Indonesia.
+
+## Aturan penerapan
+- Gunakan Bahasa Indonesia yang jelas, ringkas, dan konsisten.
+- Pertahankan nama merek dan nama inti: PlanetBintang, REIC, RILEWAY, AIREFER, dan RILEMANAJER.
+- Pertahankan sintaks bahasa pemrograman, nama API, protokol, perintah terminal, nama paket, dan ekstensi berkas standar.
+- Istilah teknis boleh disertai padanan Indonesia pada label pertama, misalnya "Manajer Proses (Process Manager)".
+- Jangan menerjemahkan identifier kode, nama fungsi publik, kunci konfigurasi, atau nama kolom basis data yang menjadi kontrak integrasi.
+- Jangan menghapus atau mengganti fitur lama hanya untuk menerjemahkan antarmuka.
+- Semua teks baru harus menggunakan UTF-8 dan atribut dokumen lang="id".
+- Pesan kesalahan harus menjelaskan masalah dan tindakan pemulihan dengan bahasa yang dapat dipahami pengguna.
+
+## Cakupan
+Standar ini berlaku untuk seluruh 551 aplikasi dalam 20 kelompok aplikasi PlanetBintang .L. Lokalisasi diterapkan pada setiap aplikasi saat modul antarmukanya dibangun; berkas bahasa bersama menjadi sumber istilah baku.

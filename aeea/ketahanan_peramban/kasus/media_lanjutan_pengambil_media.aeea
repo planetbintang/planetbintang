@@ -1,0 +1,9 @@
+{
+  "nama": "pengambil media",
+  "kategori": "media",
+  "ekstensi": ".aeea",
+  "jalur": "navigator.mediaDevices.getUserMedia",
+  "tingkat": "opsional",
+  "wajib": false,
+  "keterangan": "Pemeriksaan kemampuan peramban secara lokal. Ketidaktersediaan kemampuan opsional tidak menghentikan pemuatan sistem."
+}

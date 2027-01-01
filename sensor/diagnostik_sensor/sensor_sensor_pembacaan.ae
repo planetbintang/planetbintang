@@ -1,0 +1,10 @@
+ARSITEKTUR SENSORS PLANETBINTANG
+Folder: diagnostik_sensor
+Nama berkas: sensor_sensor_pembacaan.ae
+Jenis: ae
+Berkas penyimpanan untuk skema data sensor, catatan pengukuran, metadata perangkat, dan kebijakan retensi.
+Komponen: sensor_sensor.
+Fungsi: pembacaan pada subsistem diagnostik sensor.
+Ketentuan: gunakan Bahasa Indonesia; validasi data; catat waktu, satuan, sumber, dan status; tangani nilai tidak sah dengan aman.
+Integrasi: inti_sensor, akuisisi_data, pengolahan_sinyal, komunikasi_sensor, diagnostik_sensor.
+Pelestarian: bagian dari rancangan sistem; tidak menghapus komponen lama.

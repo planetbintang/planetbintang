@@ -1,0 +1,14 @@
+# Aturan validasi tata letak PlanetBintang
+wajib.versi=terpadu
+wajib.satuan=4px
+wajib.warna_latar=#F4FAFF
+wajib.warna_permukaan=#FFFFFF
+wajib.warna_utama=#087FC4
+wajib.pelestarian=aktif
+validasi.desktop=minimal_satu_kolom
+validasi.ponsel=tanpa_gulir_mendatar
+validasi.kartu=lebar_induk
+validasi.tombol=tinggi_minimum_40px
+validasi.fokus=terlihat
+validasi.gerak=hormati_reduced_motion
+kegagalan=hentikan_penerapan_dan_catat

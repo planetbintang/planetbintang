@@ -1,0 +1,32 @@
+/** Bahasa antarmuka utama PlanetBintang REIC. */
+export const locale = Object.freeze({
+  code: "id",
+  name: "Bahasa Indonesia",
+  direction: "ltr",
+  messages: {
+    home: "Beranda", search: "Cari aplikasi atau perintah…",
+    applications: "Aplikasi tersedia", open: "Buka", close: "Tutup",
+    minimize: "Minimalkan", maximize: "Maksimalkan", restore: "Pulihkan",
+    settings: "Pengaturan", preferences: "Preferensi", loading: "Memuat…",
+    runtimeStarting: "Memulai runtime…", runtimeReady: "Runtime siap",
+    runtimeMissing: "REIC Runtime tidak ditemukan",
+    searchEmpty: "Tidak ada aplikasi yang cocok",
+    searchHint: "Ketik nama aplikasi atau perintah",
+    windowOpenError: "Aplikasi tidak dapat dibuka",
+    networkOffline: "Tidak ada koneksi jaringan",
+    save: "Simpan", cancel: "Batal", refresh: "Muat ulang",
+    fileManager: "Manajer Berkas", browser: "Peramban",
+    terminal: "Terminal", systemMonitor: "Pemantau Sistem",
+    notifications: "Pemberitahuan", help: "Bantuan",
+    language: "Bahasa", indonesia: "Bahasa Indonesia"
+  }
+});
+export function translate(key, fallback = key) {
+  return locale.messages[key] ?? fallback;
+}
+export function applyLocale(root = document) {
+  root.documentElement?.setAttribute("lang", locale.code);
+  root.documentElement?.setAttribute("dir", locale.direction);
+  root.documentElement?.setAttribute("data-locale", locale.code);
+  return locale;
+}

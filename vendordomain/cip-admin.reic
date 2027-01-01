@@ -1,0 +1,110 @@
+{
+  "schema": "vendordomain.cip-admin.v1",
+  "title": "CIP Admin Dashboard",
+  "version": "1.1.0",
+  "access": [
+    "owner",
+    "admin"
+  ],
+  "dataPolicy": "authenticated-tenant-scoped-backend-only",
+  "overviewEndpoint": "/admin/cip/overview",
+  "sections": [
+    [
+      "dashboard",
+      "Dashboard",
+      "Ringkasan server, layanan, resource, dan aktivitas",
+      "/admin/cip/overview"
+    ],
+    [
+      "accounts",
+      "User & Accounts",
+      "Akun hosting, reseller, sesi, suspend dan pemulihan",
+      "/admin/cip/accounts"
+    ],
+    [
+      "packages",
+      "Packages",
+      "Paket hosting, kuota, bandwidth, dan batas layanan",
+      "/admin/cip/packages"
+    ],
+    [
+      "domains",
+      "Domain Management",
+      "Domain, subdomain, alias, redirect, dan status",
+      "/admin/cip/domains"
+    ],
+    [
+      "dns",
+      "DNS Manager",
+      "Zona DNS, record, nameserver, dan sinkronisasi",
+      "/admin/cip/dns"
+    ],
+    [
+      "email",
+      "Email Management",
+      "Mailbox, forwarder, queue, spam, dan DKIM",
+      "/admin/cip/email"
+    ],
+    [
+      "files",
+      "File Manager",
+      "Direktori, file, permission, storage, dan FTP",
+      "/admin/cip/files"
+    ],
+    [
+      "database",
+      "Database Center",
+      "MySQL/MariaDB, PostgreSQL, user, backup",
+      "/admin/cip/databases"
+    ],
+    [
+      "ssl",
+      "SSL & Security",
+      "Sertifikat, AutoSSL, firewall, IP, dan audit",
+      "/admin/cip/security"
+    ],
+    [
+      "backup",
+      "Backup & Restore",
+      "Jadwal, arsip, backup, dan pemulihan",
+      "/admin/cip/backups"
+    ],
+    [
+      "webserver",
+      "Web Server",
+      "Apache, Nginx, PHP, PHP-FPM, dan konfigurasi",
+      "/admin/cip/webserver"
+    ],
+    [
+      "services",
+      "System Services",
+      "Service status, restart, process, dan resource",
+      "/admin/cip/services"
+    ],
+    [
+      "api",
+      "API & Integrations",
+      "API keys metadata, webhook, provider, dan integrasi",
+      "/admin/cip/integrations"
+    ],
+    [
+      "apps",
+      "Applications",
+      "Aplikasi, runtime, installer, dan addons",
+      "/admin/cip/applications"
+    ],
+    [
+      "settings",
+      "System Settings",
+      "Konfigurasi panel, preferensi, dan kebijakan",
+      "/admin/cip/settings"
+    ],
+    [
+      "logs",
+      "Logs & Reports",
+      "Audit log, access log, error log, dan laporan",
+      "/admin/cip/logs"
+    ]
+  ],
+  "mutations": "disabled-until-provider-adapters-and-approval-policies-are-configured"
+}

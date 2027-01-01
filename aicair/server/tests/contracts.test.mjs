@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import {resolve} from "node:path";
+const root=resolve(import.meta.dirname,"..","..");
+const read=path=>readFile(resolve(root,path),"utf8");
+test("frontend does not contain provider credentials",async()=>{const js=await read("app.js");assert.doesNotMatch(js,/sk-[A-Za-z0-9]{20,}/);assert.doesNotMatch(js,/AI_API_KEY\s*=/);});
+test("API server exposes documented core endpoints",async()=>{const s=await read("server/server.mjs");for(const route of ["/api/health","/api/auth/login","/api/status","/api/models","/api/agents","/api/workflows","/api/knowledge/documents","/api/chat","/api/audit"])assert.ok(s.includes(route),`Missing route ${route}`);});
+test("integration registry has exactly twenty unique official references",async()=>{const data=JSON.parse(await read("integrations.json"));assert.equal(data.integrations.length,20);assert.equal(new Set(data.integrations.map(x=>x.id)).size,20);for(const item of data.integrations){assert.ok(item.url.startsWith("https://"));assert.ok(item.internal.length>0);}});
+test("PostgreSQL schema scopes operational tables by tenant",async()=>{const sql=await read("server/schema.sql");for(const table of ["users","ai_models","agents","workflows","knowledge_documents","conversations","audit_events"])assert.match(sql,new RegExp(`CREATE TABLE IF NOT EXISTS ${table}\\s*\\([`));assert.ok(sql.includes("tenant_id"));});

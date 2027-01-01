@@ -1,0 +1,9 @@
+DATA_LIKS
+BAHASA=Indonesia
+FUNGSI=Struktur data LIKS
+KUNCI=identitas_catatan
+STATUS=aktif,menunggu,ditolak,selesai
+ATURAN=validasi_sebelum_simpan
+ATURAN=catat_perubahan
+ATURAN=batasi_akses_rahasia
+ATURAN=pertahankan_riwayat

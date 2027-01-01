@@ -1,0 +1,1769 @@
+{
+  "name": "VendorDomain Active Systems",
+  "range": [
+    1,
+    200
+  ],
+  "active": true,
+  "systemCount": 200,
+  "physicalFiles": 2000,
+  "perSystem": {
+    "REIC": 2,
+    "REICSS": 2,
+    "REICJS": 2,
+    "REICDB": 2,
+    "REICG": 2
+  },
+  "systems": [
+    {
+      "id": 1,
+      "code": "001",
+      "name": "Ringkasan Dashboard",
+      "slug": "ringkasan-dashboard",
+      "path": "001-ringkasan-dashboard/index.reic",
+      "activePage": "active.html?module=1"
+    },
+    {
+      "id": 2,
+      "code": "002",
+      "name": "Sidebar Dinamis",
+      "slug": "sidebar-dinamis",
+      "path": "002-sidebar-dinamis/index.reic",
+      "activePage": "active.html?module=2"
+    },
+    {
+      "id": 3,
+      "code": "003",
+      "name": "Menu Utama Bertingkat",
+      "slug": "menu-utama-bertingkat",
+      "path": "003-menu-utama-bertingkat/index.reic",
+      "activePage": "active.html?module=3"
+    },
+    {
+      "id": 4,
+      "code": "004",
+      "name": "Pencarian Seluruh Menu",
+      "slug": "pencarian-seluruh-menu",
+      "path": "004-pencarian-seluruh-menu/index.reic",
+      "activePage": "active.html?module=4"
+    },
+    {
+      "id": 5,
+      "code": "005",
+      "name": "Pusat Notifikasi",
+      "slug": "pusat-notifikasi",
+      "path": "005-pusat-notifikasi/index.reic",
+      "activePage": "active.html?module=5"
+    },
+    {
+      "id": 6,
+      "code": "006",
+      "name": "Widget Statistik",
+      "slug": "widget-statistik",
+      "path": "006-widget-statistik/index.reic",
+      "activePage": "active.html?module=6"
+    },
+    {
+      "id": 7,
+      "code": "007",
+      "name": "Kartu Status Layanan",
+      "slug": "kartu-status-layanan",
+      "path": "007-kartu-status-layanan/index.reic",
+      "activePage": "active.html?module=7"
+    },
+    {
+      "id": 8,
+      "code": "008",
+      "name": "Grafik Trafik Domain",
+      "slug": "grafik-trafik-domain",
+      "path": "008-grafik-trafik-domain/index.reic",
+      "activePage": "active.html?module=8"
+    },
+    {
+      "id": 9,
+      "code": "009",
+      "name": "Aktivitas Terbaru",
+      "slug": "aktivitas-terbaru",
+      "path": "009-aktivitas-terbaru/index.reic",
+      "activePage": "active.html?module=9"
+    },
+    {
+      "id": 10,
+      "code": "010",
+      "name": "Favorit Menu",
+      "slug": "favorit-menu",
+      "path": "010-favorit-menu/index.reic",
+      "activePage": "active.html?module=10"
+    },
+    {
+      "id": 11,
+      "code": "011",
+      "name": "Menu yang Baru Dibuka",
+      "slug": "menu-yang-baru-dibuka",
+      "path": "011-menu-yang-baru-dibuka/index.reic",
+      "activePage": "active.html?module=11"
+    },
+    {
+      "id": 12,
+      "code": "012",
+      "name": "Navigasi Breadcrumb",
+      "slug": "navigasi-breadcrumb",
+      "path": "012-navigasi-breadcrumb/index.reic",
+      "activePage": "active.html?module=12"
+    },
+    {
+      "id": 13,
+      "code": "013",
+      "name": "Pintasan Keyboard",
+      "slug": "pintasan-keyboard",
+      "path": "013-pintasan-keyboard/index.reic",
+      "activePage": "active.html?module=13"
+    },
+    {
+      "id": 14,
+      "code": "014",
+      "name": "Mode Gelap dan Terang",
+      "slug": "mode-gelap-dan-terang",
+      "path": "014-mode-gelap-dan-terang/index.reic",
+      "activePage": "active.html?module=14"
+    },
+    {
+      "id": 15,
+      "code": "015",
+      "name": "Pengaturan Bahasa",
+      "slug": "pengaturan-bahasa",
+      "path": "015-pengaturan-bahasa/index.reic",
+      "activePage": "active.html?module=15"
+    },
+    {
+      "id": 16,
+      "code": "016",
+      "name": "Pengaturan Zona Waktu",
+      "slug": "pengaturan-zona-waktu",
+      "path": "016-pengaturan-zona-waktu/index.reic",
+      "activePage": "active.html?module=16"
+    },
+    {
+      "id": 17,
+      "code": "017",
+      "name": "Pusat Bantuan Kontekstual",
+      "slug": "pusat-bantuan-kontekstual",
+      "path": "017-pusat-bantuan-kontekstual/index.reic",
+      "activePage": "active.html?module=17"
+    },
+    {
+      "id": 18,
+      "code": "018",
+      "name": "Pusat Tugas",
+      "slug": "pusat-tugas",
+      "path": "018-pusat-tugas/index.reic",
+      "activePage": "active.html?module=18"
+    },
+    {
+      "id": 19,
+      "code": "019",
+      "name": "Dashboard Multi-Proyek",
+      "slug": "dashboard-multi-proyek",
+      "path": "019-dashboard-multi-proyek/index.reic",
+      "activePage": "active.html?module=19"
+    },
+    {
+      "id": 20,
+      "code": "020",
+      "name": "Kustomisasi Tata Letak",
+      "slug": "kustomisasi-tata-letak",
+      "path": "020-kustomisasi-tata-letak/index.reic",
+      "activePage": "active.html?module=20"
+    },
+    {
+      "id": 21,
+      "code": "021",
+      "name": "Drag-and-Drop Widget",
+      "slug": "drag-and-drop-widget",
+      "path": "021-drag-and-drop-widget/index.reic",
+      "activePage": "active.html?module=21"
+    },
+    {
+      "id": 22,
+      "code": "022",
+      "name": "Panel Status Sistem",
+      "slug": "panel-status-sistem",
+      "path": "022-panel-status-sistem/index.reic",
+      "activePage": "active.html?module=22"
+    },
+    {
+      "id": 23,
+      "code": "023",
+      "name": "Indikator Kesehatan Layanan",
+      "slug": "indikator-kesehatan-layanan",
+      "path": "023-indikator-kesehatan-layanan/index.reic",
+      "activePage": "active.html?module=23"
+    },
+    {
+      "id": 24,
+      "code": "024",
+      "name": "Pencarian Perintah Cepat",
+      "slug": "pencarian-perintah-cepat",
+      "path": "024-pencarian-perintah-cepat/index.reic",
+      "activePage": "active.html?module=24"
+    },
+    {
+      "id": 25,
+      "code": "025",
+      "name": "Pusat Pengumuman",
+      "slug": "pusat-pengumuman",
+      "path": "025-pusat-pengumuman/index.reic",
+      "activePage": "active.html?module=25"
+    },
+    {
+      "id": 26,
+      "code": "026",
+      "name": "Daftar Seluruh Domain",
+      "slug": "daftar-seluruh-domain",
+      "path": "026-daftar-seluruh-domain/index.reic",
+      "activePage": "active.html?module=26"
+    },
+    {
+      "id": 27,
+      "code": "027",
+      "name": "Tambah Domain Eksternal",
+      "slug": "tambah-domain-eksternal",
+      "path": "027-tambah-domain-eksternal/index.reic",
+      "activePage": "active.html?module=27"
+    },
+    {
+      "id": 28,
+      "code": "028",
+      "name": "Pendaftaran Domain Baru",
+      "slug": "pendaftaran-domain-baru",
+      "path": "028-pendaftaran-domain-baru/index.reic",
+      "activePage": "active.html?module=28"
+    },
+    {
+      "id": 29,
+      "code": "029",
+      "name": "Pemeriksaan Ketersediaan Domain",
+      "slug": "pemeriksaan-ketersediaan-domain",
+      "path": "029-pemeriksaan-ketersediaan-domain/index.reic",
+      "activePage": "active.html?module=29"
+    },
+    {
+      "id": 30,
+      "code": "030",
+      "name": "Pencarian Nama Domain Massal",
+      "slug": "pencarian-nama-domain-massal",
+      "path": "030-pencarian-nama-domain-massal/index.reic",
+      "activePage": "active.html?module=30"
+    },
+    {
+      "id": 31,
+      "code": "031",
+      "name": "Generator Nama Domain",
+      "slug": "generator-nama-domain",
+      "path": "031-generator-nama-domain/index.reic",
+      "activePage": "active.html?module=31"
+    },
+    {
+      "id": 32,
+      "code": "032",
+      "name": "Saran Nama Domain AI",
+      "slug": "saran-nama-domain-ai",
+      "path": "032-saran-nama-domain-ai/index.reic",
+      "activePage": "active.html?module=32"
+    },
+    {
+      "id": 33,
+      "code": "033",
+      "name": "Filter Berdasarkan Ekstensi",
+      "slug": "filter-berdasarkan-ekstensi",
+      "path": "033-filter-berdasarkan-ekstensi/index.reic",
+      "activePage": "active.html?module=33"
+    },
+    {
+      "id": 34,
+      "code": "034",
+      "name": "Detail Kepemilikan Domain",
+      "slug": "detail-kepemilikan-domain",
+      "path": "034-detail-kepemilikan-domain/index.reic",
+      "activePage": "active.html?module=34"
+    },
+    {
+      "id": 35,
+      "code": "035",
+      "name": "Status Registrasi Domain",
+      "slug": "status-registrasi-domain",
+      "path": "035-status-registrasi-domain/index.reic",
+      "activePage": "active.html?module=35"
+    },
+    {
+      "id": 36,
+      "code": "036",
+      "name": "Tanggal Kedaluwarsa",
+      "slug": "tanggal-kedaluwarsa",
+      "path": "036-tanggal-kedaluwarsa/index.reic",
+      "activePage": "active.html?module=36"
+    },
+    {
+      "id": 37,
+      "code": "037",
+      "name": "Perpanjangan Manual",
+      "slug": "perpanjangan-manual",
+      "path": "037-perpanjangan-manual/index.reic",
+      "activePage": "active.html?module=37"
+    },
+    {
+      "id": 38,
+      "code": "038",
+      "name": "Perpanjangan Otomatis",
+      "slug": "perpanjangan-otomatis",
+      "path": "038-perpanjangan-otomatis/index.reic",
+      "activePage": "active.html?module=38"
+    },
+    {
+      "id": 39,
+      "code": "039",
+      "name": "Transfer Domain Masuk",
+      "slug": "transfer-domain-masuk",
+      "path": "039-transfer-domain-masuk/index.reic",
+      "activePage": "active.html?module=39"
+    },
+    {
+      "id": 40,
+      "code": "040",
+      "name": "Transfer Domain Keluar",
+      "slug": "transfer-domain-keluar",
+      "path": "040-transfer-domain-keluar/index.reic",
+      "activePage": "active.html?module=40"
+    },
+    {
+      "id": 41,
+      "code": "041",
+      "name": "Kode Otorisasi Transfer",
+      "slug": "kode-otorisasi-transfer",
+      "path": "041-kode-otorisasi-transfer/index.reic",
+      "activePage": "active.html?module=41"
+    },
+    {
+      "id": 42,
+      "code": "042",
+      "name": "Kunci Registrar",
+      "slug": "kunci-registrar",
+      "path": "042-kunci-registrar/index.reic",
+      "activePage": "active.html?module=42"
+    },
+    {
+      "id": 43,
+      "code": "043",
+      "name": "Perlindungan Privasi WHOIS",
+      "slug": "perlindungan-privasi-whois",
+      "path": "043-perlindungan-privasi-whois/index.reic",
+      "activePage": "active.html?module=43"
+    },
+    {
+      "id": 44,
+      "code": "044",
+      "name": "Pengelolaan Kontak Domain",
+      "slug": "pengelolaan-kontak-domain",
+      "path": "044-pengelolaan-kontak-domain/index.reic",
+      "activePage": "active.html?module=44"
+    },
+    {
+      "id": 45,
+      "code": "045",
+      "name": "Riwayat Perubahan Domain",
+      "slug": "riwayat-perubahan-domain",
+      "path": "045-riwayat-perubahan-domain/index.reic",
+      "activePage": "active.html?module=45"
+    },
+    {
+      "id": 46,
+      "code": "046",
+      "name": "Pengelompokan Domain",
+      "slug": "pengelompokan-domain",
+      "path": "046-pengelompokan-domain/index.reic",
+      "activePage": "active.html?module=46"
+    },
+    {
+      "id": 47,
+      "code": "047",
+      "name": "Label dan Tag Domain",
+      "slug": "label-dan-tag-domain",
+      "path": "047-label-dan-tag-domain/index.reic",
+      "activePage": "active.html?module=47"
+    },
+    {
+      "id": 48,
+      "code": "048",
+      "name": "Impor Daftar Domain",
+      "slug": "impor-daftar-domain",
+      "path": "048-impor-daftar-domain/index.reic",
+      "activePage": "active.html?module=48"
+    },
+    {
+      "id": 49,
+      "code": "049",
+      "name": "Arsip dan Riwayat Domain",
+      "slug": "arsip-dan-riwayat-domain",
+      "path": "049-arsip-dan-riwayat-domain/index.reic",
+      "activePage": "active.html?module=49"
+    },
+    {
+      "id": 50,
+      "code": "050",
+      "name": "Arsip Domain Nonaktif",
+      "slug": "arsip-domain-nonaktif",
+      "path": "050-arsip-domain-nonaktif/index.reic",
+      "activePage": "active.html?module=50"
+    },
+    {
+      "id": 51,
+      "code": "051",
+      "name": "Marketplace Domain",
+      "slug": "marketplace-domain",
+      "path": "051-marketplace-domain/index.reic",
+      "activePage": "active.html?module=51"
+    },
+    {
+      "id": 52,
+      "code": "052",
+      "name": "Daftar Ekstensi",
+      "slug": "daftar-ekstensi",
+      "path": "052-daftar-ekstensi/index.reic",
+      "activePage": "active.html?module=52"
+    },
+    {
+      "id": 53,
+      "code": "053",
+      "name": "TLD Center",
+      "slug": "tld-center",
+      "path": "053-tld-center/index.reic",
+      "activePage": "active.html?module=53"
+    },
+    {
+      "id": 54,
+      "code": "054",
+      "name": "gTLD",
+      "slug": "gtld",
+      "path": "054-gtld/index.reic",
+      "activePage": "active.html?module=54"
+    },
+    {
+      "id": 55,
+      "code": "055",
+      "name": "ccTLD",
+      "slug": "cctld",
+      "path": "055-cctld/index.reic",
+      "activePage": "active.html?module=55"
+    },
+    {
+      "id": 56,
+      "code": "056",
+      "name": "New gTLD",
+      "slug": "new-gtld",
+      "path": "056-new-gtld/index.reic",
+      "activePage": "active.html?module=56"
+    },
+    {
+      "id": 57,
+      "code": "057",
+      "name": "Premium TLD",
+      "slug": "premium-tld",
+      "path": "057-premium-tld/index.reic",
+      "activePage": "active.html?module=57"
+    },
+    {
+      "id": 58,
+      "code": "058",
+      "name": "Country Domain",
+      "slug": "country-domain",
+      "path": "058-country-domain/index.reic",
+      "activePage": "active.html?module=58"
+    },
+    {
+      "id": 59,
+      "code": "059",
+      "name": "Generic Domain",
+      "slug": "generic-domain",
+      "path": "059-generic-domain/index.reic",
+      "activePage": "active.html?module=59"
+    },
+    {
+      "id": 60,
+      "code": "060",
+      "name": "Business Domain",
+      "slug": "business-domain",
+      "path": "060-business-domain/index.reic",
+      "activePage": "active.html?module=60"
+    },
+    {
+      "id": 61,
+      "code": "061",
+      "name": "Technology Domain",
+      "slug": "technology-domain",
+      "path": "061-technology-domain/index.reic",
+      "activePage": "active.html?module=61"
+    },
+    {
+      "id": 62,
+      "code": "062",
+      "name": "Education Domain",
+      "slug": "education-domain",
+      "path": "062-education-domain/index.reic",
+      "activePage": "active.html?module=62"
+    },
+    {
+      "id": 63,
+      "code": "063",
+      "name": "Organization Domain",
+      "slug": "organization-domain",
+      "path": "063-organization-domain/index.reic",
+      "activePage": "active.html?module=63"
+    },
+    {
+      "id": 64,
+      "code": "064",
+      "name": "Government Domain",
+      "slug": "government-domain",
+      "path": "064-government-domain/index.reic",
+      "activePage": "active.html?module=64"
+    },
+    {
+      "id": 65,
+      "code": "065",
+      "name": "Personal Domain",
+      "slug": "personal-domain",
+      "path": "065-personal-domain/index.reic",
+      "activePage": "active.html?module=65"
+    },
+    {
+      "id": 66,
+      "code": "066",
+      "name": "Creative Domain",
+      "slug": "creative-domain",
+      "path": "066-creative-domain/index.reic",
+      "activePage": "active.html?module=66"
+    },
+    {
+      "id": 67,
+      "code": "067",
+      "name": "Brand Domain",
+      "slug": "brand-domain",
+      "path": "067-brand-domain/index.reic",
+      "activePage": "active.html?module=67"
+    },
+    {
+      "id": 68,
+      "code": "068",
+      "name": "Short Domain",
+      "slug": "short-domain",
+      "path": "068-short-domain/index.reic",
+      "activePage": "active.html?module=68"
+    },
+    {
+      "id": 69,
+      "code": "069",
+      "name": "Keyword Domain",
+      "slug": "keyword-domain",
+      "path": "069-keyword-domain/index.reic",
+      "activePage": "active.html?module=69"
+    },
+    {
+      "id": 70,
+      "code": "070",
+      "name": "Premium Marketplace",
+      "slug": "premium-marketplace",
+      "path": "070-premium-marketplace/index.reic",
+      "activePage": "active.html?module=70"
+    },
+    {
+      "id": 71,
+      "code": "071",
+      "name": "Domain Auction",
+      "slug": "domain-auction",
+      "path": "071-domain-auction/index.reic",
+      "activePage": "active.html?module=71"
+    },
+    {
+      "id": 72,
+      "code": "072",
+      "name": "Domain Bidding",
+      "slug": "domain-bidding",
+      "path": "072-domain-bidding/index.reic",
+      "activePage": "active.html?module=72"
+    },
+    {
+      "id": 73,
+      "code": "073",
+      "name": "Domain Reseller",
+      "slug": "domain-reseller",
+      "path": "073-domain-reseller/index.reic",
+      "activePage": "active.html?module=73"
+    },
+    {
+      "id": 74,
+      "code": "074",
+      "name": "Domain Broker",
+      "slug": "domain-broker",
+      "path": "074-domain-broker/index.reic",
+      "activePage": "active.html?module=74"
+    },
+    {
+      "id": 75,
+      "code": "075",
+      "name": "Domain Valuation",
+      "slug": "domain-valuation",
+      "path": "075-domain-valuation/index.reic",
+      "activePage": "active.html?module=75"
+    },
+    {
+      "id": 76,
+      "code": "076",
+      "name": "Katalog Ekstensi TLD",
+      "slug": "katalog-ekstensi-tld",
+      "path": "076-katalog-ekstensi-tld/index.reic",
+      "activePage": "active.html?module=76"
+    },
+    {
+      "id": 77,
+      "code": "077",
+      "name": "Ekstensi .com",
+      "slug": "ekstensi-com",
+      "path": "077-ekstensi-com/index.reic",
+      "activePage": "active.html?module=77"
+    },
+    {
+      "id": 78,
+      "code": "078",
+      "name": "Ekstensi .id",
+      "slug": "ekstensi-id",
+      "path": "078-ekstensi-id/index.reic",
+      "activePage": "active.html?module=78"
+    },
+    {
+      "id": 79,
+      "code": "079",
+      "name": "Ekstensi .co.id",
+      "slug": "ekstensi-co-id",
+      "path": "079-ekstensi-co-id/index.reic",
+      "activePage": "active.html?module=79"
+    },
+    {
+      "id": 80,
+      "code": "080",
+      "name": "Ekstensi .web.id",
+      "slug": "ekstensi-web-id",
+      "path": "080-ekstensi-web-id/index.reic",
+      "activePage": "active.html?module=80"
+    },
+    {
+      "id": 81,
+      "code": "081",
+      "name": "Ekstensi .org",
+      "slug": "ekstensi-org",
+      "path": "081-ekstensi-org/index.reic",
+      "activePage": "active.html?module=81"
+    },
+    {
+      "id": 82,
+      "code": "082",
+      "name": "Ekstensi .net",
+      "slug": "ekstensi-net",
+      "path": "082-ekstensi-net/index.reic",
+      "activePage": "active.html?module=82"
+    },
+    {
+      "id": 83,
+      "code": "083",
+      "name": "Ekstensi .app",
+      "slug": "ekstensi-app",
+      "path": "083-ekstensi-app/index.reic",
+      "activePage": "active.html?module=83"
+    },
+    {
+      "id": 84,
+      "code": "084",
+      "name": "Ekstensi .dev",
+      "slug": "ekstensi-dev",
+      "path": "084-ekstensi-dev/index.reic",
+      "activePage": "active.html?module=84"
+    },
+    {
+      "id": 85,
+      "code": "085",
+      "name": "Ekstensi .ai",
+      "slug": "ekstensi-ai",
+      "path": "085-ekstensi-ai/index.reic",
+      "activePage": "active.html?module=85"
+    },
+    {
+      "id": 86,
+      "code": "086",
+      "name": "Ekstensi .cloud",
+      "slug": "ekstensi-cloud",
+      "path": "086-ekstensi-cloud/index.reic",
+      "activePage": "active.html?module=86"
+    },
+    {
+      "id": 87,
+      "code": "087",
+      "name": "Ekstensi .store",
+      "slug": "ekstensi-store",
+      "path": "087-ekstensi-store/index.reic",
+      "activePage": "active.html?module=87"
+    },
+    {
+      "id": 88,
+      "code": "088",
+      "name": "Ekstensi .online",
+      "slug": "ekstensi-online",
+      "path": "088-ekstensi-online/index.reic",
+      "activePage": "active.html?module=88"
+    },
+    {
+      "id": 89,
+      "code": "089",
+      "name": "Ekstensi .site",
+      "slug": "ekstensi-site",
+      "path": "089-ekstensi-site/index.reic",
+      "activePage": "active.html?module=89"
+    },
+    {
+      "id": 90,
+      "code": "090",
+      "name": "Ekstensi .tech",
+      "slug": "ekstensi-tech",
+      "path": "090-ekstensi-tech/index.reic",
+      "activePage": "active.html?module=90"
+    },
+    {
+      "id": 91,
+      "code": "091",
+      "name": "Ekstensi Geografis",
+      "slug": "ekstensi-geografis",
+      "path": "091-ekstensi-geografis/index.reic",
+      "activePage": "active.html?module=91"
+    },
+    {
+      "id": 92,
+      "code": "092",
+      "name": "Ekstensi Industri",
+      "slug": "ekstensi-industri",
+      "path": "092-ekstensi-industri/index.reic",
+      "activePage": "active.html?module=92"
+    },
+    {
+      "id": 93,
+      "code": "093",
+      "name": "Ekstensi Premium",
+      "slug": "ekstensi-premium",
+      "path": "093-ekstensi-premium/index.reic",
+      "activePage": "active.html?module=93"
+    },
+    {
+      "id": 94,
+      "code": "094",
+      "name": "Persyaratan Registrasi TLD",
+      "slug": "persyaratan-registrasi-tld",
+      "path": "094-persyaratan-registrasi-tld/index.reic",
+      "activePage": "active.html?module=94"
+    },
+    {
+      "id": 95,
+      "code": "095",
+      "name": "Harga per Ekstensi",
+      "slug": "harga-per-ekstensi",
+      "path": "095-harga-per-ekstensi/index.reic",
+      "activePage": "active.html?module=95"
+    },
+    {
+      "id": 96,
+      "code": "096",
+      "name": "Biaya Perpanjangan TLD",
+      "slug": "biaya-perpanjangan-tld",
+      "path": "096-biaya-perpanjangan-tld/index.reic",
+      "activePage": "active.html?module=96"
+    },
+    {
+      "id": 97,
+      "code": "097",
+      "name": "Status Dukungan Vendor",
+      "slug": "status-dukungan-vendor",
+      "path": "097-status-dukungan-vendor/index.reic",
+      "activePage": "active.html?module=97"
+    },
+    {
+      "id": 98,
+      "code": "098",
+      "name": "Perbandingan Ekstensi",
+      "slug": "perbandingan-ekstensi",
+      "path": "098-perbandingan-ekstensi/index.reic",
+      "activePage": "active.html?module=98"
+    },
+    {
+      "id": 99,
+      "code": "099",
+      "name": "Rekomendasi Ekstensi",
+      "slug": "rekomendasi-ekstensi",
+      "path": "099-rekomendasi-ekstensi/index.reic",
+      "activePage": "active.html?module=99"
+    },
+    {
+      "id": 100,
+      "code": "100",
+      "name": "Peringatan Aturan Ekstensi",
+      "slug": "peringatan-aturan-ekstensi",
+      "path": "100-peringatan-aturan-ekstensi/index.reic",
+      "activePage": "active.html?module=100"
+    },
+    {
+      "id": 101,
+      "code": "101",
+      "name": "SSL Center",
+      "slug": "ssl-center",
+      "path": "101-ssl-center/index.reic",
+      "activePage": "active.html?module=101"
+    },
+    {
+      "id": 102,
+      "code": "102",
+      "name": "SSL Dashboard",
+      "slug": "ssl-dashboard",
+      "path": "102-ssl-dashboard/index.reic",
+      "activePage": "active.html?module=102"
+    },
+    {
+      "id": 103,
+      "code": "103",
+      "name": "SSL Certificate",
+      "slug": "ssl-certificate",
+      "path": "103-ssl-certificate/index.reic",
+      "activePage": "active.html?module=103"
+    },
+    {
+      "id": 104,
+      "code": "104",
+      "name": "SSL Generator",
+      "slug": "ssl-generator",
+      "path": "104-ssl-generator/index.reic",
+      "activePage": "active.html?module=104"
+    },
+    {
+      "id": 105,
+      "code": "105",
+      "name": "SSL Installation",
+      "slug": "ssl-installation",
+      "path": "105-ssl-installation/index.reic",
+      "activePage": "active.html?module=105"
+    },
+    {
+      "id": 106,
+      "code": "106",
+      "name": "SSL Renewal",
+      "slug": "ssl-renewal",
+      "path": "106-ssl-renewal/index.reic",
+      "activePage": "active.html?module=106"
+    },
+    {
+      "id": 107,
+      "code": "107",
+      "name": "SSL Validation",
+      "slug": "ssl-validation",
+      "path": "107-ssl-validation/index.reic",
+      "activePage": "active.html?module=107"
+    },
+    {
+      "id": 108,
+      "code": "108",
+      "name": "SSL Verification",
+      "slug": "ssl-verification",
+      "path": "108-ssl-verification/index.reic",
+      "activePage": "active.html?module=108"
+    },
+    {
+      "id": 109,
+      "code": "109",
+      "name": "SSL Monitoring",
+      "slug": "ssl-monitoring",
+      "path": "109-ssl-monitoring/index.reic",
+      "activePage": "active.html?module=109"
+    },
+    {
+      "id": 110,
+      "code": "110",
+      "name": "SSL Expiration",
+      "slug": "ssl-expiration",
+      "path": "110-ssl-expiration/index.reic",
+      "activePage": "active.html?module=110"
+    },
+    {
+      "id": 111,
+      "code": "111",
+      "name": "Wildcard SSL",
+      "slug": "wildcard-ssl",
+      "path": "111-wildcard-ssl/index.reic",
+      "activePage": "active.html?module=111"
+    },
+    {
+      "id": 112,
+      "code": "112",
+      "name": "Multi-Domain SSL",
+      "slug": "multi-domain-ssl",
+      "path": "112-multi-domain-ssl/index.reic",
+      "activePage": "active.html?module=112"
+    },
+    {
+      "id": 113,
+      "code": "113",
+      "name": "Organization SSL",
+      "slug": "organization-ssl",
+      "path": "113-organization-ssl/index.reic",
+      "activePage": "active.html?module=113"
+    },
+    {
+      "id": 114,
+      "code": "114",
+      "name": "Domain Validation",
+      "slug": "domain-validation",
+      "path": "114-domain-validation/index.reic",
+      "activePage": "active.html?module=114"
+    },
+    {
+      "id": 115,
+      "code": "115",
+      "name": "Extended Validation",
+      "slug": "extended-validation",
+      "path": "115-extended-validation/index.reic",
+      "activePage": "active.html?module=115"
+    },
+    {
+      "id": 116,
+      "code": "116",
+      "name": "HTTPS Redirect",
+      "slug": "https-redirect",
+      "path": "116-https-redirect/index.reic",
+      "activePage": "active.html?module=116"
+    },
+    {
+      "id": 117,
+      "code": "117",
+      "name": "TLS Configuration",
+      "slug": "tls-configuration",
+      "path": "117-tls-configuration/index.reic",
+      "activePage": "active.html?module=117"
+    },
+    {
+      "id": 118,
+      "code": "118",
+      "name": "Security Headers",
+      "slug": "security-headers",
+      "path": "118-security-headers/index.reic",
+      "activePage": "active.html?module=118"
+    },
+    {
+      "id": 119,
+      "code": "119",
+      "name": "Certificate Authority",
+      "slug": "certificate-authority",
+      "path": "119-certificate-authority/index.reic",
+      "activePage": "active.html?module=119"
+    },
+    {
+      "id": 120,
+      "code": "120",
+      "name": "Certificate Chain",
+      "slug": "certificate-chain",
+      "path": "120-certificate-chain/index.reic",
+      "activePage": "active.html?module=120"
+    },
+    {
+      "id": 121,
+      "code": "121",
+      "name": "Private Key",
+      "slug": "private-key",
+      "path": "121-private-key/index.reic",
+      "activePage": "active.html?module=121"
+    },
+    {
+      "id": 122,
+      "code": "122",
+      "name": "Public Key",
+      "slug": "public-key",
+      "path": "122-public-key/index.reic",
+      "activePage": "active.html?module=122"
+    },
+    {
+      "id": 123,
+      "code": "123",
+      "name": "Encryption Center",
+      "slug": "encryption-center",
+      "path": "123-encryption-center/index.reic",
+      "activePage": "active.html?module=123"
+    },
+    {
+      "id": 124,
+      "code": "124",
+      "name": "Security Audit",
+      "slug": "security-audit",
+      "path": "124-security-audit/index.reic",
+      "activePage": "active.html?module=124"
+    },
+    {
+      "id": 125,
+      "code": "125",
+      "name": "Security Logs",
+      "slug": "security-logs",
+      "path": "125-security-logs/index.reic",
+      "activePage": "active.html?module=125"
+    },
+    {
+      "id": 126,
+      "code": "126",
+      "name": "Editor Teks ke Situs",
+      "slug": "editor-teks-ke-situs",
+      "path": "126-editor-teks-ke-situs/index.reic",
+      "activePage": "active.html?module=126",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 127,
+      "code": "127",
+      "name": "Publikasi Teks Instan",
+      "slug": "publikasi-teks-instan",
+      "path": "127-publikasi-teks-instan/index.reic",
+      "activePage": "active.html?module=127",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 128,
+      "code": "128",
+      "name": "Generator HTML dari Teks",
+      "slug": "generator-html-dari-teks",
+      "path": "128-generator-html-dari-teks/index.reic",
+      "activePage": "active.html?module=128",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 129,
+      "code": "129",
+      "name": "Generator Halaman Markdown",
+      "slug": "generator-halaman-markdown",
+      "path": "129-generator-halaman-markdown/index.reic",
+      "activePage": "active.html?module=129",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 130,
+      "code": "130",
+      "name": "Konversi Dokumen Menjadi Halaman",
+      "slug": "konversi-dokumen-menjadi-halaman",
+      "path": "130-konversi-dokumen-menjadi-halaman/index.reic",
+      "activePage": "active.html?module=130",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 131,
+      "code": "131",
+      "name": "Konversi Teks Menjadi Artikel",
+      "slug": "konversi-teks-menjadi-artikel",
+      "path": "131-konversi-teks-menjadi-artikel/index.reic",
+      "activePage": "active.html?module=131",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 132,
+      "code": "132",
+      "name": "Generator Halaman Landing",
+      "slug": "generator-halaman-landing",
+      "path": "132-generator-halaman-landing/index.reic",
+      "activePage": "active.html?module=132",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 133,
+      "code": "133",
+      "name": "Generator Halaman Profil",
+      "slug": "generator-halaman-profil",
+      "path": "133-generator-halaman-profil/index.reic",
+      "activePage": "active.html?module=133",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 134,
+      "code": "134",
+      "name": "Generator Halaman Bisnis",
+      "slug": "generator-halaman-bisnis",
+      "path": "134-generator-halaman-bisnis/index.reic",
+      "activePage": "active.html?module=134",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 135,
+      "code": "135",
+      "name": "Generator Halaman Produk",
+      "slug": "generator-halaman-produk",
+      "path": "135-generator-halaman-produk/index.reic",
+      "activePage": "active.html?module=135",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 136,
+      "code": "136",
+      "name": "Generator Halaman Dokumentasi",
+      "slug": "generator-halaman-dokumentasi",
+      "path": "136-generator-halaman-dokumentasi/index.reic",
+      "activePage": "active.html?module=136",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 137,
+      "code": "137",
+      "name": "Generator Halaman Berita",
+      "slug": "generator-halaman-berita",
+      "path": "137-generator-halaman-berita/index.reic",
+      "activePage": "active.html?module=137",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 138,
+      "code": "138",
+      "name": "Generator Halaman Portofolio",
+      "slug": "generator-halaman-portofolio",
+      "path": "138-generator-halaman-portofolio/index.reic",
+      "activePage": "active.html?module=138",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 139,
+      "code": "139",
+      "name": "Pemilih Templat Situs",
+      "slug": "pemilih-templat-situs",
+      "path": "139-pemilih-templat-situs/index.reic",
+      "activePage": "active.html?module=139",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 140,
+      "code": "140",
+      "name": "Editor Blok Visual",
+      "slug": "editor-blok-visual",
+      "path": "140-editor-blok-visual/index.reic",
+      "activePage": "active.html?module=140",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 141,
+      "code": "141",
+      "name": "Editor HTML Langsung",
+      "slug": "editor-html-langsung",
+      "path": "141-editor-html-langsung/index.reic",
+      "activePage": "active.html?module=141",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 142,
+      "code": "142",
+      "name": "Editor CSS Langsung",
+      "slug": "editor-css-langsung",
+      "path": "142-editor-css-langsung/index.reic",
+      "activePage": "active.html?module=142",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 143,
+      "code": "143",
+      "name": "Editor JavaScript",
+      "slug": "editor-javascript",
+      "path": "143-editor-javascript/index.reic",
+      "activePage": "active.html?module=143",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 144,
+      "code": "144",
+      "name": "Pratinjau Desktop",
+      "slug": "pratinjau-desktop",
+      "path": "144-pratinjau-desktop/index.reic",
+      "activePage": "active.html?module=144",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 145,
+      "code": "145",
+      "name": "Pratinjau Tablet",
+      "slug": "pratinjau-tablet",
+      "path": "145-pratinjau-tablet/index.reic",
+      "activePage": "active.html?module=145",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 146,
+      "code": "146",
+      "name": "Pratinjau Seluler",
+      "slug": "pratinjau-seluler",
+      "path": "146-pratinjau-seluler/index.reic",
+      "activePage": "active.html?module=146",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 147,
+      "code": "147",
+      "name": "Penerbitan Satu Klik",
+      "slug": "penerbitan-satu-klik",
+      "path": "147-penerbitan-satu-klik/index.reic",
+      "activePage": "active.html?module=147",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 148,
+      "code": "148",
+      "name": "Simpan sebagai Draf",
+      "slug": "simpan-sebagai-draf",
+      "path": "148-simpan-sebagai-draf/index.reic",
+      "activePage": "active.html?module=148",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 149,
+      "code": "149",
+      "name": "Penjadwalan Publikasi",
+      "slug": "penjadwalan-publikasi",
+      "path": "149-penjadwalan-publikasi/index.reic",
+      "activePage": "active.html?module=149",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 150,
+      "code": "150",
+      "name": "Tarik Kembali Publikasi",
+      "slug": "tarik-kembali-publikasi",
+      "path": "150-tarik-kembali-publikasi/index.reic",
+      "activePage": "active.html?module=150",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 151,
+      "code": "151",
+      "name": "Daftar Proyek Hosting",
+      "slug": "daftar-proyek-hosting",
+      "path": "151-daftar-proyek-hosting/index.reic",
+      "activePage": "active.html?module=151",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 152,
+      "code": "152",
+      "name": "Pembuatan Proyek Situs",
+      "slug": "pembuatan-proyek-situs",
+      "path": "152-pembuatan-proyek-situs/index.reic",
+      "activePage": "active.html?module=152",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 153,
+      "code": "153",
+      "name": "Hosting Situs Statis",
+      "slug": "hosting-situs-statis",
+      "path": "153-hosting-situs-statis/index.reic",
+      "activePage": "active.html?module=153",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 154,
+      "code": "154",
+      "name": "Hosting Aplikasi Dinamis",
+      "slug": "hosting-aplikasi-dinamis",
+      "path": "154-hosting-aplikasi-dinamis/index.reic",
+      "activePage": "active.html?module=154",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 155,
+      "code": "155",
+      "name": "Konfigurasi Server Aplikasi",
+      "slug": "konfigurasi-server-aplikasi",
+      "path": "155-konfigurasi-server-aplikasi/index.reic",
+      "activePage": "active.html?module=155",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 156,
+      "code": "156",
+      "name": "Pengelolaan Direktori Web",
+      "slug": "pengelolaan-direktori-web",
+      "path": "156-pengelolaan-direktori-web/index.reic",
+      "activePage": "active.html?module=156",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 157,
+      "code": "157",
+      "name": "Pengelolaan File Publik",
+      "slug": "pengelolaan-file-publik",
+      "path": "157-pengelolaan-file-publik/index.reic",
+      "activePage": "active.html?module=157",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 158,
+      "code": "158",
+      "name": "Pengaturan Root Situs",
+      "slug": "pengaturan-root-situs",
+      "path": "158-pengaturan-root-situs/index.reic",
+      "activePage": "active.html?module=158",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 159,
+      "code": "159",
+      "name": "Konfigurasi Runtime",
+      "slug": "konfigurasi-runtime",
+      "path": "159-konfigurasi-runtime/index.reic",
+      "activePage": "active.html?module=159",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 160,
+      "code": "160",
+      "name": "Pengaturan Versi Node.js",
+      "slug": "pengaturan-versi-node-js",
+      "path": "160-pengaturan-versi-node-js/index.reic",
+      "activePage": "active.html?module=160",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 161,
+      "code": "161",
+      "name": "Pengaturan Versi PHP",
+      "slug": "pengaturan-versi-php",
+      "path": "161-pengaturan-versi-php/index.reic",
+      "activePage": "active.html?module=161",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 162,
+      "code": "162",
+      "name": "Pengaturan Variabel Lingkungan",
+      "slug": "pengaturan-variabel-lingkungan",
+      "path": "162-pengaturan-variabel-lingkungan/index.reic",
+      "activePage": "active.html?module=162",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 163,
+      "code": "163",
+      "name": "Manajemen Database",
+      "slug": "manajemen-database",
+      "path": "163-manajemen-database/index.reic",
+      "activePage": "active.html?module=163",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 164,
+      "code": "164",
+      "name": "Pembuatan Database",
+      "slug": "pembuatan-database",
+      "path": "164-pembuatan-database/index.reic",
+      "activePage": "active.html?module=164",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 165,
+      "code": "165",
+      "name": "Pengaturan Koneksi Database",
+      "slug": "pengaturan-koneksi-database",
+      "path": "165-pengaturan-koneksi-database/index.reic",
+      "activePage": "active.html?module=165",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 166,
+      "code": "166",
+      "name": "Pengelolaan Penyimpanan",
+      "slug": "pengelolaan-penyimpanan",
+      "path": "166-pengelolaan-penyimpanan/index.reic",
+      "activePage": "active.html?module=166",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 167,
+      "code": "167",
+      "name": "Kuota Disk",
+      "slug": "kuota-disk",
+      "path": "167-kuota-disk/index.reic",
+      "activePage": "active.html?module=167",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 168,
+      "code": "168",
+      "name": "Kuota Bandwidth",
+      "slug": "kuota-bandwidth",
+      "path": "168-kuota-bandwidth/index.reic",
+      "activePage": "active.html?module=168",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 169,
+      "code": "169",
+      "name": "Pengaturan Region Server",
+      "slug": "pengaturan-region-server",
+      "path": "169-pengaturan-region-server/index.reic",
+      "activePage": "active.html?module=169",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 170,
+      "code": "170",
+      "name": "Penskalaan Sumber Daya",
+      "slug": "penskalaan-sumber-daya",
+      "path": "170-penskalaan-sumber-daya/index.reic",
+      "activePage": "active.html?module=170",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 171,
+      "code": "171",
+      "name": "Pengaturan Cache",
+      "slug": "pengaturan-cache",
+      "path": "171-pengaturan-cache/index.reic",
+      "activePage": "active.html?module=171",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 172,
+      "code": "172",
+      "name": "Pemulihan Server",
+      "slug": "pemulihan-server",
+      "path": "172-pemulihan-server/index.reic",
+      "activePage": "active.html?module=172",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 173,
+      "code": "173",
+      "name": "Restart Layanan",
+      "slug": "restart-layanan",
+      "path": "173-restart-layanan/index.reic",
+      "activePage": "active.html?module=173",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 174,
+      "code": "174",
+      "name": "Log Server",
+      "slug": "log-server",
+      "path": "174-log-server/index.reic",
+      "activePage": "active.html?module=174",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 175,
+      "code": "175",
+      "name": "Penghapusan Proyek Aman",
+      "slug": "penghapusan-proyek-aman",
+      "path": "175-penghapusan-proyek-aman/index.reic",
+      "activePage": "active.html?module=175",
+      "function": "Menyediakan alur pengelolaan konten dan metadata; pratinjau/ekspor lokal dapat digunakan tanpa mengubah layanan eksternal.",
+      "layout": "Tenant workspace form, saved records, audit status"
+    },
+    {
+      "id": 176,
+      "code": "176",
+      "name": "Email Center",
+      "slug": "email-center",
+      "path": "../email-communication/modules/176-email-center/view.reic",
+      "activePage": "../email-communication/index.html?module=176",
+      "function": "Pusat layanan email.",
+      "layout": "Pusat layanan email. Layout: Dashboard dan akun. Tampilan: Konsol email."
+    },
+    {
+      "id": 177,
+      "code": "177",
+      "name": "Email Dashboard",
+      "slug": "email-dashboard",
+      "path": "../email-communication/modules/177-email-dashboard/view.reic",
+      "activePage": "../email-communication/index.html?module=177",
+      "function": "Ringkasan aktivitas email.",
+      "layout": "Ringkasan aktivitas email. Layout: Kartu statistik. Tampilan: Trafik email."
+    },
+    {
+      "id": 178,
+      "code": "178",
+      "name": "Email Hosting",
+      "slug": "email-hosting",
+      "path": "../email-communication/modules/178-email-hosting/view.reic",
+      "activePage": "../email-communication/index.html?module=178",
+      "function": "Mengelola hosting email.",
+      "layout": "Mengelola hosting email. Layout: Daftar layanan. Tampilan: Kapasitas email."
+    },
+    {
+      "id": 179,
+      "code": "179",
+      "name": "Email Accounts",
+      "slug": "email-accounts",
+      "path": "../email-communication/modules/179-email-accounts/view.reic",
+      "activePage": "../email-communication/index.html?module=179",
+      "function": "Membuat dan mengelola akun.",
+      "layout": "Membuat dan mengelola akun. Layout: Tabel akun. Tampilan: Alamat dan kuota."
+    },
+    {
+      "id": 180,
+      "code": "180",
+      "name": "Email Generator",
+      "slug": "email-generator",
+      "path": "../email-communication/modules/180-email-generator/view.reic",
+      "activePage": "../email-communication/index.html?module=180",
+      "function": "Membuat alamat email.",
+      "layout": "Membuat alamat email. Layout: Formulir domain dan nama akun. Tampilan: Generator."
+    },
+    {
+      "id": 181,
+      "code": "181",
+      "name": "Email Forwarding",
+      "slug": "email-forwarding",
+      "path": "../email-communication/modules/181-email-forwarding/view.reic",
+      "activePage": "../email-communication/index.html?module=181",
+      "function": "Meneruskan email.",
+      "layout": "Meneruskan email. Layout: Editor aturan. Tampilan: Alamat asal dan tujuan."
+    },
+    {
+      "id": 182,
+      "code": "182",
+      "name": "Email Aliases",
+      "slug": "email-aliases",
+      "path": "../email-communication/modules/182-email-aliases/view.reic",
+      "activePage": "../email-communication/index.html?module=182",
+      "function": "Membuat alias email.",
+      "layout": "Membuat alias email. Layout: Tabel alias. Tampilan: Relasi alamat."
+    },
+    {
+      "id": 183,
+      "code": "183",
+      "name": "Email Migration",
+      "slug": "email-migration",
+      "path": "../email-communication/modules/183-email-migration/view.reic",
+      "activePage": "../email-communication/index.html?module=183",
+      "function": "Memindahkan email.",
+      "layout": "Memindahkan email. Layout: Formulir server asal dan tujuan. Tampilan: Progres."
+    },
+    {
+      "id": 184,
+      "code": "184",
+      "name": "Email Storage",
+      "slug": "email-storage",
+      "path": "../email-communication/modules/184-email-storage/view.reic",
+      "activePage": "../email-communication/index.html?module=184",
+      "function": "Mengelola kapasitas email.",
+      "layout": "Mengelola kapasitas email. Layout: Grafik penyimpanan. Tampilan: Pemakaian kotak surat."
+    },
+    {
+      "id": 185,
+      "code": "185",
+      "name": "Webmail",
+      "slug": "webmail",
+      "path": "../email-communication/modules/185-webmail/view.reic",
+      "activePage": "../email-communication/index.html?module=185",
+      "function": "Membuka layanan email berbasis web.",
+      "layout": "Membuka layanan email berbasis web. Layout: Panel kotak masuk. Tampilan: Antarmuka email."
+    },
+    {
+      "id": 186,
+      "code": "186",
+      "name": "SMTP Management",
+      "slug": "smtp-management",
+      "path": "../email-communication/modules/186-smtp-management/view.reic",
+      "activePage": "../email-communication/index.html?module=186",
+      "function": "Mengatur pengiriman email.",
+      "layout": "Mengatur pengiriman email. Layout: Formulir SMTP. Tampilan: Server dan port."
+    },
+    {
+      "id": 187,
+      "code": "187",
+      "name": "IMAP Management",
+      "slug": "imap-management",
+      "path": "../email-communication/modules/187-imap-management/view.reic",
+      "activePage": "../email-communication/index.html?module=187",
+      "function": "Mengatur akses IMAP.",
+      "layout": "Mengatur akses IMAP. Layout: Konfigurasi koneksi. Tampilan: Parameter IMAP."
+    },
+    {
+      "id": 188,
+      "code": "188",
+      "name": "POP3 Management",
+      "slug": "pop3-management",
+      "path": "../email-communication/modules/188-pop3-management/view.reic",
+      "activePage": "../email-communication/index.html?module=188",
+      "function": "Mengatur akses POP3.",
+      "layout": "Mengatur akses POP3. Layout: Panel konfigurasi. Tampilan: Parameter POP3."
+    },
+    {
+      "id": 189,
+      "code": "189",
+      "name": "MX Configuration",
+      "slug": "mx-configuration",
+      "path": "../email-communication/modules/189-mx-configuration/view.reic",
+      "activePage": "../email-communication/index.html?module=189",
+      "function": "Mengatur mail exchanger.",
+      "layout": "Mengatur mail exchanger. Layout: Tabel record MX. Tampilan: Prioritas server."
+    },
+    {
+      "id": 190,
+      "code": "190",
+      "name": "SPF Management",
+      "slug": "spf-management",
+      "path": "../email-communication/modules/190-spf-management/view.reic",
+      "activePage": "../email-communication/index.html?module=190",
+      "function": "Mengelola kebijakan SPF.",
+      "layout": "Mengelola kebijakan SPF. Layout: Editor TXT. Tampilan: Kebijakan pengirim."
+    },
+    {
+      "id": 191,
+      "code": "191",
+      "name": "DKIM Management",
+      "slug": "dkim-management",
+      "path": "../email-communication/modules/191-dkim-management/view.reic",
+      "activePage": "../email-communication/index.html?module=191",
+      "function": "Mengatur tanda tangan email.",
+      "layout": "Mengatur tanda tangan email. Layout: Panel kunci dan selector. Tampilan: Status DKIM."
+    },
+    {
+      "id": 192,
+      "code": "192",
+      "name": "DMARC Management",
+      "slug": "dmarc-management",
+      "path": "../email-communication/modules/192-dmarc-management/view.reic",
+      "activePage": "../email-communication/index.html?module=192",
+      "function": "Mengelola kebijakan DMARC.",
+      "layout": "Mengelola kebijakan DMARC. Layout: Editor record. Tampilan: Kebijakan dan laporan."
+    },
+    {
+      "id": 193,
+      "code": "193",
+      "name": "Email Verification",
+      "slug": "email-verification",
+      "path": "../email-communication/modules/193-email-verification/view.reic",
+      "activePage": "../email-communication/index.html?module=193",
+      "function": "Memvalidasi alamat email.",
+      "layout": "Memvalidasi alamat email. Layout: Formulir pemeriksaan. Tampilan: Hasil verifikasi."
+    },
+    {
+      "id": 194,
+      "code": "194",
+      "name": "Email Deliverability",
+      "slug": "email-deliverability",
+      "path": "../email-communication/modules/194-email-deliverability/view.reic",
+      "activePage": "../email-communication/index.html?module=194",
+      "function": "Mengukur keterkiriman email.",
+      "layout": "Mengukur keterkiriman email. Layout: Grafik dan laporan. Tampilan: Reputasi pengiriman."
+    },
+    {
+      "id": 195,
+      "code": "195",
+      "name": "Email Security",
+      "slug": "email-security",
+      "path": "../email-communication/modules/195-email-security/view.reic",
+      "activePage": "../email-communication/index.html?module=195",
+      "function": "Mengatur keamanan email.",
+      "layout": "Mengatur keamanan email. Layout: Panel kebijakan. Tampilan: Kontrol proteksi."
+    },
+    {
+      "id": 196,
+      "code": "196",
+      "name": "Spam Protection",
+      "slug": "spam-protection",
+      "path": "../email-communication/modules/196-spam-protection/view.reic",
+      "activePage": "../email-communication/index.html?module=196",
+      "function": "Mengurangi email spam.",
+      "layout": "Mengurangi email spam. Layout: Filter dan aturan. Tampilan: Daftar kebijakan."
+    },
+    {
+      "id": 197,
+      "code": "197",
+      "name": "Mailing Lists",
+      "slug": "mailing-lists",
+      "path": "../email-communication/modules/197-mailing-lists/view.reic",
+      "activePage": "../email-communication/index.html?module=197",
+      "function": "Mengelola daftar penerima.",
+      "layout": "Mengelola daftar penerima. Layout: Tabel kontak. Tampilan: Kelompok penerima."
+    },
+    {
+      "id": 198,
+      "code": "198",
+      "name": "Email Templates",
+      "slug": "email-templates",
+      "path": "../email-communication/modules/198-email-templates/view.reic",
+      "activePage": "../email-communication/index.html?module=198",
+      "function": "Mengelola template email.",
+      "layout": "Mengelola template email. Layout: Galeri template. Tampilan: Editor pesan."
+    },
+    {
+      "id": 199,
+      "code": "199",
+      "name": "Email Campaign",
+      "slug": "email-campaign",
+      "path": "../email-communication/modules/199-email-campaign/view.reic",
+      "activePage": "../email-communication/index.html?module=199",
+      "function": "Mengelola kampanye email.",
+      "layout": "Mengelola kampanye email. Layout: Editor kampanye dan statistik. Tampilan: Laporan kampanye."
+    },
+    {
+      "id": 200,
+      "code": "200",
+      "name": "Email Logs",
+      "slug": "email-logs",
+      "path": "../email-communication/modules/200-email-logs/view.reic",
+      "activePage": "../email-communication/index.html?module=200",
+      "function": "Melihat catatan email.",
+      "layout": "Melihat catatan email. Layout: Tabel log. Tampilan: Status pengiriman."
+    }
+  ]
+}

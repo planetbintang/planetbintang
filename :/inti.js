@@ -1,0 +1,24 @@
+/* Sistem Protokol PB: pengurai, pemetaan, validasi, dan operasi biner. */
+"use strict";
+const PB=(()=>{
+const KONFIGURASI=Object.freeze({pemilik:"planetbintang",repositori:"planetbintang.github.io",halaman:"https://planetbintang.github.io",domain:"planetbintang.com",domainTerbalik:"com.planetbintang",skema:"pb"});
+const PEMETAAN=new Map([
+["planetbintang",{jenis:"identitas",kanonis:"pb://planetbintang",tujuan:"https://planetbintang.github.io/"}],
+["planetbintang/planetbintang.github.io",{jenis:"repositori",kanonis:"pb://planetbintang/planetbintang.github.io",tujuan:"https://planetbintang.github.io/"}],
+["planetbintang.github.io",{jenis:"halaman",kanonis:"pb://planetbintang.github.io",tujuan:"https://planetbintang.github.io/"}],
+["planetbintang.com",{jenis:"domain",kanonis:"pb://planetbintang.com",tujuan:"https://planetbintang.com/"}],
+["com.planetbintang",{jenis:"domain-terbalik",kanonis:"pb://com.planetbintang",tujuan:"https://planetbintang.com/"}]
+]);
+function bersihkan(masukan){if(typeof masukan!=="string")throw new TypeError("Alamat harus berupa teks.");const nilai=masukan.trim();if(!nilai)throw new Error("Alamat tidak boleh kosong.");if(/[\u0000-\u001f\u007f]/.test(nilai))throw new Error("Alamat mengandung karakter kendali.");return nilai;}
+function ambilJalur(nilai){let jalur=nilai;if(/^pb:\/\//i.test(jalur))jalur=jalur.slice(5);else if(/^https?:\/\//i.test(jalur)){const url=new URL(jalur),host=url.hostname.toLowerCase();if(host!=="planetbintang.github.io"&&host!=="planetbintang.com")throw new Error("Domain tidak terdaftar pada pemetaan PB.");if(url.username||url.password)throw new Error("Kredensial URL tidak diperbolehkan.");return{kunci:host,jalur:url.pathname,pencarian:url.search,fragmen:url.hash};}jalur=jalur.replace(/^\/+|\/+$/g,"");return{kunci:jalur.toLowerCase(),jalur:"/",pencarian:"",fragmen:""};}
+function urai(masukan){const asal=bersihkan(masukan),bagian=ambilJalur(asal),data=PEMETAAN.get(bagian.kunci);if(!data)throw new Error("Alamat tidak dikenal. Gunakan identitas, repositori, atau domain PB terdaftar.");const tujuan=new URL(data.tujuan);if(bagian.jalur&&bagian.jalur!=="/")tujuan.pathname=bagian.jalur;tujuan.search=bagian.pencarian;tujuan.hash=bagian.fragmen;return Object.freeze({valid:true,asal,jenis:data.jenis,kanonis:data.kanonis,tujuan:tujuan.href,pemilik:KONFIGURASI.pemilik,repositori:KONFIGURASI.repositori,skema:KONFIGURASI.skema});}
+function keBiner(nilai,lebar=32){const angka=Number(nilai);if(!Number.isSafeInteger(angka)||angka<0||angka>0xffffffff)throw new RangeError("Nilai harus bilangan bulat 0 sampai 4294967295.");if(!Number.isInteger(lebar)||lebar<1||lebar>32)throw new RangeError("Lebar bit harus 1 sampai 32.");return angka.toString(2).padStart(lebar,"0");}
+function dariBiner(teks){if(typeof teks!=="string"||!/^[01]{1,32}$/.test(teks))throw new TypeError("Masukan biner harus berisi 1 sampai 32 digit nol atau satu.");return parseInt(teks,2);}
+function tambahBiner(a,b){const hasil=BigInt(dariBiner(a))+BigInt(dariBiner(b));if(hasil>0xffffffffn)throw new RangeError("Hasil melampaui kapasitas 32 bit.");return{desimal:Number(hasil),biner:hasil.toString(2).padStart(32,"0")};}
+function validasiKonfigurasi(){return Object.values(KONFIGURASI).every(nilai=>typeof nilai==="string"&&nilai.length>0);}
+return Object.freeze({konfigurasi:KONFIGURASI,urai,keBiner,dariBiner,tambahBiner,validasiKonfigurasi});})();
+function tampilkanHasil(elemen,data){elemen.replaceChildren();for(const[label,nilai]of Object.entries(data)){const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=label;dd.textContent=String(nilai);elemen.append(dt,dd);}}
+document.addEventListener("DOMContentLoaded",()=>{const alamat=document.getElementById("alamat"),status=document.getElementById("status"),hasil=document.getElementById("hasil"),angka=document.getElementById("angka"),biner=document.getElementById("biner");
+document.getElementById("urai").addEventListener("click",()=>{try{const d=PB.urai(alamat.value);tampilkanHasil(hasil,{Status:"VALID",Jenis:d.jenis,"Alamat asal":d.asal,"Alamat kanonis":d.kanonis,"Alamat tujuan":d.tujuan,Pemilik:d.pemilik,Repositori:d.repositori,Skema:d.skema});status.textContent="Alamat berhasil diurai dan dipetakan.";}catch(e){hasil.replaceChildren();status.textContent=e.message;}});
+document.getElementById("hitung").addEventListener("click",()=>{try{const n=Number(angka.value);tampilkanHasil(biner,{Desimal:n,"Biner 32 bit":PB.keBiner(n),Heksadesimal:"0x"+n.toString(16).toUpperCase(),"Validasi konfigurasi":PB.validasiKonfigurasi()?"LULUS":"GAGAL"});}catch(e){tampilkanHasil(biner,{Kesalahan:e.message});}});
+alamat.addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("urai").click();});angka.addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("hitung").click();});document.getElementById("urai").click();document.getElementById("hitung").click();});

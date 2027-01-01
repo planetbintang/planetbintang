@@ -1,0 +1,19 @@
+{
+  "nama_lapisan": "github.com",
+  "peran": "Sumber kode dan integrasi repositori",
+  "integrasi": "GitHub Contents API dan Git Trees API",
+  "mode_operasi": "baca_publik",
+  "bergantung_pada": "√/sys",
+  "protokol": "pb://",
+  "repositori": "planetbintang/pb.planetbintang",
+  "cabang": "io",
+  "kontrak_versi": "1.0.0",
+  "status": "terdaftar_belum_terverifikasi",
+  "aturan": [
+    "Pertahankan berkas dan fungsi yang sudah ada.",
+    "Jangan menyimpan rahasia atau token pada antarmuka publik.",
+    "Gunakan HTTPS untuk koneksi backend.",
+    "Validasi jalur, bentuk data, dan hak akses sebelum operasi tulis.",
+    "Catat perubahan penting dan sediakan prosedur pemulihan."
+  ]
+}

@@ -1,0 +1,49 @@
+name: Standarisasi Nama dan Tautan PlanetBintang
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - io
+    paths:
+      - '.github/scripts/standarisasi_nama_dan_tautan.mjs'
+      - '.github/workflows/standarisasi_nama_dan_tautan.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: standarisasi-nama-planetbintang
+  cancel-in-progress: false
+
+jobs:
+  standarisasi:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil seluruh repositori
+        uses: actions/checkout@v4
+        with:
+          ref: io
+          fetch-depth: 0
+      - name: Siapkan Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Terapkan nama Indonesia dan perbarui rujukan
+        run: node .github/scripts/standarisasi_nama_dan_tautan.mjs
+      - name: Periksa perubahan
+        id: perubahan
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "ada=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ada=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Simpan perubahan
+        if: steps.perubahan.outputs.ada == 'true'
+        run: |
+          git config user.name "PlanetBintang Automation"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Standarisasi nama berkas dan pembaruan tautan"
+          git push origin io

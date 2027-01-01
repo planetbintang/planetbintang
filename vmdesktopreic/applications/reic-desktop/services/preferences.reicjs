@@ -1,0 +1,1 @@
+const KEY="planetbintang.reic-desktop.preferences.v1",defaults={theme:"ocean-blue",lastApp:null};export function loadPreferences(){try{return{...defaults,...JSON.parse(localStorage.getItem(KEY)||"{}")};}catch{return{...defaults};}}export function savePreferences(patch){const next={...loadPreferences(),...patch};localStorage.setItem(KEY,JSON.stringify(next));return next;}

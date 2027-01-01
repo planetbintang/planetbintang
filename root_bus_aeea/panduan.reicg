@@ -1,0 +1,12 @@
+ROOT BUS AEEA — PANDUAN OPERASIONAL
+Tujuan: pusat registrasi, komunikasi, keamanan, dan runtime layanan PlanetBintang.
+Pemuatan: gunakan inti.reicjs sebagai titik masuk; impor kelas BUS sesuai kebutuhan aplikasi.
+Registrasi: panggil rootBusAEEA.daftar dengan nama layanan unik dan objek layanan.
+BUS SISTEM: daftarkan reic, reicss, reicjs, reicdb, reicg, ae, ea, ieje, dan nz melalui BusSistem.pasang.
+BUS PROTOKOL: daftarkan pengolah pesan berdasarkan nama protokol; batasi ukuran pesan.
+BUS PERAMBAN: gunakan deteksi fitur untuk memilih strategi, bukan mengandalkan user-agent saja.
+BUS KEAMANAN: tetapkan izin minimum, validasi alamat, dan catat akses yang ditolak.
+BUS RUNTIME: susun dependensi tanpa siklus, jalankan layanan berurutan, pantau status, dan pulihkan layanan opsional.
+Batas keamanan: Blob URL bukan sandbox keamanan. Kode tidak tepercaya wajib dijalankan dalam Worker atau iframe dengan atribut sandbox dan kebijakan izin yang ketat.
+Kompatibilitas: ekstensi .aeea, .reicjs, .reicss, .reicdb, dan .reicg bukan tipe MIME standar. Peramban memerlukan pemuat yang membaca isi berkas dan menyerahkannya ke runtime yang sesuai.
+Penerapan: integrasikan titik masuk ini ke pemuat utama .L setelah pengujian terhadap sistem lama. Jangan menghapus berkas yang sedang digunakan.

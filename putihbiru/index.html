@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0878e8"><meta name="description" content="PUTIHBIRU, lingkungan desktop PlanetBintang yang terhubung dengan RILEMANAJER dan GitHub.">
+<title>PUTIHBIRU · PlanetBintang</title>
+<link rel="stylesheet" href="./gaya.css">
+</head>
+<body>
+<div class="latar"></div><header class="bilahAtas">
+<a class="merek" href="./" aria-label="Beranda PUTIHBIRU"><span class="lambang">PB</span><span><b>PLANETBINTANG</b><small>PUTIHBIRU DESKTOP</small></span></a>
+<div class="statusAtas"><span id="statusJaringan">● TERHUBUNG</span><span id="jam">--:--</span><button data-buka="pengaturan" aria-label="Pengaturan">⚙</button><button id="daya" aria-label="Menu daya">⏻</button></div>
+</header>
+<main class="ruang">
+<aside class="samping"><div class="profil"><div class="avatar">√</div><div><b>PUTIHBIRU</b><small>LINGKUNGAN DESKTOP</small></div></div>
+<nav id="navigasi">
+<button class="aktif" data-halaman="beranda"><i>⌂</i>Beranda</button><button data-halaman="aplikasi"><i>▦</i>Aplikasi</button><button data-halaman="repositori"><i>▤</i>Repositori</button><button data-halaman="data"><i>▥</i>Data dan Tabel</button><button data-halaman="grafik"><i>⌁</i>Grafik Relasi</button><button data-halaman="terminal"><i>›_</i>Terminal</button><button data-halaman="pengaturan"><i>⚙</i>Pengaturan</button>
+</nav><div class="sampingBawah"><span class="titik"></span> MESIN DESKTOP AKTIF <small>PB CORE · RILEWAY</small></div></aside>
+<section class="utama">
+<div class="kepalaHalaman"><div><span class="labelKecil">PLANETBINTANG / LINGKUNGAN</span><h1 id="judulHalaman">Selamat datang di PUTIHBIRU</h1><p id="subjudul">Satu ruang kerja untuk aplikasi, repositori, dan data PlanetBintang.</p></div><div class="tanggal" id="tanggal"></div></div>
+<form class="pencarian" id="formPencarian"><span>⌕</span><input id="masukanCari" autocomplete="off" placeholder="Cari aplikasi, repositori, berkas, atau pb://alamat"><kbd>ENTER</kbd><button aria-label="Cari">⌕</button></form>
+<div id="isiHalaman"></div>
+<footer>PUTIHBIRU · PLANETBINTANG <span>PB://PUTIHBIRU/</span><span id="statusFooter">PENYIMPANAN LOKAL SIAP</span></footer>
+</section></main>
+<div class="lapisan" id="lapisan" aria-hidden="true"><section class="jendela" role="dialog" aria-modal="true" aria-labelledby="judulJendela"><header class="judulJendela"><div><span class="titikJudul"></span><b id="judulJendela">RILEMANAJER</b></div><div><button id="perkecil">—</button><button id="maksimalkan">□</button><button id="tutup">×</button></div></header><div class="isiJendela" id="isiJendela"></div></section></div>
+<div class="notifikasi" id="notifikasi" role="status"></div>
+<script src="./mesin.js"></script>
+</body></html>

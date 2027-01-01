@@ -1,0 +1,20 @@
+NID — LAPORAN PEMANTAUAN
+
+Sistem: NID Infrastruktur Direktori
+Pemilik: PlanetBintang
+Repositori awal: planetbintang/.L
+Cabang awal: io
+
+CAKUPAN
+- Pemantauan pohon folder dan subfolder secara rekursif.
+- Nama, jalur, ekstensi, ukuran, dan SHA setiap berkas.
+- Pengenalan bahasa berdasarkan ekstensi.
+- Pratinjau isi kode saat berkas dipilih.
+- Penulis, pengubah, waktu komit, dan identitas komit dari GitHub.
+- Ekspor indeks monitoring.
+
+ARSITEKTUR
+NID bukan Kubernetes dan bukan Docker. NID merupakan lapisan pemantauan direktori dan kontainer berkas berbasis aplikasi web. Tidak membuat atau mengubah workflow otomatis.
+
+AKURASI
+Metadata penulis dan pengubah bersumber dari catatan Git, bukan verifikasi identitas manusia. Git tidak selalu menyimpan waktu pembuatan fisik berkas. API dapat membatasi atau memotong hasil pohon direktori; antarmuka menampilkan status terbatas jika terjadi.

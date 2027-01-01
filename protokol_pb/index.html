@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087fc8">
+<title>Protokol PB | PlanetBintang</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#12304a;background:#f3f8fc}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fff,#eaf5ff)}
+main{width:min(760px,calc(100% - 32px));margin:8vh auto;padding:30px;background:#fff;border:1px solid #d5e7f5;border-radius:18px;box-shadow:0 18px 55px #174b7020}
+h1{margin:0 0 8px;color:#087fc8}p{line-height:1.65;color:#456078}
+label{display:block;font-weight:650;margin:22px 0 8px}input{width:100%;padding:15px;border:1px solid #b9d5e9;border-radius:10px;font:inherit}
+button,.tautan{display:inline-block;margin:12px 8px 0 0;padding:12px 17px;border:0;border-radius:9px;background:#087fc8;color:#fff;font:inherit;font-weight:650;text-decoration:none;cursor:pointer}
+button.sekunder{background:#e8f3fb;color:#075c91}.hasil{margin-top:18px;padding:15px;border-radius:10px;background:#f0f7fc;overflow-wrap:anywhere}
+code{color:#075c91}footer{margin-top:25px;font-size:.88rem;color:#71879a}
+</style>
+ <link rel="stylesheet" href="pengaturan_tampilan.css">
+</head>
+<body>
+<main>
+<h1>PB Protocol</h1>
+<p>Pengarah alamat PlanetBintang. Masukkan alamat <code>pb://</code> untuk membukanya melalui HTTPS resmi.</p>
+<label for="alamat">Alamat PB</label>
+<input id="alamat" autocomplete="url" spellcheck="false" value="pb://planetbintang.github.io" placeholder="pb://planetbintang.github.io/galeri">
+<div>
+<button id="buka">Buka alamat</button>
+<button class="sekunder" id="daftar">Daftarkan penangan web+pb</button>
+</div>
+<div class="hasil" id="hasil" aria-live="polite">Alamat utama: https://planetbintang.github.io/</div>
+<p>Contoh: <code>pb://planetbintang.github.io/galeri</code>, <code>pb://planetbintang.github.io/perpustakaan</code>, <code>pb://planetbintang.github.io/aireber</code>.</p>
+<footer>PlanetBintang · Protokol alamat versi 1 · Pengalihan hanya ke domain resmi.</footer>
+</main>
+<script src="konfigurasi.js"></script>
+<script src="daftar_layanan.js"></script>
+<script src="aturan_alamat.js"></script>
+<script src="kebijakan_keamanan.js"></script>
+<script src="pemetaan_rute.js"></script>
+<script src="pemeriksaan.js"></script>
+<script src="pengarah.js"></script>
+</body>
+</html>

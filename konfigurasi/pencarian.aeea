@@ -1,0 +1,16 @@
+{
+  "nama_sistem": "PlanetBintang Pencarian Tampilan",
+  "versi": "1",
+  "protokol": "pb",
+  "cabang": "io",
+  "repositori": "planetbintang/.L",
+  "jenis_berkas": [".html", ".aeea"],
+  "pola_alamat": "pb://protokol/folder/domain/berkas",
+  "perilaku_pencarian": "buka_modal_hasil",
+  "perilaku_pratinjau": "render_html_dalam_bingkai_terisolasi",
+  "posisi_kolom": "tengah_area_utama_responsif",
+  "batas_hasil": 80,
+  "cache_pohon_berkas": true,
+  "eksekusi_kode_di_halaman_utama": false,
+  "pertahankan_berkas_lama": true
+}

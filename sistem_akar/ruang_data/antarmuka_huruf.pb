@@ -1,0 +1,1 @@
+{"identitas":"antarmuka_huruf","sistem":"PLANETBINTANG","akar":".","fungsi":"validasi","algoritma":"validasi_berlapis","aktif":true,"standar":"bahasa_indonesia","skema":"pb://","versi":"1.0.0"}

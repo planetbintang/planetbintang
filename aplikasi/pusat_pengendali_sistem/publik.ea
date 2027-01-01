@@ -1,0 +1,9 @@
+PB-EXCHANGE/1
+channel=system.status
+direction=outbound
+payload=service-count,process-count,health,check-count
+encoding=utf-8
+transport=local-event
+channel=system.command
+direction=inbound
+commands=scan,refresh,filter,clear-log

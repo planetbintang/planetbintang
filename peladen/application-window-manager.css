@@ -1,0 +1,61 @@
+/* PlanetBintang .L — modal application window manager */
+#pbApplicationDock{position:fixed;right:18px;bottom:16px;z-index:19990;display:none;gap:8px;flex-wrap:wrap;max-width:min(90vw,520px)}
+#pbApplicationDock.is-visible{display:flex}
+#pbApplicationDock button{border:1px solid #9bc9ec;background:rgba(255,255,255,.94);color:#07569a;padding:9px 13px;border-radius:7px;box-shadow:0 7px 20px #064b8425;font-weight:800}
+#pbApplicationWindow{position:fixed;inset:0;z-index:20000;display:none;align-items:center;justify-content:center;padding:clamp(8px,2vw,24px);background:rgba(4,32,61,.38);backdrop-filter:blur(7px)}
+#pbApplicationWindow.is-open{display:flex}
+#pbApplicationWindow .pb-window-shell{width:min(1180px,100%);height:min(820px,calc(100dvh - 32px));display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(255,255,255,.96);border-radius:12px;background:#f7fbff;box-shadow:0 28px 90px rgba(3,40,78,.34);transform:translateY(0);transition:width .18s,height .18s}
+#pbApplicationWindow.is-maximized{padding:0}
+#pbApplicationWindow.is-maximized .pb-window-shell{width:100%;height:100%;border-radius:0}
+#pbApplicationWindow.is-minimized{display:none}
+#pbApplicationWindow .pb-window-titlebar{height:48px;flex:0 0 48px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 12px 0 16px;color:#104775;background:linear-gradient(100deg,#fff,#e7f4ff);border-bottom:1px solid #c7e0f3;user-select:none}
+#pbApplicationWindow .pb-window-title{display:flex;align-items:center;gap:9px;min-width:0;font-size:13px;font-weight:850}
+#pbApplicationWindow .pb-window-title span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pbApplicationWindow .pb-window-mark{width:27px;height:27px;display:grid;place-items:center;border-radius:6px;color:#fff;background:linear-gradient(145deg,#168fe5,#075ebc)}
+#pbApplicationWindow .pb-window-controls{display:flex;gap:6px;flex:0 0 auto}
+#pbApplicationWindow .pb-window-controls button{min-width:29px;width:auto;height:29px;padding:0 7px;border:1px solid #c5dced;border-radius:6px;background:#fff;color:#145184;font-size:17px;line-height:1}
+#pbApplicationWindow .pb-window-controls button:hover{background:#e5f4ff;border-color:#6db7eb}
+#pbApplicationWindow .pb-window-controls [data-pb-window-close]:hover{background:#fff0f0;color:#b32626;border-color:#efbaba}
+#pbApplicationWindow .pb-window-content{position:relative;flex:1;min-height:0;background:#fff}
+#pbApplicationWindow .pb-window-frame{display:block;width:100%;height:100%;border:0;background:#fff}
+#pbApplicationWindow .pb-window-loading{position:absolute;inset:0;display:grid;place-items:center;color:#4b7192;background:linear-gradient(145deg,#fff,#edf7ff);font-size:13px;pointer-events:none}
+#pbApplicationWindow .pb-window-content.is-loaded .pb-window-loading{display:none}
+#pbApplicationWindow .pb-window-error{position:absolute;inset:auto 14px 14px;padding:9px 12px;border:1px solid #c6dff2;background:#fff;color:#315d80;font-size:11px;box-shadow:0 5px 18px #0b47701a}
+body.pb-window-lock{overflow:hidden}
+@media(max-width:640px){
+ #pbApplicationWindow{padding:0}
+ #pbApplicationWindow .pb-window-shell{width:100%;height:100dvh;max-height:100dvh;border-radius:0}
+ #pbApplicationWindow .pb-window-titlebar{height:46px;flex-basis:46px;padding:0 8px 0 11px}
+ #pbApplicationWindow .pb-window-controls{gap:4px}
+ #pbApplicationWindow .pb-window-controls button{width:29px;height:28px}
+ #pbApplicationDock{right:8px;bottom:8px}
+}
+
+#pbApplicationWindow .pb-window-controls [data-pb-window-external]{font-size:14px;font-weight:800;background:#f4faff}
+#pbApplicationWindow .pb-window-controls [data-pb-window-external]:hover{background:#e3f3ff;color:#075f9d}
+@media(max-width:640px){#pbApplicationWindow .pb-window-controls button{min-width:27px;width:auto;padding:0 6px}}
+
+
+/* √ OS — titlebar and application window controls aligned to the blue/white reference. */
+#pbApplicationWindow{background:rgba(4,38,78,.42)!important;backdrop-filter:blur(8px)!important}
+#pbApplicationWindow .pb-window-shell{width:min(1180px,calc(100vw - 52px));height:min(820px,calc(100dvh - 52px));border:1px solid #b8dcfa!important;border-radius:10px!important;background:#fff!important;box-shadow:0 28px 90px rgba(0,48,112,.32)!important}
+#pbApplicationWindow .pb-window-titlebar{height:48px;flex:0 0 48px;display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 16px;background:linear-gradient(100deg,#087fe8,#0754c8)!important;color:#fff!important;border:0!important}
+#pbApplicationWindow [data-pb-window-title]{color:#fff!important;font-size:14px;font-weight:850;letter-spacing:.01em}
+#pbApplicationWindow .pb-window-actions{display:flex;align-items:center;gap:5px}
+#pbApplicationWindow .pb-window-actions button{width:34px;height:30px;padding:0;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font-size:17px;line-height:1;cursor:pointer}
+#pbApplicationWindow .pb-window-actions button:hover{background:rgba(255,255,255,.26);border-color:#fff}
+#pbApplicationWindow .pb-window-actions [data-pb-window-close]:hover{background:#d92d3a;border-color:#fff}
+#pbApplicationWindow .pb-window-content{position:relative;flex:1;min-height:0;background:#fff}
+#pbApplicationWindow .pb-window-content iframe{display:block;width:100%;height:100%;min-height:0;border:0;background:#fff}
+#pbApplicationDock button{border-radius:3px;background:linear-gradient(100deg,#087fe8,#0754c8);color:#fff;border:1px solid #7bbcff}
+.pb-desktop-sidebar{width:238px!important;padding:10px!important;gap:7px!important;border:1px solid rgba(255,255,255,.96)!important;background:linear-gradient(180deg,rgba(248,252,255,.97),rgba(225,241,255,.94))!important;box-shadow:0 12px 34px rgba(0,75,160,.18)!important}
+.pb-desktop-sidebar a{min-height:58px!important;gap:12px!important;padding:7px 9px!important;border:1px solid #d5e8f8!important;background:linear-gradient(110deg,#fff,#edf7ff)!important;color:#073d91!important;box-shadow:0 4px 12px rgba(0,76,164,.10)!important}
+.pb-desktop-sidebar a:hover,.pb-desktop-sidebar a:focus-visible{background:#fff!important;border-color:#1689f5!important;transform:translateX(3px)}
+.pb-desktop-sidebar a span{flex:0 0 42px!important;width:42px!important;height:42px!important;background:linear-gradient(145deg,#168fff,#0648df)!important;color:#fff!important;font-size:23px!important}
+.pb-desktop-sidebar a b{font-size:14px!important;font-weight:800!important}
+@media(max-width:640px){#pbApplicationWindow{padding:0!important}#pbApplicationWindow .pb-window-shell{width:100vw;height:100dvh;border-radius:0!important}.pb-desktop-sidebar{left:6px!important;width:176px!important}.pb-desktop-sidebar a{min-height:48px!important}.pb-desktop-sidebar a span{flex-basis:34px!important;width:34px!important;height:34px!important}.pb-desktop-sidebar a b{font-size:12px!important}}
+
+/* Hidden state must win over the loading overlay's explicit grid display. */
+#pbApplicationWindow .pb-window-loading[hidden]{display:none!important}
+#pbApplicationWindow .pb-window-loading{z-index:2;text-align:center;padding:20px;font-weight:800;letter-spacing:.04em}
+#pbApplicationWindow .pb-window-content iframe{position:relative;z-index:1}

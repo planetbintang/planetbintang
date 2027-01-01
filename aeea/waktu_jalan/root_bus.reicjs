@@ -1,0 +1,222 @@
+/* ROOT BUS UNIVERSAL PLANETBINTANG
+ * Satu pusat komunikasi untuk subsistem AEEA dan ekstensi internal.
+ * Bus ini mengatur pesan dalam satu konteks halaman; transport lintas proses
+ * atau jaringan wajib memakai adapter eksplisit dan validasi asal.
+ */
+(function (global) {
+  "use strict";
+
+  if (global.PlanetBintangRootBus) return;
+
+  var kanal = Object.create(null);
+  var layanan = Object.create(null);
+  var kesalahan = [];
+  var status = {
+    nama: "PlanetBintang Root Bus",
+    versi: "1.0.0",
+    keadaan: "menyiapkan",
+    dibuat: new Date().toISOString(),
+    pesan: 0,
+    gagal: 0
+  };
+  var batasPendengar = 128;
+  var polaNama = /^[a-z][a-z0-9]*(?:[._:-][a-z0-9]+)*$/;
+
+  function namaValid(nama) {
+    if (typeof nama !== "string" || nama.length > 100 || !polaNama.test(nama)) {
+      throw new TypeError("Nama kanal atau layanan tidak valid.");
+    }
+    return nama;
+  }
+
+  function catat(kode, pesan, rincian) {
+    var entri = {
+      kode: String(kode || "KESALAHAN"),
+      pesan: String(pesan || "Kesalahan tidak diketahui"),
+      waktu: new Date().toISOString()
+    };
+    if (rincian !== undefined) entri.rincian = rincian;
+    kesalahan.push(entri);
+    if (kesalahan.length > 200) kesalahan.shift();
+    status.gagal += 1;
+    if (global.console && typeof global.console.error === "function") {
+      global.console.error("[PlanetBintang Root Bus]", entri);
+    }
+    return entri;
+  }
+
+  function daftarKanal(nama) {
+    namaValid(nama);
+    if (!kanal[nama]) kanal[nama] = [];
+    return kanal[nama];
+  }
+
+  function on(nama, fungsi) {
+    var daftar = daftarKanal(nama);
+    if (typeof fungsi !== "function") throw new TypeError("Pendengar harus berupa fungsi.");
+    if (daftar.length >= batasPendengar) throw new RangeError("Batas pendengar kanal tercapai.");
+    var entri = { fungsi: fungsi, aktif: true };
+    daftar.push(entri);
+    return function berhentiMendengar() {
+      entri.aktif = false;
+      var posisi = daftar.indexOf(entri);
+      if (posisi !== -1) daftar.splice(posisi, 1);
+    };
+  }
+
+  function once(nama, fungsi) {
+    var berhenti;
+    berhenti = on(nama, function (muatan) {
+      berhenti();
+      return fungsi(muatan);
+    });
+    return berhenti;
+  }
+
+  function emit(nama, muatan) {
+    var daftar = daftarKanal(nama).slice();
+    var amplop = {
+      kanal: nama,
+      muatan: muatan === undefined ? null : muatan,
+      waktu: new Date().toISOString(),
+      urutan: ++status.pesan
+    };
+    daftar.forEach(function (entri) {
+      if (!entri.aktif) return;
+      try {
+        var hasil = entri.fungsi(amplop.muatan, amplop);
+        if (hasil && typeof hasil.then === "function") {
+          hasil.catch(function (galat) { catat("PENDENGAR_ASINKRON", galat.message || galat, { kanal: nama }); });
+        }
+      } catch (galat) {
+        catat("PENDENGAR_GAGAL", galat.message || galat, { kanal: nama });
+      }
+    });
+    if (!global.__PB_ROOT_BUS_REMOTE_EMIT__ &&
+        typeof global.__PB_ROOT_BUS_TRANSPORT__ === "function") {
+      try { global.__PB_ROOT_BUS_TRANSPORT__(amplop); }
+      catch (galat) { catat("TRANSPORT_GAGAL", galat.message || galat); }
+    }
+    return amplop;
+  }
+
+  function off(nama, fungsi) {
+    namaValid(nama);
+    var daftar = kanal[nama] || [];
+    kanal[nama] = daftar.filter(function (entri) {
+      if (entri.fungsi === fungsi) entri.aktif = false;
+      return entri.fungsi !== fungsi;
+    });
+    return daftar.length - kanal[nama].length;
+  }
+
+  function register(nama, objek) {
+    namaValid(nama);
+    if (!objek || typeof objek !== "object") throw new TypeError("Layanan harus berupa objek.");
+    if (layanan[nama]) throw new Error("Layanan sudah terdaftar: " + nama);
+    layanan[nama] = Object.freeze({
+      nama: nama,
+      versi: String(objek.versi || "tanpa-versi"),
+      keadaan: "terdaftar",
+      opis: String(objek.opis || objek.deskripsi || ""),
+      kemampuan: Array.isArray(objek.kemampuan) ? objek.kemampuan.slice(0, 32) : [],
+      waktu: new Date().toISOString(),
+      mulai: typeof objek.mulai === "function" ? objek.mulai : null,
+      hentikan: typeof objek.hentikan === "function" ? objek.hentikan : null,
+      periksa: typeof objek.periksa === "function" ? objek.periksa : null
+    });
+    emit("system.registered", { nama: nama, versi: layanan[nama].versi });
+    return layanan[nama];
+  }
+
+  function start(nama) {
+    namaValid(nama);
+    var item = layanan[nama];
+    if (!item) return Promise.reject(new Error("Layanan belum terdaftar: " + nama));
+    if (!item.mulai) return Promise.resolve({ nama: nama, keadaan: "siap" });
+    try {
+      return Promise.resolve(item.mulai()).then(function (hasil) {
+        emit("system.health", { nama: nama, keadaan: "aktif" });
+        return hasil === undefined ? { nama: nama, keadaan: "aktif" } : hasil;
+      }).catch(function (galat) {
+        catat("LAYANAN_GAGAL", galat.message || galat, { nama: nama });
+        throw galat;
+      });
+    } catch (galat) {
+      catat("LAYANAN_GAGAL", galat.message || galat, { nama: nama });
+      return Promise.reject(galat);
+    }
+  }
+
+  function getService(nama) {
+    namaValid(nama);
+    return layanan[nama] || null;
+  }
+
+  function health() {
+    var daftar = Object.keys(layanan).map(function (nama) {
+      var item = layanan[nama];
+      return { nama: nama, versi: item.versi, keadaan: item.keadaan, kemampuan: item.kemampuan.slice() };
+    });
+    return {
+      nama: status.nama,
+      versi: status.versi,
+      keadaan: status.keadaan,
+      pesan: status.pesan,
+      gagal: status.gagal,
+      jumlahKanal: Object.keys(kanal).length,
+      jumlahLayanan: daftar.length,
+      layanan: daftar,
+      kesalahanTerakhir: kesalahan.slice(-20)
+    };
+  }
+
+  function request(nama, muatan) {
+    namaValid(nama);
+    var kanalJawaban = "jawaban:" + nama + ":" + String(Date.now()) + ":" + String(status.pesan + 1);
+    return new Promise(function (selesai, gagal) {
+      var pengaturWaktu = global.setTimeout(function () {
+        berhenti();
+        gagal(new Error("Waktu permintaan Root Bus habis: " + nama));
+      }, 10000);
+      var berhenti = once(kanalJawaban, function (jawaban) {
+        global.clearTimeout(pengaturWaktu);
+        selesai(jawaban);
+      });
+      emit(nama, { permintaan: muatan, kanalJawaban: kanalJawaban });
+    });
+  }
+
+  function report(kode, pesan, rincian) {
+    var entri = catat(kode, pesan, rincian);
+    emit("root.error", entri);
+    return entri;
+  }
+
+  var api = {
+    nama: status.nama,
+    versi: status.versi,
+    on: on,
+    once: once,
+    off: off,
+    emit: emit,
+    publish: emit,
+    request: request,
+    register: register,
+    start: start,
+    getService: getService,
+    health: health,
+    report: report,
+    setState: function (keadaan) {
+      status.keadaan = String(keadaan || "aktif");
+      emit("root.status", health());
+      return status.keadaan;
+    }
+  };
+
+  global.PlanetBintangRootBus = Object.freeze(api);
+  global.PlanetBintang = global.PlanetBintang || {};
+  global.PlanetBintang.Bus = global.PlanetBintangRootBus;
+  api.setState("aktif");
+  emit("root.status", health());
+}(window));

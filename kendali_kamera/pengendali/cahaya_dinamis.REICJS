@@ -1,0 +1,14 @@
+const statusKamera = { aktif: false, perangkat: null, aliran: null };
+export function bacaStatusKamera(){ return { ...statusKamera }; }
+export async function mulaiKamera(kendala = {}) {
+  if (!navigator.mediaDevices?.getUserMedia) throw new Error("Akses kamera tidak didukung perangkat ini.");
+  const aliran = await navigator.mediaDevices.getUserMedia({ video: kendala.video ?? true, audio: kendala.audio ?? false });
+  statusKamera.aktif = true; statusKamera.aliran = aliran;
+  statusKamera.perangkat = aliran.getVideoTracks()[0]?.label ?? "Kamera";
+  return bacaStatusKamera();
+}
+export function hentikanKamera(){
+  statusKamera.aliran?.getTracks().forEach(lintasan => lintasan.stop());
+  statusKamera.aktif = false; statusKamera.aliran = null; statusKamera.perangkat = null;
+  return bacaStatusKamera();
+}

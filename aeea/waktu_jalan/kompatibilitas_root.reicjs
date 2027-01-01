@@ -1,0 +1,60 @@
+/* KOMPATIBILITAS ROOT BUS — semua antarmuka memakai registri pusat AEEA. */
+(function(global){
+"use strict";
+var root=global.PlanetBintangRootBus;
+if(!root)throw new Error("Runtime pusat AEEA belum dimuat.");
+if(global.PBRootBus)return;
+var pelaksana=Object.create(null),penghubung=Object.create(null);
+var kebijakan={asalSama:true,batasWaktu:15000};
+function nama(n){if(typeof n!=="string"||!/^[a-z][a-z0-9_.:-]{1,63}$/i.test(n))throw new TypeError("Nama layanan tidak sah.");return n;}
+function daftarLayanan(namaLayanan,fungsi,izin){
+ nama(namaLayanan);if(typeof fungsi!=="function")throw new TypeError("Pelaksana layanan harus berupa fungsi.");
+ if(pelaksana[namaLayanan])throw new Error("Layanan sudah terdaftar: "+namaLayanan);
+ var hak=Array.isArray(izin)?izin.slice():["baca"];
+ pelaksana[namaLayanan]={fungsi:fungsi,izin:hak};
+ if(!root.getService(namaLayanan))root.register(namaLayanan,{versi:"1.0.0",opis:"Layanan kompatibel melalui pusat AEEA",kemampuan:hak});
+ root.emit("system.registered",{nama:namaLayanan,pusat:"AEEA",antarmuka:"PBRootBus"});
+ return function(){delete pelaksana[namaLayanan];root.emit("system.unregistered",{nama:namaLayanan});};
+}
+function panggil(namaLayanan,muatan,konteks){
+ nama(namaLayanan);var item=pelaksana[namaLayanan];
+ if(!item)return Promise.reject(new Error("Layanan belum terdaftar: "+namaLayanan));
+ var izin=konteks&&konteks.izin||"baca";
+ if(item.izin.indexOf(izin)<0)return Promise.reject(new Error("Izin layanan tidak mencukupi."));
+ return Promise.resolve().then(function(){return item.fungsi(muatan,Object.assign({pemanggil:"sistem",izin:izin},konteks||{}));});
+}
+function daftarPenghubung(skema,fungsi){
+ var k=String(skema||"").toLowerCase().replace(/:$/,"");
+ if(!/^(http|https|ws|wss|internal-event)$/.test(k)||typeof fungsi!=="function")throw new TypeError("Penghubung protokol tidak sah.");
+ penghubung[k]=fungsi;root.emit("protocol.registered",{nama:k});
+}
+function hubungkan(alamat,pilihan){
+ var tujuan;try{tujuan=new URL(alamat,global.location.href);}catch(e){return Promise.reject(new Error("Alamat tidak sah."));}
+ var skema=tujuan.protocol.replace(/:$/,""),fungsi=penghubung[skema];
+ if(!/^(http|https|ws|wss)$/.test(skema))return Promise.reject(new Error("Protokol tidak diizinkan: "+skema));
+ if(kebijakan.asalSama&&/^(http|https)$/.test(skema)&&tujuan.origin!==global.location.origin)return Promise.reject(new Error("Permintaan lintas asal ditolak oleh kebijakan pusat."));
+ if(fungsi)return Promise.resolve(fungsi(tujuan,pilihan||{}));
+ if(skema==="http"||skema==="https"){
+  if(typeof global.fetch!=="function")return Promise.reject(new Error("Fetch tidak tersedia."));
+  var pengendali=typeof global.AbortController==="function"?new global.AbortController():null;
+  var waktu=global.setTimeout(function(){if(pengendali)pengendali.abort();},kebijakan.batasWaktu);
+  var opsi=Object.assign({},pilihan||{});if(pengendali)opsi.signal=pengendali.signal;
+  return global.fetch(tujuan.href,opsi).then(function(r){global.clearTimeout(waktu);return r;},function(e){global.clearTimeout(waktu);throw e;});
+ }
+ if(typeof global.WebSocket!=="function")return Promise.reject(new Error("WebSocket tidak tersedia."));
+ return Promise.resolve(new global.WebSocket(tujuan.href));
+}
+var api={
+ versi:"1.0.0",pemilik:"AEEA",status:function(){return root.health().keadaan;},
+ mulai:function(){return root.setState("aktif");},daftarLayanan:daftarLayanan,panggil:panggil,
+ daftarPenghubung:daftarPenghubung,hubungkan:hubungkan,
+ terbitkan:function(topik,muatan){return root.emit(String(topik).replace(/:/g,"."),muatan);},
+ berlangganan:function(topik,fungsi){return root.on(String(topik).replace(/:/g,"."),fungsi);},
+ kemampuan:function(){return {fetch:typeof global.fetch==="function",webSocket:typeof global.WebSocket==="function",asal:global.location.origin,pusat:"AEEA"};},
+ riwayat:function(){return root.health().kesalahanTerakhir;},layanan:function(){return root.health().layanan.map(function(x){return x.nama;});},
+ pusat:root
+};
+Object.defineProperty(global,"PBRootBus",{value:api,configurable:false,writable:false});
+global.PlanetBintangRootBusCompat=api;
+root.emit("root.compatibility.ready",{antarmuka:"PBRootBus",pusat:"AEEA"});
+}(window));

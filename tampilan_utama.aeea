@@ -1,0 +1,818 @@
+<!-- Sumber tampilan utama PlanetBintang AEEA; dibangun menjadi dokumen peramban saat penerbitan. -->
+<!doctype html>
+<html lang="id" data-pb-ketiklab="on">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#073a5d" />
+    <meta name="pb-auth-api" content="" />
+<meta name="pb-config-api" content="" />
+    <meta name="deployment-revision" content="2026-11-16-planetbintang-reic-home-v2" />
+    <meta name="description" content="PlanetBintang .L — lingkungan operasional terpadu untuk aplikasi, sistem inti, repositori, pengelolaan berkas, domain, infrastruktur, dan layanan digital." />
+    <link rel="icon" href="./media/brand/planetbintang-logo.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./media/brand/planetbintang-logo.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./dashboard.css?v=20261027-home-ai-gallery-v2" />
+    <link rel="stylesheet" href="./auto-isi-form.css?v=20261216-regex-v1" />
+    <link rel="stylesheet" href="./pb-sumberos.css?v=20261216-rootos-v3" />
+    <link rel="stylesheet" href="./control-center.css?v=20261026-control-center-v2" />
+    <link rel="stylesheet" href="./workspace.css?v=20261023-ice-platform-v1" />
+    <link rel="stylesheet" href="./workspace-library-theme.css?v=20261030-library-texture-v2" />
+    <link rel="stylesheet" href="./platform-ui.css?v=20261026-header-harmony-v2" />
+    <link rel="stylesheet" href="./enterprise-map.css?v=20261026-enterprise-pages-v1" />
+    <link rel="stylesheet" href="./network-map-modern.css?v=20261030-network-map-v1" />
+
+    <link rel="stylesheet" href="./snaps.css?v=20261026-snaps-content-fix-v2" />
+    <link rel="stylesheet" href="./air-cloud.css?v=20261026-aircloud-console-v1" />
+    <link rel="stylesheet" href="./air-cloud-enterprise.css?v=20261030-vendordomain-dark-v1" />
+    <link rel="stylesheet" href="./planetbintang-themes.css?v=20261026-header-fix-v3" />
+    <link rel="stylesheet" href="./navigation-fix.css?v=20261030-dropdown-position-v2" />
+    <link rel="stylesheet" href="./common-site-menu.css?v=20261028-common-menu-v1" />
+    <link rel="stylesheet" href="./homepage-text-4px.css?v=20261027-text-10px" />
+    <link rel="stylesheet" href="./content-side-spacing.css?v=20261027-side-5px" />
+    <link rel="stylesheet" href="./desktop-os-menus.css?v=20261028-desktop-os-v1" />
+    <link rel="stylesheet" href="./shared-osmedia-theme.css?v=20261030-logo-filemanager-v2" />
+    <link rel="stylesheet" href="./homepage-osmedia-theme.css?v=20261209-osmedia-parity-v1" />
+    <link rel="stylesheet" href="./rilemanajer-main.css?v=20261117-main-file-manager-v1" />
+    <link rel="stylesheet" href="./github-container.css?v=20261204-internal-github-v1" />
+    {% include_relative tampilan_utama.reicss nomor=0 %}
+    <title>√ OS — PlanetBintang Operating Environment</title>
+
+    {% include_relative tampilan_utama.reicss nomor=1 %}
+
+
+{% include_relative tampilan_utama.reicss nomor=2 %}
+  {% include_relative tampilan_utama.reicss nomor=29 %}
+    <link rel="stylesheet" href="./planetbintang-glass-dew.css?v=20261112-glass-dew-v1" />
+    <link rel="stylesheet" href="./homepage-neutral-effects.css?v=20261116-neutral-text-v1" />
+{% include_relative tampilan_utama.reicss nomor=3 %}
+
+    {% include_relative tampilan_utama.reicss nomor=4 %}
+  <link rel="stylesheet" href="./planetbintang-rounded-1px.css?v=20261119-radius-1px">  <link rel="stylesheet" href="./planetbintang-carton-mode.css?v=20261120-carton-mode-v1" />
+
+{% include_relative tampilan_utama.reicss nomor=5 %}
+
+
+{% include_relative tampilan_utama.reicss nomor=6 %}
+
+
+    {% include_relative tampilan_utama.reicss nomor=7 %}
+
+    <link rel="stylesheet" href="./site-accent-white-blue-dark-abstract.css?v=20261130-white-blue-v1" />
+
+    <!-- PLANETBINTANG DEVICE WEB SYSTEM: FINAL BRIGHT THEME OVERRIDE -->
+    <link rel="stylesheet" href="./reic-theme.css?v=20261204-device-bright-v1" />
+    <link rel="stylesheet" href="./main-menu-sidebar-white-blue.css?v=20261208-floating-text-menu-v2" />
+      <link rel="stylesheet" href="./site-retro-blue-theme.css?v=20261211-retro-menu-universal-v6" />
+
+    {% include_relative tampilan_utama.reicss nomor=8 %}
+
+
+    {% include_relative tampilan_utama.reicss nomor=9 %}
+
+    <link rel="stylesheet" href="./homepage-galeri-theme.css?v=20261216-blue-white-v9" />
+    <link rel="stylesheet" href="./homepage-retro-blue-menus.css?v=20261216-blue-white-menu-v3" />
+
+    <link rel="stylesheet" href="./main-menu-layout-clean.css?v=20261215-menu-layout-v1" />
+    <link rel="stylesheet" href="./√.css?v=20261216-root-os-v3" />
+    <link rel="stylesheet" href="./pb-modal-engine.css?v=20261216-modal-engine-v3" />
+    <link rel="stylesheet" href="./application-window-manager.css?v=20261216-window-v4" />
+
+
+{% include_relative tampilan_utama.reicss nomor=10 %}
+
+
+{% include_relative tampilan_utama.reicss nomor=11 %}
+
+<link rel="stylesheet" href="./pusat/pusat.css?v=20261216-v2">  <link rel="stylesheet" href="./√-layout.css?v=20261216-layout-map-v2" />
+
+{% include_relative tampilan_utama.reicss nomor=12 %}
+    <link rel="stylesheet" href="./pb-visual-system.css?v=20261216-unified-visual-v1" />
+  <link rel="stylesheet" href="./full-viewport-left-menu.css?v=20261216-fullscreen-five-left-v1" />
+  <link rel="stylesheet" href="./bahasa-indonesia.css?v=20261216-id-blue-v1" />
+
+    {% include_relative tampilan_utama.reicss nomor=13 %}
+
+{% include_relative tampilan_utama.reicss nomor=14 %}
+<link rel="stylesheet" href="./resolusi-tinggi.css?v=20261216-hd-v1" />
+
+{% include_relative tampilan_utama.reicss nomor=15 %}
+
+
+    {% include_relative tampilan_utama.reicss nomor=16 %}
+      <link rel="stylesheet" href="./tema-utama-putih-biru.css?v=20261217-putih-biru-v1" />
+
+    {% include_relative tampilan_utama.reicss nomor=17 %}
+
+    <link rel="stylesheet" href="./bit_tampilan.css?v=20261217-bit-layout-v1" />
+    <link rel="stylesheet" href="./tampilan_utama_planetbintang.css?v=20261217-tampilan-utama-v1" />
+      <!-- Pemuat mesin REIC dijalankan melalui pemuat internal pada blok REICJS. -->
+  
+    {% include_relative tampilan_utama.reicss nomor=18 %}
+
+    {% include_relative tampilan_utama.reicss nomor=19 %}
+
+    <link rel="stylesheet" href="./tampilan_putih_biru.css?v=20261217-putih-biru-v1" />
+    <link rel="stylesheet" href="./tata-letak-layar-penuh.css?v=20261217-layar-penuh-v1" />
+    <link rel="stylesheet" href="./lencana_sudut_logo.css?v=20261217-sudut-dua-warna-v1" />
+  
+{% include_relative tampilan_utama.reicss nomor=20 %}
+
+{% include_relative tampilan_utama.reicss nomor=21 %}
+</head>
+  <body>
+
+    <a class="skip-link" href="#repositories" data-system-route="repositories">Lewati ke daftar repositori</a>
+    <nav class="pb-desktop-sidebar" aria-label="Menu aplikasi PlanetBintang">
+      <a href="./aplikasi/" data-pb-os-app="apps" aria-label="Buka Aplikasi Sistem"><span aria-hidden="true">▦</span><b>Aplikasi Sistem</b></a>
+      <a href="./file-manager-modal.html" data-pb-os-app="files" aria-label="Buka RILEMANAJER"><span aria-hidden="true">▰</span><b>RILEMANAJER</b></a>
+      <a href="./BrowserView/" data-pb-os-app="browser" aria-label="Buka Browser"><span aria-hidden="true">◎</span><b>Browser</b></a>
+      <a href="./modern-os-settings.html" data-pb-os-app="settings" aria-label="Buka Pengaturan Sistem"><span aria-hidden="true">⚙</span><b>Pengaturan</b></a>
+      <a href="./shell/" data-pb-os-app="terminal" aria-label="Buka Shell Sistem"><span aria-hidden="true">›_</span><b>Shell</b></a>
+    </nav>
+    <a class="pb-logo-kiri-atas" href="#overview" aria-label="Beranda PlanetBintang" data-system-route="system">
+      <img src="./media/brand/planetbintang-logo.svg" alt="Lambang PlanetBintang" />
+      <span>PLANETBINTANG</span>
+    </a>
+    <header class="topbar" id="top">
+      <a class="brand" href="#overview" aria-label="Kembali ke halaman utama Planetbintang" data-system-route="system">
+        <span class="brand-icon-frame"><img src="./media/brand/planetbintang-logo.svg" alt="Logo sistem Planetbintang" /></span>
+        <span class="brand-wordmark"><strong>PlanetBintang</strong><small>.L · PUSAT SISTEM</small></span>
+      </a>
+      
+      <div class="pb-reference-identity" aria-label="PlanetBintang system identity">
+        <img src="./media/brand/planetbintang-logo.svg" alt="" />
+        <span><b>PB://PLANETBINTANG</b><small>pb://planetbintang</small></span>
+      </div>
+      <nav class="main-nav pb-root-main-nav" aria-label="Navigasi pusat sistem PlanetBintang" aria-description="Menu utama PlanetBintang berisi kelompok sistem berdasarkan jenis perangkat, aplikasi, infrastruktur, member, AI, konten, dan layanan.">
+        <details class="nav-dropdown pb-business-menu" data-menu="business">
+          <summary>PUTIH BIRU PLANET BINTANG PERUSAHAAN BISNIS</summary>
+          <div class="nav-dropdown-menu pb-business-menu-panel" aria-label="Kelompok sistem PlanetBintang">
+            <section class="pb-business-menu-group"><h3>SISTEM OPERASI &amp; APLIKASI</h3>
+              <a href="./webaplikasi/"><b>Aplikasi &amp; Produk</b><small>WebAplikasi, aplikasi layanan, dan produk digital.</small></a>
+              <a href="./vmdesktopreic/"><b>Desktop Virtual</b><small>Desktop, mesin virtual, runtime, dan workspace.</small></a>
+              <a href="./osmedia/"><b>OSMEDIA &amp; Driver</b><small>Komponen OS, driver, dan perangkat lunak sistem.</small></a>
+              <a href="./hosting/"><b>Website &amp; Hosting</b><small>Website, publikasi, hosting, dan pengelolaan web.</small></a>
+            </section>
+            <section class="pb-business-menu-group"><h3>PERANGKAT &amp; BOARD</h3>
+              <a href="./boardvirtual/"><b>Board Virtual</b><small>55 skema terkelompok untuk PC, ponsel, tablet, server, dan sistem.</small></a>
+              <a href="./osmedia/"><b>PC &amp; Laptop</b><small>Pengelolaan perangkat dan komponen komputer.</small></a>
+              <a href="./osmedia/"><b>Seluler &amp; Ponsel</b><small>Perangkat mobile, spesifikasi, IMEI, dan komponen.</small></a>
+              <a href="./galeri/"><b>Komponen Tampilan</b><small>Galeri visual dan referensi tampilan perangkat.</small></a>
+            </section>
+            <section class="pb-business-menu-group"><h3>DOMAIN &amp; INFRASTRUKTUR</h3>
+              <a href="./vendordomain/"><b>VendorDomain</b><small>Pusat kendali domain, DNS, hosting, infrastruktur, dan layanan.</small></a>
+              <a href="./vendordomain/domain-center/"><b>Domain &amp; DNS</b><small>Manajemen domain, host, dan DNS.</small></a>
+              <a href="./vendordomain/cloud/"><b>Cloud &amp; VPS</b><small>Compute, server, penyimpanan, dan jaringan.</small></a>
+              <a href="./protocol/"><b>PB Protocol</b><small>Pengaturan protokol dan integrasi PlanetBintang.</small></a>
+            </section>
+            <section class="pb-business-menu-group"><h3>DASHBOARD &amp; MEMBER</h3>
+              <a href="./vendordomain/dashboard/"><b>Dashboard Member</b><small>Akun, layanan, dan pengelolaan anggota.</small></a>
+              <a href="#workspace/projects" data-system-route="projects"><b>Proyek &amp; Tugas</b><small>Workspace dan papan kerja proyek.</small></a>
+              <a href="#workspace/analytics" data-system-route="analytics"><b>Analitik</b><small>Metrik, status sistem, dan snapshot.</small></a>
+              <a href="./planetbintang-config.html"><b>Konfigurasi Sistem</b><small>Konfigurasi pusat dan pengaturan member.</small></a>
+            </section>
+            <section class="pb-business-menu-group"><h3>AI, RILE &amp; KONTEN</h3>
+              <a href="./aireber/"><b>AI Reber</b><small>Studio AI, asisten, dan otomasi.</small></a>
+              <a href="./rile/"><b>RILE Manajer</b><small>Ruang kerja dan pengelolaan konten.</small></a>
+              <a href="./leksikon/"><b>Perpustakaan</b><small>Referensi dan koleksi digital.</small></a>
+              <a href="./media/"><b>Media &amp; Dokumen</b><small>Media, berita, dan dokumentasi.</small></a>
+            </section>
+            <section class="pb-business-menu-group"><h3>KOMPONEN &amp; LAYANAN</h3>
+              <a href="./vendordomain/billing-payment/"><b>Pembayaran</b><small>Tagihan, harga, dan transaksi layanan.</small></a>
+              <a href="./vendordomain/marketplace/"><b>Marketplace</b><small>Produk dan layanan yang tersedia.</small></a>
+              <a href="./dokumen/"><b>Dokumen Legal &amp; Teknis</b><small>Dokumentasi, blueprint, dan spesifikasi.</small></a>
+              <a href="./routing/"><b>PB Routing</b><small>Routing host, port, IP, dan DNS.</small></a>
+            </section>
+          </div>
+        </details>
+        <details class="nav-dropdown" data-menu="os"><summary>OS</summary><div class="nav-dropdown-menu" aria-label="Submenu OS">
+          <a href="./webaplikasi/" title="Buka pusat aplikasi WebAplikasi."><b>Aplikasi</b><small>Buka pusat aplikasi WebAplikasi.</small></a>
+          <a href="./hosting/" title="Buka workspace hosting."><b>Website</b><small>Buka workspace hosting.</small></a>
+          <a href="./vmdesktopreic/" title="Buka desktop dan workspace REIC."><b>Mesin</b><small>Buka desktop dan workspace REIC.</small></a>
+          <a href="./aireber/" title="Buka studio AI Reber untuk pengembangan kecerdasan buatan dan otomasi."><b>Robotik</b><small>Buka studio AI Reber untuk pengembangan kecerdasan buatan dan otomasi.</small></a>
+          <a href="./osmedia/" title="Buka sistem komponen OS dan pengelolaan driver."><b>Driver</b><small>Buka sistem komponen OS dan pengelolaan driver.</small></a>
+          <a href="./osmedia/" title="Buka sistem komponen OS dan pengelolaan unduhan."><b>Download</b><small>Buka sistem komponen OS dan pengelolaan unduhan.</small></a>
+        </div></details>
+        <details class="nav-dropdown" data-menu="vendordomain"><summary>VENDORDOMAIN</summary><div class="nav-dropdown-menu" aria-label="Submenu VENDORDOMAIN">
+          <a href="./vendordomain/dashboard/" title="Buka dashboard VendorDomain."><b>Dashboard Member</b><small>Buka dashboard VendorDomain.</small></a>
+          <a href="./vendordomain/cloud/" title="Buka workspace cloud dan infrastruktur VendorDomain."><b>Domain VPS</b><small>Buka workspace cloud dan infrastruktur VendorDomain.</small></a>
+          <a href="./vendordomain/domain-center/" title="Buka pusat domain dan DNS."><b>Domain OS</b><small>Buka pusat domain dan DNS.</small></a>
+          <a href="./domain-catalog.html" title="Telusuri domain dan kelola layanan domain."><b>Cari Domain</b><small>Telusuri domain dan kelola layanan domain.</small></a>
+        </div></details>
+        <details class="nav-dropdown" data-menu="seluler-ponsel"><summary>SELULER PONSEL</summary><div class="nav-dropdown-menu" aria-label="Submenu SELULER PONSEL">
+          <a href="./osmedia/" title="Buka sistem perangkat OSMEDIA dan data spesifikasinya."><b>Cek Spesifikasi</b><small>Buka sistem perangkat OSMEDIA dan data spesifikasinya.</small></a>
+          <a href="./osmedia/" title="Buka sistem validasi identitas perangkat OSMEDIA."><b>Cek IMEI</b><small>Buka sistem validasi identitas perangkat OSMEDIA.</small></a>
+          <a href="./osmedia/" title="Kelola komponen perangkat dan sumber daya OSMEDIA."><b>Download Komponen</b><small>Kelola komponen perangkat dan sumber daya OSMEDIA.</small></a>
+          <a href="./webaplikasi/" title="Buka pusat aplikasi dan layanan perangkat seluler."><b>Aplikasi Ponsel</b><small>Buka pusat aplikasi dan layanan perangkat seluler.</small></a>
+        </div></details>
+        <details class="nav-dropdown" data-menu="dashboard"><summary>DASHBOARD</summary><div class="nav-dropdown-menu" aria-label="Submenu DASHBOARD">
+          <a href="#workspace/projects" data-system-route="projects" title="Buka workspace proyek dan tugas lokal."><b>Dashboard Kreasi</b><small>Buka workspace proyek dan tugas lokal.</small></a>
+          <a href="./aireber/" title="Buka AI Reber Studio."><b>Studio AI</b><small>Buka AI Reber Studio.</small></a>
+        </div></details>
+        <details class="nav-dropdown" data-menu="komponen-pelacakan"><summary>KOMPONEN DAN PELACAKAN</summary><div class="nav-dropdown-menu" aria-label="Submenu KOMPONEN DAN PELACAKAN">
+          <a href="./vendordomain/billing-payment/" title="Buka sistem penagihan dan pembayaran VendorDomain."><b>Aplikasi Pembayaran</b><small>Buka sistem penagihan dan pembayaran VendorDomain.</small></a>
+          <a href="./osmedia/" title="Buka sistem komponen dan sumber daya OS."><b>Komponen OS</b><small>Buka sistem komponen dan sumber daya OS.</small></a>
+          <a href="./osmedia/" title="Kelola perangkat dan komponen PC melalui OSMEDIA."><b>Komponen PC</b><small>Kelola perangkat dan komponen PC melalui OSMEDIA.</small></a>
+          <a href="./osmedia/" title="Kelola perangkat dan komponen laptop melalui OSMEDIA."><b>Komponen Laptop</b><small>Kelola perangkat dan komponen laptop melalui OSMEDIA.</small></a>
+          <a href="./osmedia/" title="Kelola perangkat dan komponen seluler melalui OSMEDIA."><b>Komponen Seluler</b><small>Kelola perangkat dan komponen seluler melalui OSMEDIA.</small></a>
+          <a href="./osmedia/" title="Kelola perangkat dan komponen ponsel melalui OSMEDIA."><b>Komponen Ponsel</b><small>Kelola perangkat dan komponen ponsel melalui OSMEDIA.</small></a>
+          <a href="./boardvirtual/" title="Buka 55 skema board virtual dan kelompokkan berdasarkan perangkat serta fungsi sistem."><b>Board Virtual</b><small>55 skema board PC, seluler, tablet, server, IC, chipset, driver, dan layer.</small></a>
+          <a href="./galeri/" title="Buka sistem Galeri untuk pengelolaan media dan tampilan."><b>Komponen Tampilan</b><small>Buka sistem Galeri untuk pengelolaan media dan tampilan.</small></a>
+        </div></details>
+        <details class="nav-dropdown" data-menu="rile"><summary>RILE</summary><div class="nav-dropdown-menu" aria-label="Submenu RILE">
+          <a href="./rile/" title="Buka ruang kerja RILE."><b>RILE Manajer</b><small>Buka ruang kerja RILE.</small></a>
+          <a href="./vendordomain/marketplace/" title="Buka marketplace VendorDomain."><b>Pasar Produk</b><small>Buka marketplace VendorDomain.</small></a>
+          <a href="./dokumen/" title="Buka pusat pengelolaan dokumen dan legal."><b>Dokumen Legal</b><small>Buka pusat pengelolaan dokumen dan legal.</small></a>
+          <a href="./media/" title="Buka pusat media PlanetBintang."><b>Media Berita</b><small>Buka pusat media PlanetBintang.</small></a>
+        </div></details>
+      <a href="./shell/" title="Buka terminal shell VPS PlanetBintang."><b>SHELL</b><small>Terminal VPS, Git, dan runtime.</small></a>
+      <a href="./planetbintang-config.html" title="Pusat konfigurasi internal PlanetBintang dan konfigurasi member."><b>KONFIGURASI</b><small>Konfigurasi sistem dan member.</small></a>
+        </nav>
+      <div class="topbar-actions">
+      <div class="topbar-search-wrap">
+        <form class="topbar-search" id="topbarSearchForm" role="search" aria-label="Pencarian cepat">
+          <input id="topbarSearchInput" type="search" placeholder="Cari sistem, repo, folder…" autocomplete="off" aria-label="Cari sistem, repositori, dan folder" />
+          <button type="submit" aria-label="Cari" title="Cari">⌕</button>
+        </form>
+      </div>
+
+        <button class="icon-button" id="pbGithubAuthButton" type="button" disabled>GitHub Login · API belum disetel</button>
+        <span class="connection-state"><i aria-hidden="true"></i><span id="connectionLabel">Memuat indeks</span></span>
+        <button class="icon-button hub-button" id="syncHubButton" data-sync-hub-trigger type="button" title="Buka Snapshot Hub">Hub</button>
+        <button class="icon-button shell-button" id="shellButton" type="button" aria-expanded="false" aria-controls="shellPanel" title="Buka shell sistem">Shell</button>
+        <button class="icon-button settings-button" id="settingsButton" type="button" aria-expanded="false" aria-controls="settingsPanel" title="Pengaturan dashboard">Pengaturan</button>
+        <a class="icon-button irc-button" href="#workspace/ai" data-system-route="ai" aria-label="Buka RILE IRC AI" title="Buka RILE IRC AI">IRC</a>
+      </div>
+    </header>
+
+    <section class="system-shell panel" id="shellPanel" hidden aria-label="Shell sistem aman">
+      <header class="shell-header"><div><p class="eyebrow">PLANETBINTANG <span>/</span> ROOT SHELL</p><small>Browser safe mode · allowlist baca-saja</small></div><button class="shell-close" id="shellClose" type="button" aria-label="Tutup shell">×</button></header>
+      <div class="shell-disclaimer">Konsol ini menjalankan perintah dashboard yang terdaftar. Tidak menjalankan shell OS, kode bebas, atau isi repo.</div>
+      <div class="shell-output" id="shellOutput" role="log" aria-live="polite" aria-relevant="additions"></div>
+      <form class="shell-form" id="shellForm"><label><span>. &gt;</span><input id="shellInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="help" aria-label="Perintah shell" /></label><button type="submit">Jalankan</button></form>
+    </section>
+
+    <dialog class="sync-hub" id="syncHub" aria-labelledby="syncHubTitle">
+      <header class="sync-hub-heading"><div><p class="eyebrow">PLANETBINTANG <span>/</span> SNAPSHOT HUB</p><h2 id="syncHubTitle">Pusat sinkronisasi</h2><p>Tombol Hub membuka satu status snapshot untuk dashboard, workspace, File Manager, dan halaman platform.</p></div><button class="sync-hub-close" id="syncHubClose" type="button" aria-label="Tutup pusat sinkronisasi">×</button></header>
+      <div class="sync-hub-status" role="status" aria-live="polite"><i id="syncHubDot"></i><span><b id="syncHubState">Memeriksa snapshot</b><small id="syncHubMeta">Menunggu data indeks…</small></span></div>
+      <section class="hub-url-section" aria-labelledby="hubUrlTitle"><div class="hub-url-heading"><span class="eyebrow">ROUTE INDEX / .L</span><h3 id="hubUrlTitle">URL fitur semua repositori</h3><p>Setiap repositori memiliki pintu fitur yang konsisten di root snapshot lokal `.L`.</p></div><div id="syncHubUrls" class="hub-url-list" aria-live="polite"><div class="hub-url-empty">Memuat daftar rute…</div></div></section>
+      <div class="sync-hub-actions"><button class="workspace-primary" id="syncHubRefresh" type="button">Muat ulang daftar rute</button><span class="workspace-secondary">Sinkronisasi snapshot lokal</span></div>
+      <p class="sync-hub-note">URL dibentuk dari nama repositori pada snapshot. Isi privat tidak dibuka; halaman ini hanya menampilkan metadata snapshot lokal.</p>
+    </dialog>
+
+    <aside class="dashboard-sidebar" id="dashboardSidebar" aria-label="Navigasi dashboard">
+      <button class="dashboard-sidebar-toggle" id="dashboardSidebarToggle" type="button" aria-expanded="false" aria-controls="dashboardSidebarNav" aria-label="Perluas navigasi dashboard">
+        <span aria-hidden="true">☰</span><span class="dashboard-sidebar-toggle-label">MENU DASHBOARD</span>
+      </button>
+      <nav id="dashboardSidebarNav" aria-label="Navigasi dashboard">
+        <a href="#overview" data-system-route="system" aria-label="Beranda"><span aria-hidden="true">⌂</span><b>BERANDA</b></a>
+        <a href="#repositories" data-system-route="repositories" aria-label="Repositori"><span aria-hidden="true">▦</span><b>REPOSITORI</b></a>
+        <a href="./file-manager-modal.html" data-system-route="file-manager" data-pb-modal-link aria-label="File Manager"><span aria-hidden="true">▤</span><b>FILE MANAGER</b></a>
+        <a href="#hosts" data-system-route="hosts" aria-label="Domain dan DNS"><span aria-hidden="true">⌘</span><b>DOMAIN &amp; DNS</b></a>
+        <a href="./ptl/" data-system-route="ptl" aria-label="PTL Sistem Elektronik"><span aria-hidden="true">ϟ</span><b>PTL ELEKTRONIK</b></a>
+        <a href="#workspace/projects" data-system-route="projects" aria-label="Proyek"><span aria-hidden="true">◇</span><b>PROYEK</b></a>
+        <a href="#workspace/analytics" data-system-route="analytics" aria-label="Analitik"><span aria-hidden="true">▥</span><b>ANALITIK</b></a>
+        <a href="#workspace/ai" data-system-route="ai" aria-label="Asisten AI"><span aria-hidden="true">✦</span><b>ASISTEN AI</b></a>
+        <a href="#workspace/account" data-system-route="workspace-account" aria-label="Pengaturan"><span aria-hidden="true">⚙</span><b>PENGATURAN</b></a>
+      </nav>
+      <p class="dashboard-sidebar-status"><i aria-hidden="true"></i><span>MENU SISTEM</span></p>
+    </aside>
+    <main class="shell">
+      <section id="controlCenterContent" data-system-page="control-center" hidden aria-live="polite"></section>
+      <section class="hero panel pb-home-hero" id="overview" data-system-page="system" aria-labelledby="heroTitle">
+        <div class="pb-hero-copy">
+          <p class="eyebrow">PB CENTRAL DIRECTORY <span>/</span> REICGLOBAL DIGITAL ECOSYSTEM</p>
+          <p class="pb-os-identity">PUTIH BIRU · PLANET BINTANG · PERUSAHAAN · BISNIS · PRODUK · BANK</p>
+          <p class="pb-os-protocol" aria-label="Protokol PlanetBintang">pb://</p>
+          <h1 id="heroTitle">√ OS</h1>
+          <p class="pb-tagline">REICGLOBAL DIGITAL ECOSYSTEM</p>
+          <p class="hero-description">Pusat layanan digital PlanetBintang. Akses sistem inti, aplikasi, direktori, infrastruktur, dan VMDESKTOPREIC melalui satu halaman terpadu.</p>
+          <div class="hero-meta"><span class="root-chip"><b>.</b> / planetbintang</span><span class="sync-chip" id="snapshotStatus">Memuat snapshot sistem…</span></div>
+          <form class="home-search-form pb-hero-search" id="homeSearchForm" role="search" aria-label="Cari seluruh sistem PlanetBintang">
+            <label class="visually-hidden" for="homeSearchInput">Cari aplikasi, sistem, dokumen, atau repositori</label>
+            <span class="home-search-input-wrap"><input id="homeSearchInput" type="search" placeholder="Cari aplikasi, file, atau web…" autocomplete="off" aria-label="Cari aplikasi, sistem, dokumen, atau repositori" /><span class="home-search-domain-suffix" aria-hidden="true">√</span></span>
+            <button type="submit" class="home-search-submit">⌕ Cari</button>
+          </form>
+        </div>
+        <button class="hero-logo" id="logoEntry" type="button" aria-label="Kembali ke halaman utama" data-system-route="system">
+          <span class="logo-outline"><img src="./media/brand/planetbintang-logo.svg" alt="Logo PlanetBintang" /></span>
+          <span class="logo-entry-label">HALAMAN UTAMA <b>↗</b></span>
+        </button>
+        <div class="hero-corner" aria-hidden="true">REIC <span>001</span></div>
+      </section>
+
+      
+<section id="pb-ekosistem-direktori" class="pb-ekosistem" data-system-page="system" aria-labelledby="pb-ekosistem-judul">
+ <header class="pb-ekosistem-head">
+  <div><p class="pb-ekosistem-kicker">PLANETBINTANG · .L · DIREKTORI TERPADU</p><h2 id="pb-ekosistem-judul">ARSITEKTUR EKOSISTEM PLANETBINTANG</h2><p>Direktori terpadu sistem inti, aplikasi, kecerdasan buatan, infrastruktur, otomatisasi, penyimpanan, integrasi, dan repositori PlanetBintang.</p></div>
+  <div class="pb-ekosistem-stat"><strong>107</strong><span>KARTU SISTEM DAN REPOSITORI</span></div>
+ </header>
+ <div class="pb-ekosistem-tools"><label for="pbEkosistemCari">CARI SISTEM</label><input id="pbEkosistemCari" type="search" placeholder="Cari nama sistem atau fungsi..." autocomplete="off"><span id="pbEkosistemJumlah" aria-live="polite">87 item ditampilkan</span></div>
+ <div class="pb-ekosistem-groups">
+ <section class="pb-ekosistem-group" aria-labelledby="pb-ekosistem-grup-0"><div class="pb-ekosistem-group-head"><div><span class="pb-ekosistem-index">01</span><div><h3 id="pb-ekosistem-grup-0">SISTEM INTI PLANETBINTANG</h3><p>Pusat kendali, protokol, dan fondasi eksekusi.</p></div></div><span class="pb-ekosistem-count">10 ITEM</span></div><div class="pb-ekosistem-grid"><a class="pb-ekosistem-card" href="./"  data-pb-ekosistem-item><span class="pb-ekosistem-symbol">01</span><span class="pb-ekosistem-copy"><b>PLANETBINTANG .L</b><small>Sistem utama dan pusat integrasi</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></a><a class="pb-ekosistem-card" href="./protocol/"  data-pb-ekosistem-item><span class="pb-ekosistem-symbol">02</span><span class="pb-ekosistem-copy"><b>PB PROTOKOL</b><small>Protokol komunikasi sistem</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></a><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">03</span><span class="pb-ekosistem-copy"><b>PB ROOT BUS</b><small>Penghubung sistem inti</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><a class="pb-ekosistem-card" href="./pb-core/"  data-pb-ekosistem-item><span class="pb-ekosistem-symbol">04</span><span class="pb-ekosistem-copy"><b>PB CORE</b><small>Pengendali inti</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></a><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">05</span><span class="pb-ekosistem-copy"><b>PB KERNEL</b><small>Pengelolaan sumber daya sistem</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><a class="pb-ekosistem-card" href="./aeea/"  data-pb-ekosistem-item><span class="pb-ekosistem-symbol">06</span><span class="pb-ekosistem-copy"><b>PB RUNTIME</b><small>Lingkungan eksekusi</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></a><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">07</span><span class="pb-ekosistem-copy"><b>PB INTERFACE</b><small>Antarmuka pengguna</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">08</span><span class="pb-ekosistem-copy"><b>PB CONFIGURATION</b><small>Konfigurasi sistem</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">09</span><span class="pb-ekosistem-copy"><b>PB SECURITY</b><small>Keamanan sistem</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">10</span><span class="pb-ekosistem-copy"><b>PB INTEGRITY</b><small>Pemeriksaan integritas</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article></div></section><section class="pb-ekosistem-group" aria-labelledby="pb-ekosistem-grup-1"><div class="pb-ekosistem-group-head"><div><span class="pb-ekosistem-index">02</span><div><h3 id="pb-ekosistem-grup-1">SISTEM APLIKASI DAN ANTARMUKA</h3><p>Aplikasi utama dan lingkungan operasional.</p></div></div><span class="pb-ekosistem-count">12 ITEM</span></div><div class="pb-ekosistem-grid"><a class="pb-ekosistem-card" href="./galeri/"  data-pb-ekosistem-item><span class="pb-ekosistem-symbol">11</span><span class="pb-ekosistem-copy"><b>GALERI</b><small>Pengelolaan gambar dan media</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></a><a class="pb-ekosistem-card" href="./leksikon/"  data-pb-ekosistem-item><span class="pb-ekosistem-symbol">12</span><span class="pb-ekosistem-copy"><b>PERPUSTAKAAN</b><small>Pengelolaan dokumen dan referensi</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></a><a class="pb-ekosistem-card" href="./vmdesktopreic/"  data-pb-ekosistem-item><span class="pb-ekosistem-symbol">13</span><span class="pb-ekosistem-copy"><b>VMDESKTOPREIC</b><small>Desktop berbasis web</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></a><a class="pb-ekosistem-card" href="./osmedia/"  data-pb-ekosistem-item><span class="pb-ekosistem-symbol">14</span><span class="pb-ekosistem-copy"><b>OSMEDIA</b><small>Sistem media dan aplikasi</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></a><a class="pb-ekosistem-card" href="./rile/"  data-pb-ekosistem-item><span class="pb-ekosistem-symbol">15</span><span class="pb-ekosistem-copy"><b>RILE</b><small>Lingkungan pengelolaan sistem</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></a><a class="pb-ekosistem-card" href="./file-manager-modal.html" data-pb-modal-link data-pb-ekosistem-item><span class="pb-ekosistem-symbol">16</span><span class="pb-ekosistem-copy"><b>RILEMANAJER</b><small>Pengelola berkas</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></a><a class="pb-ekosistem-card" href="./webaplikasi/"  data-pb-ekosistem-item><span class="pb-ekosistem-symbol">17</span><span class="pb-ekosistem-copy"><b>WEBAPLIKASI</b><small>Lingkungan aplikasi web</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></a><a class="pb-ekosistem-card" href="./BrowserView/"  data-pb-ekosistem-item><span class="pb-ekosistem-symbol">18</span><span class="pb-ekosistem-copy"><b>BROWSER</b><small>Penjelajahan web</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></a><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">19</span><span class="pb-ekosistem-copy"><b>TERMINAL</b><small>Antarmuka perintah</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">20</span><span class="pb-ekosistem-copy"><b>IRC</b><small>Komunikasi dan percakapan</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">21</span><span class="pb-ekosistem-copy"><b>SHELL</b><small>Lingkungan perintah sistem</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">22</span><span class="pb-ekosistem-copy"><b>PENGATURAN</b><small>Pengaturan sistem</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article></div></section><section class="pb-ekosistem-group" aria-labelledby="pb-ekosistem-grup-2"><div class="pb-ekosistem-group-head"><div><span class="pb-ekosistem-index">03</span><div><h3 id="pb-ekosistem-grup-2">SISTEM KECERDASAN BUATAN</h3><p>Layanan AI, pengembangan, pencarian, dan otomasi.</p></div></div><span class="pb-ekosistem-count">10 ITEM</span></div><div class="pb-ekosistem-grid"><a class="pb-ekosistem-card" href="./aireber/"  data-pb-ekosistem-item><span class="pb-ekosistem-symbol">23</span><span class="pb-ekosistem-copy"><b>AIREBER</b><small>Sistem kecerdasan buatan</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></a><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">24</span><span class="pb-ekosistem-copy"><b>AICAIR</b><small>Integrasi kecerdasan buatan</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">25</span><span class="pb-ekosistem-copy"><b>AI STUDIO</b><small>Lingkungan pengembangan AI</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">26</span><span class="pb-ekosistem-copy"><b>CHAT REBER</b><small>Antarmuka percakapan AI</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">27</span><span class="pb-ekosistem-copy"><b>AI FILE SYSTEM</b><small>Pengelolaan berkas AI</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">28</span><span class="pb-ekosistem-copy"><b>AI PROJECTS</b><small>Pengelolaan proyek AI</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">29</span><span class="pb-ekosistem-copy"><b>AI SOURCE ARCHIVE</b><small>Penyimpanan sumber AI</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">30</span><span class="pb-ekosistem-copy"><b>AI SEARCH</b><small>Pencarian berbasis AI</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">31</span><span class="pb-ekosistem-copy"><b>AI AUTOMATION</b><small>Otomatisasi AI</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">32</span><span class="pb-ekosistem-copy"><b>AI CODEX</b><small>Pengembangan dan pengolahan kode</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article></div></section><section class="pb-ekosistem-group" aria-labelledby="pb-ekosistem-grup-3"><div class="pb-ekosistem-group-head"><div><span class="pb-ekosistem-index">04</span><div><h3 id="pb-ekosistem-grup-3">SISTEM INFRASTRUKTUR DAN LAYANAN</h3><p>Domain, jaringan, penyimpanan, server, dan layanan bisnis.</p></div></div><span class="pb-ekosistem-count">14 ITEM</span></div><div class="pb-ekosistem-grid"><a class="pb-ekosistem-card" href="./vendordomain/"  data-pb-ekosistem-item><span class="pb-ekosistem-symbol">33</span><span class="pb-ekosistem-copy"><b>HOSTING</b><small>Infrastruktur hosting</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></a><a class="pb-ekosistem-card" href="./vendordomain/"  data-pb-ekosistem-item><span class="pb-ekosistem-symbol">34</span><span class="pb-ekosistem-copy"><b>VENDORDOMAIN</b><small>Pengelolaan domain</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></a><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">35</span><span class="pb-ekosistem-copy"><b>DOMAIN SYSTEM</b><small>Pengelolaan nama domain</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">36</span><span class="pb-ekosistem-copy"><b>DNS SYSTEM</b><small>Pengelolaan DNS</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">37</span><span class="pb-ekosistem-copy"><b>SSL SYSTEM</b><small>Sertifikat keamanan</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">38</span><span class="pb-ekosistem-copy"><b>SERVER SYSTEM</b><small>Pengelolaan server</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">39</span><span class="pb-ekosistem-copy"><b>DATABASE SYSTEM</b><small>Pengelolaan basis data</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">40</span><span class="pb-ekosistem-copy"><b>API SYSTEM</b><small>Layanan antarmuka API</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">41</span><span class="pb-ekosistem-copy"><b>CDN SYSTEM</b><small>Distribusi konten</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">42</span><span class="pb-ekosistem-copy"><b>BACKUP SYSTEM</b><small>Pencadangan data</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><a class="pb-ekosistem-card" href="./NID/"  data-pb-ekosistem-item><span class="pb-ekosistem-symbol">43</span><span class="pb-ekosistem-copy"><b>MONITORING</b><small>Pemantauan infrastruktur</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></a><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">44</span><span class="pb-ekosistem-copy"><b>BILLING</b><small>Pengelolaan tagihan</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><a class="pb-ekosistem-card" href="./aircloud/"  data-pb-ekosistem-item><span class="pb-ekosistem-symbol">45</span><span class="pb-ekosistem-copy"><b>AIRCLOUD</b><small>Sistem penyimpanan awan</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></a><a class="pb-ekosistem-card" href="./ptl/"  data-pb-ekosistem-item><span class="pb-ekosistem-symbol">46</span><span class="pb-ekosistem-copy"><b>PTL ELEKTRONIK</b><small>Sistem elektronik</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></a></div></section><section class="pb-ekosistem-group" aria-labelledby="pb-ekosistem-grup-4"><div class="pb-ekosistem-group-head"><div><span class="pb-ekosistem-index">05</span><div><h3 id="pb-ekosistem-grup-4">PENGEMBANGAN DAN OTOMATISASI</h3><p>Pengelolaan pembuatan, pemeriksaan, dan penerbitan sistem.</p></div></div><span class="pb-ekosistem-count">15 ITEM</span></div><div class="pb-ekosistem-grid"><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">47</span><span class="pb-ekosistem-copy"><b>WORKFLOW CENTER</b><small>Pusat alur kerja dan penerbitan</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">48</span><span class="pb-ekosistem-copy"><b>REIC AUTOBUILDER</b><small>Pembangun sistem otomatis</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">49</span><span class="pb-ekosistem-copy"><b>PB AUTOMATION</b><small>Otomatisasi operasi sistem</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">50</span><span class="pb-ekosistem-copy"><b>PB AUTO CONFIGURATION</b><small>Penerapan konfigurasi otomatis</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">51</span><span class="pb-ekosistem-copy"><b>PB AUTO REPAIR</b><small>Pemeriksaan dan perbaikan otomatis</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">52</span><span class="pb-ekosistem-copy"><b>PB FILE GENERATOR</b><small>Pembuat berkas sistem</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">53</span><span class="pb-ekosistem-copy"><b>PB SYSTEM GENERATOR</b><small>Pembuat struktur sistem</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">54</span><span class="pb-ekosistem-copy"><b>PB PORT SYSTEM</b><small>Pengelolaan port layanan</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">55</span><span class="pb-ekosistem-copy"><b>PB DEPLOYMENT</b><small>Pengelolaan penerapan sistem</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">56</span><span class="pb-ekosistem-copy"><b>PB GITHUB INTEGRATION</b><small>Integrasi repositori GitHub</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">57</span><span class="pb-ekosistem-copy"><b>PB PAGES PUBLISHER</b><small>Penerbitan GitHub Pages</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">58</span><span class="pb-ekosistem-copy"><b>PB INTEGRITY CHECKER</b><small>Pemeriksa integritas berkas</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">59</span><span class="pb-ekosistem-copy"><b>PB SOURCE MANAGER</b><small>Pengelola sumber kode</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">60</span><span class="pb-ekosistem-copy"><b>PB VERSION CONTROL</b><small>Pengendalian versi</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">61</span><span class="pb-ekosistem-copy"><b>PB PROCESS MANAGER</b><small>Pengelolaan proses sistem</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article></div></section><section class="pb-ekosistem-group" aria-labelledby="pb-ekosistem-grup-5"><div class="pb-ekosistem-group-head"><div><span class="pb-ekosistem-index">06</span><div><h3 id="pb-ekosistem-grup-5">PENYIMPANAN DAN EKSTENSI</h3><p>Lapisan penyimpanan dan format berkas internal PlanetBintang.</p></div></div><span class="pb-ekosistem-count">16 ITEM</span></div><div class="pb-ekosistem-grid"><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">62</span><span class="pb-ekosistem-copy"><b>AE</b><small>Penyimpanan utama</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">63</span><span class="pb-ekosistem-copy"><b>EA</b><small>Penyimpanan publik</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">64</span><span class="pb-ekosistem-copy"><b>AEEA</b><small>Tampilan dan fungsi</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">65</span><span class="pb-ekosistem-copy"><b>IEJE</b><small>Lapisan sistem</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">66</span><span class="pb-ekosistem-copy"><b>NZ</b><small>Inti batas dan latar belakang</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">67</span><span class="pb-ekosistem-copy"><b>REICDB</b><small>Basis data REIC</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">68</span><span class="pb-ekosistem-copy"><b>.AEEA</b><small>.aeea · berkas tampilan dan fungsi</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">69</span><span class="pb-ekosistem-copy"><b>.AE</b><small>.ae · berkas penyimpanan utama</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">70</span><span class="pb-ekosistem-copy"><b>.EA</b><small>.ea · berkas penyimpanan publik</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">71</span><span class="pb-ekosistem-copy"><b>.IEJE</b><small>.ieje · berkas lapisan sistem</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">72</span><span class="pb-ekosistem-copy"><b>.NZ</b><small>.nz · berkas inti batas dan latar</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">73</span><span class="pb-ekosistem-copy"><b>.REIC</b><small>.reic · berkas sistem REIC</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">74</span><span class="pb-ekosistem-copy"><b>.REICSS</b><small>.reicss · lembar gaya REIC</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">75</span><span class="pb-ekosistem-copy"><b>.REICJS</b><small>.reicjs · skrip REIC</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">76</span><span class="pb-ekosistem-copy"><b>.REICG</b><small>.reicg · berkas teks dan konfigurasi</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">77</span><span class="pb-ekosistem-copy"><b>.REICDB</b><small>.reicdb · basis data REIC</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article></div></section>
+ <section id="pb-ekosistem-operasional" class="pb-ekosistem-group" aria-labelledby="pb-ekosistem-operasional-judul"><div class="pb-ekosistem-group-head"><div><span class="pb-ekosistem-index">07</span><div><h3 id="pb-ekosistem-operasional-judul">FITUR PENDUKUNG OPERASIONAL</h3><p>Identitas, kendali akses, komunikasi, penjadwalan, pencatatan, dan pemeriksaan layanan.</p></div></div><span class="pb-ekosistem-count">8 FITUR BARU</span></div><div class="pb-ekosistem-grid"><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">80</span><span class="pb-ekosistem-copy"><b>PB IDENTITY</b><small>Pengelolaan identitas sistem dan profil pengguna</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">•</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">81</span><span class="pb-ekosistem-copy"><b>PB ACCESS CONTROL</b><small>Pengaturan hak akses dan peran pengguna</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">•</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">82</span><span class="pb-ekosistem-copy"><b>PB NOTIFICATION</b><small>Pengiriman pemberitahuan dan informasi sistem</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">•</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">83</span><span class="pb-ekosistem-copy"><b>PB EVENT BUS</b><small>Distribusi peristiwa antarlayanan</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">•</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">84</span><span class="pb-ekosistem-copy"><b>PB SCHEDULER</b><small>Penjadwalan tugas dan proses berkala</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">•</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">85</span><span class="pb-ekosistem-copy"><b>PB AUDIT LOG</b><small>Pencatatan aktivitas dan jejak perubahan</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">•</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">86</span><span class="pb-ekosistem-copy"><b>PB CACHE MANAGER</b><small>Pengelolaan tembolok untuk akses data</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">•</span></article><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">87</span><span class="pb-ekosistem-copy"><b>PB HEALTH CHECK</b><small>Pemeriksaan kesiapan dan kesehatan layanan</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">•</span></article></div></section>
+
+ </div>
+ <section id="pb-ekosistem-integrasi" class="pb-ekosistem-group" aria-labelledby="pb-ekosistem-integrasi-judul"><div class="pb-ekosistem-group-head"><div><span class="pb-ekosistem-index">08</span><div><h3 id="pb-ekosistem-integrasi-judul">STRUKTUR INTEGRASI UTAMA</h3><p>Pusat integrasi dan layanan utama yang membentuk ekosistem PlanetBintang.</p></div></div><span class="pb-ekosistem-count">16 ITEM</span></div><div class="pb-ekosistem-grid"><a class="pb-ekosistem-card" href="./" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">88</span><span class="pb-ekosistem-copy"><b>PLANETBINTANG .L</b><small>Pusat sistem utama PlanetBintang</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></a><a class="pb-ekosistem-card" href="./protocol/" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">89</span><span class="pb-ekosistem-copy"><b>PB PROTOKOL</b><small>Protokol komunikasi dan pertukaran data</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></a><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">90</span><span class="pb-ekosistem-copy"><b>PB ROOT BUS</b><small>Penghubung komunikasi antarsistem</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><a class="pb-ekosistem-card" href="./pb-core/" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">91</span><span class="pb-ekosistem-copy"><b>PB CORE</b><small>Pengendali inti ekosistem</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></a><a class="pb-ekosistem-card" href="./aireber/" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">92</span><span class="pb-ekosistem-copy"><b>AIREBER</b><small>Layanan kecerdasan buatan terintegrasi</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></a><a class="pb-ekosistem-card" href="./vmdesktopreic/" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">93</span><span class="pb-ekosistem-copy"><b>VMDESKTOPREIC</b><small>Lingkungan desktop berbasis web</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></a><a class="pb-ekosistem-card" href="./file-manager-modal.html" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">94</span><span class="pb-ekosistem-copy"><b>RILEMANAJER</b><small>Pengelolaan berkas dan penyimpanan</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></a><a class="pb-ekosistem-card" href="./galeri/" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">95</span><span class="pb-ekosistem-copy"><b>GALERI</b><small>Pengelolaan gambar dan media</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></a><a class="pb-ekosistem-card" href="./leksikon/" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">96</span><span class="pb-ekosistem-copy"><b>PERPUSTAKAAN</b><small>Pengelolaan dokumen dan referensi</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></a><a class="pb-ekosistem-card" href="./osmedia/" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">97</span><span class="pb-ekosistem-copy"><b>OSMEDIA</b><small>Lingkungan media dan aplikasi</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></a><a class="pb-ekosistem-card" href="./vendordomain/" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">98</span><span class="pb-ekosistem-copy"><b>HOSTING</b><small>Layanan dan infrastruktur hosting</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></a><a class="pb-ekosistem-card" href="./vendordomain/" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">99</span><span class="pb-ekosistem-copy"><b>VENDORDOMAIN</b><small>Pengelolaan domain dan layanan DNS</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></a><a class="pb-ekosistem-card" href="./aircloud/" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">100</span><span class="pb-ekosistem-copy"><b>AIRCLOUD</b><small>Penyimpanan dan layanan awan</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></a><a class="pb-ekosistem-card" href="./webaplikasi/" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">101</span><span class="pb-ekosistem-copy"><b>WEBAPLIKASI</b><small>Lingkungan aplikasi berbasis web</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></a><article class="pb-ekosistem-card" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">102</span><span class="pb-ekosistem-copy"><b>IRC</b><small>Komunikasi dan percakapan sistem</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></article><a class="pb-ekosistem-card" href="./ptl/" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">103</span><span class="pb-ekosistem-copy"><b>PTL ELEKTRONIK</b><small>Sistem dan layanan elektronik</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></a></div></section><section id="pb-ekosistem-repositori" class="pb-ekosistem-group" aria-labelledby="pb-ekosistem-repositori-judul"><div class="pb-ekosistem-group-head"><div><span class="pb-ekosistem-index">09</span><div><h3 id="pb-ekosistem-repositori-judul">STRUKTUR REPOSITORI PLANETBINTANG</h3><p>Akses repositori utama, aplikasi inti, dan lingkungan repositori A–Z.</p></div></div><span class="pb-ekosistem-count">6 ITEM</span></div><div class="pb-ekosistem-grid"><a class="pb-ekosistem-card" href="https://github.com/planetbintang/.L" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">104</span><span class="pb-ekosistem-copy"><b>planetbintang/.L</b><small>Pusat sistem utama</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></a><a class="pb-ekosistem-card" href="https://github.com/planetbintang/galeri" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">105</span><span class="pb-ekosistem-copy"><b>planetbintang/galeri</b><small>Sistem galeri dan media</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></a><a class="pb-ekosistem-card" href="https://github.com/planetbintang/vmdesktopreic" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">106</span><span class="pb-ekosistem-copy"><b>planetbintang/vmdesktopreic</b><small>Sistem desktop PlanetBintang</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></a><a class="pb-ekosistem-card" href="https://github.com/planetbintang/webaplikasi" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">107</span><span class="pb-ekosistem-copy"><b>planetbintang/webaplikasi</b><small>Sistem aplikasi web</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></a><a class="pb-ekosistem-card" href="https://github.com/planetbintang/aireber" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">108</span><span class="pb-ekosistem-copy"><b>planetbintang/aireber</b><small>Sistem kecerdasan buatan</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></a><a class="pb-ekosistem-card" href="https://github.com/planetbintang" data-pb-ekosistem-item><span class="pb-ekosistem-symbol">109</span><span class="pb-ekosistem-copy"><b>Repositori A–Z</b><small>Lingkungan repositori PlanetBintang</small></span><span class="pb-ekosistem-arrow" aria-hidden="true">↗</span></a></div></section>
+<footer class="pb-ekosistem-footer"><div><b>STRUKTUR REPOSITORI</b><p><code>planetbintang/.L/</code> pusat sistem · <code>planetbintang/galeri/</code> galeri · <code>planetbintang/vmdesktopreic/</code> desktop · <code>planetbintang/webaplikasi/</code> aplikasi web · <code>planetbintang/aireber/</code> AI · repositori A–Z lingkungan repositori.</p></div><a href="https://github.com/planetbintang" target="_blank" rel="noopener">REPOSITORI PLANETBINTANG ↗</a></footer>
+</section>
+{% include_relative tampilan_utama.reicjs nomor=0 %}
+<section class="pb-app-launcher" data-system-page="system" aria-labelledby="pbAppTitle">
+        <div class="pb-section-head pb-main-menu-heading"><div><p class="pb-menu-kicker">PB CENTRAL DIRECTORY · REICGLOBAL DIGITAL ECOSYSTEM</p><h2 id="pbAppTitle"><span>▦</span> MAIN MENU — ALL SERVICES</h2></div><a href="#commonSiteMenuTitle">SELURUH LAYANAN <span>→</span></a></div>
+        <div class="pb-app-grid">
+          <a class="pb-app-card" href="./BrowserView/" data-pb-modal-link><span class="pb-app-icon app-blue">◎</span><b>BROWSERVIEW</b><small>Browser WebView</small></a>
+          <a class="pb-app-card" href="./protocol/" data-pb-modal-link><span class="pb-app-icon app-blue2">⌘</span><b>PROTOKOL PB</b><small>PB Core &amp; Routing Manager</small></a>
+          <a class="pb-app-card" href="./pb-core/" data-pb-modal-link><span class="pb-app-icon app-navy">PB</span><b>PB CORE</b><small>Pusat Kendali PlanetBintang</small></a>
+          <a class="pb-app-card" href="./vmdesktopreic/"><span class="pb-app-icon app-blue">▱</span><b>VMDESKTOPREIC</b><small>VIRTUAL SYSTEM · DESKTOP OS</small></a>
+          <a class="pb-app-card" href="./file-manager-modal.html" data-pb-modal-link><span class="pb-app-icon app-purple">▰</span><b>RILEMANAJER</b><small>Pengelola Berkas &amp; Direktori</small></a>
+          <button class="pb-app-card" type="button" data-pb-open="shell"><span class="pb-app-icon app-green">›_</span><b>Terminal Shell</b><small>Akses Shell</small></button>
+          <a class="pb-app-card" href="./leksikon/"><span class="pb-app-icon app-blue2">▱</span><b>Perpustakaan</b><small>Library 7D</small></a>
+          <button class="pb-app-card" type="button" data-pb-open="settings"><span class="pb-app-icon app-teal">⚙</span><b>Pengaturan</b><small>Konfigurasi</small></button>
+          <a class="pb-app-card" href="./reic/"><span class="pb-app-icon app-orange">⬡</span><b>REIC Explorer</b><small>Komponen REIC</small></a>
+          <a class="pb-app-card" href="./vendordomain/"><span class="pb-app-icon app-violet">◎</span><b>VendorDomain</b><small>Domain &amp; Hosting</small></a>
+          <a class="pb-app-card" href="./NID/" data-pb-modal-link><span class="pb-app-icon app-teal">◉</span><b>NID MONITORING</b><small>Indeks dan pemantauan sistem</small></a>
+          <a class="pb-app-card" href="./DEWASA/NID/" data-pb-modal-link><span class="pb-app-icon app-blue">⌕</span><b>DEWASA EXPLORER</b><small>Penjelajah dan mesin pencarian</small></a>
+          <a class="pb-app-card" href="./irvz/" data-pb-modal-link><span class="pb-app-icon app-navy">▣</span><b>IRVZ SERVER PACKAGE</b><small>Paket dan layanan server</small></a>
+          <a class="pb-app-card" href="./aeea/" data-pb-modal-link><span class="pb-app-icon app-purple">✦</span><b>AEEA RUNTIME</b><small>Arsitektur dan runtime AEEA</small></a>
+          <a class="pb-app-card" href="./aeea/pandi/" data-pb-modal-link><span class="pb-app-icon app-info">◇</span><b>PANDI.ID REGISTRY</b><small>Registri domain dan DNS</small></a>
+          <a class="pb-app-card" href="./osmedia/"><span class="pb-app-icon app-lime">☁</span><b>OSMEDIA</b><small>Virtual Machine</small></a>
+          <a class="pb-app-card" href="./dokumen/"><span class="pb-app-icon app-info">●</span><b>REIC Dokumen</b><small>Dokumentasi</small></a>
+          <a class="pb-app-card" href="./boardvirtual/" aria-label="Buka Board Virtual PlanetBintang"><span class="pb-app-icon app-blue">▦</span><b>BOARD VIRTUAL</b><small>PUTIH BIRU PLANETBINTANG • PERANGKAT &amp; KOMPONEN • 55 SKEMA</small></a>
+          <a class="pb-app-card" href="#workspace/features" data-system-route="features"><span class="pb-app-icon app-navy">▦</span><b>Desain</b><small>Template UI</small></a>
+        </div>
+      </section>
+
+{% include_relative tampilan_utama.reicss nomor=22 %}
+<section id="pb1500FileCatalog" data-system-page="system" aria-labelledby="pb1500FileTitle">
+  <div class="pb1500-head"><div><p class="pb1500-kicker">PLANETBINTANG / INVENTARIS TAMPILAN</p><h2 id="pb1500FileTitle">1.500 BERKAS SISTEM</h2><p class="pb1500-summary">Katalog visual nama berkas berbahasa Indonesia dengan ekstensi internal PlanetBintang dan eksternal. Entri ini hanya untuk tampilan utama, bukan pembuatan berkas fisik.</p></div><span class="pb1500-total" id="pb1500Total">1.500 ENTRI</span></div>
+  <div class="pb1500-tools"><input id="pb1500Search" type="search" placeholder="Cari nama berkas atau ekstensi…" autocomplete="off" aria-label="Cari katalog berkas" /><select id="pb1500Type" aria-label="Saring jenis ekstensi"><option value="all">SEMUA EKSTENSI</option><option value="internal">INTERNAL PLANETBINTANG</option><option value="external">EKSTERNAL</option></select></div>
+  <div class="pb1500-grid" id="pb1500Grid" aria-live="polite"></div>
+  <div class="pb1500-foot"><span id="pb1500Status">Menampilkan 50 dari 1.500 entri</span><div class="pb1500-pages"><button id="pb1500Prev" type="button" disabled>SEBELUMNYA</button><button id="pb1500Next" type="button">BERIKUTNYA</button></div></div>
+</section>
+{% include_relative tampilan_utama.reicjs nomor=1 %}
+
+<section id="pbCenterHub" data-system-page="system"><div class="pb-center-kicker">PB CENTRAL DIRECTORY / REICGLOBAL</div><h2>MAIN MENU — ALL SERVICES</h2><p>Direktori utama seluruh layanan PlanetBintang. Pilih kartu untuk membuka sistem dan layanan terkait.</p><div id="pbCenterGrid"></div></section>      <section class="pb-root-files-launcher" data-system-page="system" aria-labelledby="pbRootFilesTitle">
+  <div class="pb-root-files-head"><div><p>ENTERPRISE FILE MANAGEMENT / ROOT .L</p><h2 id="pbRootFilesTitle">PLANETBINTANG PUSAT DASHBOARD</h2><small>Pusat kendali terpusat untuk seluruh kategori file, aplikasi, layanan, dan sistem yang terdaftar di root repositori PlanetBintang .L.</small></div><a href="./root-files-dashboard.html">BUKA PLANETBINTANG PUSAT DASHBOARD <span aria-hidden="true">→</span></a></div>
+  <div class="pb-root-files-types"><span>HTML · HALAMAN</span><span>MD · DOKUMENTASI</span><span>JS · RUNTIME</span><span>CSS · TEMA</span><span>YML · KONFIGURASI</span><span>MEDIA · IDENTITAS</span><span>SISTEM · REPO</span></div>
+</section>
+{% include_relative tampilan_utama.reicss nomor=23 %}
+<section class="pb-core-systems" id="pb-core-systems" data-system-page="system" aria-labelledby="pbCoreSystemsTitle">
+  <div class="pb-core-heading">
+    <div><p class="pb-core-kicker">PLANETBINTANG / ENTERPRISE SYSTEM ARCHITECTURE</p><h2 id="pbCoreSystemsTitle">5 MENU SISTEM INTI</h2><p class="pb-core-subtitle">Pusat kendali terpadu untuk sistem inti, runtime, layanan, data, dan berkas pada root .L.</p></div>
+    <span>CORE · APPLICATION · DATA · INFRASTRUCTURE · OPERATIONS</span>
+  </div>
+  <div class="pb-core-grid pb-enterprise-core-grid">
+    <a class="pb-core-card pb-enterprise-core-card" href="./"><div class="pb-core-image-wrap"><span class="pb-core-index">CORE 01</span><div class="pb-enterprise-symbol">PB</div></div><div class="pb-core-card-copy"><h3>PLANETBINTANG CORE</h3><p>Sistem inti ekosistem PlanetBintang: kernel platform, standar sistem, registry, runtime layanan, dan integrasi antarsistem.</p><b>PLATFORM · CORE · REGISTRY</b></div></a>
+    <a class="pb-core-card pb-enterprise-core-card" href="./webaplikasi/"><div class="pb-core-image-wrap"><span class="pb-core-index">CORE 02</span><div class="pb-enterprise-symbol">APP</div></div><div class="pb-core-card-copy"><h3>APPLICATION &amp; WORKSPACE</h3><p>Pusat aplikasi, desktop, workspace, navigasi, halaman layanan, dan pengelolaan pengalaman pengguna.</p><b>APPLICATION · WORKSPACE · UI</b></div></a>
+    <a class="pb-core-card pb-enterprise-core-card" href="./aireber/"><div class="pb-core-image-wrap"><span class="pb-core-index">CORE 03</span><div class="pb-enterprise-symbol">DATA</div></div><div class="pb-core-card-copy"><h3>DATA &amp; STORAGE</h3><p>Inventaris file, penyimpanan, database, konfigurasi, cache, media, dan integrasi AIREBER.</p><b>DATA · STORAGE · AIREBER</b></div></a>
+    <a class="pb-core-card pb-enterprise-core-card" href="./vendordomain/"><div class="pb-core-image-wrap"><span class="pb-core-index">CORE 04</span><div class="pb-enterprise-symbol">NET</div></div><div class="pb-core-card-copy"><h3>INFRASTRUCTURE &amp; NETWORK</h3><p>Domain, DNS, hosting, cloud, server, jaringan, sertifikat, dan layanan infrastruktur.</p><b>DOMAIN · CLOUD · NETWORK</b></div></a>
+    <a class="pb-core-card pb-enterprise-core-card" href="./automation/"><div class="pb-core-image-wrap"><span class="pb-core-index">CORE 05</span><div class="pb-enterprise-symbol">OPS</div></div><div class="pb-core-card-copy"><h3>SECURITY &amp; OPERATIONS</h3><p>Automasi, audit, monitoring, backup, izin akses, log aktivitas, validasi, dan pemeliharaan.</p><b>SECURITY · AUTOMATION · AUDIT</b></div></a>
+  </div>
+  <div class="pb-enterprise-dashboard-link"><span><b>ENTERPRISE CONTROL CENTER</b><small>Dashboard terpusat untuk pemantauan sistem dan akses layanan</small></span><a href="./enterprise-dashboard.html">BUKA DASHBOARD <span aria-hidden="true">→</span></a></div>
+</section>
+{% include_relative tampilan_utama.reicss nomor=24 %}
+
+
+      <section class="pb-dashboard-cards" data-system-page="system" aria-label="Ringkasan informasi PlanetBintang">
+        <article class="pb-info-card pb-info-system"><h2>▥ Informasi Sistem</h2><p>REPOSITORI TERINDEKS <strong id="metricTotal">—</strong></p><p>PUBLIK <strong id="metricPublic">—</strong></p><p>PRIVAT <strong id="metricPrivate">—</strong></p><p>GITHUB PAGES <strong id="metricPages">—</strong></p><p>INDEKS SHA-256 <strong id="metricHash">Menunggu snapshot</strong></p></article>
+        <article class="pb-info-card pb-info-activity"><h2>ϟ Status &amp; Aktivitas</h2><p><i class="pb-status-dot"></i><span id="connectionLabelCard">Memuat status koneksi</span></p><p>Snapshot <strong id="pbSnapshotCard">Menunggu data</strong></p><p>Inventaris <strong id="pbInventoryCard">Menunggu indeks</strong></p><p>Runtime <strong id="pbRuntimeCard">Pemeriksaan browser</strong></p></article>
+        <article class="pb-info-card pb-info-features"><h2>★ Fitur Unggulan</h2><p>✓ REIC Autonomous Engine &amp; Development Orchestrator</p><p>✓ 50 Sistem Inti · 50 Tahap Pembangunan</p><p>✓ RILEMANAGER · File System · Database</p><p>✓ VMDESKTOPREIC · OS MEDIA VM</p><p>✓ Security · QA · Deployment Gates</p></article>
+        <article class="pb-info-card pb-info-about"><h2>ⓘ Tentang PlanetBintang</h2><div><img src="./media/brand/planetbintang-logo.svg" alt="" /><p>Ekosistem digital untuk membangun, mengelola, dan mengembangkan aplikasi, infrastruktur, domain, media, serta sistem berbasis REIC.</p></div><a href="./reic/">Pelajari Lebih Lanjut →</a></article>
+      </section>
+
+      <section class="pb-page-analytics" id="reicPageAnalytics" data-system-page="system" aria-labelledby="reicPageAnalyticsTitle">
+        <div class="pb-page-analytics-heading"><div><p class="eyebrow">REIC RUNTIME / OBSERVABILITY</p><h2 id="reicPageAnalyticsTitle">STATISTIK TAMPILAN HALAMAN UTAMA</h2><p>Penghitungan tampilan halaman utama pada browser ini menggunakan runtime REIC.</p></div><span class="pb-page-analytics-badge">LOCAL · PRIVATE</span></div>
+        <div class="pb-page-analytics-grid">
+          <article class="pb-info-card reic-page-stat"><h3>TOTAL TAMPILAN</h3><strong id="reicPageViewsTotal">—</strong><small>Akumulasi pada browser ini</small></article>
+          <article class="pb-info-card reic-page-stat"><h3>TAMPILAN HARI INI</h3><strong id="reicPageViewsToday">—</strong><small>Hari kalender perangkat</small></article>
+          <article class="pb-info-card reic-page-stat"><h3>TAMPILAN 30 HARI</h3><strong id="reicPageViews30d">—</strong><small>Rentang 30 hari bergulir</small></article>
+          <article class="pb-info-card reic-page-stat"><h3>PENGUNJUNG UNIK LOKAL</h3><strong id="reicPageVisitor">—</strong><small>ID browser lokal tersimpan</small></article>
+        </div>
+        <p class="pb-page-analytics-status" id="reicPageAnalyticsStatus" role="status" aria-live="polite">Memuat REIC Page Analytics Runtime…</p>
+      </section>
+      {% include_relative tampilan_utama.reicss nomor=25 %}
+
+      <section class="pb-brand-marquee" id="pb-brand-marquee" data-system-page="system" aria-label="Brand dan ekosistem PlanetBintang REIC">
+        <div class="pb-brand-marquee-heading"><span>PLANETBINTANG REIC</span><span>GLOBAL DIGITAL ECOSYSTEM</span></div>
+        <div class="pb-brand-lane pb-brand-lane-right" aria-label="Baris brand pertama">
+          <div class="pb-brand-track">
+            <div class="pb-brand-group">
+              <span class="pb-brand-item pb-brand-primary"><img src="./media/brand/planetbintang-logo.svg" alt="" /> PLANETBINTANG REIC VENDORDOMAIN</span>
+              <span class="pb-brand-item">GLOBAL CORP PTL</span><span class="pb-brand-item">ALLUNIVERS</span><span class="pb-brand-item">DMEIC MEDIA</span><span class="pb-brand-item">EKSPRESI SOSIAL MEDIA</span>
+            </div>
+            <div class="pb-brand-group" aria-hidden="true">
+              <span class="pb-brand-item pb-brand-primary"><img src="./media/brand/planetbintang-logo.svg" alt="" /> PLANETBINTANG REIC VENDORDOMAIN</span>
+              <span class="pb-brand-item">GLOBAL CORP PTL</span><span class="pb-brand-item">ALLUNIVERS</span><span class="pb-brand-item">DMEIC MEDIA</span><span class="pb-brand-item">EKSPRESI SOSIAL MEDIA</span>
+            </div>
+          </div>
+        </div>
+        <div class="pb-brand-lane pb-brand-lane-left" aria-label="Baris brand kedua">
+          <div class="pb-brand-track">
+            <div class="pb-brand-group">
+              <span class="pb-brand-item pb-brand-mark"><b>PB</b> PUTIH BIRU</span><span class="pb-brand-item pb-brand-mark"><b>PB</b> AI GLOBAL</span>
+              <span class="pb-brand-item">DIGITAL MEDIA CENTER</span><span class="pb-brand-item">MEDIA 1 · EKOSISTEM MEDIA</span>
+            </div>
+            <div class="pb-brand-group" aria-hidden="true">
+              <span class="pb-brand-item pb-brand-mark"><b>PB</b> PUTIH BIRU</span><span class="pb-brand-item pb-brand-mark"><b>PB</b> AI GLOBAL</span>
+              <span class="pb-brand-item">DIGITAL MEDIA CENTER</span><span class="pb-brand-item">MEDIA 1 · EKOSISTEM MEDIA</span>
+            </div>
+          </div>
+        </div>
+        <div class="pb-brand-lane pb-brand-lane-right pb-brand-lane-slow" aria-label="Baris brand ketiga">
+          <div class="pb-brand-track">
+            <div class="pb-brand-group">
+              <span class="pb-brand-item">EKOSISTEM DIGITAL MEDIA</span><span class="pb-brand-item">AI GLOBAL</span>
+              <span class="pb-brand-item">DIGITAL · ONLINE</span><span class="pb-brand-item">LAYAR DIGITAL · MONITOR DIGITAL</span>
+              <span class="pb-brand-item">MESIN BOARD · FORMULA ALGORITMA</span>
+            </div>
+            <div class="pb-brand-group" aria-hidden="true">
+              <span class="pb-brand-item">EKOSISTEM DIGITAL MEDIA</span><span class="pb-brand-item">AI GLOBAL</span>
+              <span class="pb-brand-item">DIGITAL · ONLINE</span><span class="pb-brand-item">LAYAR DIGITAL · MONITOR DIGITAL</span>
+              <span class="pb-brand-item">MESIN BOARD · FORMULA ALGORITMA</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="system-file-count" id="systemFileCountPanel" data-system-page="system" aria-label="Jumlah seluruh file sistem Planetbintang">
+        <div class="system-file-count-main">
+          <p class="eyebrow">PLANETBINTANG <span>/</span> SYSTEM INVENTORY</p>
+          <h2>JUMLAH SELURUH FILE SISTEM</h2>
+          <strong id="totalSystemFileCount" aria-live="polite">—</strong>
+          <p id="fileCountCoverage">Menunggu data indeks seluruh repositori…</p>
+        </div>
+        <aside class="system-development-warning" role="note" aria-label="Peringatan pengembangan">
+          <b>PERINGATAN PENGEMBANGAN</b>
+          <p>DILARANG SEMBARANGAN MENDOWNLOAD KODE REPOSITORI SEBELUM RILIS PRODUKSI. SISTEM SEDANG DALAM PENGEMBANGAN BESAR.</p>
+        </aside>
+      </section>
+      {% include_relative tampilan_utama.reicss nomor=26 %}
+
+
+
+
+
+
+      <section class="common-site-menu" data-system-page="system" aria-labelledby="commonSiteMenuTitle">
+        <div class="common-site-menu-heading">
+          <div><p class="eyebrow">MAIN MENU <span>/</span> ALL SERVICES</p><h2 id="commonSiteMenuTitle">SELURUH MENU UTAMA</h2><p>Semua menu utama ditampilkan langsung di halaman ini. Tidak ada kategori menu tambahan atau bagian menu lainnya.</p></div>
+          <a href="#cari" data-system-route="search" class="common-site-search-link">Cari di sistem <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="common-site-menu-grid">
+          <a class="common-site-menu-card" href="#repositories" data-system-route="repositories"><span class="common-site-menu-icon" aria-hidden="true">▤</span><span class="common-site-menu-copy"><b>Repositori</b><small>Indeks proyek, metadata, dan tautan sumber.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="./file-manager-modal.html" data-system-route="file-manager" data-pb-modal-link><span class="common-site-menu-icon" aria-hidden="true">▣</span><span class="common-site-menu-copy"><b>File Manager</b><small>Jelajahi path, folder, dan berkas yang terindeks.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="./aireber/"><span class="common-site-menu-icon" aria-hidden="true">✦</span><span class="common-site-menu-copy"><b>AI Reber</b><small>Studio asisten AI dan alat kerja Reber.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="#workspace/projects" data-system-route="projects"><span class="common-site-menu-icon" aria-hidden="true">☷</span><span class="common-site-menu-copy"><b>Proyek &amp; tugas</b><small>Kelola papan kerja dan daftar masalah lokal.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="#workspace/analytics" data-system-route="analytics"><span class="common-site-menu-icon" aria-hidden="true">▥</span><span class="common-site-menu-copy"><b>Analitik</b><small>Ringkasan metrik dan kondisi snapshot.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="#hosts" data-system-route="hosts"><span class="common-site-menu-icon" aria-hidden="true">◎</span><span class="common-site-menu-copy"><b>Domain &amp; host</b><small>Telusuri daftar domain dan host terpetakan.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="#platform/deployments" data-system-route="deployments"><span class="common-site-menu-icon" aria-hidden="true">⇧</span><span class="common-site-menu-copy"><b>Deploy &amp; rilis</b><small>Akses ringkasan deployment dan lingkungan.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="#workspace/help" data-system-route="workspace-help"><span class="common-site-menu-icon" aria-hidden="true">?</span><span class="common-site-menu-copy"><b>Bantuan</b><small>Panduan penggunaan fitur dan workspace.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="#workspace/account" data-system-route="workspace-account"><span class="common-site-menu-icon" aria-hidden="true">⚙</span><span class="common-site-menu-copy"><b>Pengaturan</b><small>Preferensi dan pengaturan workspace.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="./vendordomain/pricing/"><span class="common-site-menu-icon" aria-hidden="true">₨</span><span class="common-site-menu-copy"><b>Harga dan Pembayaran</b><small>Daftar satuan REIC, estimasi harga, kebijakan OWNER, dan kanal pembayaran.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="./dokumen/"><span class="common-site-menu-icon" aria-hidden="true">▤</span><span class="common-site-menu-copy"><b>REIC Dokumen</b><small>Pusat dokumen REIC, blueprint, spesifikasi komponen, dan referensi teknis.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="./boardvirtual/"><span class="common-site-menu-icon" aria-hidden="true">▦</span><span class="common-site-menu-copy"><b>PUTIH BIRU PLANET BINTANG PERUSAHAAN BISNIS</b><small>Board Virtual: 55 skema terkelompok untuk PC desktop, seluler dan ponsel, tablet/mobile, web/server, aplikasi, IC, chipset, driver, serta layer.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+        </div>
+
+          <a class="common-site-menu-card" href="./galeri/"><span class="common-site-menu-icon" aria-hidden="true">▧</span><span class="common-site-menu-copy"><b>GALERI</b><small>Koleksi gambar dan media Planetbintang.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="./vmdesktopreic/"><span class="common-site-menu-icon" aria-hidden="true">▣</span><span class="common-site-menu-copy"><b>VMDESKTOPREIC</b><small>Desktop virtual REIC dan ruang kerja layar.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="./leksikon/"><span class="common-site-menu-icon" aria-hidden="true">▤</span><span class="common-site-menu-copy"><b>PERPUSTAKAAN</b><small>Kamus Digital Modern dan koleksi referensi.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="./vendordomain/"><span class="common-site-menu-icon" aria-hidden="true">◎</span><span class="common-site-menu-copy"><b>VENDORDOMAIN</b><small>Pusat kendali domain, DNS, hosting, infrastruktur, dan layanan.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="./osmedia/"><span class="common-site-menu-icon" aria-hidden="true">▦</span><span class="common-site-menu-copy"><b>OSMEDIA</b><small>Lingkungan sistem dan aplikasi OSMEDIA.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="#overview" data-system-route="system"><span class="common-site-menu-icon" aria-hidden="true">⌂</span><span class="common-site-menu-copy"><b>PORTAL</b><small>Pintu utama menuju layanan dan halaman situs.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="#repositories" data-system-route="repositories"><span class="common-site-menu-icon" aria-hidden="true">⌘</span><span class="common-site-menu-copy"><b>CODE</b><small>Repositori, fungsi sistem, branch, dan commit.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="#aircloud" data-system-route="aircloud"><span class="common-site-menu-icon" aria-hidden="true">☁</span><span class="common-site-menu-copy"><b>AIR CLOUD</b><small>Konsol cloud, compute, storage, dan jaringan.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="./aireber/"><span class="common-site-menu-icon" aria-hidden="true">✦</span><span class="common-site-menu-copy"><b>AI REBER</b><small>Studio asisten AI dan alat kerja.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="#workspace/projects" data-system-route="projects"><span class="common-site-menu-icon" aria-hidden="true">☷</span><span class="common-site-menu-copy"><b>PLAN</b><small>Proyek, tugas, papan kerja, dan roadmap.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="#platform/pull-requests" data-system-route="pull-requests"><span class="common-site-menu-icon" aria-hidden="true">✓</span><span class="common-site-menu-copy"><b>REVIEW</b><small>Pull request, diskusi, dan antrean review.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="#platform/deployments" data-system-route="deployments"><span class="common-site-menu-icon" aria-hidden="true">⇧</span><span class="common-site-menu-copy"><b>DELIVERY</b><small>Pipeline, deployment, rilis, dan keamanan.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="#platform/integrations" data-system-route="integrations"><span class="common-site-menu-icon" aria-hidden="true">⛓</span><span class="common-site-menu-copy"><b>INTEGRASI</b><small>Konektor platform, layanan, dan SNAPS/MCP.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="#workspace/analytics" data-system-route="analytics"><span class="common-site-menu-icon" aria-hidden="true">▥</span><span class="common-site-menu-copy"><b>INSIGHTS</b><small>Analitik, metrik, dan ringkasan sistem.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="#manage/files" data-system-route="manage-files"><span class="common-site-menu-icon" aria-hidden="true">⚙</span><span class="common-site-menu-copy"><b>MANAGE</b><small>Pengelolaan file, storage, akses, dan konfigurasi.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="#execute/run" data-system-route="execute-run"><span class="common-site-menu-icon" aria-hidden="true">▶</span><span class="common-site-menu-copy"><b>EXECUTE</b><small>Eksekusi aksi, jobs, console, dan log.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+          <a class="common-site-menu-card" href="#enterprise/map" data-system-route="enterprise-map"><span class="common-site-menu-icon" aria-hidden="true">◇</span><span class="common-site-menu-copy"><b>ENTERPRISE</b><small>Peta layanan dan arsitektur enterprise.</small></span><span class="common-site-menu-arrow" aria-hidden="true">↗</span></a>
+        <div class="common-site-menu-footer"><span><i aria-hidden="true"></i> Seluruh menu utama tersedia pada tampilan ini</span><button type="button" data-sync-hub-trigger>Perbarui snapshot <span aria-hidden="true">↻</span></button></div>
+      </section>
+
+      {% include_relative tampilan_utama.reicss nomor=27 %}
+<section class="provider-matrix" data-system-page="system" aria-labelledby="providerMatrixTitle">
+        <header><div><p>Antarmuka mengadopsi pola kerja umum tiap platform; konektor dan data live ditandai apa adanya.</p></div><span class="provider-matrix-badge">READ-ONLY ADAPTER MAP</span></header>
+        <div class="provider-grid">
+          <article class="provider-card provider-planet" aria-label="Planetbintang Sistem Model Planetbintang Versi 1"><div class="provider-orb" aria-hidden="true"><i></i><b></b></div><div class="provider-label"><span>PLANETBINTANG SISTEM</span><strong>MODEL PLANETBINTANG VERSI 1</strong></div></article>
+          <article class="provider-card provider-galaxy" aria-label="Galaxy Versi 1"><div class="provider-galaxy-art" aria-hidden="true"><i></i><b></b><em></em></div><div class="provider-label"><span>GALAXY</span><strong>VERSI 1</strong></div></article>
+          <article class="provider-card provider-universe" aria-label="Alamsemesta Versi 1"><div class="provider-universe-art" aria-hidden="true"><i></i><b></b><em></em><strong></strong></div><div class="provider-label"><span>ALAMSEMESTA</span><strong>VERSI 1</strong></div></article>
+          <article class="provider-card provider-magnet" aria-label="Listrikmagnet Versi 1"><div class="provider-magnet-art" aria-hidden="true"><i></i><b></b><em></em><strong></strong><span class="magnet-icon" aria-label="Ikon listrik magnet"><i></i><b></b><em></em></span></div><div class="provider-label"><span>LISTRIKMAGNET</span><strong>VERSI 1</strong></div></article>
+        </div>
+      </section>
+
+    <section class="pb-business-description" id="pb-business-description" data-system-page="system" aria-labelledby="pb-business-description-title">
+      <div class="pb-business-description-inner">
+        <p class="pb-business-description-kicker">PLANETBINTANG <span>·</span> PROFIL USAHA</p>
+        <h2 id="pb-business-description-title">PERUSAHAAN, BISNIS, PRODUK, DAN BANK</h2>
+        <p>PlanetBintang (PB) merupakan ekosistem usaha dan teknologi digital yang berfokus pada pengembangan, pengelolaan, serta penyediaan produk dan layanan untuk mendukung kebutuhan bisnis. Ruang lingkupnya mencakup produk digital, perangkat lunak, platform, infrastruktur, layanan teknologi, dan solusi operasional yang saling terhubung.</p>
+        <p>Dalam bidang transaksi dan perbankan, PlanetBintang dapat menyediakan informasi serta dukungan integrasi dengan layanan pembayaran atau layanan keuangan melalui penyedia dan lembaga mitra yang memiliki izin sesuai ketentuan. Kegiatan perbankan, penghimpunan dana, penyimpanan uang, penerbitan rekening, dan penyaluran produk keuangan tetap menjadi kewenangan lembaga berizin yang bersangkutan. Penjelasan ini menerangkan ruang lingkup ekosistem PB dan tidak menyatakan bahwa PlanetBintang merupakan bank atau lembaga keuangan berizin.</p>
+      </div>
+    </section>
+    {% include_relative tampilan_utama.reicss nomor=28 %}
+
+    <section id="workspace" class="workspace-section" data-system-page="workspace" hidden aria-label="Workspace Planetbintang">
+    <header class="workspace-heading">
+      <div><p class="eyebrow">WORKSPACE <span>/</span> PLANETBINTANG</p><h2>Ruang kerja sistem</h2><p class="section-description">Kelola tugas lokal, telusuri kode, dan pantau metadata repo. Perubahan lokal tetap berada di sistem snapshot ini.</p></div>
+      <div class="workspace-identity"><span class="workspace-avatar" id="workspaceAvatar">PB</span><span><b id="workspaceGreeting">Workspace lokal</b><small id="workspaceMode">Data tersimpan di browser ini</small></span></div>
+    </header>
+    <nav class="workspace-nav" id="workspaceNav" aria-label="Menu workspace" role="tablist">
+      <button type="button" role="tab" data-workspace-view="projects" aria-selected="true">▦ Proyek</button>
+      <button type="button" role="tab" data-workspace-view="issues" aria-selected="false">◎ Masalah</button>
+      <button type="button" role="tab" data-workspace-view="code" aria-selected="false">⌘ Code</button>
+      <button type="button" role="tab" data-workspace-view="analytics" aria-selected="false">▥ Analitik</button>
+      <button type="button" role="tab" data-workspace-view="account" aria-selected="false">⚙ Pengaturan akun</button>
+      <button type="button" role="tab" data-workspace-view="help" aria-selected="false">? Bantuan</button>
+      <button type="button" role="tab" data-workspace-view="ai" class="workspace-ai-tab" aria-selected="false">✦ AI</button>
+      <button type="button" role="tab" data-workspace-view="features" aria-selected="false">▤ Features</button>
+      <button type="button" role="tab" data-workspace-view="suite" aria-selected="false">✦ 25 Fitur Sistem</button>
+    </nav>
+
+    <section class="workspace-panel" data-workspace-panel="projects" role="tabpanel">
+      <div class="workspace-panel-heading"><div><p class="eyebrow">OVERVIEW <span>/</span> 01</p><h3>Proyek & papan tugas</h3><p>Susun pekerjaan per repositori dalam papan lokal sederhana.</p></div><span class="local-badge">LOCAL · BROWSER</span></div>
+      <div class="workspace-kpis"><article><small>REPO TERINDEKS</small><b id="wsRepoCount">—</b><span>snapshot lokal</span></article><article><small>TUGAS AKTIF</small><b id="wsTaskCount">0</b><span>tersimpan lokal</span></article><article><small>MASALAH LOKAL</small><b id="wsIssueCount">0</b><span>belum terkirim ke GitHub</span></article><article><small>HALAMAN AKTIF</small><b id="wsPagesCount">—</b><span>snapshot halaman</span></article></div>
+      <form id="taskCreateForm" class="workspace-create-form"><label><span>TUGAS BARU</span><input id="taskTitleInput" maxlength="140" required placeholder="Contoh: periksa formulir checkout" /></label><label><span>REPOSITORI</span><select id="taskRepoSelect"></select></label><label><span>STATUS</span><select id="taskStatusInput"><option value="backlog">Backlog</option><option value="progress">Dalam proses</option><option value="review">Review</option></select></label><button type="submit" class="workspace-primary">+ Tambah tugas</button></form>
+      <div class="kanban-board" id="taskBoard"><section class="kanban-column" data-task-column="backlog"><header><b>Backlog</b><span id="taskCountBacklog">0</span></header><div class="kanban-cards" id="taskBacklog"></div></section><section class="kanban-column" data-task-column="progress"><header><b>Dalam proses</b><span id="taskCountProgress">0</span></header><div class="kanban-cards" id="taskProgress"></div></section><section class="kanban-column" data-task-column="review"><header><b>Review</b><span id="taskCountReview">0</span></header><div class="kanban-cards" id="taskReview"></div></section></div>
+      <p class="workspace-note">Papan ini tersimpan di localStorage browser ini. Belum tersinkron sebagai Project GitHub.</p>
+    </section>
+
+    <section class="workspace-panel" data-workspace-panel="issues" role="tabpanel" hidden>
+      <div class="workspace-panel-heading"><div><p class="eyebrow">ISSUE TRACKER <span>/</span> 02</p><h3>Masalah & diskusi</h3><p>Catat masalah, labeli, ubah status, dan tambahkan komentar secara lokal.</p></div><span class="local-badge">BELUM TERHUBUNG KE GITHUB ISSUES</span></div>
+      <div class="issue-workspace">
+        <aside class="issue-filters"><h4>Filter</h4><label>Repositori<select id="issueRepoFilter"></select></label><label>Status<select id="issueStatusFilter"><option value="all">Semua</option><option value="open">Terbuka</option><option value="closed">Selesai</option></select></label><label>Label<input id="issueLabelFilter" placeholder="mis. bug, UI" maxlength="32" /></label><form id="issueCreateForm"><label>Masalah baru<input id="issueTitleInput" required maxlength="140" placeholder="Ringkas masalah" /></label><button class="workspace-primary" type="submit">+ Buat masalah lokal</button></form></aside>
+        <div class="issue-list-pane"><div class="issue-list-heading"><b id="issueResultCount">Masalah lokal</b><small>Urut terbaru</small></div><div id="issueList" class="issue-list"></div></div>
+        <article id="issueDetail" class="issue-detail"><div class="workspace-empty">Pilih masalah di daftar atau buat masalah lokal baru.</div></article>
+      </div>
+    </section>
+
+    <section class="workspace-panel" data-workspace-panel="code" role="tabpanel" hidden>
+      <div class="workspace-panel-heading"><div><p class="eyebrow">CODE WORKSPACE <span>/</span> 03</p><h3>Penampil & editor draft</h3><p>File yang tersedia pada snapshot lokal dapat dimuat. Edit disimpan sebagai draft lokal dan tidak melakukan commit/deploy.</p></div><span class="local-badge">TANPA EKSEKUSI KODE</span></div>
+      <div class="code-toolbar"><label>Repo<select id="codeRepoSelect"></select></label><label>Path file<input id="codePathInput" placeholder="Pilih file dari File Manager" readonly /></label><button id="codePickFile" type="button" class="workspace-secondary">Pilih di File Manager</button><span id="codeGithubLink" class="workspace-secondary">Snapshot lokal aktif</span></div>
+      <div class="code-status" id="codeStatus" aria-live="polite">Pilih file dari File Manager. Isi repo privat mengikuti data yang tersedia pada snapshot lokal.</div>
+      <label class="visually-hidden" for="codeEditor">Editor draft lokal</label><textarea id="codeEditor" class="code-editor" spellcheck="false" autocapitalize="off" placeholder="Isi file publik akan tampil di sini. Untuk file yang tidak ada di snapshot, gunakan konten lokal; editor tetap berjalan di browser."></textarea>
+      <div class="code-actions"><button id="codeSaveDraft" class="workspace-primary" type="button">Simpan draft lokal</button><button id="codeRestoreSource" class="workspace-secondary" type="button">Pulihkan sumber</button><button id="codeFormatJson" class="workspace-secondary" type="button">Format JSON</button><button id="codeCheckSyntax" class="workspace-secondary" type="button">Periksa sintaks</button><button id="codeDownload" class="workspace-secondary" type="button">Unduh draft</button><span id="codeDirtyState">Belum ada perubahan</span></div>
+      <p class="workspace-note">Draft disimpan hanya pada browser perangkat ini. Tidak ada file privat yang diambil dari server publik; tidak ada tombol tulis, run, atau deploy otomatis. Perubahan tetap tersimpan sebagai draft lokal.</p>
+    </section>
+
+    <section class="workspace-panel" data-workspace-panel="analytics" role="tabpanel" hidden>
+      <div class="workspace-panel-heading"><div><p class="eyebrow">ANALYTICS <span>/</span> 04</p><h3>Analitik sistem</h3><p>Ringkasan nyata dari snapshot repo dan pohon Git; bukan metrik pengunjung situs.</p></div><span class="local-badge">SNAPSHOT READ-ONLY</span></div>
+      <div class="analytics-kpis"><article><small>REPO</small><b id="analyticsRepos">—</b></article><article><small>PATH TERINDEKS</small><b id="analyticsPaths">—</b></article><article><small>FILE</small><b id="analyticsFiles">—</b></article><article><small>VIEW GITHUB 14 HARI</small><b id="analyticsViews">—</b></article><article><small>CLONE GITHUB 14 HARI</small><b id="analyticsClones">—</b></article></div>
+      <div class="analytics-grid"><article class="analytics-card"><h4>Bahasa utama terdeteksi</h4><div id="languageChart" class="bar-chart"></div></article><article class="analytics-card"><h4>Jenis sistem</h4><div id="systemChart" class="bar-chart"></div></article><article class="analytics-card"><h4>Visibilitas repositori</h4><div id="visibilityChart" class="bar-chart"></div></article><article class="analytics-card"><h4>Aktivitas lokal workspace</h4><div id="localActivityChart" class="bar-chart"></div><small class="analytics-footnote">Tugas dan masalah lokal hanya terlihat pada browser ini.</small></article></div>
+    </section>
+
+    <section class="workspace-panel" data-workspace-panel="ai" role="tabpanel" hidden>
+      <div class="workspace-panel-heading"><div><p class="eyebrow">AI REBER <span>/</span> 06</p><h3>Re:Bersama di workspace Planetbintang</h3><p>Chat Reber terpasang di dalam menu .L dan membaca workspace File Manager yang sama.</p></div><span class="local-badge">FILE MANAGER LINKED</span></div>
+      <div class="reber-embedded panel">
+        <header class="reber-embedded-header"><div class="reber-embedded-brand"><span>Re</span><div><b>AI REBER</b><small>AlluniverS_OS · Planetbintang</small></div></div><a class="workspace-secondary" href="./aireber/">Buka AI Studio lengkap ↗</a></header>
+        <div class="reber-embedded-layout"><aside class="reber-embedded-context"><b>Workspace aktif</b><p id="reberWorkspaceStatus">Memeriksa File Manager…</p><small>Perintah: daftar file · baca file · tulis file · hapus file</small></aside><div class="reber-embedded-chat"><div id="reberEmbeddedMessages" class="reber-embedded-messages" role="log" aria-live="polite"><article class="reber-embedded-message assistant"><b>AI Reber</b><p>Re:Bersama. Saya siap membantu workspace File Manager Planetbintang.</p></article></div><form id="reberEmbeddedForm" class="reber-embedded-form"><textarea id="reberEmbeddedInput" rows="2" placeholder="Tanyakan sesuatu atau gunakan perintah File Manager…" aria-label="Pesan AI Reber"></textarea><button class="workspace-primary" type="submit">Kirim</button></form><div class="reber-embedded-quick"><button type="button" data-reber-prompt="daftar file">Daftar file</button><button type="button" data-reber-prompt="baca file ">Baca file</button><button type="button" data-reber-prompt="tulis file catatan.txt: ">Tulis file</button><button type="button" data-reber-prompt="hapus file ">Hapus file</button></div></div></div>
+        <p class="workspace-note">Mode panel .L berjalan aman di browser dan tersinkron ke <code>/workspace</code>. Untuk streaming model AI penuh, gunakan AI Studio lengkap dengan backend server yang terhubung.</p>
+      </div>
+    </section>
+
+    <section class="workspace-panel" data-workspace-panel="account" role="tabpanel" hidden>
+      <div class="workspace-panel-heading"><div><p class="eyebrow">ACCOUNT SETTINGS <span>/</span> 05</p><h3>Pengaturan akun & workspace</h3><p>Preferensi lokal, tidak mengubah identitas atau pengaturan GitHub.</p></div><span class="local-badge">PERANGKAT INI</span></div>
+      <div class="account-layout"><aside class="account-menu"><a href="#profileSettings" class="active">♙ Profil lokal</a><a href="#securitySettings">◇ Keamanan</a><a href="#integrationSettings">⌁ Integrasi</a><a href="#notificationSettings">♧ Notifikasi</a></aside><form id="profileForm" class="account-form"><section id="profileSettings"><h4>Profil tampilan</h4><label>Nama tampilan<input id="profileName" maxlength="60" placeholder="Nama yang tampil di workspace" /></label><label>Email (opsional, hanya lokal)<input id="profileEmail" type="email" maxlength="120" placeholder="nama@example.com" /></label></section><section id="securitySettings"><h4>Preferensi workspace</h4><label>Repo awal File Manager<select id="defaultRepoSelect"></select></label><label>Tema tampilan<select id="workspaceTheme"><option value="white">Putih + biru</option><option value="soft">Putih lembut + biru</option></select></label></section><section id="integrationSettings"><h4>Konektor & izin</h4><div class="integration-row"><span><b>GitHub</b><small>Snapshot publik tersedia; penulisan membutuhkan OAuth/backend.</small></span><em class="status-connected">SNAPSHOT</em></div><div class="integration-row"><span><b>AI provider</b><small>Belum terhubung ke runtime situs. Kunci API tidak pernah ditaruh di browser.</small></span><em class="status-pending">BELUM TERHUBUNG</em></div><div class="integration-row"><span><b>Eksekusi / deploy</b><small>Belum tersedia dari snapshot halaman statis.</small></span><em class="status-pending">NONAKTIF</em></div></section><section id="notificationSettings"><h4>Data lokal</h4><p>Profil, draft kode, papan tugas, masalah, dan permintaan AI hanya disimpan di localStorage browser ini.</p></section><button class="workspace-primary" type="submit">Simpan preferensi lokal</button><span id="profileSaveStatus" aria-live="polite"></span></form></div>
+    </section>
+
+    <section class="workspace-panel ai-panel" data-workspace-panel="ai" role="tabpanel" hidden>
+      <div class="workspace-panel-heading"><div><p class="eyebrow">AI REBER <span>/</span> SAFE CHAT</p><h3>Asisten sistem Planetbintang</h3><p>Chat lokal untuk navigasi sistem, registry fitur, File Manager, dan bantuan umum. Mode ini tidak menjanjikan jawaban selalu benar atau akses unlimited ke provider AI.</p></div><span class="local-badge">LOCAL · NO API KEY</span></div>
+      <div class="ai-chat-shell"><div class="ai-chat-top"><label>Repo konteks<select id="aiRepoSelect"></select></label><span id="aiChatMode">Mode lokal · kuota browser</span><button id="aiChatClear" class="workspace-secondary" type="button">Bersihkan chat</button></div><div id="aiChatMessages" class="ai-chat-messages" role="log" aria-live="polite"></div><form id="aiChatForm" class="ai-chat-form"><textarea id="aiChatInput" rows="3" maxlength="4000" placeholder="Tanyakan tentang menu, filesystem, fitur, kode, atau minta langkah kerja…" required></textarea><button class="workspace-primary" type="submit">Kirim ke AI Reber</button></form><div class="ai-quick-actions"><button type="button" data-ai-chat-prompt="Jelaskan cara memakai Feature Registry dan membuka filesystem virtual.">Jelaskan Feature Registry</button><button type="button" data-ai-chat-prompt="Buatkan checklist pemeriksaan repository yang aman.">Checklist repo aman</button><button type="button" data-ai-chat-prompt="Apa batasan mode AI lokal ini?">Cek batasan AI</button></div></div>
+      <div class="ai-legacy-tools"><label class="visually-hidden" for="aiPrompt">Permintaan AI lama</label><textarea id="aiPrompt" hidden></textarea><button id="aiSaveRequest" type="button" hidden></button><button id="aiClearRequest" type="button" hidden></button><select id="aiRepoSelectLegacy" hidden></select><div id="aiHistory" hidden></div><span id="aiStatus" hidden></span></div>
+    </section>
+
+    <section class="workspace-panel" data-workspace-panel="features" role="tabpanel" hidden>
+      <div class="workspace-panel-heading"><div><p class="eyebrow">FEATURE REGISTRY <span>/</span> 07</p><h3>Submenu fitur sistem</h3><p>Fungsi sistem terhubung ke manifest dan File Manager. Detail menampilkan lokasi berkas, dependensi, dan status operasional.</p></div><span class="local-badge">FUNGSI SISTEM</span></div>
+      <div class="feature-toolbar"><label>Domain<select id="featureDomainFilter"><option value="all">Semua domain</option></select></label><label>Ekstensi<select id="featureExtensionFilter"><option value="all">Semua ekstensi</option><option value="html">.HTML</option><option value="css">.CSS</option><option value="js">.JS</option><option value="nz">.NZ</option></select></label><label class="feature-query">Cari fitur<input id="featureQuery" type="search" placeholder="domain, feature, atau nomor…" /></label><button id="featureReset" class="workspace-secondary" type="button">Reset</button></div>
+      <div class="feature-kpis"><article><small>FITUR TERDAFTAR</small><b id="featureTotal">—</b><span>registry virtual</span></article><article><small>DOMAIN</small><b id="featureDomainCount">—</b><span>jenis sistem</span></article><article><small>BUCKET</small><b id="featureBucketCount">—</b><span>lazy-load</span></article><article><small>STATUS</small><b id="featureRuntimeStatus">SAFE</b><span>tidak menjalankan kode</span></article></div>
+      <div class="feature-layout"><section class="feature-table-wrap"><div class="feature-table-heading"><b id="featureResultCount">Memuat fitur…</b><span id="featureSyncStatus">Manifest belum dimuat</span></div><div id="featureList" class="feature-list" role="list"></div></section><aside class="feature-inspector"><p class="eyebrow">FEATURE INSPECTOR</p><h4 id="featureInspectorTitle">Pilih fitur</h4><div id="featureInspectorData" class="feature-inspector-data">Pilih satu fitur untuk melihat path, tipe file, domain, dan preview kode.</div><pre id="featurePreview" class="feature-preview" hidden></pre><div class="feature-actions"><button id="featureSimulate" class="workspace-primary" type="button" disabled>Periksa fungsi</button><button id="featureOpenFs" class="workspace-secondary" type="button" disabled>Buka filesystem</button></div><p id="featureActionStatus" class="workspace-note">Pusat fungsi menampilkan status, lokasi berkas, dan akses ke sistem terkait.</p></aside></div>
+    </section>
+
+    <section class="workspace-panel" data-workspace-panel="suite" role="tabpanel" hidden>
+      <div class="workspace-panel-heading"><div><p class="eyebrow">WORKSPACE SYSTEM <span>/</span> 25 × 6</p><h3>25 Fitur Utama · 150 Subfitur</h3><p>Pusat kendali ruang kerja PlanetBintang. Pilih subfitur untuk melihat ringkasan fungsi dan ruang kerja terkait.</p></div><span class="local-badge">RUANG KERJA</span></div>
+      <section class="workspace-feature-hub" aria-label="Area kerja 25 fungsi dan 150 fungsi turunan">
+        <div class="workspace-feature-head"><div><p class="eyebrow">SYSTEM LIBRARY / FEATURE INDEX</p><h3>Buka fungsi ruang kerja</h3><p>25 area kerja dengan enam fungsi terhubung pada setiap area.</p></div><input id="workspaceFeatureSearch" class="workspace-feature-search" type="search" placeholder="Cari fitur atau subfitur…" aria-label="Cari fitur dan subfitur workspace"></div>
+        <div class="workspace-feature-summary"><span><b>25</b> FITUR UTAMA</span><span><b>150</b> SUBFITUR</span><span><b>6</b> SUBFITUR / FITUR</span></div>
+        <div id="workspaceFeatureGrid" class="workspace-feature-grid"></div>
+        <p id="workspaceFeatureEmpty" class="workspace-feature-empty">Tidak ada fitur yang cocok dengan pencarian.</p>
+        <div id="workspaceFeatureStatus" class="workspace-note" role="status" aria-live="polite">Pilih salah satu subfitur untuk melihat penjelasan dan area kerjanya.</div>
+      </section>
+    </section>
+
+    <section class="workspace-panel" data-workspace-panel="help" role="tabpanel" hidden>
+      <div class="workspace-panel-heading"><div><p class="eyebrow">HELP CENTER <span>/</span> 06</p><h3>Pusat bantuan & komunitas</h3><p>Panduan memakai dashboard dan tautan dukungan ke repo sumber.</p></div></div>
+      <div class="help-search"><span>⌕</span><input id="helpSearch" placeholder="Cari panduan, file, konektor…" aria-label="Cari panduan bantuan" /></div><div class="help-cards" id="helpCards"><article><b>▤ Dokumentasi sistem</b><span>README, model data, snapshot dan batas runtime tersedia di paket lokal.</span><small>Baca dari paket snapshot</small></article><article><b>⚑ Pemeriksaan lokal</b><span>Validasi route, manifest, data tree, dan status sinkronisasi dilakukan di browser.</span><small>Mode independen</small></article><article><b>◎ Daftar repositori</b><span>Daftar repositori berasal dari snapshot tersimpan tanpa membuka provider eksternal.</span><small>Indeks snapshot</small></article><article><b>▧ File Manager</b><span>Pilih repo, mulai dari `/`, lalu buka folder. SHA adalah identitas objek snapshot.</span><small>Tip penggunaan</small></article><article><b>⌘ Editor draft</b><span>Isi file yang tersedia pada snapshot dan draft tetap diproses lokal.</span><small>Privasi kode</small></article><article><b>✦ AI & eksekusi</b><span>Fitur lokal memakai allowlist dan tidak membuka URL eksternal.</span><small>Batas platform</small></article></div></div></div></div>
+      <div class="ai-safety"><b>Integrasi belum aktif.</b> Untuk AI yang benar-benar membaca/mengubah repo, mengeksekusi skrip, dan deploy, diperlukan backend privat dengan autentikasi terpisah, penyimpanan secret server-side, sandbox terisolasi, persetujuan perubahan, serta pipeline deployment. UI ini tidak menyimpan token, tidak mengirim source code, tidak mengeksekusi perintah, dan tidak membuat klaim bahwa operasi telah berjalan.</div>
+    </section>
+  </section>
+
+    <section class="platform-page" id="platformPage" data-system-page="platform" hidden aria-label="Halaman fitur platform"><div id="platformContent"></div></section>
+    <section class="enterprise-page" id="enterpriseMapPage" data-system-page="enterprise" hidden aria-label="Enterprise Map List — Hyper-Enterprise Master Registry"><div id="enterpriseMapContent" class="enterprise-map-shell"></div></section>
+    <section class="tools-page" id="toolsPage" data-system-page="tools" hidden aria-label="Halaman Manage dan Execute"><div id="toolsContent"></div></section>
+    <section class="snaps-page" id="snapsPage" data-system-page="snaps" hidden aria-label="SNAPS — hub konektor MCP, sumber kode, AI Studio, dan RAG pustaka"><div id="snapsContent"></div></section>
+
+    <section class="aircloud-page" id="airCloudPage" data-system-page="aircloud" hidden aria-label="Air Cloud — konsol cloud dengan registry menu hierarkis">
+      <div class="ac-shell" id="airCloudShell">
+        <header class="ac-top">
+          <div class="ac-top-brand"><span class="ac-top-icon" aria-hidden="true">☁️</span><div><p class="eyebrow">AIR CLOUD <span>/</span> PLANETBINTANG CONSOLE</p><h2 id="airCloudPageTitle">Konsol Air Cloud</h2></div></div>
+          <div class="ac-top-actions"><span class="tools-badge" id="airCloudStorageBadge">PENYIMPANAN LOKAL · SIAP</span><button class="workspace-secondary" type="button" id="airCloudSyncAll">Sinkron semua menu utama ke airz/</button></div>
+        </header>
+        <div class="ac-stats" id="airCloudStats"></div>
+        <div class="ac-layout">
+          <aside class="ac-sidebar" aria-label="Navigasi hierarkis Air Cloud">
+            <div class="ac-sidebar-head"><h3>Navigasi Layanan</h3><input id="airCloudSearch" type="search" placeholder="Cari menu, kode AC-M…, atau rute…" aria-label="Cari menu Air Cloud" /><p class="ac-sidebar-status" id="airCloudSidebarStatus">Memuat registry…</p></div>
+            <nav class="ac-nav" id="airCloudSidebarNav"></nav>
+          </aside>
+          <div class="ac-content" id="airCloudContent"><div id="airCloudPage"><!-- halaman menu dirender di sini --></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block safari-search-page" id="searchPage" data-system-page="search" hidden aria-label="Mesin pencari PlanetBintang">
+      <div class="safari-browser">
+        <header class="safari-toolbar" aria-label="Bilah pencarian">
+          <div class="safari-window-controls" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="safari-address-wrap">
+            <span class="safari-address-icon" aria-hidden="true">⌕</span>
+            <form id="globalSearchForm" class="safari-search-form" role="search">
+              <label class="visually-hidden" for="globalSearchInput">Kata kunci atau alamat URL</label>
+              <input id="globalSearchInput" name="q" type="search" placeholder="Masukkan domain, URL, atau kata kunci…" autocomplete="off" spellcheck="false" />
+              <button class="safari-search-submit icon-button" type="submit"><span aria-hidden="true">⌕</span> CARI</button>
+            </form>
+          </div>
+          <span class="safari-url-label" aria-label="PlanetBintang Domain Index">.NZ INDEX</span>
+        </header>
+        <main class="safari-results-page">
+          <section class="safari-search-hero">
+            <div class="safari-start-mark" aria-hidden="true">PB</div>
+            <p class="safari-eyebrow">PLANETBINTANG · .NZ DOMAIN INDEX</p>
+            <h2>PENCARIAN DOMAIN &amp; WEB</h2>
+            <p class="safari-description">Telusuri registri domain PlanetBintang, AL.L DATA.MEDIA, URL, dan referensi web dari satu tempat.</p>
+            <form id="safariStartForm" class="safari-start-form" role="search">
+              <label class="visually-hidden" for="safariStartInput">Kata kunci pencarian</label>
+              <span class="safari-address-icon" aria-hidden="true">⌕</span>
+              <input id="safariStartInput" name="q" type="search" placeholder="Cari domain atau masukkan kata kunci…" autocomplete="off" />
+              <button class="safari-search-submit icon-button" type="submit"><span aria-hidden="true">⌕</span> CARI</button>
+            </form>
+            <nav class="safari-search-types" aria-label="Jenis pencarian">
+              <a class="is-active" data-search-type="all" href="#cari" aria-pressed="true">SEMUA</a>
+              <a data-search-type="domain" href="#cari" aria-pressed="false">DOMAIN</a>
+              <a data-search-type="web" href="#cari" aria-pressed="false">REFERENSI WEB</a>
+              <button id="pbGithubOpen" type="button" class="safari-search-type-button">GITHUB · KONTainer</button>
+            </nav>
+          </section>
+          <section class="safari-results" aria-live="polite" aria-label="Daftar hasil pencarian">
+            <div class="safari-results-heading"><div><p class="safari-eyebrow">SEARCH RESULTS</p><h3 id="safariResultsTitle">HASIL PENCARIAN DOMAIN DAN WEB</h3></div><span id="safariResultsCount">SIAP</span></div>
+            <p id="safariResultsStatus" class="safari-results-status">Ketik query atau domain pada bilah pencarian atas. Daftar hasil akan muncul di area ini.</p>
+            <div id="safariResultsList" class="safari-results-list">
+              <article class="safari-result-card safari-result-placeholder"><span class="safari-result-icon">⌕</span><div><strong>Mulai pencarian web</strong><p>Hasil dari registri .NZ dan indeks domain AL.L akan ditampilkan di area ini.</p></div></article>
+            </div>
+          </section>
+          <p class="safari-search-caption">SUMBER DATA <strong>.NZ + AL.L / DATA.MEDIA</strong> · REFERENSI WEB</p>
+          <section id="pbGithubPanel" aria-label="Penjelajah GitHub internal">
+            <div class="pbg-top"><strong>GITHUB · PLANETBINTANG</strong><input id="pbgRepo" value="planetbintang/.L" aria-label="Pemilik dan nama repositori" placeholder="pemilik/nama-repositori" /><input id="pbgRef" value="io" aria-label="Cabang atau versi" placeholder="cabang" style="flex:0 0 110px" /><button id="pbgLoad" class="primary" type="button">BUKA REPOSITORI</button></div>
+            <div class="pbg-meta" id="pbgStatus">Penjelajah GitHub internal siap.</div>
+            <div class="pbg-crumb" id="pbgCrumbs"></div>
+            <div class="pbg-layout"><section class="pbg-box"><div style="display:flex;gap:8px;margin-bottom:8px"><button id="pbgHome" type="button">ROOT</button><button id="pbgBack" type="button">KEMBALI</button></div><div id="pbgList" class="pbg-muted">Memuat daftar file…</div></section><section class="pbg-box"><strong>PRATINJAU BERKAS</strong><pre id="pbgPreview">Pilih berkas atau folder dari panel kiri.</pre></section></div>
+          </section>
+        </main>
+      </div>
+    </section>
+
+    <!-- √ OS global application window, outside hidden page sections. -->
+<div id="pbApplicationDock" aria-label="Aplikasi diminimalkan"><button type="button">KEMBALIKAN APLIKASI</button></div>
+<section id="pbApplicationWindow" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Jendela aplikasi PlanetBintang">
+  <div class="pb-window-shell">
+    <header class="pb-window-titlebar">
+      <strong data-pb-window-title>APLIKASI PLANETBINTANG</strong>
+      <div class="pb-window-actions">
+        <button type="button" data-pb-window-minimize aria-label="Minimalkan">—</button>
+        <button type="button" data-pb-window-maximize aria-label="Maksimalkan">□</button>
+        <button type="button" data-pb-window-external aria-label="Buka di tab baru">↗</button>
+        <button type="button" data-pb-window-close aria-label="Tutup">×</button>
+      </div>
+    </header>
+    <div class="pb-window-content"><iframe title="Aplikasi PlanetBintang" src="about:blank" loading="eager" allow="clipboard-read; clipboard-write; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  </div>
+</section>
+
+<section class="section-block file-manager-section" id="fileManager" data-system-page="file-manager" hidden aria-labelledby="fileManagerTitle">
+        <div class="section-heading">
+          <div><p class="eyebrow">FILE SYSTEM <span>/</span> 0.1</p><h2 id="fileManagerTitle">BERANDA FILE</h2><p class="section-description">Telusuri pohon folder dan file seluruh repo terpilih dari path `/`. Kartu file berukuran 40×60 px; klik untuk memilih, folder untuk masuk.</p></div>
+          <div class="file-manager-brand"><img src="./folder-3d-icon.jpg" alt="Ikon folder sistem Planetbintang" /><span>ROOT PATH <b>/</b></span></div>
+        </div>
+        <section class="fm-github-catalog panel" aria-labelledby="fmGithubCatalogTitle">
+          <div class="fm-github-catalog-heading"><div><p class="eyebrow">CODE <span>/</span> GITHUB INDEX</p><h3 id="fmGithubCatalogTitle">Repositori GitHub</h3><p>Repositori ditampilkan langsung di File Manager. Pilih nama untuk membuka sumber atau telusuri berkas pada cabang default.</p></div><a class="text-button" href="./file-manager-modal.html" data-system-route="file-manager" data-pb-modal-link>Buka pohon file ↓</a></div>
+          <div class="fm-github-catalog-tools"><label><span>CARI REPOSITORI</span><input id="fmGithubRepoSearch" type="search" placeholder="Cari nama repositori…" autocomplete="off" /></label><button class="text-button" id="fmGithubRepoRefresh" type="button">Segarkan daftar</button><span id="fmGithubRepoCount" aria-live="polite">Memuat daftar repositori…</span></div>
+          <div id="fmGithubRepoCards" class="fm-github-repo-grid" aria-live="polite"></div>
+        </section>
+        <div class="fm-toolbar panel">
+<!-- √ OS application window runtime: preserve existing PlanetBintang pages and load them inside managed windows. -->
+
+
+<script src="./application-window-manager.js?v=20261216-window-v4"></script>
+<script src="./√.js?v=20261216-root-os-v5"></script>
+<script src="./pusat/registry.js"></script><script src="./pusat/pusat.js"></script>
+<script src="./file-manager-modal-launcher.js?v=20261216-single-modal-v4"></script>
+<script src="./bahasa-indonesia.js?v=20261216-id-blue-v1" defer></script>
+<script src="./shell/root-bridge.js?v=20261216-shell-v1" defer></script>
+
+<script src="./auto-isi-form.js?v=20261216-regex-v1" defer></script>
+<!-- PlanetBintang .L | baris pemeliharaan 1435 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1436 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1437 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1438 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1439 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1440 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1441 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1442 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1443 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1444 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1445 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1446 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1447 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1448 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1449 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1450 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1451 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1452 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1453 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1454 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1455 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1456 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1457 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1458 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1459 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1460 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1461 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1462 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1463 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1464 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1465 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1466 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1467 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1468 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1469 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1470 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1471 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1472 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1473 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1474 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1475 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1476 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1477 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1478 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1479 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1480 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1481 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1482 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1483 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1484 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1485 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1486 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1487 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1488 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1489 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1490 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1491 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1492 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1493 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1494 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1495 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1496 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1497 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1498 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1499 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- PlanetBintang .L | baris pemeliharaan 1500 | kompatibilitas dan dokumentasi antarmuka dipertahankan. -->
+<!-- DEWASA: pemuat mesin pencarian internal -->
+{% include_relative tampilan_utama.reicjs nomor=2 %}
+
+<!-- PlanetBintang Font Manager integration -->
+<link rel="stylesheet" href="./font-manager/font-manager.css?v=20261217-font-blue-v1">
+<script src="./font-manager/font-manager.js?v=20261217-font-modal-v1" defer></script>
+
+<!-- Pemuat inti tata letak PlanetBintang melalui format REIC. -->
+{% include_relative tampilan_utama.reicjs nomor=3 %}
+
+<!-- Integrasi ROOT BUS AEEA untuk halaman utama dan seluruh halaman dalam lingkup .L. -->
+<script defer src="./root_bus_aeea/pemuat_root.js" data-pb-root-bus-loader="aktif"></script>
+<script>
+(function () {
+  "use strict";
+  if (!("serviceWorker" in navigator)) return;
+  var bagian = location.pathname.split("/").filter(Boolean);
+  var posisi = bagian.indexOf(".L");
+  var akar = location.origin + (posisi >= 0 ? "/.L/" : "/");
+  navigator.serviceWorker.register(akar + "root_bus_aeea.js", { scope: akar })
+    .then(function (registrasi) {
+      window.dispatchEvent(new CustomEvent("planetbintang:root-bus-pekerja", {
+        detail: { status: "terdaftar", lingkup: registrasi.scope }
+      }));
+    })
+    .catch(function (kesalahan) {
+      console.error("[ROOT BUS AEEA] Pendaftaran pekerja layanan gagal:", kesalahan);
+    });
+})();
+</script>

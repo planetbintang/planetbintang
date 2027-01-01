@@ -1,0 +1,32 @@
+{
+  "nama": "Adapter Service Worker PlanetBintang",
+  "id": "pekerja_layanan",
+  "jenis": "adapter_protokol",
+  "mekanisme": "ServiceWorker API",
+  "syarat": "Konteks aman dan asal yang sama diperlukan",
+  "tahapan": [
+    "deteksi_kemampuan",
+    "validasi_konteks",
+    "negosiasi",
+    "inisialisasi",
+    "pemantauan",
+    "pelepasan"
+  ],
+  "hasil": [
+    "tersedia",
+    "terbatas",
+    "tidak_tersedia"
+  ],
+  "cadangan": "gunakan_adapter_setara_jika_semantik_tetap_sama",
+  "keamanan": [
+    "validasi_asal",
+    "batas_waktu",
+    "validasi_data",
+    "tanpa_rahasia_di_klien"
+  ],
+  "larangan": [
+    "melewati_cors",
+    "mengabaikan_tls",
+    "mengeksekusi_data_tidak_terpercaya"
+  ]
+}

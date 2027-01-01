@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Pusat WIKIA PlanetBintang untuk menyusun dokumen dengan sintaks mandiri dan bantuan AI.">
+<title>Pusat WIKIA · PlanetBintang</title>
+<link rel="stylesheet" href="./pusat_ai.css">
+</head>
+<body>
+<header class="kepala">
+<a class="merek" href="./"><span class="lambang">PB</span><span><b>PLANETBINTANG</b><small>PUSAT WIKIA</small></span></a>
+<nav><a href="./">Beranda Wiki</a><a href="#editor">Penyunting</a><a href="#sintaks">Sintaks</a><a href="#dokumen">Dokumen</a></nav>
+<a class="kembali" href="../">PlanetBintang</a>
+</header>
+<main>
+<section class="sambutan">
+<div><p class="label">RUANG KERJA PENGETAHUAN</p><h1>Tulis sekali.<br><em>Terbitkan sebagai pengetahuan.</em></h1><p>Susun halaman wiki, dokumentasi, tabel, tautan, dan tata letak seluler menggunakan bahasa WIKIA milik PlanetBintang.</p></div>
+<div class="status"><span class="titik"></span><b>MESIN SINTAKS LOKAL AKTIF</b><small>Pratinjau berjalan di peramban</small></div>
+</section>
+<section class="ruang" id="editor">
+<div class="judul-bagian"><div><p class="label">PENYUNTING DOKUMEN</p><h2>Ruang penulisan WIKIA</h2></div><div class="aksi"><button id="muatContoh" class="sekunder">Muat struktur</button><button id="simpan" class="sekunder">Simpan lokal</button><button id="unduh" class="utama">Unduh dokumen</button></div></div>
+<div class="panel-editor">
+<div class="kolom kode"><div class="bar-panel"><b>SUMBER WIKIA</b><span id="jumlahBaris">1 baris</span></div><textarea id="sumber" spellcheck="false" aria-label="Kode sintaks WIKIA"></textarea><div class="bar-bawah"><span>UTF-8 · Bahasa Indonesia</span><button id="salin" class="teks">Salin sintaks</button></div></div>
+<div class="kolom hasil"><div class="bar-panel"><b>PRATINJAU HALAMAN</b><span id="statusPratinjau">Siap</span></div><article id="pratinjau" class="kanvas"></article><div class="bar-bawah"><span>Pratinjau aman · HTML disaring</span><button id="cetak" class="teks">Cetak halaman</button></div></div>
+</div>
+</section>
+<section class="ai" id="dokumen">
+<div><p class="label">ASISTEN PENULIS</p><h2>Bangun dokumen dengan AI</h2><p>Uraikan kebutuhan dokumen. Pusat WIKIA menyiapkan instruksi terstruktur untuk AIREBER, AICAIR, ChatGPT, atau Codex. Pembuatan langsung memerlukan layanan AI sisi server.</p></div>
+<div class="ai-form"><label for="permintaan">Apa yang ingin dibuat?</label><textarea id="permintaan" rows="4" placeholder="Contoh: Buat dokumentasi arsitektur sistem PlanetBintang, lengkap dengan tabel komponen dan tautan antarhalaman."></textarea><div class="aksi"><button id="buatPrompt" class="sekunder">Susun instruksi AI</button><button id="panggilAi" class="utama">Hubungi layanan AI</button></div><pre id="keluaranAi" aria-live="polite">Instruksi AI akan tampil di sini.</pre><p id="statusAi" class="catatan">Koneksi AI belum diverifikasi.</p></div>
+</section>
+<section class="sintaks" id="sintaks">
+<div class="judul-bagian"><div><p class="label">BAHASA PENANDA MANDIRI</p><h2>Referensi sintaks WIKIA</h2></div></div>
+<div class="daftar-sintaks">
+<div><code>@halaman "Judul"</code><span>Membuka dokumen atau halaman baru.</span></div>
+<div><code>#bagian "Nama bagian"</code><span>Membuat judul bagian.</span></div>
+<div><code>::isi Teks isi halaman</code><span>Menulis paragraf konten.</span></div>
+<div><code>@tabel</code><span>Mengawali tabel; baris ditulis dengan pemisah |.</span></div>
+<div><code>->tautan "Judul" "/wiki/"</code><span>Menghubungkan halaman lain.</span></div>
+<div><code>@gambar "alamat-gambar"</code><span>Menampilkan gambar dengan teks alternatif.</span></div>
+<div><code>@ponsel responsif</code><span>Mengatur tata letak layar ponsel.</span></div>
+<div><code>@desktop responsif</code><span>Mengatur tata letak layar desktop.</span></div>
+<div><code>@ai "instruksi"</code><span>Menandai permintaan bantuan AI.</span></div>
+<div><code>@riwayat</code><span>Menandai area catatan revisi.</span></div>
+</div>
+<p class="catatan">WIKIA adalah rancangan sintaks khusus PlanetBintang. Parser pada halaman ini merupakan implementasi awal yang dapat diperluas; sintaks belum menjadi standar eksternal.</p>
+</section>
+</main>
+<footer><b>PLANETBINTANG · WIKIA</b><span>Pusat sintaks dan dokumen · Penyimpanan lokal peramban</span><a href="./">Kembali ke Wiki</a></footer>
+<script src="./pusat_ai.js" defer></script>
+</body>
+</html>

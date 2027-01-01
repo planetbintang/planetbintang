@@ -1,0 +1,50 @@
+/* PB Modal Engine — layout polish and shared application workspace */
+:root{--pbm-blue:#087fc9;--pbm-ink:#123e62;--pbm-line:#c9dfef;--pbm-soft:#eef7fd}
+#pb-os-shell{position:fixed;inset:0;z-index:19980;pointer-events:none;font:12px/1.45 Inter,system-ui,sans-serif;color:var(--pbm-ink)}
+#pb-os-shell *{box-sizing:border-box}
+#pb-os-shell button,#pb-os-shell input{font:inherit}
+.pbos-toolbar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:5px;max-width:calc(100vw - 20px);padding:7px;background:rgba(255,255,255,.96);border:1px solid #c8deed;box-shadow:0 8px 28px rgba(17,67,103,.16);pointer-events:auto}
+.pbos-toolbar button{min-height:36px;padding:0 11px;border:1px solid #d2e4f1;background:#f7fbff;color:#174c73;font-weight:750;font-size:10px;letter-spacing:.035em;cursor:pointer;white-space:nowrap}
+.pbos-toolbar button:hover,.pbos-toolbar button[aria-pressed=true]{background:#087fc9;border-color:#087fc9;color:#fff}
+.pbos-toolbar .pbos-launcher-toggle{display:flex;align-items:center;gap:8px;background:#087fc9;border-color:#087fc9;color:#fff}
+.pbos-toolbar .pbos-launcher-toggle b{font-size:17px}
+.pbos-toolbar .pbos-divider{height:24px;width:1px;background:#d8e7f1;margin:0 2px}
+.pbos-drawer{position:fixed;left:50%;bottom:66px;transform:translateX(-50%);width:min(900px,calc(100vw - 24px));max-height:min(72dvh,690px);overflow:auto;padding:18px;background:rgba(255,255,255,.985);border:1px solid #b9d7eb;box-shadow:0 18px 55px rgba(15,62,98,.2);pointer-events:auto}
+.pbos-drawer[hidden]{display:none}
+.pbos-drawer-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding-bottom:13px;border-bottom:1px solid #dbe9f3}
+.pbos-drawer-head h2{margin:0;color:#123e62;font-size:18px;letter-spacing:-.025em}
+.pbos-drawer-head p{margin:4px 0 0;color:#64819a;font-size:11px}
+.pbos-drawer-head button{width:32px;height:32px;border:1px solid #d0e2ef;background:#fff;color:#174c73;cursor:pointer}
+.pbos-drawer-search{display:flex;gap:8px;margin:14px 0}
+.pbos-drawer-search input{width:100%;min-width:0;height:38px;padding:0 11px;border:1px solid #c8ddeb;background:#fff;color:#123e62;outline-color:#087fc9}
+.pbos-group{margin-top:15px}
+.pbos-group h3{margin:0 0 8px;color:#5c7890;font-size:9px;letter-spacing:.13em;text-transform:uppercase}
+.pbos-app-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pbos-app-card{display:flex;align-items:flex-start;gap:10px;min-width:0;min-height:75px;padding:11px;border:1px solid #d5e6f1;background:linear-gradient(145deg,#fff,#f6fbff);color:#17466d;text-align:left;cursor:pointer}
+.pbos-app-card:hover{border-color:#72b8e4;background:#eef8ff}
+.pbos-app-icon{flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center;border:1px solid #c9e0ef;background:#eaf5fc;color:#087fc9;font-size:18px;font-weight:800}
+.pbos-app-copy{min-width:0}
+.pbos-app-copy b{display:block;font-size:11px;line-height:1.35}
+.pbos-app-copy small{display:block;margin-top:4px;color:#6b8498;font-size:9px;line-height:1.4}
+.pbos-empty{padding:18px;text-align:center;color:#6b8498;border:1px dashed #c8ddeb}
+.pbos-status-note{position:fixed;right:14px;bottom:68px;padding:10px 13px;background:#123e62;color:#fff;box-shadow:0 6px 20px #123e6230;pointer-events:auto}
+.pbos-status-note[hidden]{display:none}
+#pbApplicationWindow.layout-float .pb-window-shell{width:min(1120px,calc(100vw - 72px));height:min(780px,calc(100dvh - 112px));border-radius:2px}
+#pbApplicationWindow.layout-grid .pb-window-shell{width:min(96vw,1500px);height:min(90dvh,980px);border:1px solid #8ebfdf;box-shadow:0 20px 60px #123e6230}
+#pbApplicationWindow.layout-grid .pb-window-titlebar{background:linear-gradient(90deg,#e8f5fd,#fff)}
+#pbApplicationWindow.layout-radial .pb-window-shell{width:min(900px,calc(100vw - 64px));height:min(720px,calc(100dvh - 100px));border-radius:28px;overflow:hidden;border:2px solid #a6cde7}
+#pbApplicationWindow.layout-radial .pb-window-titlebar{justify-content:center;background:radial-gradient(circle at 50% 0,#d7efff,#fff 72%);color:#124d78}
+#pbApplicationWindow.layout-radial .pb-window-title{justify-content:center}
+#pbApplicationWindow.layout-radial .pb-window-controls{position:absolute;right:12px}
+#pbApplicationWindow.layout-layer .pb-window-shell{width:min(1060px,calc(100vw - 90px));height:min(750px,calc(100dvh - 130px));box-shadow:14px 14px 0 #b8d8ed,28px 28px 0 #e0eef7,0 28px 75px #123e6233;border:1px solid #8bbde0}
+#pbApplicationWindow.layout-layer{background:rgba(9,43,70,.24)}
+#pbApplicationWindow.layout-canvas{padding:0;background:#fff}
+#pbApplicationWindow.layout-canvas .pb-window-shell{width:100%;height:100%;max-width:none;border:0;border-radius:0;box-shadow:none}
+#pbApplicationWindow.layout-canvas .pb-window-titlebar{height:44px;flex-basis:44px}
+#pbApplicationWindow.layout-canvas .pb-window-content{height:calc(100dvh - 44px)}
+#pbApplicationWindow .pb-window-controls button{border-radius:0!important}
+#pbApplicationWindow .pb-window-titlebar{cursor:grab}
+#pbApplicationWindow .pb-window-titlebar:active{cursor:grabbing}
+@media(max-width:760px){.pbos-toolbar{bottom:7px;gap:3px;padding:5px}.pbos-toolbar button{min-height:34px;padding:0 8px;font-size:9px}.pbos-toolbar .pbos-launcher-toggle span{display:none}.pbos-drawer{bottom:54px;width:calc(100vw - 14px);max-height:76dvh;padding:12px}.pbos-app-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pbos-app-card{min-height:68px;padding:8px;gap:7px}.pbos-app-icon{flex-basis:29px;width:29px;height:29px;font-size:16px}.pbos-app-copy b{font-size:10px}.pbos-app-copy small{font-size:8px}#pbApplicationWindow.layout-float .pb-window-shell,#pbApplicationWindow.layout-grid .pb-window-shell,#pbApplicationWindow.layout-radial .pb-window-shell,#pbApplicationWindow.layout-layer .pb-window-shell{width:100%;height:100dvh;max-height:100dvh;border-radius:0;box-shadow:none}#pbApplicationWindow.layout-canvas{padding:0}}
+@media(max-width:390px){.pbos-toolbar button[data-layout]{padding:0 6px;font-size:8px}.pbos-toolbar .pbos-divider{display:none}}
+@media(prefers-reduced-motion:reduce){.pbos-app-card,.pbos-toolbar button{transition:none}}

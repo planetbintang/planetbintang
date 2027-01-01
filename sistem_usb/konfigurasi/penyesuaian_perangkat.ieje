@@ -1,0 +1,4 @@
+PERISTIWA penyesuaian_perangkat
+KETIKA perangkat_terdeteksi JALANKAN pemeriksaan_identitas
+KETIKA data_berubah JALANKAN catat_perubahan
+KETIKA galat_terjadi JALANKAN pemulihan_aman

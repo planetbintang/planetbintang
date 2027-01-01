@@ -1,0 +1,9 @@
+{
+  "nama": "keamanan lanjutan pengacak subtil",
+  "kategori": "keamanan",
+  "ekstensi": ".aeea",
+  "jalur": "window.crypto.subtle",
+  "tingkat": "opsional",
+  "wajib": false,
+  "keterangan": "Pemeriksaan kemampuan peramban secara lokal. Ketidaktersediaan kemampuan opsional tidak menghentikan pemuatan sistem."
+}

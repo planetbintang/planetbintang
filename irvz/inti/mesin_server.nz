@@ -1,0 +1,8 @@
+IRVZ::MESIN_SERVER
+versi=1.0
+bahasa=Indonesia
+fungsi=inisialisasi_dan_pengaturan_layanan
+status=spesifikasi_inti
+urutan=muat_konfigurasi,periksa_lingkungan,siapkan_penyimpanan,daftarkan_layanan,jalankan_pemantauan
+aturan_keamanan=hak_akses_minimum,validasi_masukan,catat_peristiwa,batasi_laju
+catatan=Format NZ adalah format definisi IRVZ; perlu penerjemah IRVZ untuk dieksekusi.

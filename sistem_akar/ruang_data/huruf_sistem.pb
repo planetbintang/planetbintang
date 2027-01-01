@@ -1,0 +1,1 @@
+{"identitas":"huruf_sistem","sistem":"PLANETBINTANG","akar":".","fungsi":"aritmetika_biner","algoritma":"operasi_biner","aktif":true,"standar":"bahasa_indonesia","skema":"pb://","versi":"1.0.0"}

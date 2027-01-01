@@ -1,0 +1,88 @@
+PROTOKOL PB — PLANETBINTANG
+Versi: 1
+Identitas: PB
+Repositori induk: planetbintang/pb.planetbintang
+Akar sistem: √/
+Registri pusat: √/pusat_sistem.json
+Indeks pusat: √/indeks.aeea
+Penghubung lapisan: .planetbintang/inti/penghubung_keseluruhan.js
+Cabang penerbitan: io
+Bahasa standar: id-ID
+
+TUJUAN
+Menetapkan aturan komunikasi, identitas, integrasi, validasi, dan status layanan dalam ekosistem PlanetBintang.
+
+LAPISAN INTI
+PB CORE: identitas, versi protokol, konfigurasi induk, dan pemeriksaan kesiapan.
+PB CONNECT: pendaftaran layanan dan komunikasi antarsistem melalui peristiwa.
+PB AEEA: pengikatan antarmuka, konfigurasi, dan layanan yang terdaftar.
+PB DATA: kontrak data, validasi bentuk data, dan batas penyimpanan.
+PB SECURITY: prinsip izin minimum, validasi masukan, dan larangan menyimpan rahasia di sisi peramban.
+PB API: kontrak komunikasi layanan dan penanganan kegagalan.
+PB RUNTIME: siklus hidup layanan, kesiapan, dan pemantauan.
+PB AI: titik integrasi penyedia AI melalui layanan perantara yang aman.
+PB SYNC: versi konfigurasi, pemeriksaan perubahan, dan sinkronisasi terkendali.
+PB PUBLISH: pemeriksaan kesiapan sebelum penerbitan GitHub Pages.
+
+ATURAN
+1. Semua teks antarmuka dan dokumentasi baru menggunakan Bahasa Indonesia.
+2. Nama berkas dan folder baru menggunakan Bahasa Indonesia serta garis bawah bila diperlukan.
+3. Integrasi tidak boleh menghapus atau mengganti kode lama tanpa persetujuan.
+4. Layanan yang belum memiliki backend atau kredensial resmi harus berstatus BELUM TERHUBUNG.
+5. Kunci API, token, kata sandi, dan data rahasia tidak boleh ditanam pada JavaScript publik.
+6. Pendaftaran layanan tidak berarti layanan eksternal telah aktif.
+7. Setiap layanan harus memiliki nama, versi, status, dan pemeriksaan kesehatan.
+8. Kegagalan satu layanan tidak boleh menghentikan antarmuka utama.
+9. Perubahan konfigurasi harus dapat ditinjau dan dipulihkan.
+10. Penerbitan dilakukan dari cabang io sesuai pengaturan GitHub Pages.
+
+STATUS AWAL
+CORE: SIAP
+CONNECT: SIAP
+AEEA: SIAP
+DATA: KONTRAK DASAR SIAP; PENYIMPANAN PUSAT BELUM TERHUBUNG
+SECURITY: ATURAN DASAR SIAP; AUTENTIKASI BACKEND BELUM TERHUBUNG
+API: KERANGKA SIAP; LAYANAN EKSTERNAL BELUM TERHUBUNG
+RUNTIME: PEMANTAUAN PERAMBAN SIAP
+AI: MENUNGGU LAYANAN BACKEND YANG AMAN
+SYNC: PEMERIKSAAN VERSI SIAP; SINKRONISASI OTOMATIS BELUM DIIZINKAN
+PUBLISH: TARGET CABANG IO; STATUS PENERBITAN DIVERIFIKASI TERPISAH
+
+ANTARMUKA PEMROGRAMAN
+window.PB menyediakan:
+- versi: versi protokol aktif.
+- konfigurasi: identitas dan daftar lapisan.
+- daftarLayanan(): salinan daftar layanan terdaftar.
+- daftarkanLayanan(data): pendaftaran layanan dengan validasi.
+- perbaruiStatus(nama, status): perubahan status layanan.
+- kirim(namaPeristiwa, data): penyiaran peristiwa lokal.
+- dengarkan(namaPeristiwa, fungsi): berlangganan peristiwa.
+- periksa(): ringkasan kesehatan protokol.
+
+BATAS OPERASI
+Mesin ini berjalan di sisi peramban GitHub Pages. Mesin tidak menyediakan shell server, autentikasi privat, basis data pusat, eksekusi berkas khusus, ataupun akses rahasia. Kemampuan tersebut memerlukan layanan backend tersendiri.
+
+INTEGRASI KESELURUHAN APLIKASI
+Berkas penghubung: .planetbintang/inti/penghubung_keseluruhan.js
+Pemuatan: paling akhir setelah mesin akar, integrasi, registri, layanan, dan pengujian.
+Peta aplikasi terverifikasi: galeri, vmdesktopreic, osmedia, rile, aireber, aicair, vendordomain, webaplikasi. Ketujuh berkas mesin inti dan penghubung juga dimuat berurutan pada delapan halaman utama aplikasi tersebut.
+API: PB.keseluruhan.mulai(), PB.keseluruhan.periksa(), PB.keseluruhan.daftarAplikasi().
+Peristiwa: pb:keseluruhan:siap.
+Status TERSEDIA hanya menandakan pendaftaran direktori; bukan bukti backend atau semua fitur aplikasi telah aktif.
+
+INTEGRASI MESIN LAYANAN
+Berkas utama: .planetbintang/layanan/mesin_layanan_terpadu.js
+Berkas pengujian: .planetbintang/layanan/uji_layanan_terpadu.js
+Jumlah definisi layanan bawaan: 124
+Lapisan layanan: CORE, CONNECT, AEEA, DATA, SECURITY, API, RUNTIME, AI, SYNC, PUBLISH.
+Koneksi: mesin layanan menghubungkan definisi ke PB.registriSistem apabila registri tersedia.
+Antarmuka: PB.layananTerpadu dan PB.mesinLayanan.
+Pengujian: PB.ujiLayananTerpadu() dan PB.hasilUjiLayanan.
+Kebijakan: layanan eksternal tetap belum terhubung sampai adaptor, endpoint, izin, dan backend tervalidasi.
+
+
+INTEGRASI SELURUH LAPISAN PUSAT
+Pusat direktori √/ mendaftarkan sumber GitHub, layanan √PB, akun, kendali sistem, penyimpanan, arsip, aset, data, dokumentasi, media, komponen PlanetBintang, mesin REIC, pengujian, dan layanan PutihBiru.
+Penghubung runtime mendaftarkan 16 direktori pusat ke registri sistem dengan status awal TERSEDIA. Status tersebut tidak boleh dinaikkan menjadi AKTIF tanpa pemeriksaan runtime dan bukti bahwa layanan terkait benar-benar berfungsi.
+Pemetaan lapisan teknis mencakup identitas dan protokol, mesin inti, antarmuka, layanan belakang, runtime, data, penyimpanan, keamanan, API dan integrasi, pemantauan, dokumentasi, pengujian, serta penerbitan.
+GitHub Pages native tetap hanya mendukung sumber akar repositori atau /docs. Jalur /(√) dan /(√PB) merupakan sumber khusus yang memerlukan penerbit khusus; tidak ada GitHub Actions baru yang dibuat atau dijalankan.

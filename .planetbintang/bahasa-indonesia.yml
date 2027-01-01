@@ -1,0 +1,33 @@
+versi: 1
+bahasa_utama: id
+pemilik: planetbintang
+repositori_pusat: planetbintang/.L
+cabang_pusat: io
+cakupan:
+  teks_antarmuka: wajib_indonesia
+  dokumentasi: wajib_indonesia
+  komentar_kode: wajib_indonesia
+  pesan_sistem: wajib_indonesia
+  nama_folder_baru: indonesia
+  nama_berkas_baru: indonesia
+  pengenal_internal_baru: indonesia_jika_kompatibel
+pengecualian:
+  - sintaks_bahasa_pemrograman
+  - api_dan_protokol
+  - standar_dan_format
+  - nama_paket_dan_dependensi
+  - ekstensi_dan_nama_berkas_wajib_platform
+  - variabel_lingkungan_dan_perintah_pihak_ketiga
+  - url_domain_id_dan_kontrak_integrasi
+perlindungan:
+  pertahankan_berkas_lama: true
+  pertahankan_fitur_lama: true
+  hapus_berkas_otomatis: false
+  timpa_kode_tanpa_pemeriksaan: false
+  ubah_nama_jalur_tanpa_audit_referensi: false
+  wajib_uji_setelah_perubahan: true
+strategi_migrasi:
+  mode: bertahap_dan_dapat_ditinjau
+  cabang_kerja: io
+  wajib_periksa_impor_tautan_rute_workflow: true
+  wajib_catat_pengecualian: true

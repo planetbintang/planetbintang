@@ -1,0 +1,7 @@
+MODULE 455 · Environment Variables
+ROOT: system-administration/environment-variables
+LAYOUT: Tabel nama dan metadata
+APPEARANCE: Pengaturan aman
+FUNCTION: Mengelola metadata variabel lingkungan tanpa menampilkan secret.
+COMPONENTS: module-header, status-metrics, metadata-form, tenant-record-table, audit-context, export-action
+DATA SOURCE: authenticated VendorDomain Hosting API

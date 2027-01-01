@@ -1,0 +1,9 @@
+VENDORDOMAIN MODULE 500
+NAME: Integration Configuration
+FUNCTION: Pengaturan seluruh koneksi eksternal.
+LAYOUT: Panel konfigurasi
+APPEARANCE: Integration settings
+API: authenticated tenant-scoped /api/hosting/systems/500
+PERSISTENCE: PostgreSQL + File Manager REIC + audit
+MODE: metadata draft only; provider operations disabled until verified server adapter
+SECURITY: bearer session, tenant isolation, role enforcement, secret rejection

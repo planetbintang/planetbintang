@@ -1,2 +1,9 @@
-# Katalog fisik bulk: disimpan lokal/storage terpisah, tidak diunggah ke GitHub
-/data.media/bulk/
+__pycache__/
+*.pyc
+
+# Runtime credentials and local environment files
+.env
+.env.*
+*.env
+!.env.example
+!**/.env.example

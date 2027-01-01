@@ -1,0 +1,10 @@
+ARSITEKTUR SENSORS PLANETBINTANG
+Folder: sensor_gerak
+Nama berkas: sensor_gerak_pemantauan.nz
+Jenis: nz
+Berkas inti untuk aturan sistem, parameter baku, batas keselamatan, dan konfigurasi komponen.
+Komponen: sensor_gerak.
+Fungsi: pemantauan pada subsistem sensor gerak.
+Ketentuan: gunakan Bahasa Indonesia; validasi data; catat waktu, satuan, sumber, dan status; tangani nilai tidak sah dengan aman.
+Integrasi: inti_sensor, akuisisi_data, pengolahan_sinyal, komunikasi_sensor, diagnostik_sensor.
+Pelestarian: bagian dari rancangan sistem; tidak menghapus komponen lama.

@@ -1,0 +1,49 @@
+/* Navigasi dan ruang kerja repositori PlanetBintang */
+:root{--pb-menu-biru:#0878e8;--pb-menu-gelap:#073d87;--pb-menu-garis:#b8dcff;--pb-menu-latar:#f4f9ff}
+.pb_github{margin:0 16px 26px;color:#073c82}
+.pb_github_bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 16px;background:linear-gradient(100deg,#0759c8,#087be9 38%,#eaf6ff 39%,#fff);border:2px solid #8bcaff;box-shadow:0 5px 12px rgba(0,84,180,.15)}
+.pb_github_merek{display:flex;align-items:center;gap:11px;color:#fff;font-weight:900;letter-spacing:.04em}
+.pb_github_logo{display:grid;place-items:center;width:38px;height:38px;border:2px solid #fff;border-radius:10px;font-size:25px}
+.pb_github_cari{display:flex;align-items:center;gap:8px;max-width:470px;flex:1;padding:7px 10px;border:1px solid #a8d4ff;border-radius:9px;background:#fff}
+.pb_github_cari input{width:100%;min-width:0;border:0;outline:0;color:#073c82;background:transparent}
+.pb_github_cari button,.pb_github_tombol{border:1px solid #a7d3ff;border-radius:8px;background:#fff;color:#0754ad;padding:8px 12px;font-weight:750;cursor:pointer}
+.pb_github_nav{display:flex;align-items:stretch;gap:5px;overflow-x:auto;padding:10px 0 5px;scrollbar-width:thin}
+.pb_github_navitem{position:relative;flex:none}
+.pb_github_navitem>button{display:flex;align-items:center;gap:8px;min-height:42px;padding:8px 11px;border:1px solid #b7d9fb;border-radius:8px;background:#fff;color:#07428e;font-weight:750;white-space:nowrap;cursor:pointer}
+.pb_github_navitem>button[aria-expanded=true],.pb_github_navitem>button:hover{background:#e4f2ff;border-color:#1685ed}
+.pb_github_panah{font-size:11px;color:#2876c6}
+.pb_github_dropdown{display:none;position:absolute;z-index:80;top:calc(100% + 5px);left:0;width:265px;max-height:65vh;overflow:auto;padding:7px;border:1px solid #a9d4ff;border-radius:10px;background:#fff;box-shadow:0 12px 30px rgba(0,55,130,.2)}
+.pb_github_navitem.terbuka .pb_github_dropdown{display:block}
+.pb_github_dropdown button{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border:0;border-radius:7px;background:#fff;text-align:left;color:#123e77;cursor:pointer}
+.pb_github_dropdown button:hover{background:#edf6ff}
+.pb_github_dropdown small{display:block;margin-top:3px;color:#6683a6;font-weight:400}
+.pb_github_halaman{margin-top:10px;padding:20px;border:1px solid #b7d9fb;border-radius:12px;background:linear-gradient(145deg,#fff,#f0f7ff);box-shadow:0 5px 14px rgba(0,84,180,.1)}
+.pb_github_jejak{display:flex;align-items:center;gap:7px;margin-bottom:14px;color:#6080a5;font-size:12px}
+.pb_github_judul{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:18px}
+.pb_github_judul h2{margin:0;color:#073d87;font-size:clamp(21px,2vw,30px)}
+.pb_github_judul p{margin:6px 0 0;color:#58779b;line-height:1.55}
+.pb_github_lencana{padding:6px 10px;border:1px solid #9ccfff;border-radius:20px;background:#eaf5ff;color:#0755ad;font-size:11px;font-weight:800;white-space:nowrap}
+.pb_github_ringkas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.pb_github_stat{padding:13px;border:1px solid #c5e0fb;border-radius:9px;background:#fff}
+.pb_github_stat strong{display:block;color:#0755ad;font-size:22px}
+.pb_github_stat span{color:#6883a2;font-size:12px}
+.pb_github_alat{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:15px 0}
+.pb_github_alat input,.pb_github_alat select{min-height:38px;padding:8px 10px;border:1px solid #a9d2f7;border-radius:7px;background:#fff;color:#164779}
+.pb_github_alat input{flex:1;min-width:190px}
+.pb_github_daftar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pb_github_kartu{display:flex;align-items:flex-start;gap:12px;padding:13px;border:1px solid #c4def8;border-radius:9px;background:#fff;color:#164779;text-align:left}
+.pb_github_kartu .simbol{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:8px;background:#e7f3ff;color:#0866c8;font-size:18px;font-weight:800}
+.pb_github_kartu strong{display:block;color:#0750a5}
+.pb_github_kartu small{display:block;margin-top:4px;color:#6883a2;line-height:1.45}
+.pb_github_kartu button{margin-top:9px;padding:5px 9px;border:1px solid #b6d8f9;border-radius:6px;background:#f4f9ff;color:#0755ad;cursor:pointer}
+.pb_github_tabel{width:100%;border-collapse:collapse;background:#fff}
+.pb_github_tabel th,.pb_github_tabel td{padding:11px 10px;border-bottom:1px solid #d8e9f9;text-align:left;font-size:13px}
+.pb_github_tabel th{background:#eaf4ff;color:#0750a5}
+.pb_github_kosong{padding:22px;text-align:center;color:#6883a2;background:#fff;border:1px dashed #a9d2f7;border-radius:8px}
+.pb_github_bantuan{margin-top:16px;padding:12px 14px;border-left:4px solid #1685ed;background:#eaf5ff;color:#41658e;font-size:13px;line-height:1.6}
+.pb_github_tindakan{display:flex;flex-wrap:wrap;gap:8px}
+.pb_github_tindakan button{padding:9px 12px;border:1px solid #9bcaf5;border-radius:7px;background:#0878e8;color:#fff;font-weight:700;cursor:pointer}
+.pb_github_tindakan button.sekunder{background:#fff;color:#0755ad}
+.pb_github_status{min-height:22px;margin-top:12px;color:#36704c;font-size:12px}
+@media(max-width:900px){.pb_github{margin-left:6px;margin-right:6px}.pb_github_bar{align-items:stretch;flex-direction:column}.pb_github_cari{max-width:none}.pb_github_ringkas{grid-template-columns:repeat(2,minmax(0,1fr))}.pb_github_daftar{grid-template-columns:1fr}}
+@media(max-width:560px){.pb_github_halaman{padding:13px}.pb_github_judul{flex-direction:column}.pb_github_tabel{min-width:650px}.pb_github_tabelbungkus{overflow:auto}}

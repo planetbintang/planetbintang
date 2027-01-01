@@ -1,0 +1,30 @@
+name: Canonical GitHub Pages DNS Check
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 */6 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  verify-dns:
+    name: Verify canonical planetbintang.github.io DNS
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check canonical GitHub Pages host
+        shell: bash
+        run: |
+          set -euo pipefail
+          host="planetbintang.github.io"
+          actual="$(dig +short A "$host" | grep -E '^[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+$' | sort -Vu || true)"
+          echo "Canonical host: $host"
+          echo "Observed IPv4 records:"
+          printf '%s\\n' "${actual:-<none>}"
+          if [[ -z "$actual" ]]; then
+            echo "::error::Canonical GitHub Pages host did not resolve to an IPv4 address."
+            exit 1
+          fi
+          echo "PASS: canonical GitHub Pages DNS resolves."

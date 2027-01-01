@@ -38,28 +38,3 @@
 <section class="panel"><h2>7. Batas pemeriksaan sumber</h2><p>Dokumentasi ini tidak memuat daftar nama repositori, tautan repositori, atau pengelompokan repositori berdasarkan huruf maupun angka. Setiap uraian teknis tetap dibatasi oleh berkas yang benar-benar telah diperiksa.</p><p>Dokumen ini tidak menganggap penanda, daftar istilah, atau fungsi lokal sebagai bukti bahwa layanan produksi aktif. Rincian yang belum tersedia dicatat sebagai kebutuhan spesifikasi, bukan direka sebagai fakta.</p></section>
 <section class="panel"><h2>8. Tata kelola pengembangan dan integrasi eksternal</h2><p>Standar pelaksanaan pengembangan, pengujian, pemeliharaan, dan pengendalian perubahan dijelaskan dalam <a href="./dokumentasi_pengembang.html">Dokumentasi Pengembang</a>. Pedoman koneksi API, identitas, webhook, jaringan, pertukaran data, keamanan, pemantauan, dan penghentian koneksi tersedia pada <a href="./dokumentasi_integrasi_eksternal.html">Dokumentasi Integrasi Eksternal</a>.</p><p>Kedua dokumen merupakan pedoman operasional. Keberadaan dokumentasi tidak membuktikan bahwa seluruh proses atau koneksi telah aktif; setiap status pelaksanaan tetap memerlukan bukti teknis dan pengujian.</p></section>
 </main><footer class="kaki"><div class="bungkus">PLANETBINTANG · √PB · DOKUMENTASI INDUK SISTEM · SUMBER REPOSITORI</div></footer></body></html>
-
-## Ketetapan Arsitektur Inti PlanetBintang — PBInti
-
-Mulai ketetapan ini, **Ekstensi Internal PlanetBintang menjadi sistem inti utama seluruh ekosistem** dengan nama kendali **PBInti**. Ketetapan ini berlaku lintas repositori dalam organisasi `planetbintang`, termasuk dokumentasi sistem, aplikasi, situs, mesin peramban, layanan, antarmuka, penyimpanan data, dan perangkat pengembangan.
-
-### Kedudukan arsitektur
-
-1. PBInti dibangun dan dijalankan melalui Ekstensi Internal PlanetBintang.
-2. PBInti menggantikan REIC sebagai sistem inti, pengendali utama, dan sumber kewenangan arsitektur.
-3. REIC, REICSS, REICJS, REICDB, dan REICG bukan lagi sistem inti. Nama serta berkas lama hanya dicatat sebagai riwayat, identitas teknis lama, atau lapisan kompatibilitas selama proses peralihan.
-4. ROOT BUS bukan sistem inti, bukan induk sistem, dan bukan pengendali utama. Jalur penghubung yang masih dibutuhkan hanya boleh berfungsi sebagai sarana komunikasi di bawah kendali PBInti.
-5. Tidak ada subsistem, aplikasi, atau repositori yang boleh menetapkan REIC atau ROOT BUS sebagai otoritas inti yang berdiri sendiri.
-6. Ekstensi Internal mencakup keluarga berkas `.aeea`, `.ae`, `.ea`, `.ieje`, dan `.nz`. Setiap jenis berkas wajib memiliki aturan pembacaan, pemeriksaan, pemanggilan, kegagalan, dan batas kewenangan yang terdokumentasi.
-7. Seluruh komponen dipanggil melalui antarmuka dan daftar komponen PBInti; komponen tidak boleh membuat jalur kendali inti tandingan.
-8. Integrasi antarrepositori menggunakan kontrak antarmuka, pengenal komponen, versi, serta aturan izin yang ditetapkan PBInti.
-9. Perubahan harus mempertahankan kode dan kemampuan lama yang masih diperlukan. Penggantian nama, pemindahan, atau penghapusan berkas lama dilakukan hanya setelah ketergantungan diperiksa dan jalur pengganti diuji.
-10. Dokumentasi historis tetap menyebut REIC atau ROOT BUS bila diperlukan untuk menjelaskan riwayat, tetapi wajib menegaskan bahwa keduanya bukan sistem inti yang berlaku.
-
-### Kewajiban dokumentasi
-
-Setiap dokumentasi yang membahas arsitektur, sistem inti, integrasi, mesin, runtime, antarmuka, penyimpanan, keamanan, atau pemanggilan komponen wajib memuat ketetapan ini atau merujuk ke dokumen induk PBInti. Setiap perubahan arsitektur wajib memperbarui tanggal, versi, repositori, jalur berkas, status penerapan, hasil pengujian, serta daftar kompatibilitas.
-
-**Status:** ketetapan arsitektur dan dokumentasi. Status migrasi kode, koneksi aktif, dan pengujian harus dinyatakan terpisah berdasarkan bukti pada setiap repositori; pencantuman ketetapan ini tidak dengan sendirinya menyatakan seluruh kode telah bermigrasi.
-
-**Identitas sistem:** PLANETBINTANG PUTIH BIRU · Sistem Inti PBInti · Ekstensi Internal `.aeea`, `.ae`, `.ea`, `.ieje`, `.nz`.

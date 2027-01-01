@@ -1,0 +1,9 @@
+VENDORDOMAIN MODULE 499
+NAME: Integration Logs
+FUNCTION: Penelusuran aktivitas konektor.
+LAYOUT: Tabel log
+APPEARANCE: Integration history
+API: authenticated tenant-scoped /api/hosting/systems/499
+PERSISTENCE: PostgreSQL + File Manager REIC + audit
+MODE: metadata draft only; provider operations disabled until verified server adapter
+SECURITY: bearer session, tenant isolation, role enforcement, secret rejection

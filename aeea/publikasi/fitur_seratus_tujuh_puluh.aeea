@@ -1,0 +1,15 @@
+MESIN_LAYANAN_LIKS
+BAHASA=Indonesia
+ARSITEKTUR=LIKS
+FUNGSI=Pengendali layanan LIKS
+PROSEDUR=jalankan
+  PERIKSA=identitas
+  PERIKSA=hak_akses
+  PERIKSA=masukan
+  JALANKAN=layanan_terkait
+  CATAT=hasil
+AKHIR_PROSEDUR
+PROSEDUR=pulihkan
+  PERIKSA=keutuhan_data
+  PULIHKAN=data_valid_terakhir
+AKHIR_PROSEDUR

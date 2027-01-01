@@ -1,0 +1,846 @@
+{
+  "schemaVersion": 1,
+  "product": "PlanetBintang",
+  "generatedAt": "2026-12-15T16:00:00Z",
+  "generationMode": "generated-from-data/system-registry.json",
+  "source": "data/system-registry.json",
+  "services": [
+    {
+      "serviceKey": "platform.system",
+      "name": "Beranda / Dashboard",
+      "category": "core",
+      "path": "#overview",
+      "description": "dashboard, repository snapshot, overview",
+      "metadata": {
+        "sourceFiles": [
+          "index.reic",
+          "index.html",
+          "dashboard.js",
+          "dashboard.css"
+        ],
+        "executionState": "browser-static",
+        "registryId": "system"
+      }
+    },
+    {
+      "serviceKey": "platform.search",
+      "name": "Pencarian",
+      "category": "core",
+      "path": "#cari",
+      "description": "source viewer, search navigation",
+      "metadata": {
+        "sourceFiles": [
+          "index.html",
+          "search-page.js"
+        ],
+        "executionState": "browser-static",
+        "registryId": "search"
+      }
+    },
+    {
+      "serviceKey": "platform.file-manager",
+      "name": "File Manager",
+      "category": "filesystem",
+      "path": "#fileManager",
+      "description": "repository tree browsing, file metadata, local workspace bridge",
+      "metadata": {
+        "sourceFiles": [
+          "file-manager.js",
+          "data/repositories.json",
+          "data/trees/3cf0c9cf3dddc379/index.json"
+        ],
+        "executionState": "browser-static-read-only",
+        "registryId": "file-manager"
+      }
+    },
+    {
+      "serviceKey": "platform.repositories",
+      "name": "Repositori",
+      "category": "data",
+      "path": "#repositories",
+      "description": "repository catalog, search, visibility filters",
+      "metadata": {
+        "sourceFiles": [
+          "dashboard.js",
+          "data/repositories.json",
+          "data/repository-catalog-additions.json"
+        ],
+        "executionState": "snapshot-read-only",
+        "registryId": "repositories"
+      }
+    },
+    {
+      "serviceKey": "platform.hosts",
+      "name": "Host dan DNS",
+      "category": "infrastructure",
+      "path": "#hosts",
+      "description": "host metadata, DNS snapshot",
+      "metadata": {
+        "sourceFiles": [
+          "dashboard.js",
+          "data/repositories.json",
+          "deployment/planetbintang.com/host-dns/README.md"
+        ],
+        "executionState": "snapshot-read-only",
+        "registryId": "hosts"
+      }
+    },
+    {
+      "serviceKey": "platform.projects",
+      "name": "Proyek / Kanban",
+      "category": "workspace",
+      "path": "#workspace/projects",
+      "description": "local project board",
+      "metadata": {
+        "sourceFiles": [
+          "workspace.js"
+        ],
+        "executionState": "browser-local-storage",
+        "registryId": "projects"
+      }
+    },
+    {
+      "serviceKey": "platform.issues",
+      "name": "Issues lokal",
+      "category": "workspace",
+      "path": "#workspace/issues",
+      "description": "local issues, comments, status",
+      "metadata": {
+        "sourceFiles": [
+          "workspace.js"
+        ],
+        "executionState": "browser-local-storage",
+        "registryId": "issues"
+      }
+    },
+    {
+      "serviceKey": "platform.code",
+      "name": "Code Workspace",
+      "category": "workspace",
+      "path": "#workspace/code",
+      "description": "source review, local draft, download",
+      "metadata": {
+        "sourceFiles": [
+          "workspace.js"
+        ],
+        "executionState": "browser-read-only-plus-local-draft",
+        "registryId": "code"
+      }
+    },
+    {
+      "serviceKey": "platform.features",
+      "name": "Katalog Fitur",
+      "category": "workspace",
+      "path": "#workspace/features",
+      "description": "feature catalog, menu registry",
+      "metadata": {
+        "sourceFiles": [
+          "feature-catalog.js",
+          "data/enterprise-menus-index.js",
+          "data/air-cloud-menus-index.js"
+        ],
+        "executionState": "browser-static",
+        "registryId": "features"
+      }
+    },
+    {
+      "serviceKey": "platform.analytics",
+      "name": "Analitik",
+      "category": "workspace",
+      "path": "#workspace/analytics",
+      "description": "snapshot metrics, repository metadata",
+      "metadata": {
+        "sourceFiles": [
+          "workspace.js",
+          "dashboard.js"
+        ],
+        "executionState": "snapshot-derived",
+        "registryId": "analytics"
+      }
+    },
+    {
+      "serviceKey": "platform.ai",
+      "name": "AI Workspace",
+      "category": "workspace",
+      "path": "#workspace/ai",
+      "description": "local prompt workspace, file bridge",
+      "metadata": {
+        "sourceFiles": [
+          "ai-chat.js",
+          "aireber-bridge.js"
+        ],
+        "executionState": "local-only-no-provider-backend",
+        "registryId": "ai"
+      }
+    },
+    {
+      "serviceKey": "platform.workspace-account",
+      "name": "Pengaturan Akun Lokal",
+      "category": "workspace",
+      "path": "#workspace/account",
+      "description": "local preferences",
+      "metadata": {
+        "sourceFiles": [
+          "workspace.js"
+        ],
+        "executionState": "browser-local-storage",
+        "registryId": "workspace-account"
+      }
+    },
+    {
+      "serviceKey": "platform.workspace-help",
+      "name": "Bantuan",
+      "category": "workspace",
+      "path": "#workspace/help",
+      "description": "help",
+      "metadata": {
+        "sourceFiles": [
+          "workspace.js"
+        ],
+        "executionState": "browser-static",
+        "registryId": "workspace-help"
+      }
+    },
+    {
+      "serviceKey": "platform.manage-files",
+      "name": "Manage Files",
+      "category": "tools",
+      "path": "#manage/files",
+      "description": "local file management",
+      "metadata": {
+        "sourceFiles": [
+          "system-tools.js",
+          "local-file-store.js"
+        ],
+        "executionState": "browser-local-storage",
+        "registryId": "manage-files"
+      }
+    },
+    {
+      "serviceKey": "platform.manage-storage",
+      "name": "Manage Storage",
+      "category": "tools",
+      "path": "#manage/storage",
+      "description": "local storage management",
+      "metadata": {
+        "sourceFiles": [
+          "system-tools.js",
+          "local-file-store.js"
+        ],
+        "executionState": "browser-local-storage",
+        "registryId": "manage-storage"
+      }
+    },
+    {
+      "serviceKey": "platform.manage-settings",
+      "name": "Manage Settings",
+      "category": "tools",
+      "path": "#manage/settings",
+      "description": "local system settings",
+      "metadata": {
+        "sourceFiles": [
+          "system-tools.js",
+          "control-center.js"
+        ],
+        "executionState": "browser-local-storage",
+        "registryId": "manage-settings"
+      }
+    },
+    {
+      "serviceKey": "platform.manage-access",
+      "name": "Manage Access",
+      "category": "tools",
+      "path": "#manage/access",
+      "description": "access policy view",
+      "metadata": {
+        "sourceFiles": [
+          "system-tools.js"
+        ],
+        "executionState": "browser-static",
+        "registryId": "manage-access"
+      }
+    },
+    {
+      "serviceKey": "platform.manage-activity",
+      "name": "Manage Activity",
+      "category": "tools",
+      "path": "#manage/activity",
+      "description": "local activity view",
+      "metadata": {
+        "sourceFiles": [
+          "system-tools.js"
+        ],
+        "executionState": "browser-local-storage",
+        "registryId": "manage-activity"
+      }
+    },
+    {
+      "serviceKey": "platform.execute-run",
+      "name": "Execute Run",
+      "category": "tools",
+      "path": "#execute/run",
+      "description": "execution request preparation",
+      "metadata": {
+        "sourceFiles": [
+          "system-tools.js"
+        ],
+        "executionState": "no-server-execution",
+        "registryId": "execute-run"
+      }
+    },
+    {
+      "serviceKey": "platform.execute-console",
+      "name": "Execute Console",
+      "category": "tools",
+      "path": "#execute/console",
+      "description": "allowlisted read-only commands",
+      "metadata": {
+        "sourceFiles": [
+          "system-tools.js",
+          "system-shell.js"
+        ],
+        "executionState": "browser-read-only",
+        "registryId": "execute-console"
+      }
+    },
+    {
+      "serviceKey": "platform.execute-jobs",
+      "name": "Execute Jobs",
+      "category": "tools",
+      "path": "#execute/jobs",
+      "description": "job configuration view",
+      "metadata": {
+        "sourceFiles": [
+          "system-tools.js"
+        ],
+        "executionState": "no-background-worker",
+        "registryId": "execute-jobs"
+      }
+    },
+    {
+      "serviceKey": "platform.execute-deploy",
+      "name": "Execute Deploy",
+      "category": "tools",
+      "path": "#execute/deploy",
+      "description": "deployment workflow links",
+      "metadata": {
+        "sourceFiles": [
+          "system-tools.js",
+          ".github/workflows/sync-dashboard.yml",
+          ".github/workflows/domain-dns-check.yml"
+        ],
+        "executionState": "provider-workflow-required",
+        "registryId": "execute-deploy"
+      }
+    },
+    {
+      "serviceKey": "platform.snaps",
+      "name": "SNAPS / MCP Integrations",
+      "category": "integrations",
+      "path": "#snaps",
+      "description": "integration overview, local import/export",
+      "metadata": {
+        "sourceFiles": [
+          "snaps-bridge.js",
+          "aireber-bridge.js"
+        ],
+        "executionState": "connector-dependent",
+        "registryId": "snaps"
+      }
+    },
+    {
+      "serviceKey": "platform.integrations",
+      "name": "Platform Connectors",
+      "category": "integrations",
+      "path": "#platform/integrations",
+      "description": "provider shortcuts",
+      "metadata": {
+        "sourceFiles": [
+          "platform-view.js",
+          "system-navigation.js"
+        ],
+        "executionState": "external-provider-links",
+        "registryId": "integrations"
+      }
+    },
+    {
+      "serviceKey": "platform.branches",
+      "name": "Branches",
+      "category": "platform",
+      "path": "#platform/branches",
+      "description": "branch metadata",
+      "metadata": {
+        "sourceFiles": [
+          "platform-view.js",
+          "data/repositories.json"
+        ],
+        "executionState": "snapshot-read-only",
+        "registryId": "branches"
+      }
+    },
+    {
+      "serviceKey": "platform.commits",
+      "name": "Commits",
+      "category": "platform",
+      "path": "#platform/commits",
+      "description": "commit metadata",
+      "metadata": {
+        "sourceFiles": [
+          "platform-view.js",
+          "data/repositories.json"
+        ],
+        "executionState": "snapshot-read-only",
+        "registryId": "commits"
+      }
+    },
+    {
+      "serviceKey": "platform.tags",
+      "name": "Tags",
+      "category": "platform",
+      "path": "#platform/tags",
+      "description": "tag navigation",
+      "metadata": {
+        "sourceFiles": [
+          "platform-view.js"
+        ],
+        "executionState": "provider-link-or-snapshot",
+        "registryId": "tags"
+      }
+    },
+    {
+      "serviceKey": "platform.milestones",
+      "name": "Milestones",
+      "category": "platform",
+      "path": "#platform/milestones",
+      "description": "milestone planning",
+      "metadata": {
+        "sourceFiles": [
+          "platform-view.js",
+          "workspace.js"
+        ],
+        "executionState": "local-planner",
+        "registryId": "milestones"
+      }
+    },
+    {
+      "serviceKey": "platform.roadmap",
+      "name": "Roadmap",
+      "category": "platform",
+      "path": "#platform/roadmap",
+      "description": "roadmap planning",
+      "metadata": {
+        "sourceFiles": [
+          "platform-view.js",
+          "workspace.js"
+        ],
+        "executionState": "local-planner",
+        "registryId": "roadmap"
+      }
+    },
+    {
+      "serviceKey": "platform.pull-requests",
+      "name": "Pull Requests",
+      "category": "platform",
+      "path": "#platform/pull-requests",
+      "description": "provider navigation",
+      "metadata": {
+        "sourceFiles": [
+          "platform-view.js"
+        ],
+        "executionState": "external-provider-links",
+        "registryId": "pull-requests"
+      }
+    },
+    {
+      "serviceKey": "platform.merge-requests",
+      "name": "Merge Requests",
+      "category": "platform",
+      "path": "#platform/merge-requests",
+      "description": "provider navigation",
+      "metadata": {
+        "sourceFiles": [
+          "platform-view.js"
+        ],
+        "executionState": "external-provider-links",
+        "registryId": "merge-requests"
+      }
+    },
+    {
+      "serviceKey": "platform.review-queue",
+      "name": "Review Queue",
+      "category": "platform",
+      "path": "#platform/review-queue",
+      "description": "review overview",
+      "metadata": {
+        "sourceFiles": [
+          "platform-view.js"
+        ],
+        "executionState": "snapshot-or-provider-links",
+        "registryId": "review-queue"
+      }
+    },
+    {
+      "serviceKey": "platform.discussions",
+      "name": "Discussions",
+      "category": "platform",
+      "path": "#platform/discussions",
+      "description": "provider navigation",
+      "metadata": {
+        "sourceFiles": [
+          "platform-view.js"
+        ],
+        "executionState": "external-provider-links",
+        "registryId": "discussions"
+      }
+    },
+    {
+      "serviceKey": "platform.activity",
+      "name": "Activity",
+      "category": "platform",
+      "path": "#platform/activity",
+      "description": "snapshot activity",
+      "metadata": {
+        "sourceFiles": [
+          "platform-view.js",
+          "dashboard.js"
+        ],
+        "executionState": "snapshot-read-only",
+        "registryId": "activity"
+      }
+    },
+    {
+      "serviceKey": "platform.pipelines",
+      "name": "Pipelines / CI",
+      "category": "delivery",
+      "path": "#platform/pipelines",
+      "description": "workflow navigation",
+      "metadata": {
+        "sourceFiles": [
+          "platform-view.js",
+          ".github/workflows/sync-dashboard.yml"
+        ],
+        "executionState": "provider-workflow-required",
+        "registryId": "pipelines"
+      }
+    },
+    {
+      "serviceKey": "platform.deployments",
+      "name": "Deployments",
+      "category": "delivery",
+      "path": "#platform/deployments",
+      "description": "deployment metadata",
+      "metadata": {
+        "sourceFiles": [
+          "platform-view.js",
+          ".github/workflows/domain-health-check.yml"
+        ],
+        "executionState": "provider-workflow-required",
+        "registryId": "deployments"
+      }
+    },
+    {
+      "serviceKey": "platform.environments",
+      "name": "Environments",
+      "category": "delivery",
+      "path": "#platform/environments",
+      "description": "environment overview",
+      "metadata": {
+        "sourceFiles": [
+          "platform-view.js"
+        ],
+        "executionState": "provider-link-or-static",
+        "registryId": "environments"
+      }
+    },
+    {
+      "serviceKey": "platform.packages",
+      "name": "Packages",
+      "category": "delivery",
+      "path": "#platform/packages",
+      "description": "package registry navigation",
+      "metadata": {
+        "sourceFiles": [
+          "platform-view.js"
+        ],
+        "executionState": "external-provider-links",
+        "registryId": "packages"
+      }
+    },
+    {
+      "serviceKey": "platform.security",
+      "name": "Security",
+      "category": "delivery",
+      "path": "#platform/security",
+      "description": "security provider navigation",
+      "metadata": {
+        "sourceFiles": [
+          "platform-view.js"
+        ],
+        "executionState": "external-provider-links",
+        "registryId": "security"
+      }
+    },
+    {
+      "serviceKey": "platform.enterprise-map",
+      "name": "Enterprise Map",
+      "category": "enterprise",
+      "path": "#enterprise/map",
+      "description": "enterprise architecture map",
+      "metadata": {
+        "sourceFiles": [
+          "enterprise-map.js",
+          "data/enterprise-menus-index.js",
+          "enterprise-map.css"
+        ],
+        "executionState": "browser-static",
+        "registryId": "enterprise-map"
+      }
+    },
+    {
+      "serviceKey": "platform.enterprise-arch",
+      "name": "Enterprise Architecture",
+      "category": "enterprise",
+      "path": "#enterprise/arch",
+      "description": "architecture views",
+      "metadata": {
+        "sourceFiles": [
+          "enterprise-map.js",
+          "data/enterprise-menus-index.js"
+        ],
+        "executionState": "browser-static",
+        "registryId": "enterprise-arch"
+      }
+    },
+    {
+      "serviceKey": "platform.aircloud",
+      "name": "AIR CLOUD Console",
+      "category": "cloud",
+      "path": "#aircloud",
+      "description": "cloud service catalog",
+      "metadata": {
+        "sourceFiles": [
+          "air-cloud-console.js",
+          "data/air-cloud-registry.js",
+          "data/air-cloud-menus-index.js",
+          "data/airz-features.js"
+        ],
+        "executionState": "browser-static-catalog",
+        "registryId": "aircloud"
+      }
+    },
+    {
+      "serviceKey": "platform.repository-catalog",
+      "name": "Registry Repositori",
+      "category": "registry",
+      "path": "data/repositories.json",
+      "description": "repository inventory, snapshot catalog",
+      "metadata": {
+        "sourceFiles": [
+          "data/repositories.json",
+          "data/repository-catalog-additions.json",
+          "dashboard.js"
+        ],
+        "executionState": "published-static-json",
+        "registryId": "repository-catalog"
+      }
+    },
+    {
+      "serviceKey": "platform.system-registry",
+      "name": "Registry Sistem",
+      "category": "registry",
+      "path": "data/system-registry.json",
+      "description": "route registry, source file links, feature ownership, registry validation",
+      "metadata": {
+        "sourceFiles": [
+          "data/system-registry.json",
+          "system-registry.js"
+        ],
+        "executionState": "published-static-json-plus-browser-loader",
+        "registryId": "system-registry"
+      }
+    },
+    {
+      "serviceKey": "platform.domain-runtime",
+      "name": "Runtime / Domain / DNS / Pipeline",
+      "category": "infrastructure",
+      "path": "#fileManager/planetbintang.com",
+      "description": "domain configuration references, runtime manifest, pipeline declaration, activation checklist",
+      "metadata": {
+        "sourceFiles": [
+          "file-manager.js",
+          "deployment/planetbintang.com/domain-config.json",
+          "deployment/planetbintang.com/runtime/runtime-manifest.json",
+          "deployment/planetbintang.com/data-pipeline/pipeline.json",
+          "deployment/planetbintang.com/host-dns/README.md",
+          "deployment/planetbintang.com/activation-stack/README.md"
+        ],
+        "executionState": "documentation-and-static-config-not-live-infrastructure",
+        "registryId": "domain-runtime"
+      }
+    },
+    {
+      "serviceKey": "platform.aircloud-compute",
+      "name": "AIR CLOUD Compute",
+      "category": "cloud",
+      "path": "#aircloud/compute",
+      "description": "compute catalog, service navigation",
+      "metadata": {
+        "sourceFiles": [
+          "air-cloud-console.js",
+          "data/air-cloud-registry.js",
+          "data/air-cloud-menus-index.js"
+        ],
+        "executionState": "browser-static-catalog",
+        "registryId": "aircloud-compute"
+      }
+    },
+    {
+      "serviceKey": "platform.aircloud-vpc-infrastructure",
+      "name": "AIR CLOUD VPC Infrastructure",
+      "category": "cloud",
+      "path": "#aircloud/vpc-infrastructure",
+      "description": "network infrastructure catalog",
+      "metadata": {
+        "sourceFiles": [
+          "air-cloud-console.js",
+          "data/air-cloud-registry.js",
+          "data/air-cloud-menus-index.js"
+        ],
+        "executionState": "browser-static-catalog",
+        "registryId": "aircloud-vpc-infrastructure"
+      }
+    },
+    {
+      "serviceKey": "platform.aircloud-storage",
+      "name": "AIR CLOUD Storage",
+      "category": "cloud",
+      "path": "#aircloud/storage",
+      "description": "storage service catalog",
+      "metadata": {
+        "sourceFiles": [
+          "air-cloud-console.js",
+          "data/air-cloud-registry.js",
+          "data/air-cloud-menus-index.js"
+        ],
+        "executionState": "browser-static-catalog",
+        "registryId": "aircloud-storage"
+      }
+    },
+    {
+      "serviceKey": "platform.aircloud-database",
+      "name": "AIR CLOUD Database",
+      "category": "cloud",
+      "path": "#aircloud/database",
+      "description": "database service catalog",
+      "metadata": {
+        "sourceFiles": [
+          "air-cloud-console.js",
+          "data/air-cloud-registry.js",
+          "data/air-cloud-menus-index.js"
+        ],
+        "executionState": "browser-static-catalog",
+        "registryId": "aircloud-database"
+      }
+    },
+    {
+      "serviceKey": "platform.aircloud-ai-ml",
+      "name": "AIR CLOUD AI/ML",
+      "category": "cloud",
+      "path": "#aircloud/ai-ml",
+      "description": "AI/ML service catalog",
+      "metadata": {
+        "sourceFiles": [
+          "air-cloud-console.js",
+          "data/air-cloud-registry.js",
+          "data/air-cloud-menus-index.js",
+          "data/airz-features.js"
+        ],
+        "executionState": "browser-static-catalog",
+        "registryId": "aircloud-ai-ml"
+      }
+    },
+    {
+      "serviceKey": "platform.aircloud-devops-toolchain",
+      "name": "AIR CLOUD DevOps Toolchain",
+      "category": "cloud",
+      "path": "#aircloud/devops-toolchain",
+      "description": "DevOps service catalog",
+      "metadata": {
+        "sourceFiles": [
+          "air-cloud-console.js",
+          "data/air-cloud-registry.js",
+          "data/air-cloud-menus-index.js"
+        ],
+        "executionState": "browser-static-catalog",
+        "registryId": "aircloud-devops-toolchain"
+      }
+    },
+    {
+      "serviceKey": "platform.execute-logs",
+      "name": "Execute Logs",
+      "category": "tools",
+      "path": "#execute/logs",
+      "description": "execution request logs view",
+      "metadata": {
+        "sourceFiles": [
+          "system-tools.js"
+        ],
+        "executionState": "browser-local-or-static-no-server-logs",
+        "registryId": "execute-logs"
+      }
+    },
+    {
+      "serviceKey": "platform.git-feature-catalog",
+      "name": "Katalog 1.500 Fitur Git",
+      "category": "developer-tools",
+      "path": "git-feature-catalog.html",
+      "description": "1500 feature specifications, module filtering, search, five-point implementation detail, prompt copy, JSON export",
+      "metadata": {
+        "sourceFiles": [
+          "git-feature-catalog.html",
+          "git-feature-catalog.css",
+          "git-feature-catalog.js",
+          "data/git-feature-catalog.json"
+        ],
+        "executionState": "browser-static-specification-catalog",
+        "registryId": "git-feature-catalog"
+      }
+    },
+    {
+      "serviceKey": "platform.monitoring",
+      "name": "Monitoring Sistem",
+      "category": "infrastructure",
+      "path": "monitoring/",
+      "description": "public HTTP route reachability, browser foreground polling, repository snapshot age",
+      "metadata": {
+        "sourceFiles": [
+          "monitoring/index.html",
+          "monitoring/monitoring.css",
+          "monitoring/monitoring.js",
+          "monitoring/snapshot-status.json",
+          "monitoring/targets.json"
+        ],
+        "executionState": "browser-static-http-probes-no-backend-or-central-history",
+        "registryId": "monitoring"
+      }
+    },
+    {
+      "serviceKey": "platform.configuration-center",
+      "name": "PlanetBintang Configuration Center",
+      "category": "platform",
+      "path": "planetbintang-config.html",
+      "description": "system configuration, member preferences, tenant isolation, configuration API, audit history, version restore",
+      "metadata": {
+        "sourceFiles": [
+          "planetbintang-config.html",
+          "planetbintang-config.js",
+          "planetbintang-config-client.js",
+          "infrastructure/configuration/public/config.php",
+          "infrastructure/configuration/registry.json"
+        ],
+        "executionState": "browser-static-plus-external-php-api",
+        "registryId": "configuration-center"
+      }
+    }
+  ]
+}

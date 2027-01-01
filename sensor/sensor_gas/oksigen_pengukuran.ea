@@ -1,0 +1,10 @@
+ARSITEKTUR SENSORS PLANETBINTANG
+Folder: sensor_gas
+Nama berkas: oksigen_pengukuran.ea
+Jenis: ea
+Berkas antarmuka untuk tampilan nilai sensor, kendali operator, notifikasi, dan keluaran sistem.
+Komponen: oksigen.
+Fungsi: pengukuran pada subsistem sensor gas.
+Ketentuan: gunakan Bahasa Indonesia; validasi data; catat waktu, satuan, sumber, dan status; tangani nilai tidak sah dengan aman.
+Integrasi: inti_sensor, akuisisi_data, pengolahan_sinyal, komunikasi_sensor, diagnostik_sensor.
+Pelestarian: bagian dari rancangan sistem; tidak menghapus komponen lama.

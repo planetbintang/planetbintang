@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f9ff"><title>PB:// — PlanetBintang Protocol Center</title>
+<style>
+:root{color-scheme:light;font-family:Inter,system-ui,Arial,sans-serif;background:#f4f9ff;color:#12304a}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fff,#eaf4ff)}main{max-width:1050px;margin:auto;padding:32px 20px}.brand{color:#087bc5;font-weight:900;letter-spacing:.16em;font-size:.8rem}.hero{padding:26px;border:1px solid #d5e8f8;background:#fff;border-radius:18px;box-shadow:0 12px 35px #174d7410}.hero h1{font-size:clamp(2rem,7vw,4rem);margin:8px 0;color:#087bc5}.hero p{line-height:1.7;color:#526b80}.bar{display:flex;gap:8px;margin-top:20px}.bar input{flex:1;min-width:0;padding:15px;border:1px solid #bdd7ec;border-radius:9px;font-size:1rem}.bar button{border:0;background:#087bc5;color:white;padding:0 22px;border-radius:9px;font-weight:800;cursor:pointer}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0}.tile{background:white;border:1px solid #d8e8f5;border-radius:12px;padding:16px}.tile b{display:block;margin-bottom:6px}.tile small{color:#617b90}.result{white-space:pre-wrap;background:#edf6ff;border:1px solid #cfe3f4;border-radius:10px;padding:14px;min-height:50px;margin-top:12px;overflow-wrap:anywhere}.note{font-size:.88rem;color:#526b80;line-height:1.65}.status{font-weight:800;color:#087bc5}@media(max-width:560px){.bar{flex-direction:column}.bar button{padding:14px}}
+</style>
+<script src="./pb-router.js"></script>
+</head>
+<body><main>
+<div class="brand">PLANETBINTANG · SYSTEM CONTROL</div>
+<section class="hero"><h1>PB://</h1><h2>Protocol & Routing Center</h2>
+<p>Gunakan <b>pb://</b> untuk menemukan aplikasi, repositori, dan layanan yang terdaftar pada PlanetBintang. Skema asli tetap terpisah dan ditangani oleh aplikasi atau gateway yang memiliki izin.</p>
+<div class="bar"><input id="uri" value="pb://dashboard" aria-label="URI" placeholder="pb://github/ atau https://..."><button id="go">BUKA RUTE</button></div><div id="result" class="result" role="status">Router siap. Pilih rute atau masukkan URI.</div></section>
+<h2>Rute utama</h2><section class="grid" id="routes">
+<div class="tile"><b>pb://dashboard</b><small>Pusat kendali .L</small></div>
+<div class="tile"><b>pb://github</b><small>Organisasi/repo GitHub</small></div>
+<div class="tile"><b>pb://repository</b><small>Repositori .L · branch io</small></div>
+<div class="tile"><b>pb://pages</b><small>GitHub Pages</small></div>
+<div class="tile"><b>pb://aireber</b><small>Sistem AIREBER</small></div>
+<div class="tile"><b>pb://vmdesktopreic</b><small>Desktop system</small></div>
+<div class="tile"><b>pb://webaplikasi</b><small>Web application workspace</small></div>
+</section>
+<h2>Kebijakan protokol</h2><p class="note"><span class="status">HTTPS / HTTP</span> dapat dibuka sebagai URL web. <span class="status">file://, FTP/FTPS, SFTP, SMB, SSH</span> hanya dikenali dan diteruskan sebagai URI terbatas; akses sebenarnya membutuhkan aplikasi native, autentikasi, izin sistem operasi, atau gateway backend yang aman. GitHub tetap diakses melalui HTTPS/API resmi. Tidak ada akses lintas protokol otomatis atau pencampuran ruang file lokal dengan repositori.</p>
+<p class="note">Catatan: halaman web GitHub Pages tidak dapat mendaftarkan skema OS arbitrer <b>pb://</b>. Agar tautan pb:// dibuka langsung dari aplikasi lain, diperlukan installer/aplikasi native yang mendaftarkan handler pada Windows, Android, Linux, atau macOS. Router web ini menyediakan resolver di dalam .L.</p>
+</main><script>
+(function(){
+const input=document.getElementById("uri"),out=document.getElementById("result"),button=document.getElementById("go");
+function run(){try{const r=window.PBProtocol.resolve(input.value);out.textContent=JSON.stringify(r,null,2);if(r.status==="resolved"&&r.scheme==="pb:"){window.PBProtocol.open(input.value)}}catch(e){out.textContent="GAGAL: "+e.message}}
+button.addEventListener("click",run);input.addEventListener("keydown",e=>{if(e.key==="Enter")run()});
+document.querySelectorAll(".tile").forEach(el=>el.addEventListener("click",()=>{input.value=el.querySelector("b").textContent;run()}));
+})();
+</script></body></html>

@@ -1,0 +1,10 @@
+DATA_LIKS
+BAHASA=Indonesia
+ARSITEKTUR=LIKS
+FUNGSI=Berkas penyimpanan LIKS
+ATURAN=baca_dan_tulis_terkendali
+PROSEDUR=simpan
+  PERIKSA=izin
+  PERIKSA=kelengkapan
+  SIMPAN=catatan_terstruktur
+AKHIR_PROSEDUR

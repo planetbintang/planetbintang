@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b67c2">
+<title>System Health &amp; Diagnostics</title>
+<style>
+:root{--bg:#eef6ff;--panel:#fff;--ink:#14243a;--muted:#6b7b91;--blue:#1676d2;--blue2:#0c55a5;--line:#dce6f1;--green:#15965b;--amber:#c78313;--red:#c43c3c;--shadow:0 12px 32px #16395b18}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#e8f5ff,#f7fbff);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1440px;margin:auto;padding:24px clamp(14px,3vw,42px) 42px}
+header{text-align:center;margin:4px 0 20px}h1{font-size:clamp(25px,3vw,42px);letter-spacing:-1.2px;margin:0 0 7px}header p{margin:0;color:var(--muted)}
+.nav{display:flex;gap:8px;overflow:auto;padding:10px 2px 15px;margin-bottom:18px;scrollbar-width:thin}.nav button{white-space:nowrap;border:0;background:transparent;padding:10px 13px;color:#23364d;border-bottom:3px solid transparent;border-radius:8px 8px 0 0;font-weight:600}.nav button:hover,.nav button.active{color:var(--blue);background:#e1f0ff;border-bottom-color:var(--blue)}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}.status{display:flex;align-items:center;gap:8px;color:var(--green);font-weight:700}.dot{width:9px;height:9px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px #15965b20}.muted{color:var(--muted)}.small{font-size:12px}
+.panel{background:var(--panel);border:1px solid #dce7f2;border-radius:14px;box-shadow:var(--shadow);overflow:hidden}.panel-head{padding:14px 18px;background:linear-gradient(100deg,#2585df,#1265b8);color:white;font-size:18px;font-weight:750;display:flex;align-items:center;justify-content:space-between;gap:12px}.panel-body{padding:18px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}.metric{grid-column:span 6;border:1px solid var(--line);border-radius:12px;padding:15px;background:linear-gradient(160deg,#fff,#f9fcff);min-height:118px}.metric.wide{grid-column:span 12}.metric h3{font-size:14px;margin:0 0 7px;color:#35475d}.metric-value{font-size:25px;font-weight:800;letter-spacing:-.5px}.metric-sub{font-size:12px;color:var(--muted)}.metric-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.bar{height:10px;background:#e3edf7;border-radius:20px;overflow:hidden;margin-top:12px}.bar span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#65b5ed,#1265b8);width:0;transition:width .4s}.spark{width:100%;height:42px;margin-top:5px}.spark polyline{fill:none;stroke:#2385d2;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.section{margin-top:16px}.section h2{font-size:17px;margin:0 0 12px}.service-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.service{border:1px solid var(--line);border-radius:10px;padding:11px;font-size:13px}.ok{color:var(--green)}.warn{color:var(--amber)}.bad{color:var(--red)}.service strong{display:block;margin-top:3px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 9px;border-bottom:1px solid #e8eef5}th{color:#62748a;font-weight:700;background:#f7faff}tr:last-child td{border-bottom:0}.table-wrap{overflow:auto}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.btn{border:1.5px solid #2180cc;background:#f8fcff;color:#17314d;border-radius:8px;padding:9px 13px;font-weight:700}.btn.primary{background:#1676d2;color:#fff}.btn:hover{filter:brightness(.96);transform:translateY(-1px)}.btn.danger{border-color:#d66b6b;color:#a52e2e;background:#fffafa}
+.kpis{display:flex;gap:36px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;margin-top:14px}.kpi strong{display:block;font-size:23px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.toolbar input,.toolbar select{border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:white;color:var(--ink)}
+.view{display:none}.view.active{display:block}.chartbox{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px}.chartbox canvas{width:100%;height:190px;display:block}.pill{display:inline-block;border-radius:30px;padding:3px 8px;font-size:11px;font-weight:800;background:#e7f5ed;color:#137b4a}.pill.warn{background:#fff4df;color:#98620d}.pill.bad{background:#fdeaea;color:#ad3030}
+.logline{display:grid;grid-template-columns:155px 75px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid #edf1f6;font-size:13px}.empty{padding:24px;text-align:center;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;margin:20px 0 0}
+@media(max-width:760px){.shell{padding:15px 12px 30px}.metric{grid-column:span 12}.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.panel-body{padding:13px}.logline{grid-template-columns:1fr;gap:2px}.nav{margin-right:-12px}.kpis{gap:20px}}
+@media(max-width:420px){.service-grid{grid-template-columns:1fr 1fr}.metric-value{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><h1>System Health &amp; Diagnostics</h1><p>Monitoring resource, layanan, performa, dan kesehatan sistem</p></header>
+<nav class="nav" aria-label="System health navigation" id="nav">
+<button class="active" data-view="overview">Overview</button><button data-view="cpu">CPU</button><button data-view="memory">Memory</button><button data-view="disk">Disk</button><button data-view="network">Network</button><button data-view="services">Services</button><button data-view="processes">Processes</button><button data-view="errors">Errors</button><button data-view="uptime">Uptime</button><button data-view="alerts">Alerts</button><button data-view="benchmarks">Benchmarks</button><button data-view="logs">Logs</button>
+</nav>
+<div class="topline"><div class="status" id="systemStatus"><span class="dot"></span><span>System Operational</span></div><div class="muted small">Last updated: <span id="lastUpdated">—</span> · <a href="./system-health.md">Dokumentasi modul</a></div></div>
+<main>
+<section class="view active" id="view-overview">
+<div class="panel"><div class="panel-head"><span>System Diagnostics</span><span class="small" id="diagState">Live monitor</span></div><div class="panel-body">
+<div class="grid">
+<div class="metric"><div class="metric-top"><h3>CPU Usage</h3><strong id="cpuValue">45%</strong></div><svg class="spark" viewBox="0 0 300 42" preserveAspectRatio="none"><polyline id="cpuLine" points="0,30 35,25 70,29 105,18 140,25 175,15 210,20 245,10 280,17 300,12"/></svg><div class="metric-sub">Processor utilization</div></div>
+<div class="metric"><div class="metric-top"><h3>Memory</h3><strong id="memValue">6.2GB / 16GB</strong></div><div class="metric-top"><span class="metric-sub">RAM terpakai</span><b id="memPct">38.75%</b></div><div class="bar"><span id="memBar" style="width:38.75%"></span></div></div>
+<div class="metric"><div class="metric-top"><h3>Disk</h3><strong id="diskValue">450GB / 1TB</strong></div><div class="metric-top"><span class="metric-sub">Storage terpakai</span><b id="diskPct">45%</b></div><div class="bar"><span id="diskBar" style="width:45%"></span></div></div>
+<div class="metric"><div class="metric-top"><h3>Network</h3><strong><span id="netUp">120</span> Mbps / <span id="netDown">85</span> Mbps</strong></div><div class="metric-sub">Upload / Download throughput</div><div class="bar"><span id="netBar" style="width:60%"></span></div></div>
+</div>
+<div class="section"><h2>Service Status</h2><div class="service-grid" id="overviewServices"></div></div>
+<div class="section"><h2>Last 5 Errors</h2><div class="table-wrap"><table><thead><tr><th>Timestamp</th><th>Level</th><th>Message</th></tr></thead><tbody id="recentErrors"></tbody></table></div></div>
+<div class="kpis"><div class="kpi">Uptime<strong class="ok" id="uptimeValue">99.97%</strong></div><div class="kpi">Response Time<strong id="responseValue">120ms <span class="small">avg</span></strong></div></div>
+<div class="actions"><button class="btn primary" id="runDiag">Run Diagnostics</button><button class="btn" id="clearCache">Clear Cache</button><button class="btn" id="restartServices">Restart Services</button><button class="btn" id="fullReport">View Full Report</button><button class="btn" id="saveReport">Save</button></div>
+<p class="small muted" id="actionMessage" role="status" aria-live="polite"></p>
+</div></div>
+</section>
+<section class="view" id="view-cpu"><div class="panel"><div class="panel-head">CPU Monitoring</div><div class="panel-body"><div class="grid"><div class="metric"><h3>Current Usage</h3><div class="metric-value" id="cpuDetail">45%</div><div class="bar"><span id="cpuDetailBar" style="width:45%"></span></div></div><div class="metric"><h3>Load Average</h3><div class="metric-value" id="loadAvg">1.24 / 1.10 / 0.98</div><div class="metric-sub">1, 5, 15 minute averages</div></div><div class="metric"><h3>CPU Cores</h3><div class="metric-value">8 Cores</div><div class="metric-sub">Logical processors</div></div><div class="metric"><h3>Temperature</h3><div class="metric-value" id="cpuTemp">58°C</div><div class="metric-sub">Sensor reading (sample)</div></div></div><div class="chartbox"><b>CPU Usage History</b><canvas id="cpuChart"></canvas></div></div></div></section>
+<section class="view" id="view-memory"><div class="panel"><div class="panel-head">Memory Monitoring</div><div class="panel-body"><div class="grid"><div class="metric"><h3>Used Memory</h3><div class="metric-value" id="memoryDetail">6.2 GB</div></div><div class="metric"><h3>Available Memory</h3><div class="metric-value" id="memoryFree">9.8 GB</div></div><div class="metric"><h3>Usage</h3><div class="metric-value" id="memoryPercent">38.75%</div><div class="bar"><span id="memoryDetailBar" style="width:38.75%"></span></div></div><div class="metric"><h3>Swap</h3><div class="metric-value">0.8 / 4 GB</div><div class="metric-sub">20% used</div></div></div><div class="chartbox"><b>Memory Usage History</b><canvas id="memoryChart"></canvas></div></div></div></section>
+<section class="view" id="view-disk"><div class="panel"><div class="panel-head">Disk &amp; Storage</div><div class="panel-body"><div class="grid"><div class="metric"><h3>Primary Volume</h3><div class="metric-value">450 GB / 1 TB</div><div class="bar"><span style="width:45%"></span></div></div><div class="metric"><h3>Disk I/O</h3><div class="metric-value">42 MB/s</div><div class="metric-sub">Read 28 MB/s · Write 14 MB/s</div></div></div><div class="section table-wrap"><table><thead><tr><th>Mount</th><th>Filesystem</th><th>Used</th><th>Available</th><th>Status</th></tr></thead><tbody><tr><td>/</td><td>ext4</td><td>450 GB</td><td>550 GB</td><td><span class="pill">Healthy</span></td></tr><tr><td>/data</td><td>xfs</td><td>120 GB</td><td>380 GB</td><td><span class="pill">Healthy</span></td></tr></tbody></table></div></div></div></section>
+<section class="view" id="view-network"><div class="panel"><div class="panel-head">Network Monitoring</div><div class="panel-body"><div class="grid"><div class="metric"><h3>Upload</h3><div class="metric-value"><span id="upDetail">120</span> Mbps</div></div><div class="metric"><h3>Download</h3><div class="metric-value"><span id="downDetail">85</span> Mbps</div></div><div class="metric"><h3>Latency</h3><div class="metric-value">18 ms</div></div><div class="metric"><h3>Packet Loss</h3><div class="metric-value">0.02%</div></div></div><div class="chartbox"><b>Network Throughput</b><canvas id="networkChart"></canvas></div><div class="section"><h2>Interfaces</h2><table><thead><tr><th>Interface</th><th>Address</th><th>State</th><th>Speed</th></tr></thead><tbody><tr><td>eth0</td><td>10.0.0.10</td><td><span class="pill">UP</span></td><td>1 Gbps</td></tr><tr><td>lo</td><td>127.0.0.1</td><td><span class="pill">UP</span></td><td>—</td></tr></tbody></table></div></div></div></section>
+<section class="view" id="view-services"><div class="panel"><div class="panel-head">Services Management</div><div class="panel-body"><p class="muted small">Status contoh untuk demonstrasi UI. Hubungkan API backend untuk kontrol layanan sungguhan.</p><div class="table-wrap"><table><thead><tr><th>Service</th><th>Status</th><th>Uptime</th><th>Action</th></tr></thead><tbody id="serviceRows"></tbody></table></div></div></div></section>
+<section class="view" id="view-processes"><div class="panel"><div class="panel-head">Process Manager</div><div class="panel-body"><div class="toolbar"><input id="processSearch" placeholder="Cari proses..." aria-label="Cari proses"><select id="processSort"><option value="cpu">Urutkan: CPU</option><option value="memory">Urutkan: Memory</option><option value="name">Urutkan: Nama</option></select></div><div class="table-wrap"><table><thead><tr><th>PID</th><th>Process</th><th>User</th><th>CPU</th><th>Memory</th><th>Status</th></tr></thead><tbody id="processRows"></tbody></table></div></div></div></section>
+<section class="view" id="view-errors"><div class="panel"><div class="panel-head">Error Center</div><div class="panel-body"><div class="toolbar"><select id="errorFilter"><option value="all">Semua level</option><option value="ERROR">Error</option><option value="WARNING">Warning</option><option value="INFO">Info</option></select><input id="errorSearch" placeholder="Cari pesan error..."></div><div class="table-wrap"><table><thead><tr><th>Timestamp</th><th>Level</th><th>Message</th></tr></thead><tbody id="errorRows"></tbody></table></div></div></div></section>
+<section class="view" id="view-uptime"><div class="panel"><div class="panel-head">Uptime &amp; Availability</div><div class="panel-body"><div class="grid"><div class="metric"><h3>Availability</h3><div class="metric-value ok">99.97%</div></div><div class="metric"><h3>Current Uptime</h3><div class="metric-value" id="uptimeClock">—</div></div><div class="metric"><h3>Incidents (30 days)</h3><div class="metric-value">2</div></div><div class="metric"><h3>Avg. Response</h3><div class="metric-value">120 ms</div></div></div><div class="section"><h2>Availability history</h2><table><thead><tr><th>Period</th><th>Availability</th><th>Downtime</th></tr></thead><tbody><tr><td>Last 24 hours</td><td>100%</td><td>0 min</td></tr><tr><td>Last 7 days</td><td>99.99%</td><td>1 min</td></tr><tr><td>Last 30 days</td><td>99.97%</td><td>13 min</td></tr></tbody></table></div></div></div></section>
+<section class="view" id="view-alerts"><div class="panel"><div class="panel-head">Alerts &amp; Thresholds</div><div class="panel-body"><p class="muted small">Atur ambang peringatan lokal. Nilai disimpan pada browser ini.</p><div class="grid"><div class="metric"><h3>CPU warning (%)</h3><input type="number" min="1" max="100" id="cpuThreshold" value="85"></div><div class="metric"><h3>Memory warning (%)</h3><input type="number" min="1" max="100" id="memThreshold" value="85"></div><div class="metric"><h3>Disk warning (%)</h3><input type="number" min="1" max="100" id="diskThreshold" value="90"></div></div><div class="actions"><button class="btn primary" id="saveThresholds">Save Thresholds</button></div><div class="section"><h2>Active alerts</h2><div id="alertList" class="muted">Tidak ada alert aktif.</div></div></div></div></section>
+<section class="view" id="view-benchmarks"><div class="panel"><div class="panel-head">Benchmarks</div><div class="panel-body"><p class="muted small">Benchmark demonstrasi berbasis timer browser, bukan pengujian hardware/server yang otoritatif.</p><div class="grid"><div class="metric"><h3>CPU test</h3><div class="metric-value" id="benchCpu">Belum dijalankan</div><button class="btn" data-bench="cpu">Run CPU Test</button></div><div class="metric"><h3>Memory test</h3><div class="metric-value" id="benchMem">Belum dijalankan</div><button class="btn" data-bench="memory">Run Memory Test</button></div><div class="metric"><h3>Storage test</h3><div class="metric-value" id="benchDisk">Belum dijalankan</div><button class="btn" data-bench="disk">Run Storage Test</button></div></div><div class="section" id="benchMessage" aria-live="polite"></div></div></div></section>
+<section class="view" id="view-logs"><div class="panel"><div class="panel-head">System Logs</div><div class="panel-body"><div class="toolbar"><select id="logLevel"><option value="all">All levels</option><option>INFO</option><option>WARNING</option><option>ERROR</option></select><input id="logSearch" placeholder="Cari log..."><button class="btn" id="downloadLogs">Export CSV</button></div><div id="logList"></div></div></div></section>
+</main>
+<footer>System Health &amp; Diagnostics · Front-end demo adapter · <a href="./system-health.md">Dokumentasi</a></footer>
+</div>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const names=["Web Server","Database","Cache","Queue Worker","Cron Jobs","SSL Certificate"];
+const services=names.map((name,i)=>({name,status:i===5?"Valid":"Running",uptime:["12d 4h","12d 4h","12d 4h","8d 2h","12d 4h","Valid to 2027-12-01"][i]}));
+let logs=[
+{time:"2026-12-14 19:58:03",level:"ERROR",message:"Connection timeout to database"},
+{time:"2026-12-14 19:55:21",level:"ERROR",message:"Worker retry limit reached"},
+{time:"2026-12-14 19:52:10",level:"ERROR",message:"Connection timeout to database"},
+{time:"2026-12-14 19:48:44",level:"WARNING",message:"Disk usage approaching threshold"},
+{time:"2026-12-14 19:40:12",level:"WARNING",message:"High memory usage detected"},
+{time:"2026-12-14 19:30:02",level:"INFO",message:"Scheduled backup completed"}
+];
+const processes=[{pid:1024,name:"node-server",user:"app",cpu:18.4,memory:512,status:"Running"},{pid:1108,name:"postgres",user:"db",cpu:12.1,memory:1024,status:"Running"},{pid:1202,name:"redis-server",user:"cache",cpu:4.8,memory:128,status:"Running"},{pid:1310,name:"queue-worker",user:"app",cpu:7.2,memory:256,status:"Running"},{pid:1401,name:"nginx",user:"root",cpu:2.1,memory:64,status:"Running"}];
+const state={cpu:45,mem:38.75,disk:45,up:120,down:85,started:Date.now(),history:[42,38,45,41,49,44,52,45,48,45]};
+function stamp(){return new Date().toLocaleString("id-ID")}
+function pill(status){return '<span class="pill '+(status==="Stopped"?"bad":"")+'">'+status+'</span>'}
+function renderServices(){
+$("overviewServices").innerHTML=services.map(s=>'<div class="service"><span class="'+(s.status==="Running"||s.status==="Valid"?"ok":"bad")+'">●</span> '+s.name+'<strong>'+s.status+'</strong></div>').join("");
+$("serviceRows").innerHTML=services.map((s,i)=>'<tr><td>'+s.name+'</td><td>'+pill(s.status)+'</td><td>'+s.uptime+'</td><td><button class="btn" data-service="'+i+'">'+(s.status==="Stopped"?"Start":"Restart")+'</button></td></tr>').join("");
+}
+function renderErrors(){
+const filter=$("errorFilter")?.value||"all",query=($("errorSearch")?.value||"").toLowerCase();
+const rows=logs.filter(x=>(filter==="all"||x.level===filter)&&x.message.toLowerCase().includes(query));
+const html=rows.map(x=>'<tr><td>'+x.time+'</td><td><b class="'+(x.level==="ERROR"?"bad":x.level==="WARNING"?"warn":"ok")+'">'+x.level+'</b></td><td>'+x.message+'</td></tr>').join("")||'<tr><td colspan="3" class="empty">Tidak ada data.</td></tr>';
+$("errorRows").innerHTML=html;$("recentErrors").innerHTML=logs.slice(0,5).map(x=>'<tr><td>'+x.time+'</td><td><b class="'+(x.level==="ERROR"?"bad":"warn")+'">'+x.level+'</b></td><td>'+x.message+'</td></tr>').join("");
+}
+function renderProcesses(){
+const q=($("processSearch")?.value||"").toLowerCase(),sort=$("processSort")?.value||"cpu";
+const rows=processes.filter(p=>p.name.includes(q)||String(p.pid).includes(q)).sort((a,b)=>sort==="name"?a.name.localeCompare(b.name):b[sort]-a[sort]);
+$("processRows").innerHTML=rows.map(p=>'<tr><td>'+p.pid+'</td><td>'+p.name+'</td><td>'+p.user+'</td><td>'+p.cpu.toFixed(1)+'%</td><td>'+p.memory+' MB</td><td>'+pill(p.status)+'</td></tr>').join("");
+}
+function renderLogs(){
+const level=$("logLevel").value,q=$("logSearch").value.toLowerCase();
+const rows=logs.filter(x=>(level==="all"||x.level===level)&&(x.message.toLowerCase().includes(q)||x.time.includes(q)));
+$("logList").innerHTML=rows.map(x=>'<div class="logline"><span>'+x.time+'</span><b class="'+(x.level==="ERROR"?"bad":x.level==="WARNING"?"warn":"ok")+'">'+x.level+'</b><span>'+x.message+'</span></div>').join("")||'<div class="empty">Tidak ada log yang cocok.</div>';
+}
+function updateMetrics(){
+$("cpuValue").textContent=state.cpu.toFixed(0)+"%";$("cpuDetail").textContent=state.cpu.toFixed(0)+"%";$("cpuDetailBar").style.width=state.cpu+"%";
+$("memValue").textContent=(state.mem*16/100).toFixed(1)+"GB / 16GB";$("memPct").textContent=state.mem.toFixed(2)+"%";$("memBar").style.width=state.mem+"%";
+$("diskPct").textContent=state.disk+"%";$("diskBar").style.width=state.disk+"%";
+$("netUp").textContent=state.up;$("netDown").textContent=state.down;$("upDetail").textContent=state.up;$("downDetail").textContent=state.down;
+$("memoryDetail").textContent=(state.mem*16/100).toFixed(1)+" GB";$("memoryFree").textContent=(16-state.mem*16/100).toFixed(1)+" GB";$("memoryPercent").textContent=state.mem.toFixed(2)+"%";$("memoryDetailBar").style.width=state.mem+"%";
+$("lastUpdated").textContent=stamp();$("uptimeClock").textContent=Math.floor((Date.now()-state.started)/86400000)+"d "+Math.floor((Date.now()-state.started)%86400000/3600000)+"h";
+$("cpuLine").setAttribute("points",state.history.map((v,i)=>(i*33)+","+((40-v)*.65+28)).join(" "));
+}
+function drawChart(id,data){
+const c=$(id);if(!c)return;const ctx=c.getContext("2d"),w=c.clientWidth||600,h=190,dpr=window.devicePixelRatio||1;c.width=w*dpr;c.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);
+ctx.strokeStyle="#e6edf5";ctx.lineWidth=1;for(let y=25;y<h;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+ctx.strokeStyle="#2183d1";ctx.lineWidth=2.5;ctx.beginPath();data.forEach((v,i)=>{const x=i/(data.length-1)*w,y=h-20-v/100*(h-45);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();
+}
+function drawAll(){drawChart("cpuChart",state.history);drawChart("memoryChart",[35,36,38,37,39,40,38,39,40,state.mem]);drawChart("networkChart",[22,38,31,55,42,68,52,75,62,60])}
+function message(text){$("actionMessage").textContent=text}
+function addLog(level,msg){logs.unshift({time:stamp(),level,message:msg});renderErrors();renderLogs()}
+$("nav").addEventListener("click",e=>{const b=e.target.closest("button[data-view]");if(!b)return;document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id==="view-"+b.dataset.view));if(["cpu","memory","network"].includes(b.dataset.view))setTimeout(drawAll,30);location.hash=b.dataset.view;});
+$("runDiag").onclick=()=>{state.cpu=Math.min(96,Math.max(12,state.cpu+((Math.random()*12)-6)));state.mem=Math.min(94,Math.max(20,state.mem+((Math.random()*4)-2)));state.history.push(state.cpu);state.history=state.history.slice(-10);updateMetrics();drawAll();$("diagState").textContent="Diagnostic complete";message("Diagnostik selesai. Tidak ditemukan kegagalan kritis pada simulasi.");addLog("INFO","System diagnostics completed");checkAlerts()};
+$("clearCache").onclick=()=>{try{sessionStorage.clear();localStorage.removeItem("system-health-cache");message("Cache browser untuk modul ini dibersihkan.");addLog("INFO","Local module cache cleared");}catch(e){message("Cache tidak dapat dibersihkan: "+e.message)}};
+$("restartServices").onclick=()=>{services.forEach(s=>{if(s.name!=="SSL Certificate")s.status="Running"});renderServices();message("Perintah restart simulasi selesai. Untuk server nyata, sambungkan endpoint admin yang aman.");addLog("WARNING","Service restart requested from dashboard (demo)")};
+$("fullReport").onclick=()=>{document.querySelector('[data-view="logs"]').click();message("Laporan aktivitas dibuka pada menu Logs.")};
+function reportText(){return ["SYSTEM HEALTH & DIAGNOSTICS","Generated: "+stamp(),"CPU: "+state.cpu.toFixed(1)+"%","Memory: "+state.mem.toFixed(2)+"%","Disk: "+state.disk+"%","Network: Up "+state.up+" Mbps / Down "+state.down+" Mbps","Uptime: 99.97%","Services:",...services.map(s=>"- "+s.name+": "+s.status),"Logs:",...logs.map(x=>x.time+" ["+x.level+"] "+x.message)].join("\n")}
+$("saveReport").onclick=()=>{const blob=new Blob([reportText()],{type:"text/plain"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="system-health-report.txt";a.click();URL.revokeObjectURL(url);try{localStorage.setItem("system-health-last-report",reportText())}catch(e){}message("Laporan berhasil disiapkan untuk disimpan.");};
+$("processSearch").oninput=renderProcesses;$("processSort").onchange=renderProcesses;$("errorFilter").onchange=renderErrors;$("errorSearch").oninput=renderErrors;$("logLevel").onchange=renderLogs;$("logSearch").oninput=renderLogs;
+$("serviceRows").addEventListener("click",e=>{const b=e.target.closest("[data-service]");if(!b)return;const s=services[Number(b.dataset.service)];s.status=s.status==="Stopped"?"Running":"Running";renderServices();message(s.name+" service: "+s.status+" (simulasi)");addLog("INFO",s.name+" service action requested")});
+$("saveThresholds").onclick=()=>{const t={cpu:Number($("cpuThreshold").value),mem:Number($("memThreshold").value),disk:Number($("diskThreshold").value)};if(Object.values(t).some(v=>!Number.isFinite(v)||v<1||v>100)){message("Ambang harus di antara 1–100%.");return}localStorage.setItem("system-health-thresholds",JSON.stringify(t));message("Threshold tersimpan pada browser.");checkAlerts()};
+function checkAlerts(){let t={cpu:85,mem:85,disk:90};try{t=Object.assign(t,JSON.parse(localStorage.getItem("system-health-thresholds")||"{}"))}catch(e){}const a=[];if(state.cpu>=t.cpu)a.push("CPU melewati "+t.cpu+"%");if(state.mem>=t.mem)a.push("Memory melewati "+t.mem+"%");if(state.disk>=t.disk)a.push("Disk melewati "+t.disk+"%");$("alertList").innerHTML=a.length?a.map(x=>'<p class="warn">⚠ '+x+'</p>').join(""):"Tidak ada alert aktif.";$("systemStatus").innerHTML=a.length?'<span class="dot" style="color:#c78313"></span><span class="warn">Attention Required</span>':'<span class="dot"></span><span>System Operational</span>'}
+document.querySelectorAll("[data-bench]").forEach(b=>b.onclick=()=>{const type=b.dataset.bench,start=performance.now();let n=0;for(let i=0;i<150000;i++)n+=Math.sqrt(i);const ms=(performance.now()-start).toFixed(1);const id=type==="cpu"?"benchCpu":type==="memory"?"benchMem":"benchDisk";$(id).textContent=ms+" ms";$("benchMessage").textContent="Tes "+type+" selesai ("+ms+" ms). Nilai hanya indikatif pada browser/perangkat ini.";addLog("INFO","Browser "+type+" benchmark completed: "+ms+" ms")});
+$("downloadLogs").onclick=()=>{const csv=["timestamp,level,message",...logs.map(x=>'"'+x.time+'","'+x.level+'","'+x.message.replace(/"/g,'""')+'"')].join("\n");const u=URL.createObjectURL(new Blob([csv],{type:"text/csv"})),a=document.createElement("a");a.href=u;a.download="system-health-logs.csv";a.click();URL.revokeObjectURL(u)};
+try{const t=JSON.parse(localStorage.getItem("system-health-thresholds")||"{}");if(t.cpu)$("cpuThreshold").value=t.cpu;if(t.mem)$("memThreshold").value=t.mem;if(t.disk)$("diskThreshold").value=t.disk}catch(e){}
+renderServices();renderErrors();renderProcesses();renderLogs();updateMetrics();drawAll();checkAlerts();
+const initial=location.hash.replace("#","");if(initial&&$("view-"+initial)){document.querySelector('[data-view="'+initial+'"]').click()}
+window.addEventListener("resize",drawAll);
+setInterval(()=>{state.cpu=Math.max(10,Math.min(95,state.cpu+(Math.random()*6-3)));state.history.push(state.cpu);state.history=state.history.slice(-10);updateMetrics();checkAlerts()},5000);
+})();
+</script>
+</body></html>

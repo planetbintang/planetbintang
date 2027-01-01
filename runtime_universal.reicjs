@@ -1,0 +1,87 @@
+/* Runtime akar PlanetBintang. Tidak mengambil alih berkas lama secara otomatis. */
+(function (global) {
+  "use strict";
+
+  const nama = "PLANETBINTANG_ROOT_BUS";
+  const layanan = new Map();
+  const pendengar = new Map();
+  const ekstensi = new Set([
+    ".aeea", ".ae", ".ea", ".ieje", ".nz",
+    ".reic", ".reicss", ".reicjs", ".reicdb", ".reicg"
+  ]);
+
+  function daftar(namaLayanan, fungsi) {
+    if (typeof namaLayanan !== "string" || !namaLayanan.trim()) {
+      throw new TypeError("Nama layanan wajib diisi.");
+    }
+    if (typeof fungsi !== "function") {
+      throw new TypeError("Layanan harus berupa fungsi.");
+    }
+    layanan.set(namaLayanan, fungsi);
+    terbitkan("layanan:terdaftar", { nama: namaLayanan });
+    return function cabut() {
+      layanan.delete(namaLayanan);
+      terbitkan("layanan:dilepas", { nama: namaLayanan });
+    };
+  }
+
+  function jalankan(namaLayanan, data) {
+    const fungsi = layanan.get(namaLayanan);
+    if (!fungsi) throw new Error("Layanan belum terdaftar: " + namaLayanan);
+    return fungsi(data);
+  }
+
+  function dengarkan(topik, fungsi) {
+    if (!pendengar.has(topik)) pendengar.set(topik, new Set());
+    pendengar.get(topik).add(fungsi);
+    return function berhenti() {
+      pendengar.get(topik).delete(fungsi);
+    };
+  }
+
+  function terbitkan(topik, data) {
+    const daftarPendengar = pendengar.get(topik);
+    if (!daftarPendengar) return;
+    daftarPendengar.forEach(function (fungsi) {
+      try { fungsi(data); }
+      catch (galat) {
+        global.console.error("[PlanetBintang Root Bus]", galat);
+      }
+    });
+  }
+
+  function kenaliEkstensi(lokasi) {
+    const teks = String(lokasi || "").toLowerCase();
+    for (const nilai of ekstensi) {
+      if (teks.endsWith(nilai)) return nilai;
+    }
+    return null;
+  }
+
+  function status() {
+    return Object.freeze({
+      nama: nama,
+      direktoriAkar: "./",
+      jumlahLayanan: layanan.size,
+      ekstensi: Array.from(ekstensi)
+    });
+  }
+
+  const bus = Object.freeze({
+    daftar: daftar,
+    jalankan: jalankan,
+    dengarkan: dengarkan,
+    terbitkan: terbitkan,
+    kenaliEkstensi: kenaliEkstensi,
+    status: status
+  });
+
+  Object.defineProperty(global, "PlanetBintangRootBus", {
+    value: bus,
+    configurable: false,
+    enumerable: true,
+    writable: false
+  });
+
+  terbitkan("runtime:siap", status());
+})(window);

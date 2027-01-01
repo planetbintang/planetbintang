@@ -1,0 +1,23 @@
+/* BUS KEAMANAN — validasi, izin, isolasi, dan audit. */
+export class BusKeamanan {
+  constructor(root, opsi = {}) { this.root = root; this.izin = new Map(); this.daftarAsal = new Set(opsi.daftarAsal || [location.origin]); }
+  tetapkanIzin(layanan, daftar) { this.izin.set(layanan, new Set(daftar)); }
+  periksaIzin(layanan, tindakan) {
+    const izin = this.izin.get(layanan);
+    if (!izin?.has(tindakan)) { this.root.catat("akses_ditolak", { layanan, tindakan }); throw new Error("Izin ditolak."); }
+    return true;
+  }
+  validasiNama(nama) { return typeof nama === "string" && /^[a-z][a-z0-9_.]{1,80}$/.test(nama); }
+  validasiAlamat(alamat) {
+    const url = new URL(alamat, location.href);
+    if (!["https:","http:"].includes(url.protocol)) throw new Error("Skema alamat tidak diizinkan.");
+    if (url.origin !== location.origin && !this.daftarAsal.has(url.origin)) throw new Error("Asal tidak terdaftar.");
+    return url.href;
+  }
+  buatLingkunganTerbatas(kode) {
+    const blob = new Blob([String(kode)], { type: "text/javascript" });
+    const url = URL.createObjectURL(blob);
+    return { url, lepaskan: () => URL.revokeObjectURL(url), catatan: "Gunakan Worker atau iframe sandbox untuk kode yang tidak tepercaya." };
+  }
+  audit(jenis, rincian = {}) { this.root.catat("keamanan:" + jenis, rincian); }
+}

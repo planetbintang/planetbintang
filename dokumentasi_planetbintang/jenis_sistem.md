@@ -1,5 +1,5 @@
-# Jenis Sistem — al.l
+# Jenis Sistem — pb.planetbintang
 
-Klasifikasi: **Sistem AL.L**. Sistem diarahkan untuk fungsi khusus AL.L sesuai implementasi kode dan konfigurasi repositori.
+Klasifikasi: **Sistem inti PB**. Sistem mendukung penghubung komponen PlanetBintang, protokol PB, dan layanan inti.
 
-Periksa lapisan antarmuka, logika, layanan, data, keamanan, dan pemantauan. Fitur hanya dinyatakan aktif setelah kode ditemukan dan diuji. Integrasi PB memakai alamat repositori kanonis, cabang rilis, kontrak data, dan izin sah.
+Petakan lapisan antarmuka, logika, layanan, data, keamanan, dan pemantauan. Jangan menganggap jaringan, layanan, atau integrasi aktif hanya dari nama repositori; verifikasi konfigurasi dan uji koneksi.

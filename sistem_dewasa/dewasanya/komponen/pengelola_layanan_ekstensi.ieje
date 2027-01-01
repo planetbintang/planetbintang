@@ -1,0 +1,5 @@
+KOMPONEN DEWASANYA
+
+DEWASANYA mengelola runtime, proses, layanan, antrean, peristiwa, komunikasi, konfigurasi, dan sumber daya. Setiap komponen mengikuti kontrak eksekusi, pengawasan, pemulihan, keamanan, serta pencatatan.
+
+Berkas ini merupakan bagian dari arsitektur DEWASANYA. Implementasi wajib mempertahankan kompatibilitas, memeriksa masukan, menangani kegagalan secara terkendali, mencatat perubahan, dan berkomunikasi melalui antarmuka sistem yang terdokumentasi.

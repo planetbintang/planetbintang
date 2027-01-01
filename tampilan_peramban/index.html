@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#087dcc">
+<meta name="description" content="BrowserView — ruang kerja terpadu PlanetBintang dengan browser, terminal, editor, file manager, database, API console, task monitor, computer view, dan keyboard.">
+<title>BrowserView · PlanetBintang</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./browser-view.css">
+</head>
+<body>
+<div id="bv-app" class="bv-app">
+  <header class="bv-topbar">
+    <a class="bv-brand" href="./" aria-label="BrowserView"><span class="bv-mark">PB</span><span><b>BrowserView</b><small>PlanetBintang Workspace</small></span></a>
+    <div class="bv-top-actions"><span id="bv-clock" class="bv-clock"></span><button id="keyboard-toggle" class="bv-button quiet" type="button">⌨ Keyboard</button><button id="theme-toggle" class="bv-button quiet" type="button" aria-label="Ganti tema">◐</button></div>
+  </header>
+  <div class="bv-shell">
+    <nav class="bv-launcher" aria-label="Aplikasi">
+      <div class="bv-launcher-label">RUANG KERJA</div>
+      <button class="bv-launch active" data-window="chat"><span>✦</span>AI Workspace</button>
+      <button class="bv-launch" data-window="browser"><span>◎</span>Browser</button>
+      <button class="bv-launch" data-window="terminal"><span>›_</span>Terminal</button>
+      <button class="bv-launch" data-window="editor"><span>⌘</span>Code Editor</button>
+      <button class="bv-launch" data-window="files"><span>▤</span>File Manager</button>
+      <button class="bv-launch" data-window="rilemanajer"><span>▣</span>RILEMANAJER</button>
+      <button class="bv-launch" data-window="database"><span>▦</span>Database</button>
+      <button class="bv-launch" data-window="api"><span>⇄</span>API Console</button>
+      <button class="bv-launch" data-window="tasks"><span>◷</span>Task Monitor</button>
+      <button class="bv-launch" data-window="computer"><span>▣</span>Computer View</button>
+      <button class="bv-launch" data-window="settings"><span>⚙</span>Settings</button>
+      <div class="bv-launcher-foot"><span class="bv-status-dot"></span>Core Runtime lokal aktif</div>
+    </nav>
+    <main class="bv-stage">
+      <section class="bv-welcome"><div><span class="bv-eyebrow">PLANETBINTANG · BROWSERVIEW</span><h1>Ruang kerja terpadu.</h1><p>Buka aplikasi, kelola tugas, dan hubungkan alat kerja dari satu desktop.</p></div><div class="bv-welcome-actions"><button class="bv-button primary" data-open="chat">Mulai bekerja</button><button class="bv-button" data-open="browser">Buka browser</button></div></section>
+      <section class="bv-desktop" id="bv-desktop" aria-label="Desktop workspace">
+        <article class="bv-window open active" data-panel="chat" style="--x:2%;--y:3%;--w:62%;--h:72%">
+          <header class="bv-window-head"><div class="bv-window-title"><span class="bv-app-icon">✦</span><b>AI Workspace</b><small>Instruksi & percakapan</small></div><div class="bv-window-controls"><button data-minimize title="Minimize">−</button><button data-maximize title="Maximize">□</button><button data-close title="Close">×</button></div></header>
+          <div class="bv-window-body bv-chat-layout"><aside class="bv-history"><b>Riwayat</b><button class="bv-history-new" id="new-chat">＋ Percakapan baru</button><div id="chat-history"></div></aside><div class="bv-chat-main"><div id="chat-messages" class="bv-messages"><div class="bv-message assistant"><b>BrowserView</b><p>Selamat datang. Tuliskan instruksi atau pilih aplikasi dari menu untuk memulai.</p></div></div><form id="chat-form" class="bv-composer"><textarea id="chat-input" rows="2" placeholder="Tulis instruksi pekerjaan..." aria-label="Instruksi"></textarea><div class="bv-composer-foot"><label class="bv-file-label">＋ Lampirkan<input id="chat-attachment" type="file" multiple hidden></label><span id="attachment-label">Siap menerima instruksi</span><button class="bv-button primary" type="submit">Kirim ↑</button></div></form></div></div>
+        </article>
+        <article class="bv-window" data-panel="browser" style="--x:12%;--y:7%;--w:72%;--h:72%">
+          <header class="bv-window-head"><div class="bv-window-title"><span class="bv-app-icon">◎</span><b>Browser</b><small>Penjelajahan web</small></div><div class="bv-window-controls"><button data-minimize>−</button><button data-maximize>□</button><button data-close>×</button></div></header>
+          <div class="bv-window-body"><form id="browser-form" class="bv-browser-bar"><button type="button" id="browser-back" title="Kembali">←</button><button type="button" id="browser-forward" title="Maju">→</button><button type="button" id="browser-reload" title="Muat ulang">↻</button><input id="browser-address" type="text" value="https://www.google.com" aria-label="Alamat atau pencarian"><button class="bv-button primary" type="submit">Cari / Buka</button><button class="bv-button" type="button" id="browser-open-modal">Buka di Jendela PB</button></form><div class="bv-browser-note"><span>WebView di dalam jendela. Sebagian situs dapat melarang pemuatan melalui iframe.</span><button id="browser-open" class="bv-button">Buka tab baru ↗</button></div><div class="bv-browser-shortcuts" aria-label="Situs cepat dan referensi pengembangan">
+  <div class="bv-shortcut-group"><b>APLIKASI PB PROTOCOL</b><button data-url="pb://app/chat">AI Workspace</button><button data-url="pb://app/browser">BrowserView</button><button data-url="pb://app/files">File Manager</button><button data-url="pb://app/rilemanajer">RILEMANAJER</button><button data-url="pb://app/terminal">Terminal</button><button data-url="pb://app/editor">Code Editor</button><button data-url="pb://app/database">Database</button><button data-url="pb://app/api">API Console</button><button data-url="pb://app/tasks">Task Monitor</button><button data-url="pb://app/computer">Computer View</button><button data-url="pb://app/settings">Pengaturan</button></div>
+  <div class="bv-shortcut-group"><b>WEB UTAMA</b><button data-url="https://github.com">GitHub</button><button data-url="https://github.com/planetbintang/.L">Repositori .L</button><button data-url="https://planetbintang.github.io/.L/">GitHub Pages</button><button data-url="https://www.google.com">Google</button><button data-url="https://id.wikipedia.org/">Wikipedia</button><button data-url="https://developer.mozilla.org/">MDN</button></div>
+  <div class="bv-shortcut-group"><b>MESIN BROWSER</b><button data-url="https://github.com/chromium/chromium">Chromium</button><button data-url="https://github.com/mozilla/gecko-dev">Firefox Gecko</button><button data-url="https://github.com/WebKit/WebKit">WebKit</button><button data-url="https://github.com/servo/servo">Servo</button><button data-url="https://github.com/LadybirdBrowser/ladybird">Ladybird</button><button data-url="https://github.com/chromiumembedded/cef">CEF</button><button data-url="https://github.com/qt/qtwebengine">Qt WebEngine</button><button data-url="https://github.com/electron/electron">Electron</button></div>
+  <div class="bv-shortcut-group"><b>WEBVIEW &amp; FRAMEWORK</b><button data-url="https://github.com/webview/webview">WebView</button><button data-url="https://github.com/tauri-apps/tauri">Tauri</button><button data-url="https://github.com/wailsapp/wails">Wails</button><button data-url="https://github.com/tw93/Pake">Pake</button><button data-url="https://github.com/neutralinojs/neutralinojs">Neutralino</button><button data-url="https://github.com/react-native-webview/react-native-webview">React Native WebView</button><button data-url="https://github.com/pichillilorenzo/flutter_inappwebview">Flutter WebView</button><button data-url="https://github.com/android">Android WebView</button><button data-url="https://github.com/ionic-team/capacitor">Capacitor</button></div>
+  <div class="bv-shortcut-group"><b>PENGUJIAN &amp; BROWSER</b><button data-url="https://github.com/microsoft/playwright">Playwright</button><button data-url="https://github.com/puppeteer/puppeteer">Puppeteer</button><button data-url="https://github.com/SeleniumHQ/selenium">Selenium</button><button data-url="https://github.com/w3c/webdriver">WebDriver</button><button data-url="https://github.com/brave/brave-browser">Brave</button><button data-url="https://github.com/qutebrowser/qutebrowser">qutebrowser</button><button data-url="https://github.com/KDE/falkon">Falkon</button><button data-url="https://github.com/ungoogled-software/ungoogled-chromium">Ungoogled Chromium</button></div>
+</div><div class="bv-browser-viewport" id="browser-viewport"><div class="bv-browser-placeholder"><div class="bv-browser-globe">◎</div><h2>DEWASA · BrowserView</h2><p>Masukkan alamat domain, URL, atau kata kunci pencarian. Halaman yang mengizinkan penyematan akan tampil di sini.</p><span>Jika situs memblokir iframe, gunakan tombol Buka tab baru.</span></div><iframe id="browser-webview" title="Halaman web" loading="eager" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-forms allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads allow-presentation"></iframe></div></div>
+        </article>
+        <article class="bv-window" data-panel="terminal" style="--x:18%;--y:12%;--w:64%;--h:65%">
+          <header class="bv-window-head"><div class="bv-window-title"><span class="bv-app-icon">›_</span><b>Terminal</b><small>Command line terbatas di browser</small></div><div class="bv-window-controls"><button data-minimize>−</button><button data-maximize>□</button><button data-close>×</button></div></header>
+          <div class="bv-window-body bv-terminal"><div id="terminal-output" class="bv-terminal-output"><p>BrowserView Shell · Web Runtime</p><p>Ketik <b>help</b> untuk melihat perintah yang tersedia.</p></div><form id="terminal-form" class="bv-terminal-input"><label>pb@browser-view:~$</label><input id="terminal-command" autocomplete="off" spellcheck="false" aria-label="Perintah terminal"></form></div>
+        </article>
+        <article class="bv-window" data-panel="editor" style="--x:8%;--y:8%;--w:76%;--h:76%">
+          <header class="bv-window-head"><div class="bv-window-title"><span class="bv-app-icon">⌘</span><b>Code Editor</b><small>Editor lokal</small></div><div class="bv-window-controls"><button data-minimize>−</button><button data-maximize>□</button><button data-close>×</button></div></header>
+          <div class="bv-window-body bv-editor"><div class="bv-editor-toolbar"><input id="editor-filename" value="untitled.js" aria-label="Nama file"><button id="editor-save" class="bv-button primary">Simpan</button><button id="editor-run" class="bv-button">Jalankan JS</button></div><textarea id="editor-content" spellcheck="false" aria-label="Isi kode">// BrowserView editor
+const message = "PlanetBintang";
+document.title = message;
+console.log(message);</textarea><pre id="editor-output" class="bv-editor-output">Output akan tampil di sini.</pre></div>
+        </article>
+        <article class="bv-window" data-panel="files" style="--x:12%;--y:10%;--w:72%;--h:70%">
+          <header class="bv-window-head"><div class="bv-window-title"><span class="bv-app-icon">▤</span><b>File Manager</b><small>Penyimpanan browser</small></div><div class="bv-window-controls"><button data-minimize>−</button><button data-maximize>□</button><button data-close>×</button></div></header>
+          <div class="bv-window-body bv-files"><div class="bv-toolbar"><button id="file-new" class="bv-button primary">＋ File baru</button><button id="file-import" class="bv-button">Impor</button><input id="file-import-input" type="file" multiple hidden><button id="file-export" class="bv-button">Ekspor pilihan</button><span id="file-count">0 file</span></div><div class="bv-file-layout"><aside><b>Lokasi</b><button class="bv-folder active" data-folder="all">Semua file</button><button class="bv-folder" data-folder="documents">Dokumen</button><button class="bv-folder" data-folder="code">Kode</button></aside><div id="file-list" class="bv-file-list"></div></div></div>
+        </article>
+        <article class="bv-window" data-panel="database" style="--x:15%;--y:12%;--w:70%;--h:68%">
+          <header class="bv-window-head"><div class="bv-window-title"><span class="bv-app-icon">▦</span><b>Database</b><small>IndexedDB lokal</small></div><div class="bv-window-controls"><button data-minimize>−</button><button data-maximize>□</button><button data-close>×</button></div></header>
+          <div class="bv-window-body bv-database"><div class="bv-toolbar"><button id="db-refresh" class="bv-button">Muat data</button><button id="db-add" class="bv-button primary">＋ Tambah record</button><button id="db-export" class="bv-button">Ekspor JSON</button></div><p class="bv-muted">Database lokal BrowserView · object store: records</p><div id="db-table" class="bv-data-table"></div></div>
+        </article>
+        <article class="bv-window" data-panel="api" style="--x:10%;--y:9%;--w:74%;--h:73%">
+          <header class="bv-window-head"><div class="bv-window-title"><span class="bv-app-icon">⇄</span><b>API Console</b><small>HTTP request tester</small></div><div class="bv-window-controls"><button data-minimize>−</button><button data-maximize>□</button><button data-close>×</button></div></header>
+          <div class="bv-window-body bv-api"><form id="api-form" class="bv-api-line"><select id="api-method"><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option></select><input id="api-url" type="url" placeholder="https://api.example.com/resource" required><button class="bv-button primary" type="submit">Kirim</button></form><label>Request body (JSON)</label><textarea id="api-body" rows="5" placeholder='{"name":"PlanetBintang"}'></textarea><div class="bv-api-meta"><b>Response</b><span id="api-status">Belum ada request</span></div><pre id="api-response">Response akan ditampilkan di sini.</pre></div>
+        </article>
+        <article class="bv-window" data-panel="tasks" style="--x:18%;--y:8%;--w:64%;--h:70%">
+          <header class="bv-window-head"><div class="bv-window-title"><span class="bv-app-icon">◷</span><b>Task Monitor</b><small>Aktivitas dan pekerjaan</small></div><div class="bv-window-controls"><button data-minimize>−</button><button data-maximize>□</button><button data-close>×</button></div></header>
+          <div class="bv-window-body bv-tasks"><div class="bv-toolbar"><b>Daftar pekerjaan</b><button id="task-clear" class="bv-button">Bersihkan selesai</button></div><div id="task-list"></div><h3>Log aktivitas</h3><div id="activity-log" class="bv-activity-log"></div></div>
+        </article>
+        <article class="bv-window" data-panel="computer" style="--x:10%;--y:8%;--w:76%;--h:75%">
+          <header class="bv-window-head"><div class="bv-window-title"><span class="bv-app-icon">▣</span><b>Computer View</b><small>Berbagi tampilan layar dengan izin pengguna</small></div><div class="bv-window-controls"><button data-minimize>−</button><button data-maximize>□</button><button data-close>×</button></div></header>
+          <div class="bv-window-body bv-computer"><div class="bv-toolbar"><button id="screen-start" class="bv-button primary">Bagikan layar</button><button id="screen-stop" class="bv-button" disabled>Hentikan</button><span id="screen-status">Belum terhubung</span></div><video id="screen-video" autoplay playsinline muted></video><p class="bv-muted">Browser akan meminta izin berbagi layar. Kontrol desktop jarak jauh memerlukan runtime/agent khusus dan tidak diaktifkan oleh halaman ini.</p></div>
+        </article>
+        <article class="bv-window" data-panel="rilemanajer" style="--x:6%;--y:5%;--w:84%;--h:82%">
+          <header class="bv-window-head"><div class="bv-window-title"><span class="bv-app-icon">▣</span><b>RILEMANAJER</b><small>Pengelola berkas terintegrasi</small></div><div class="bv-window-controls"><button data-minimize title="Minimize">−</button><button data-maximize title="Maximize">□</button><button data-close title="Close">×</button></div></header>
+          <div class="bv-window-body"><iframe class="bv-rilemanajer-frame" src="../rilemanajer/interface/" title="RILEMANAJER PlanetBintang" loading="lazy"></iframe></div>
+        </article>
+        <article class="bv-window" data-panel="settings" style="--x:20%;--y:12%;--w:58%;--h:65%">
+          <header class="bv-window-head"><div class="bv-window-title"><span class="bv-app-icon">⚙</span><b>Settings</b><small>Konfigurasi BrowserView</small></div><div class="bv-window-controls"><button data-minimize>−</button><button data-maximize>□</button><button data-close>×</button></div></header>
+          <div class="bv-window-body bv-settings"><label class="bv-setting"><span><b>Tema gelap</b><small>Gunakan tampilan gelap untuk ruang kerja.</small></span><input id="setting-dark" type="checkbox"></label><label class="bv-setting"><span><b>Keyboard virtual</b><small>Tampilkan keyboard di bagian bawah layar.</small></span><input id="setting-keyboard" type="checkbox"></label><label class="bv-setting"><span><b>Konfirmasi sebelum menghapus</b><small>Mencegah penghapusan file tanpa persetujuan.</small></span><input id="setting-confirm" type="checkbox" checked></label><div class="bv-setting"><span><b>Penyimpanan</b><small>Data disimpan di browser perangkat ini.</small></span><button id="storage-clear" class="bv-button danger">Hapus data lokal</button></div><div class="bv-setting"><span><b>Informasi runtime</b><small>BrowserView Web Runtime · versi 1.0</small></span><span class="bv-runtime-pill">LOCAL READY</span></div></div>
+        </article>
+      </section>
+      <section id="virtual-keyboard" class="bv-keyboard" aria-label="Keyboard virtual" hidden>
+        <div class="bv-keyboard-head"><b>Keyboard BrowserView</b><div><button id="keyboard-shift" class="bv-button">Shift</button><button id="keyboard-hide" class="bv-button">Sembunyikan</button></div></div>
+        <div id="keyboard-keys" class="bv-key-grid"></div>
+      </section>
+      <footer class="bv-statusbar"><span><i class="bv-status-dot"></i> Runtime siap</span><span id="status-message">Pilih aplikasi untuk membuka jendela</span><span>BrowserView · PlanetBintang</span></footer>
+    </main>
+  </div>
+</div>
+<script src="./pb-webview-protocol.js" defer></script>
+<script src="./browser-view.js" defer></script>
+
+<!-- DEWASA: mesin pencarian BrowserView -->
+<script type="module">
+(async()=>{try{const tanggapan=await fetch("../DEWASA/mesin_pencarian.ieje",{cache:"no-cache"});if(!tanggapan.ok)throw new Error("Berkas mesin DEWASA tidak ditemukan");const sumber=await tanggapan.text();const alamat=URL.createObjectURL(new Blob([sumber],{type:"text/javascript"}));try{await import(alamat)}finally{URL.revokeObjectURL(alamat)}}catch(kesalahan){console.error("DEWASA gagal dimuat:",kesalahan)}})();
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+NAMA=validasi_aktif_pusat
+JENIS=nz
+PERAN=ATURAN INTI DAN VALIDASI
+INDUK=integrasi_terpadu/pusat_integrasi.aeea
+RUANG_LINGKUP=seluruh repositori planetbintang/.L
+MODE=tanpa_menghapus_berkas_lama
+PENEMUAN=indeksasi_jalur_dan_referensi_internal
+RESOLUSI=jalur_relatif_dari_akar_repositori
+ATURAN_1=periksa_keberadaan_jalur_sebelum_menghubungkan
+ATURAN_2=abaikan_jalur_yang_tidak_dapat_diakses_dan_catat_status
+ATURAN_3=hindari_penulisan_ulang_berkas_sumber
+ATURAN_4=gunakan_id_referensi_stabil_berdasarkan_jalur
+RUMUS_JUMLAH=S=a+b+c
+RUMUS_KUADRAT=Q=n*n
+RUMUS_KALI=P=a*b
+RUMUS_ARITMATIKA=H=(S+Q+P)/3
+RUMUS_INDEKS=I=(jumlah_referensi_valid/jumlah_referensi_ditemukan)*100
+PENGAMAN=hindari_pembagian_dengan_nol_dan_periksa_nilai_terbatas
+KELUARAN=status,jalur,relasi,nilai_hitung,waktu_pemeriksaan
+KOMPATIBILITAS=teks_utf8_dan_parser_ekstensi_aeea_ieje_nz
+PENANGANAN_GAGAL=catat_kegagalan_tanpa_menghentikan_indeksasi_lain
+VERSI_SKEMA=1
+AKHIR=berkas_integrasi_terdaftar
