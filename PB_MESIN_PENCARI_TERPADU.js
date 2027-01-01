@@ -125,12 +125,10 @@ async function cariDirektori(kata){
   const api=await muatPengelola();
   status.textContent="Memindai repositori yang tercatat pada peta pb_…";
   await api.pindaiSemua();
-  api.cariSemua(q);
-  const teks=pilih("pb_hasil_struktur");
-  const baris=(teks?teks.textContent:"").split("\n").filter(Boolean);
-  const data=baris.filter(x=>x.includes("/")&&(x.includes("[DIR]")||x.includes("[FILE]"))).map(x=>({nama:x,asal:"FileManajer pb_",url:""}));
+  const cocok=api.cariSemua(q)||[];
+  const data=cocok.map(x=>({nama:x.label,asal:x.repositori+" · "+x.cabang,url:x.url}));
   tampilkanHasil(data,hasil);
-  status.textContent=(data.length||0)+" hasil direktori untuk “"+q+"”. Pencarian mengikuti pohon repositori yang berhasil dipindai.";
+  status.textContent=data.length+" hasil direktori untuk “"+q+"”. Setiap hasil membuka jalur asal pada GitHub.";
  }catch(e){
   status.textContent="Pencarian direktori gagal: "+e.message+" Gunakan panel Pengendali Direktori pb_ untuk memeriksa status pemindaian.";
  }
