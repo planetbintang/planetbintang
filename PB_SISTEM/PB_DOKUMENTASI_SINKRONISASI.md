@@ -3,7 +3,9 @@
 ## Rancangan integrasi
 Seluruh halaman folder PB memuat PB_PUSAT_SISTEM.js dan PB_PUSAT_SISTEM.css sebagai penghubung bersama.
 Penghubung pusat memuat PB_SISTEM_INTI_SINKRONISASI.js dan gaya panelnya dari direktori repositori.
-Halaman utama memuat sistem inti secara langsung sebelum mesin indeks.
+Halaman utama index.html dan PB_LANDING_PERUSAHAAN.html memuat sistem inti secara langsung sebelum mesin indeks.
+Sebanyak 2.877 halaman folder PB terhubung melalui pengendali pusat bersama, tanpa menyalin kode inti berulang kali.
+Sebanyak 2.877 lembar gaya folder mewarisi gaya sinkronisasi melalui lembar gaya pusat.
 
 ## Sinkronisasi lokal
 Data indeks memakai kunci PB_PUSAT_DATA_V1.
