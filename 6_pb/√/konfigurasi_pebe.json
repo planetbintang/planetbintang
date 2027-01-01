@@ -1,0 +1,22 @@
+{
+  "nama_server": "pebe",
+  "peran": "server_file_inti",
+  "protokol": "pb://",
+  "repositori": "otomatis_dari_lokasi_penerapan",
+  "host": null,
+  "dns": [],
+  "ip": null,
+  "port": null,
+  "akar_folder": "√/",
+  "lokasi_berkas_sistem": [
+    "√/mesin_kecerdasan_buatan.json",
+    "√/konfigurasi_pebe.json"
+  ],
+  "pengaturan": {
+    "tls_wajib": true,
+    "akses_tulis_terbatas": true,
+    "validasi_jalur": true,
+    "rahasia_dikelola_di_luar_repositori": true
+  },
+  "status": "belum_dikonfigurasi"
+}
