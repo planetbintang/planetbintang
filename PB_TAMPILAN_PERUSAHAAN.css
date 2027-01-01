@@ -320,3 +320,65 @@ h2{font-size:var(--teks-judul-bagian);line-height:1.2;letter-spacing:-.03em}
 /* √ tautan pusat sistem */
 .tautan-pusat-sistem{display:inline-flex;align-items:center;padding:10px 9px;border-radius:8px;background:#eaf3ff;color:#1764c5;font-size:10px;font-weight:900;white-space:nowrap}
 .tautan-pusat-sistem:hover{background:#dcecff;color:#103d78}
+
+
+/* √ SISTEM DESAIN TERPADU PB · TIPOGRAFI, KARTU, DAN TATA LETAK */
+:root{
+ --pb_ukuran_teks:15px;
+ --pb_teks_kecil:12px;
+ --pb_teks_mikro:10px;
+ --pb_judul_kartu:17px;
+ --pb_radius_kartu:16px;
+ --pb_jarak_kartu:16px;
+ --pb_biru_utama:#1764c5;
+ --pb_biru_dalam:#103d78;
+ --pb_biru_latar:#f2f7ff;
+ --pb_garis:#dce7f5;
+ --pb_bayang:0 10px 28px rgba(20,65,120,.08);
+}
+body{font-size:var(--pb_ukuran_teks);line-height:1.65}
+h1,h2,h3,h4{line-height:1.22;text-wrap:balance}
+p{max-width:75ch}
+button,input,select,textarea{font:inherit}
+.kartu-grid,.perusahaan-grid{gap:var(--pb_jarak_kartu)}
+.kartu{
+ min-height:230px;
+ padding:clamp(18px,2vw,25px);
+ border-radius:var(--pb_radius_kartu);
+ box-shadow:0 5px 18px rgba(20,65,120,.055);
+}
+.kartu h3{font-size:var(--pb_judul_kartu);line-height:1.35}
+.kartu p{font-size:13px;line-height:1.7}
+.kartu a{font-size:12px;line-height:1.5}
+.perusahaan-grid>div{padding:clamp(17px,2vw,24px);border-radius:12px}
+.perusahaan-grid b{font-size:14px}
+.perusahaan-grid p{font-size:13px}
+.navigasi-atas{row-gap:4px}
+.pemicu-menu,.panel-menu a,.daftar-submenu a{line-height:1.5}
+.banner{gap:clamp(24px,4vw,64px)}
+.bagian{padding-block:clamp(48px,6vw,80px)}
+.judul-bagian{margin-bottom:clamp(24px,3vw,36px)}
+.judul-bagian>p:last-child{max-width:68ch}
+.kaki{font-size:13px}
+.kaki-bawah{line-height:1.65}
+@media(min-width:1200px){
+ .kartu-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .kartu{min-height:245px}
+}
+@media(max-width:900px){
+ .kartu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .perusahaan-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ body{font-size:14px}
+ .kartu-grid,.perusahaan-grid{grid-template-columns:1fr}
+ .kartu{min-height:0;padding:19px}
+ .kartu h3{font-size:16px}
+ .kartu p,.perusahaan-grid p{font-size:13px}
+ .bagian,.perusahaan{padding-block:42px}
+ .judul-bagian{margin-bottom:22px}
+ .navigasi-kaki{gap:14px 10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .kartu,.tombol{transition:none!important}
+}
