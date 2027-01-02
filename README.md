@@ -580,3 +580,27 @@ Jumlah folder pada daftar ini: **9 folder**, menampung **3.834.204 berkas**.
 Daftar ini dibuat otomatis dari pohon git branch `io`. Untuk menjelajahi isinya secara langsung, gunakan jendela **LIST FOLDER JUTAAN FILE** di desktop √OS (`index.html`), Manajer File, atau halaman `JELAJAH_FOLDER.html` di repositori ini.
 
 <!-- DAFTAR LENGKAP ROOT DOT SELESAI -->
+
+
+---
+
+## Penamaan Direktori Angka PB
+
+Direktori numerik utama menggunakan pola nama `N_ANGKA_PB`, dengan `N` sebagai digit 0 sampai 9.
+
+| Digit | Nama direktori |
+|---:|---|
+| 0 | `0_ANGKA_PB/` |
+| 1 | `1_ANGKA_PB/` |
+| 2 | `2_ANGKA_PB/` |
+| 3 | `3_ANGKA_PB/` |
+| 4 | `4_ANGKA_PB/` |
+| 5 | `5_ANGKA_PB/` |
+| 6 | `6_ANGKA_PB/` |
+| 7 | `7_ANGKA_PB/` |
+| 8 | `8_ANGKA_PB/` |
+| 9 | `9_ANGKA_PB/` |
+
+Isi direktori lama `0_pb/` sampai `9_pb/` digabungkan ke direktori angka PB yang bersesuaian. Seluruh subdirektori dan berkas dipertahankan. Berkas indeks tujuan yang telah tersedia tetap dipertahankan; berkas indeks asal disimpan sebagai `INDEX_LAMA_N_PB.html` agar tidak ada isi yang tertimpa. Nama direktori lama pada tingkat teratas tidak lagi digunakan.
+
+Pusat pengelolaan dan dokumentasi struktur tetap berada pada repositori `planetbintang/planetbintang`, branch `io`, dengan acuan inti sistem `|√|`.
