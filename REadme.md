@@ -24,14 +24,35 @@ Repositori utama dan pusat dokumentasi sistem Planetbintang.
 
 ## Hirarki Terpadu |√PLANETBINTANG|
 
-Dua bagan berikut ditampilkan bersampingan. Bagan pertama menunjukkan hirarki pusat dan tiga cabang utama. Bagan kedua memperlihatkan hubungan ketiga jalur melalui GitHub yang ditempatkan di bawah `|_.PB/_|`.
+Dua bagan ditampilkan bersampingan. Bagan 1 memuat hirarki empat jalur dari pusat `|√PLANETBINTANG|` melalui `|_.PB/_|`. Bagan 2 adalah bagan hirarki pusat dan integrasi yang sebelumnya berada di sebelah kiri, dipindahkan ke sebelah kanan.
 
 <table>
 <tr>
-<th>Bagan 1 · Hirarki pusat</th>
-<th>Bagan 2 · Hubungan tiga jalur melalui GitHub</th>
+<th>Bagan 1 · Empat jalur dan tiga berkas</th>
+<th>Bagan 2 · Hirarki pusat dan integrasi</th>
 </tr>
 <tr>
+<td>
+<pre>
+       |√PLANETBINTANG|
+                |
+                _
+           |_.PB/_|
+                |
+      +---------+---------+---------+
+      |         |         |         |
+      _         _         _         _
+    _.PB/     GitHub   planetbintang  PLANETBINTANG/
+                                         .
+                                         |
+                                         _
+                                  +------+------+
+                                  |      |      |
+                                  _      _      _
+                         |√☑️teksangkasimbol_|
+                                |√PB|  |√pb|
+</pre>
+</td>
 <td>
 <pre>
   |√PLANETBINTANG|
@@ -59,51 +80,30 @@ MILIKAN TORI
           +----> |√PLANETBINTANG|
 </pre>
 </td>
-<td>
-<pre>
-  |√PLANETBINTANG|
-          |
-          _
-      |_.PB/_|
-          |
-          _
-        GitHub
-          |
-          _
-     planetbintang
-          |
-          _
-      repositori
-          |
-          _
- planetbintang/./
-          |
-   +------+------+ 
-   |      |      |
-   _      _      _
-KEPE-  REPOSI-  SISTEM
-MILIKAN TORI
-   |      |      |
-   +------+------+ 
-          |
-          _
-    |√INTEGRASI|
-          |
-          _
-        |√|
-          |
-          +----> |√PLANETBINTANG|
-</pre>
-</td>
 </tr>
 </table>
 
-### Keterangan tiga jalur
+### Rincian empat jalur Bagan 1
+
+| Jalur | Keterangan |
+|---|---|
+| `_.PB/` | Jalur direktori sistem PB. |
+| `GitHub` | Jalur layanan dan penyimpanan repositori GitHub. |
+| `planetbintang` | Jalur organisasi atau ruang repositori bernama planetbintang. |
+| `PLANETBINTANG/.` | Jalur repositori PLANETBINTANG menuju direktori titik `.`. |
+
+Direktori `.` pada jalur `PLANETBINTANG/.` ditampilkan berisi tiga berkas berikut:
+
+1. `|√☑️teksangkasimbol_|`
+2. `|√PB|`
+3. `|√pb|`
+
+### Keterangan Bagan 2 · Tiga jalur utama
 
 | Jalur | Isi dan fungsi |
 |---|---|
 | Kepemilikan | Organisasi induk, administrator, pengelola tim, dan pemelihara repositori. |
-| Repositori | GitHub, organisasi `planetbintang`, repositori utama `planetbintang/planetbintang`, dan root branch `io`. |
+| Repositori | Pengelompokan GitHub dan repositori utama `planetbintang/planetbintang`. |
 | Sistem | √OS, PEBA, navigasi, manajer file, terminal, dan modul aplikasi. |
 
 ### Hubungan dan tingkat hirarki
@@ -111,20 +111,19 @@ MILIKAN TORI
 | Tingkat | Unsur | Tanggung jawab |
 |---|---|---|
 | 1 | `|√PLANETBINTANG|` | Identitas induk dan pusat kendali konseptual. |
-| 2 | `|_.PB/_|` | Lapisan penghubung seluruh kelompok sistem. |
-| 3 | `GitHub` | Jalur repositori yang berada di bawah `|_.PB/_|`. |
-| 4 | `planetbintang/repositori/planetbintang/./` | Jalur menuju root repositori utama pada branch `io`. |
-| 5 | Kepemilikan, repositori, dan sistem | Tiga jalur utama yang saling terhubung dalam hirarki. |
+| 2 | `|_.PB/_|` | Lapisan penghubung empat jalur pada Bagan 1. |
+| 3 | Empat jalur | `_.PB/`, `GitHub`, `planetbintang`, dan `PLANETBINTANG/.`. |
+| 4 | Direktori `.` | Cabang pada `PLANETBINTANG/.` yang digambarkan berisi tiga nama berkas di atas. |
+| 5 | Kepemilikan, repositori, dan sistem | Tiga jalur utama pada Bagan 2. |
 | 6 | Integrasi | Hubungan data, dokumentasi, penyimpanan, layanan, dan pengembangan. |
-| 7 | `./` | Penanda root atau direktori aktif, bukan folder fisik tambahan. |
+| 7 | `./` | Penanda root repositori pada branch `io`, bukan folder fisik tambahan. |
 | 8 | `|√|` | Penanda ujung lintasan yang terhubung kembali ke pusat sistem. |
 
 **Ketentuan struktur:**
-- `GitHub` ditempatkan sebagai jalur di bawah `|_.PB/_|`, bukan sebagai induk yang terpisah dari pusat.
-- Tiga jalur utama adalah kepemilikan, repositori, dan sistem. Ketiganya berada dalam satu hirarki dan terhubung melalui integrasi.
-- Jalur repositori yang diketahui adalah `GitHub/planetbintang/repositori/planetbintang/./`; `./` menunjuk root repositori branch `io`.
-- Simbol `_` menjadi penghubung visual antartingkat; simbol panah ke bawah tidak digunakan.
-- Nama cabang dalam bagan merupakan label struktur konseptual. Keberadaan folder fisik, isi berkas, dan pemindahan repositori tetap harus diverifikasi dari pohon Git.
+- Bagan 1 menjadi bagan empat jalur; Bagan 2 memuat bagan hirarki pusat yang dipindahkan dari posisi kiri ke posisi kanan.
+- Empat jalur digambarkan berasal dari `|_.PB/_|` dan tetap berada di bawah pusat `|√PLANETBINTANG|`.
+- Tiga nama berkas di dalam `.` ditulis persis sesuai penamaan yang diminta.
+- Bagan ini merupakan pemetaan struktur yang diminta, bukan bukti bahwa direktori dan ketiga berkas tersebut telah dibuat secara fisik di GitHub. Status fisiknya perlu diverifikasi pada pohon repositori.
 
 ## Fungsi Utama
 
