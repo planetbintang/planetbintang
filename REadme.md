@@ -34,23 +34,31 @@ Dua bagan ditampilkan bersampingan. Bagan 1 memuat hirarki empat jalur dari pusa
 <tr>
 <td>
 <pre>
-       |√PLANETBINTANG|
-                |
-                _
-           |_.PB/_|
-                |
-      +---------+---------+---------+
-      |         |         |         |
-      _         _         _         _
-    _.PB/     GitHub   planetbintang  PLANETBINTANG/
-                                         .
-                                         |
-                                         _
-                                  +------+------+
-                                  |      |      |
-                                  _      _      _
-                         |√☑️teksangkasimbol_|
-                                |√PB|  |√pb|
+|√PLANETBINTANG|
+       |
+       _
+|_.PB/_|
+       |
+       _
+_.PB/
+       |
+       _
+GitHub
+       |
+       _
+planetbintang
+       |
+       _
+PLANETBINTANG/.
+       |
+       _
+       .
+       |
+       _
++-------------------------------+
+|               |               |
+_               _               _
+|√☑️teksangkasimbol_| |√PB| |√pb|
 </pre>
 </td>
 <td>
