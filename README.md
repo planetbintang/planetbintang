@@ -10,6 +10,7 @@
   <a href="https://github.com/planetbintang/planetbintang"><img src="https://img.shields.io/badge/Repo-planetbintang%2Fplanetbintang-2f6fe0?style=for-the-badge" alt="Repo Planetbintang"></a>
   <a href="https://planetbintang.github.io/planetbintang/"><img src="https://img.shields.io/badge/GitHub%20Pages-√OS%20%7C√%7C%20PEBA-37e0b0?style=for-the-badge" alt="GitHub Pages √OS"></a>
   <a href="https://github.com/planetbintang/planetbintang/tree/io"><img src="https://img.shields.io/badge/Branch-io-8f7bff?style=for-the-badge" alt="Branch io"></a>
+  <a href="https://planetbintang.github.io/planetbintang/#layarpunuh"><img src="https://img.shields.io/badge/%7C√%7C-LAYAR%20PENUH-ff5f8f?style=for-the-badge" alt="Tombol |√| LAYAR PENUH"></a>
   <img src="https://img.shields.io/badge/Ikon-7D%20Timbul%20Mengkilap-ffb648?style=for-the-badge" alt="Ikon 7D">
 </p>
 
@@ -21,6 +22,8 @@
   <a href="https://github.com/planetbintang/planetbintang"><b>📂 JELAJAHI ROOT `.`</b></a>
   ·
   <a href="https://planetbintang.github.io/planetbintang/"><b>⟳ SINKRONKAN SELURUH SISTEM</b></a>
+  ·
+  <a href="https://planetbintang.github.io/planetbintang/#layarpunuh"><b>|√| LAYAR PENUH</b></a>
 </p>
 
 </div>
@@ -50,6 +53,7 @@
 
 <table align="center">
   <tr><th align="center">Ikon 7D</th><th align="left">Fitur aktif</th><th align="left">Fungsi</th><th align="center">Luncurkan</th></tr>
+  <tr><td align="center">|√|</td><td><b>|√| Layar Penuh</b></td><td>Dalam box <code>.LAYARPENUH</code>: <b>Kolom URL</b> ala browser + desktop √OS di dalamnya; ketik URL Pages, URL repo github.com, atau nama folder (mis. <code>katalog/css</code>) — repo ditampilkan lewat <b>Mirror API</b> (lihat catatan X-Frame di bawah).</td><td align="center"><a href="https://planetbintang.github.io/planetbintang/#layarpunuh">Layar Penuh ▸</a></td></tr>
   <tr><td align="center">🗂️</td><td><b>Manajer File</b></td><td>Menelusuri <b>seluruh folder dan berkas</b> di root `.` lewat GitHub Contents API (klik folder untuk masuk, ⬆ Naik untuk kembali, cari &amp; urutkan berkas).</td><td align="center"><a href="https://planetbintang.github.io/planetbintang/">Buka ▸</a></td></tr>
   <tr><td align="center">⟳</td><td><b>⟳ Sinkronkan Seluruh Sistem</b></td><td>Memetakan seluruh pohon repo (Trees API), lalu menyelaraskan SCADA, Bar Meter, dan daftar komponen dari jumlah berkas/folder &amp; ukuran nyata.</td><td align="center"><a href="https://planetbintang.github.io/planetbintang/">Sinkron ▸</a></td></tr>
   <tr><td align="center">📄</td><td><b>Pembuat Dokumen PEBA</b></td><td>Membuat dokumen, mengunduh <code>.txt</code> / <code>.html</code>, dan mencetak langsung dari browser.</td><td align="center"><a href="https://planetbintang.github.io/planetbintang/">Buka ▸</a></td></tr>
@@ -73,6 +77,9 @@
 ## 🧭 Profil Sistem Komponen Lengkap
 
 </div>
+
+
+<p align="center"><b>|√| LAYAR PENUH &amp; Solusi X-Frame (Mirror API).</b> Klik tombol <b>|√| LAYAR PENUH</b> di halaman live: layar memenuhi seluruh tampilan (Fullscreen API; bila browser menolak, tampil sebagai layar penuh semu 100% viewport), dan posisi layar yang digunakan berada di dalam box <code>.LAYARPENUH</code> di dalam <b>Kolom URL</b>. Bila README ini dilihat di profil GitHub, tombol di atas membuka halaman Pages yang sama persis dengan posisi layar di dalam Kolom URL dan box .LAYARPENUH. Catatan jujur: github.com melarang ditampilkan dalam bingkai (header <code>X-Frame-Options: deny</code>), sehingga halaman github.com <b>tidak bisa</b> dimuat sebagai iframe oleh situs mana pun — karena itu repo ditampilkan lewat <b>Mirror API</b> resmi GitHub di dalam box .LAYARPENUH (metadata repo, daftar folder/berkas yang bisa diklik memakai sistem Manajer File yang sama, pratinjau berkas teks, tombol Buka di github.com di tab baru, dan Unduh ZIP repo). Halaman Pages planetbintang.github.io sendiri boleh dicoba sebagai iframe; bila gagal, sistem kembali ke Mirror API secara jujur. Tombol ini hanya bisa berjalan di halaman live — JavaScript tidak berjalan di dalam README GitHub.</p>
 
 <p align="center">Sistem operasi yang berfungsi baik memiliki <b>sistem komponen lengkap</b>. Komponen √OS berintikan <b>|√|</b> beserta VPS Planetbintang sebagai rumah sistemnya:</p>
 
