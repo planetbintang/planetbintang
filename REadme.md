@@ -30,10 +30,9 @@ Struktur berikut memperlihatkan pusat induk, jalur masuk, cabang kepemilikan, re
 
 ```text
                     |√PLANETBINTANG|
-                            |
-                            v
+ 
                          |_.PB/_|
-                            |
+ 
             +---------------+----------------+
             |               |                |
             v               v                v
@@ -46,10 +45,9 @@ Struktur berikut memperlihatkan pusat induk, jalur masuk, cabang kepemilikan, re
       pemelihara       ./ (branch io)        terminal
             |               |                |
             +---------------+----------------+
-                            |
-                            v
+ 
                     |√INTEGRASI|
-                            |
+ 
              +--------------+--------------+
              |              |              |
              v              v              v
@@ -59,15 +57,13 @@ Struktur berikut memperlihatkan pusat induk, jalur masuk, cabang kepemilikan, re
        pemetaan         direktori       aplikasi
              |              |              |
              +--------------+--------------+
-                            |
-                            v
+ 
                   DIREKTORI AKTIF ./
-                            |
-                            v
+ 
                           |√|
-                            |
+ 
                             +----------> |√PLANETBINTANG|
-                                             |
+ 
                                              +----> |√_.PB/_|
 ```
 
@@ -88,27 +84,21 @@ Struktur berikut memperlihatkan pusat induk, jalur masuk, cabang kepemilikan, re
 
 ```text
 |√PLANETBINTANG|
-       |
-       v
+ 
    |_.PB/_|
-       |
-       v
+ 
 KEPEMILIKAN -> REPOSITORI -> SISTEM
        |            |          |
        +------------+----------+
-                    |
-                    v
+ 
                 INTEGRASI
-                    |
-                    v
+ 
             DIREKTORI AKTIF ./
-                    |
-                    v
+ 
                   |√|
-                    |
+ 
                     +----------> |√PLANETBINTANG|
-                                      |
-                                      v
+ 
                                   |_.PB/_|
 ```
 
