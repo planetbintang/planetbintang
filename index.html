@@ -503,35 +503,39 @@ body{
     </div>
   </section>
 
-<!-- √ BLOK CCTV LIVE JAKARTA · tambahan mandiri tanpa mengubah komponen lama -->
-<aside class="pb-cctv-live" aria-label="CCTV Live Jakarta">
-  <div class="pb-cctv-head">
-    <strong>|√| CCTV LIVE JAKARTA</strong>
-    <span><i></i> LIVE</span>
+<!-- √ CCTV LIVE JAKARTA | panel terlihat pada layar utama -->
+<section class="pb-cctv-panel" aria-label="CCTV publik Jakarta">
+  <header class="pb-cctv-head">
+    <strong>|√| CCTV PUBLIK JAKARTA</strong>
+    <span class="pb-cctv-status"><i aria-hidden="true"></i> SIARAN</span>
+  </header>
+  <div class="pb-cctv-screen">
+    <iframe
+      src="https://cctv.balitower.co.id/Bendungan-Hilir-003-700014_1/embed.html"
+      title="Tayangan CCTV publik Bendungan Hilir, Jakarta Pusat"
+      loading="eager"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen
+      referrerpolicy="strict-origin-when-cross-origin"></iframe>
   </div>
-  <iframe
-    src="https://cctv.balitower.co.id/Bendungan-Hilir-003-700014_1/embed.html"
-    title="CCTV publik Bendungan Hilir Jakarta"
-    loading="eager"
-    allow="autoplay; fullscreen; picture-in-picture"
-    allowfullscreen
-    referrerpolicy="strict-origin-when-cross-origin"></iframe>
-  <div class="pb-cctv-foot">
+  <footer class="pb-cctv-foot">
     <span>Bendungan Hilir · Jakarta Pusat</span>
-    <a href="https://jakcctv.jakarta.go.id/publik" target="_blank" rel="noopener noreferrer">Portal JakCCTV ↗</a>
-  </div>
-</aside>
+    <a href="https://jakcctv.jakarta.go.id/publik" target="_blank" rel="noopener noreferrer">Buka portal JakCCTV ↗</a>
+  </footer>
+  <p class="pb-cctv-note">Jika tayangan tidak muncul, buka portal CCTV publik melalui tautan di atas. Ketersediaan gambar mengikuti sumber kamera.</p>
+</section>
 <style>
-.pb-cctv-live{position:absolute;right:20px;bottom:72px;z-index:8;width:min(370px,calc(100vw - 155px));padding:10px;border:1px solid rgba(160,195,255,.55);border-radius:15px;background:linear-gradient(180deg,rgba(15,39,91,.96),rgba(5,18,52,.96));box-shadow:0 12px 32px rgba(0,0,20,.5);backdrop-filter:blur(10px);color:#eaf2ff}
-.pb-cctv-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;font-size:12px;letter-spacing:.35px}
-.pb-cctv-head span{display:flex;align-items:center;gap:5px;color:#9fe8ca;font-size:10px;font-weight:800}
-.pb-cctv-head i{width:7px;height:7px;border-radius:50%;background:#31d58a;box-shadow:0 0 8px #31d58a}
-.pb-cctv-live iframe{display:block;width:100%;height:205px;border:1px solid rgba(160,195,255,.35);border-radius:9px;background:#06152f}
-.pb-cctv-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:7px;font-size:10px;color:#b9ccec}
-.pb-cctv-foot a{color:#a9ccff;font-weight:700;text-decoration:none}
-.pb-cctv-foot a:hover{text-decoration:underline}
-@media(max-width:900px){.pb-cctv-live{right:10px;bottom:66px;width:300px}.pb-cctv-live iframe{height:165px}}
-@media(max-width:560px){.pb-cctv-live{right:8px;bottom:62px;width:min(270px,calc(100vw - 16px));padding:8px}.pb-cctv-live iframe{height:145px}.pb-cctv-head{font-size:11px}}
+.pb-cctv-panel{position:absolute;top:18px;right:18px;z-index:55;width:min(390px,calc(100% - 160px));box-sizing:border-box;padding:12px;border:1px solid rgba(160,195,255,.7);border-radius:16px;background:linear-gradient(155deg,rgba(20,48,105,.98),rgba(5,18,48,.98));box-shadow:0 14px 36px rgba(0,0,25,.48);color:#edf5ff;backdrop-filter:blur(12px)}
+.pb-cctv-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 9px;font-size:12px;letter-spacing:.35px}
+.pb-cctv-status{display:flex;align-items:center;gap:6px;color:#b8f5d8;font-size:10px;font-weight:800}
+.pb-cctv-status i{width:8px;height:8px;border-radius:50%;background:#39dc91;box-shadow:0 0 9px #39dc91}
+.pb-cctv-screen{width:100%;aspect-ratio:16/9;overflow:hidden;border:1px solid rgba(170,205,255,.45);border-radius:10px;background:#020a1c}
+.pb-cctv-screen iframe{display:block;width:100%;height:100%;min-height:190px;border:0;background:#020a1c}
+.pb-cctv-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:9px;font-size:10px;color:#c5d9f7}
+.pb-cctv-foot a{color:#b9d8ff;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.pb-cctv-note{margin:8px 0 0;color:#aebfda;font-size:9px;line-height:1.45}
+@media(max-width:760px){.pb-cctv-panel{top:auto;right:8px;bottom:76px;width:min(340px,calc(100% - 16px));padding:9px}.pb-cctv-screen iframe{min-height:150px}.pb-cctv-head{font-size:11px}}
+@media(max-width:420px){.pb-cctv-panel{bottom:72px}.pb-cctv-foot{font-size:9px}.pb-cctv-note{font-size:8px}}
 </style>
 
 
