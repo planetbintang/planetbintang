@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jelajah Folder Root . — √OS |√| PEBA · planetbintang/planetbintang</title>
+<style>
+body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:linear-gradient(160deg,#0b2a6b,#051238);color:#e8f0ff;min-height:100vh}
+header{padding:16px 20px;border-bottom:1px solid rgba(140,180,255,.3);background:rgba(8,24,64,.7)}
+h1{margin:0;font-size:20px} h1 .gold{color:#ffd28a}
+.crumb{font-size:13px;color:#9db8e8;margin-top:6px;word-break:break-all}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 20px}
+button,a.btn{background:#2f6fe0;color:#fff;border:0;border-radius:999px;padding:8px 16px;font-size:13px;text-decoration:none;cursor:pointer}
+button.ghost,a.ghost{background:rgba(255,255,255,.08);border:1px solid rgba(140,180,255,.4)}
+input{flex:1;min-width:200px;background:rgba(4,12,36,.8);border:1px solid rgba(140,180,255,.5);border-radius:999px;padding:9px 16px;color:#7dffd9;font-size:14px;outline:0}
+main{padding:4px 20px 40px;max-width:1000px;margin:0 auto}
+.row{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.05);border:1px solid rgba(140,180,255,.18);border-radius:12px;padding:10px 14px;margin:8px 0}
+.row a{color:#e8f0ff;text-decoration:none;font-weight:600;word-break:break-all}
+.row a:hover{text-decoration:underline}
+small{color:#9db8e8;margin-left:auto;white-space:nowrap}
+pre{background:#020617;border:1px solid rgba(140,180,255,.3);border-radius:12px;padding:14px;white-space:pre-wrap;word-break:break-word;font-size:12.5px;line-height:1.6;max-height:50vh;overflow:auto}
+.ic{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(145deg,#7db4ff,#2f6fe0);font-size:17px;flex:none}
+.ic.file{background:linear-gradient(145deg,#8ff5cf,#1fae7a)}
+.note{font-size:12.5px;color:#ffd28a;line-height:1.6}
+</style></head><body>
+<header><h1>🗂️ Jelajah Folder Root <span class="gold">.</span> — √OS |√| PEBA</h1>
+<div class="crumb" id="crumb">planetbintang/planetbintang · branch io</div></header>
+<div class="bar">
+  <button id="upBtn">⬆ Naik Folder</button>
+  <button class="ghost" id="rootBtn">🏠 Root .</button>
+  <input id="pathInput" placeholder="Ketik nama folder, mis. katalog/css — lalu Enter">
+  <button id="goBtn">Muat</button>
+  <button class="ghost" id="reloadBtn">⟳ Muat Ulang</button>
+  <a class="btn ghost" id="ghBtn" href="https://github.com/planetbintang/planetbintang/tree/io" target="_blank" rel="noopener">Buka di GitHub ↗</a>
+</div>
+<main>
+<p class="note">Seluruh folder dan berkas hasil pemindahan 102 repositori lama ke root `.` ditampilkan dari GitHub API — klik folder untuk masuk sedalam apa pun, klik berkas teks untuk pratinjaunya di sini. Daftar statis lengkapnya ada di <a href="https://github.com/planetbintang/planetbintang/blob/io/DAFTAR_FOLDER.md" style="color:#7dffd9">DAFTAR_FOLDER.md</a>.</p>
+<div id="list"><div class="row"><span>Memuat seluruh folder root `.`…</span></div></div>
+<pre id="preview" class="hidden" style="display:none"></pre>
+</main>
+<script>
+const OWNER="planetbintang", REPO="planetbintang", BRANCH="io";
+let curPath="";
+const $=s=>document.querySelector(s);
+function fmtSize(b){ if(b==null) return ""; const u=["B","KB","MB","GB"]; let i=0; while(b>=1024&&i<3){b/=1024;i++;} return (i?b.toFixed(1):b)+" "+u[i]; }
+async function ghApi(url){ const r=await fetch(url); if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); }
+function setCrumb(){ $("#crumb").textContent = OWNER+"/"+REPO+" · "+(curPath?curPath+"/":"root (.)")+" · "+BRANCH; $("#ghBtn").href="https://github.com/"+OWNER+"/"+REPO+"/tree/"+BRANCH+(curPath?"/"+curPath:""); }
+async function loadFolder(path){
+  curPath=(path||"").replace(/^\/+|\/+$/g,"");
+  setCrumb(); $("#preview").style.display="none";
+  $("#list").innerHTML='<div class="row"><span>Memuat dari GitHub API…</span></div>';
+  try{
+    const items=await ghApi("https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/"+curPath+"?ref="+BRANCH);
+    const arr=Array.isArray(items)?items:[items];
+    arr.sort((a,b)=> a.type!==b.type ? (a.type==="dir"?-1:1) : a.name.localeCompare(b.name));
+    $("#list").innerHTML = arr.length ? arr.map(it=>{
+      const act = it.type==="dir" ? 'data-dir="'+it.path+'"' : 'data-file="'+it.path+'"';
+      return '<div class="row"><span class="ic'+(it.type==="dir"?"":" file")+'">'+(it.type==="dir"?"📁":"📄")+'</span><a href="#" '+act+'>'+it.name+(it.type==="dir"?"/":"")+'</a><small>'+(it.type==="dir"?"folder":fmtSize(it.size))+'</small></div>';
+    }).join("") : '<div class="row"><span>Folder kosong.</span></div>';
+  }catch(e){ $("#list").innerHTML='<div class="row"><span>Gagal memuat ('+e.message+').</span></div>'; }
+}
+async function previewFile(path){
+  const pre=$("#preview"); pre.style.display="block"; pre.textContent="Memuat pratinjau berkas…";
+  try{
+    const f=await ghApi("https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/"+path+"?ref="+BRANCH);
+    if(f.content && f.encoding==="base64"){
+      const bin=atob(f.content.replace(/\n/g,""));
+      const bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));
+      const text=new TextDecoder("utf-8",{fatal:false}).decode(bytes);
+      pre.textContent = text.length>30000 ? text.slice(0,30000)+"\n\n… (dipotong)" : text;
+    } else pre.textContent="Berkas ini tidak dapat dipratinjau sebagai teks. Buka di GitHub untuk melihatnya.";
+  }catch(e){ pre.textContent="Gagal memuat pratinjau ("+e.message+")."; }
+}
+$("#list").addEventListener("click",e=>{
+  const d=e.target.closest("[data-dir]"), f=e.target.closest("[data-file]");
+  if(d){ e.preventDefault(); loadFolder(d.dataset.dir); }
+  else if(f){ e.preventDefault(); previewFile(f.dataset.file); }
+});
+$("#upBtn").addEventListener("click",()=>{ const p=curPath.split("/").filter(Boolean); p.pop(); loadFolder(p.join("/")); });
+$("#rootBtn").addEventListener("click",()=>loadFolder(""));
+$("#goBtn").addEventListener("click",()=>loadFolder($("#pathInput").value));
+$("#pathInput").addEventListener("keydown",e=>{ if(e.key==="Enter") loadFolder($("#pathInput").value); });
+$("#reloadBtn").addEventListener("click",()=>loadFolder(curPath));
+loadFolder("");
+</script>
+</body></html>

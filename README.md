@@ -45,6 +45,8 @@
 
 <div align="center">
 
+<p align="center">🗂️ <b>Seluruh folder &amp; isinya di root <code>.</code>:</b> <a href="https://github.com/planetbintang/planetbintang/blob/io/DAFTAR_FOLDER.md"><b>DAFTAR_FOLDER.md</b></a> · jelajahi langsung di <a href="https://planetbintang.github.io/planetbintang/JELAJAH_FOLDER.html"><b>JELAJAH_FOLDER.html</b></a> (klik folder untuk masuk sedalam apa pun).</p>
+
 ## 🗂️ Fitur Aktif — Tersinkron dari Root `.`
 
 *Semua tombol di bawah membuka tampilan utama live, tempat JavaScript launcher aktif benar-benar berjalan.*
