@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Bagan 1 Interaktif |√| Planetbintang</title>
+<style>
+:root{color-scheme:light;--biru:#1267c5;--biru2:#eaf3ff;--teks:#102b4b;--garis:#b9d2f2;--putih:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(145deg,#f8fbff,#e7f1ff);color:var(--teks);font:15px/1.55 system-ui,Segoe UI,Arial,sans-serif}
+header{padding:22px 18px;text-align:center;background:#fff;border-bottom:1px solid var(--garis)}
+h1{margin:0;font-size:clamp(20px,4vw,30px)}
+main{width:min(1100px,94%);margin:26px auto}
+.panel{background:#fff;border:1px solid var(--garis);border-radius:20px;padding:22px;box-shadow:0 12px 34px #174b8614}
+.diagram{display:grid;justify-items:center;gap:9px;overflow-x:auto;padding:14px 0}
+.node{font-weight:750;text-align:center;padding:10px 14px;border:1px solid #9fc2ed;border-radius:10px;background:linear-gradient(#fff,#eaf3ff);min-width:170px}
+.connector{font-weight:900;color:var(--biru);line-height:1}
+.branches{width:100%;display:grid;grid-template-columns:repeat(4,minmax(135px,1fr));gap:12px;position:relative}
+.branch{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0}
+.branch .node{width:100%;min-width:0;overflow-wrap:anywhere}
+.files{display:grid;gap:7px;width:100%}
+.file{padding:8px 5px;text-align:center;border-radius:9px;background:#f2f7ff;border:1px solid var(--garis);font-size:13px;overflow-wrap:anywhere}
+.pb-launch{width:108px;height:108px;border:0;border-radius:16px;background:linear-gradient(145deg,#fff 0%,#e5f1ff 48%,#b9d8ff 100%);color:#0754aa;box-shadow:inset 0 3px 5px #fff,0 8px 0 #17559b,0 13px 22px #123f762e;display:grid;place-content:center;gap:3px;font-weight:900;cursor:pointer;transform:translateY(0);transition:transform .14s,box-shadow .14s}
+.pb-launch:hover{transform:translateY(-3px);box-shadow:inset 0 3px 5px #fff,0 11px 0 #17559b,0 17px 25px #123f7633}
+.pb-launch:active{transform:translateY(6px);box-shadow:inset 0 2px 4px #fff,0 2px 0 #17559b,0 5px 10px #123f762e}
+.pb-symbol{font-size:35px;line-height:1.05}.pb-label{font-size:19px;letter-spacing:2px}
+.launch-wrap{display:flex;justify-content:center;margin:25px 0 12px}
+.hint{text-align:center;color:#54708e;font-size:13px;margin:8px 0 0}
+.modal-backdrop{position:fixed;inset:0;background:#061a34a8;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.modal-backdrop.open{display:flex}
+.modal{width:min(680px,100%);max-height:88vh;overflow:auto;background:#fff;border:1px solid #b9d2f2;border-radius:20px;box-shadow:0 24px 80px #001b3c55}
+.modal-head{position:sticky;top:0;background:#fff;padding:18px 20px;border-bottom:1px solid var(--garis);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.modal-head h2{margin:0;font-size:20px}
+.close{border:1px solid var(--garis);background:var(--biru2);color:var(--teks);border-radius:10px;width:40px;height:40px;font-size:23px;cursor:pointer}
+.menu-list{padding:14px;display:grid;gap:10px}
+.menu-group{border:1px solid var(--garis);border-radius:13px;overflow:hidden}
+.menu-main{width:100%;border:0;background:linear-gradient(90deg,#eaf3ff,#fff);padding:15px;text-align:left;color:#104f98;font-weight:800;font-size:16px;display:flex;justify-content:space-between;cursor:pointer}
+.submenu{display:none;padding:8px 14px 14px;background:#fbfdff;gap:7px}
+.menu-group.expanded .submenu{display:grid}
+.submenu-item{padding:9px 12px;border-left:3px solid #5b9ce8;background:#f0f6ff;border-radius:5px;color:#294b70}
+footer{text-align:center;padding:22px;color:#5a7391;font-size:12px}
+@media(max-width:680px){.panel{padding:14px}.branches{grid-template-columns:repeat(2,minmax(130px,1fr))}.node{min-width:0}.diagram{align-items:stretch}.branches{margin-top:4px}.branch{padding:6px 0}}
+@media(max-width:370px){.branches{grid-template-columns:1fr}.pb-launch{width:96px;height:96px}}
+</style>
+</head>
+<body>
+<header>
+<h1>Bagan 1 · Hirarki |√PLANETBINTANG|</h1>
+<p>Empat jalur utama dan tombol pusat PB</p>
+</header>
+<main>
+<section class="panel" aria-label="Bagan hirarki satu">
+<div class="diagram">
+<div class="node">|√PLANETBINTANG|</div>
+<div class="connector">│<br>_</div>
+<div class="node">|_.PB/_|</div>
+<div class="connector">│<br>_</div>
+<div class="branches">
+<div class="branch"><div class="connector">_</div><div class="node">_.PB/GitHub</div></div>
+<div class="branch"><div class="connector">_</div><div class="node">planetbintang</div></div>
+<div class="branch"><div class="connector">_</div><div class="node">PLANETBINTANG/</div></div>
+<div class="branch">
+<div class="connector">_</div><div class="node">.</div>
+<div class="files">
+<div class="file">|√☑️teksangkasimbol_|</div>
+<div class="file">|√PB|</div>
+<div class="file">|√pb|</div>
+</div>
+</div>
+</div>
+</div>
+<div class="launch-wrap">
+<button class="pb-launch" id="pbOpen" type="button" aria-haspopup="dialog" aria-controls="pbModal">
+<span class="pb-symbol">|√|</span><span class="pb-label">PB</span>
+</button>
+</div>
+<p class="hint">Sentuh tombol persegi |√| PB untuk membuka menu pusat.</p>
+</section>
+</main>
+<div class="modal-backdrop" id="pbModal" role="presentation">
+<section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="modal-head">
+<h2 id="modalTitle">|√| PUSAT · MENU UTAMA</h2>
+<button class="close" id="pbClose" type="button" aria-label="Tutup menu">×</button>
+</div>
+<div class="menu-list">
+<div class="menu-group">
+<button class="menu-main" type="button" aria-expanded="false">|√|PUSAT <span>＋</span></button>
+<div class="submenu">
+<div class="submenu-item">Pusat Sistem |√|</div>
+<div class="submenu-item">Hirarki dan Struktur</div>
+<div class="submenu-item">Integrasi Sistem</div>
+</div>
+</div>
+<div class="menu-group">
+<button class="menu-main" type="button" aria-expanded="false">√PLANETBINTANG <span>＋</span></button>
+<div class="submenu">
+<div class="submenu-item">Identitas Induk</div>
+<div class="submenu-item">Repositori dan Direktori</div>
+<div class="submenu-item">Dokumentasi Sistem</div>
+</div>
+</div>
+<div class="menu-group">
+<button class="menu-main" type="button" aria-expanded="false">√☑️PUTIHBIRU <span>＋</span></button>
+<div class="submenu">
+<div class="submenu-item">Identitas PutihBiru</div>
+<div class="submenu-item">Produk dan Layanan</div>
+<div class="submenu-item">Pengembangan</div>
+</div>
+</div>
+<div class="menu-group">
+<button class="menu-main" type="button" aria-expanded="false">√PERUSAHAAN <span>＋</span></button>
+<div class="submenu">
+<div class="submenu-item">Organisasi</div>
+<div class="submenu-item">Administrasi</div>
+<div class="submenu-item">Manajemen dan Pengelolaan</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<footer>√OS · |√| · PLANETBINTANG</footer>
+<script>
+const modal=document.getElementById('pbModal');
+const openButton=document.getElementById('pbOpen');
+const closeButton=document.getElementById('pbClose');
+function openMenu(){modal.classList.add('open');closeButton.focus()}
+function closeMenu(){modal.classList.remove('open');openButton.focus()}
+openButton.addEventListener('click',openMenu);
+closeButton.addEventListener('click',closeMenu);
+modal.addEventListener('click',event=>{if(event.target===modal)closeMenu()});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&modal.classList.contains('open'))closeMenu()});
+document.querySelectorAll('.menu-main').forEach(button=>{
+button.addEventListener('click',()=>{
+const group=button.closest('.menu-group');
+const expanded=group.classList.toggle('expanded');
+button.setAttribute('aria-expanded',String(expanded));
+button.querySelector('span').textContent=expanded?'－':'＋';
+});
+});
+</script>
+</body>
+</html>
