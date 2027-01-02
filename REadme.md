@@ -42,7 +42,7 @@ Dua bagan ditampilkan bersampingan. Bagan 1 memuat hirarki tiga jalur langsung d
        +--------+--------+
        |        |        |
        _        _        _
-     _.PB/  planetbintang PLANETBINTANG/.
+     _.PB/GitHub  planetbintang PLANETBINTANG/.
                               |
                               _
                               .
@@ -87,7 +87,7 @@ MILIKAN TORI
 
 | Jalur | Keterangan |
 |---|---|
-| `_.PB/` | Jalur direktori sistem PB. |
+| `_.PB/GitHub` | Jalur PB yang terhubung langsung dengan GitHub. |
 | `planetbintang` | Jalur organisasi atau ruang repositori bernama planetbintang. |
 | `PLANETBINTANG/.` | Jalur langsung menuju direktori titik `.` pada cabang PLANETBINTANG. |
 
@@ -111,7 +111,7 @@ Direktori `.` pada jalur `PLANETBINTANG/.` ditampilkan berisi tiga berkas beriku
 |---|---|---|
 | 1 | `|√PLANETBINTANG|` | Identitas induk dan pusat kendali konseptual. |
 | 2 | `|_.PB/_|` | Lapisan penghubung tiga jalur pada Bagan 1. |
-| 3 | Tiga jalur | `_.PB/`, `planetbintang`, dan `PLANETBINTANG/.`. Ketiganya terhubung langsung tanpa perantara GitHub. |
+| 3 | Tiga jalur | `_.PB/GitHub`, `planetbintang`, dan `PLANETBINTANG/.`. Ketiganya terhubung langsung tanpa perantara GitHub. |
 | 4 | Direktori `.` | Cabang pada `PLANETBINTANG/.` yang digambarkan berisi tiga nama berkas di atas. |
 | 5 | Kepemilikan, repositori, dan sistem | Tiga jalur utama pada Bagan 2. |
 | 6 | Integrasi | Hubungan data, dokumentasi, penyimpanan, layanan, dan pengembangan. |
