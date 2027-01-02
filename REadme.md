@@ -28,7 +28,7 @@ Dua bagan ditampilkan bersampingan. Bagan 1 memuat hirarki tiga jalur langsung d
 
 <table>
 <tr>
-<th>Bagan 1 · Empat jalur dan tiga berkas</th>
+<th>Bagan 1 · Tiga jalur langsung dan tiga berkas</th>
 <th>Bagan 2 · Hirarki pusat dan integrasi</th>
 </tr>
 <tr>
