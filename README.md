@@ -115,3 +115,60 @@
 Diciptakan dan diproduksi di Indonesia · <a href="https://github.com/planetbintang/planetbintang">https://github.com/planetbintang/planetbintang</a>
 
 </div>
+
+
+## 📊 Statistik Root `.` — Daftar Folder Penampung Jutaan Berkas
+
+Statistik berikut berasal dari pohon Git pada repositori **`planetbintang/planetbintang`**, branch **`io`**, root **`.`**. Penghitungan dilakukan secara rekursif dari pohon Git (`git ls-tree -r`), bukan dari salinan lokal.
+
+| Keterangan | Jumlah |
+|---|---:|
+| Seluruh berkas di root `.` (rekursif) | **4.669.254 berkas** |
+| Berkas langsung di root `.` | **5.039 berkas** |
+| Folder tingkat atas | **316 folder** |
+| Folder dengan sedikitnya 100.000 berkas | **9 folder** |
+| Jumlah berkas dalam 9 folder tersebut | **3.834.204 berkas** |
+
+### Folder penampung jutaan dan ratusan ribu berkas
+
+| No. | Folder | Jumlah berkas (rekursif) |
+|---:|---|---:|
+| 1 | `AL.L/` | **1.000.003** |
+| 2 | `webaplikasi/` | **852.706** |
+| 3 | `katalog/` | **757.644** |
+| 4 | `vmdesktopreic/` | **658.068** |
+| 5 | `dashboard_pbm/` | **130.742** |
+| 6 | `√/` | **129.557** |
+| 7 | `osmedia/` | **105.484** |
+| 8 | `ptlnz/` | **100.000** |
+| 9 | `resolusi_internal/` | **100.000** |
+
+### Folder besar berikutnya
+
+| No. | Folder | Jumlah berkas (rekursif) |
+|---:|---|---:|
+| 1 | `Komponen_Situs/` | 60.621 |
+| 2 | `aeea/` | 56.431 |
+| 3 | `resolusi/` | 43.000 |
+| 4 | `snaps/` | 42.009 |
+| 5 | `sistem_dewasa/` | 30.026 |
+| 6 | `data/` | 30.008 |
+| 7 | `airz/` | 22.013 |
+| 8 | `sistem/` | 21.645 |
+| 9 | `aktif/` | 16.535 |
+| 10 | `dewasa/` | 14.021 |
+| 11 | `irvz/` | 14.011 |
+| 12 | `partisi_hdd_o/` | 14.002 |
+| 13 | `ptlhdd/` | 14.002 |
+| 14 | `boot_liks/` | 14.000 |
+| 15 | `modal_konten/` | 14.000 |
+| 16 | `vendordomain/` | 12.662 |
+
+### Penjelajahan isi root
+
+- [Buka root `.` pada branch `io`](https://github.com/planetbintang/planetbintang/tree/io)
+- [Lihat daftar folder repositori](https://github.com/planetbintang/planetbintang/blob/io/DAFTAR_FOLDER.md)
+- [Buka penjelajah folder √OS](https://planetbintang.github.io/planetbintang/JELAJAH_FOLDER.html)
+- [Buka Manajer File dan tampilan sistem](https://planetbintang.github.io/planetbintang/)
+
+**Catatan data:** angka-angka di atas adalah hasil inventarisasi pohon Git branch `io` yang tercantum pada dokumen daftar folder. Statistik dapat berubah ketika isi repositori diperbarui; angka ini bukan klaim penghitungan langsung pada setiap pembukaan README.
