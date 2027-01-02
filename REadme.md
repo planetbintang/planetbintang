@@ -46,6 +46,42 @@ Repositori utama dan pusat dokumentasi sistem Planetbintang.
         └── |√pb|
 ```
 
+### Jalur Awalan dan Akhiran Terhubung
+
+Jalur dibaca berurutan dari identitas induk sebagai **awalan**, melewati seluruh tingkat direktori, lalu mencapai penanda **akhiran**. Penanda akhiran dihubungkan kembali ke pusat sebagai jalur acuan, sehingga alur dokumentasi membentuk satu rangkaian yang saling terhubung.
+
+```text
+AWALAN
+  |
+  v
+|√PLANETBINTANG|
+  |
+  v
+|_.PB/_|
+  |
+  v
+GitHub/planetbintang/repositori/
+  |
+  v
+planetbintang/planetbintang/
+  |
+  v
+./  (root aktif branch io)
+  |
+  v
+AKHIRAN: |√|
+  |
+  +-----------------------> kembali ke |√PLANETBINTANG|
+                               sebagai acuan pusat
+```
+
+**Aturan pembacaan jalur:**
+- **Awalan** adalah titik masuk dan identitas induk: `|√PLANETBINTANG|`.
+- **Jalur tengah** adalah susunan penghubung dari pusat dokumentasi menuju repositori dan direktori aktif.
+- **Akhiran** adalah penanda penyelesaian jalur: `|√|`.
+- Garis penghubung dari akhiran ke pusat menandakan hubungan navigasi dan referensi dua arah, bukan pemindahan atau penggandaan folder secara fisik.
+- Setiap alamat folder harus tetap diverifikasi terhadap pohon Git pada branch yang sedang digunakan.
+
 ### Tingkatan dan fungsi
 
 | Tingkat | Nama | Fungsi |
