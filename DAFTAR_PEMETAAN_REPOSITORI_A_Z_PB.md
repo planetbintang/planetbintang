@@ -88,3 +88,37 @@ planetbintang/
 6. Validasi tautan, jumlah berkas, serta integritas isi setelah integrasi.
 
 **Catatan:** sampai verifikasi sumber dan penyalinan selesai, semua 26 entri tetap berstatus belum diverifikasi dan belum dipetakan isinya.
+
+
+## √ Status Folder Fisik
+
+Folder tujuan alfabetis telah dibuat di root repositori melalui berkas penanda `PETA_LOKASI_PB.md` pada masing-masing folder:
+
+- `./A_pb/PETA_LOKASI_PB.md`
+- `./B_pb/PETA_LOKASI_PB.md`
+- `./C_pb/PETA_LOKASI_PB.md`
+- `./D_pb/PETA_LOKASI_PB.md`
+- `./E_pb/PETA_LOKASI_PB.md`
+- `./F_pb/PETA_LOKASI_PB.md`
+- `./G_pb/PETA_LOKASI_PB.md`
+- `./H_pb/PETA_LOKASI_PB.md`
+- `./I_pb/PETA_LOKASI_PB.md`
+- `./J_pb/PETA_LOKASI_PB.md`
+- `./K_pb/PETA_LOKASI_PB.md`
+- `./L_pb/PETA_LOKASI_PB.md`
+- `./M_pb/PETA_LOKASI_PB.md`
+- `./N_pb/PETA_LOKASI_PB.md`
+- `./O_pb/PETA_LOKASI_PB.md`
+- `./P_pb/PETA_LOKASI_PB.md`
+- `./Q_pb/PETA_LOKASI_PB.md`
+- `./R_pb/PETA_LOKASI_PB.md`
+- `./S_pb/PETA_LOKASI_PB.md`
+- `./T_pb/PETA_LOKASI_PB.md`
+- `./U_pb/PETA_LOKASI_PB.md`
+- `./V_pb/PETA_LOKASI_PB.md`
+- `./W_pb/PETA_LOKASI_PB.md`
+- `./X_pb/PETA_LOKASI_PB.md`
+- `./Y_pb/PETA_LOKASI_PB.md`
+- `./Z_pb/PETA_LOKASI_PB.md`
+
+Berkas penanda ini membuat folder tampil dan tersimpan pada Git. Ini adalah struktur folder tujuan, bukan salinan isi repositori sumber. Isi sumber setiap repositori masih harus diverifikasi dan diintegrasikan secara terpisah.
