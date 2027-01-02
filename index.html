@@ -232,12 +232,58 @@ input[type=text]:focus,textarea:focus{border-color:var(--acc2)}
   .hero{top:34%}
   .clock-big{font-size:40px}
 }
+
+/* ===== ICON 7D (timbul tiga dimensi mengkilap) ===== */
+.ic7d{
+  position:relative; display:inline-grid; place-items:center; color:#fff; flex:0 0 auto;
+  border-radius:26%;
+  background:
+    radial-gradient(120% 90% at 22% 12%, rgba(255,255,255,.95), rgba(255,255,255,0) 42%),
+    radial-gradient(120% 120% at 82% 92%, rgba(0,20,80,.55), rgba(0,20,80,0) 55%),
+    linear-gradient(145deg, #9cc4ff 0%, #5ea2ff 38%, #2f6fe0 72%, #1c4fae 100%);
+  border:1px solid rgba(255,255,255,.65);
+  box-shadow:
+    inset 0 2px 3px rgba(255,255,255,.85),
+    inset 0 -6px 10px rgba(0,10,50,.45),
+    inset 3px 0 6px rgba(255,255,255,.25),
+    inset -3px 0 6px rgba(0,10,60,.30),
+    0 7px 16px rgba(0,0,20,.55),
+    0 2px 5px rgba(0,0,20,.45);
+  text-shadow:0 2px 4px rgba(0,10,50,.55);
+  transform:translateZ(0);
+  transition:transform .16s ease, filter .16s ease, box-shadow .16s ease;
+}
+.ic7d::after{
+  content:""; position:absolute; left:14%; right:14%; top:6%; height:34%;
+  border-radius:999px; pointer-events:none;
+  background:linear-gradient(180deg, rgba(255,255,255,.75), rgba(255,255,255,0));
+}
+.ic7d:hover{ transform:translateY(-2px) scale(1.05); filter:brightness(1.14);
+  box-shadow: inset 0 2px 3px rgba(255,255,255,.9), inset 0 -6px 10px rgba(0,10,50,.45),
+    inset 3px 0 6px rgba(255,255,255,.25), inset -3px 0 6px rgba(0,10,60,.30),
+    0 12px 24px rgba(0,0,20,.6), 0 3px 8px rgba(0,0,20,.45); }
+.ic7d:active{ transform:translateY(1px) scale(.97); }
+.ic7d.violet{background:radial-gradient(120% 90% at 22% 12%, rgba(255,255,255,.95), rgba(255,255,255,0) 42%),radial-gradient(120% 120% at 82% 92%, rgba(20,0,60,.55), rgba(20,0,60,0) 55%),linear-gradient(145deg,#c4b0ff,#8f7bff 40%,#5b3df0 75%,#3c22b8)}
+.ic7d.green{background:radial-gradient(120% 90% at 22% 12%, rgba(255,255,255,.95), rgba(255,255,255,0) 42%),radial-gradient(120% 120% at 82% 92%, rgba(0,50,30,.55), rgba(0,50,30,0) 55%),linear-gradient(145deg,#8ff5cf,#37e0b0 40%,#12a87e 75%,#0b7d5e)}
+.ic7d.gold{background:radial-gradient(120% 90% at 22% 12%, rgba(255,255,255,.95), rgba(255,255,255,0) 42%),radial-gradient(120% 120% at 82% 92%, rgba(70,35,0,.55), rgba(70,35,0,0) 55%),linear-gradient(145deg,#ffd98a,#ffb648 40%,#e07f1f 75%,#b35c0c)}
+.ic7d.pink{background:radial-gradient(120% 90% at 22% 12%, rgba(255,255,255,.95), rgba(255,255,255,0) 42%),radial-gradient(120% 120% at 82% 92%, rgba(70,0,30,.55), rgba(70,0,30,0) 55%),linear-gradient(145deg,#ffb3cd,#ff6b9d 40%,#e03a74 75%,#b81f57)}
+.ic7d.grey{background:radial-gradient(120% 90% at 22% 12%, rgba(255,255,255,.95), rgba(255,255,255,0) 42%),radial-gradient(120% 120% at 82% 92%, rgba(20,30,50,.55), rgba(20,30,50,0) 55%),linear-gradient(145deg,#c3d2ea,#8fa3c8 40%,#5a6d94 75%,#3d4f73)}
+.dock-ic{ width:56px; height:56px; font-size:26px; border-radius:16px; }
+.icon-btn{ width:40px; height:40px; font-size:18px; border-radius:50%; }
+.app-tile .tile{ width:62px; height:62px; font-size:28px; border-radius:18px; }
+.taskbar .tbtn{ width:40px; height:40px; font-size:18px; }
+.logo-badge{ width:44px; height:44px; font-size:24px; }
+.file-ic{ width:34px; height:34px; font-size:16px; border-radius:10px; }
+.sync-spin{ display:inline-block; animation:vospin 1s linear infinite; }
+@keyframes vospin{ to{ transform:rotate(360deg);} }
+@media (max-width:900px){ .dock-ic{ width:46px; height:46px; font-size:22px; } }
+
 </style>
 </head>
 <body>
 
 <header class="topbar">
-  <div class="logo-badge" title="|√|">√</div>
+  <div class="logo-badge ic7d" title="|√|">√</div>
   <div class="brand">
     <b>√OS · |√|</b>
     <span>Sistem Operasi Planetbintang · PEBA</span>
@@ -247,9 +293,9 @@ input[type=text]:focus,textarea:focus{border-color:var(--acc2)}
     <input id="globalSearch" type="text" placeholder="Search — cari aplikasi √OS…" autocomplete="off">
   </label>
   <nav class="top-actions" aria-label="Aksi cepat">
-    <button class="icon-btn" data-open="win-waktu" title="Waktu PEBA" aria-label="Waktu PEBA">🕐</button>
-    <button class="icon-btn" data-open="win-kalender" title="Kalender PEBA" aria-label="Kalender PEBA">📅</button>
-    <button class="icon-btn" data-open="win-cuaca" title="Cuaca &amp; Lokasi PEBA" aria-label="Cuaca dan Lokasi PEBA">☀️</button>
+    <button class="icon-btn ic7d" data-open="win-waktu" title="Waktu PEBA" aria-label="Waktu PEBA">🕐</button>
+    <button class="icon-btn ic7d green" data-open="win-kalender" title="Kalender PEBA" aria-label="Kalender PEBA">📅</button>
+    <button class="icon-btn ic7d gold" data-open="win-cuaca" title="Cuaca &amp; Lokasi PEBA" aria-label="Cuaca dan Lokasi PEBA">☀️</button>
   </nav>
 </header>
 
@@ -263,17 +309,17 @@ input[type=text]:focus,textarea:focus{border-color:var(--acc2)}
 
   <aside class="dock" aria-label="Dok aplikasi">
     <div class="dock-col">
-      <button class="dock-btn" data-open="win-file"><span class="dock-ic">🗂️</span><small>Manajer File</small></button>
-      <button class="dock-btn" data-open="win-dokumen"><span class="dock-ic">📄</span><small>Pembuat Dokumen</small></button>
-      <button class="dock-btn" data-open="win-jaringan"><span class="dock-ic">🌐</span><small>Jaringan &amp; Layar Live</small></button>
-      <button class="dock-btn" data-open="win-log"><span class="dock-ic">✍️</span><small>Pusat Catatan Log</small></button>
+      <button class="dock-btn" data-open="win-file"><span class="dock-ic ic7d">🗂️</span><small>Manajer File</small></button>
+      <button class="dock-btn" data-open="win-dokumen"><span class="dock-ic ic7d green">📄</span><small>Pembuat Dokumen</small></button>
+      <button class="dock-btn" data-open="win-jaringan"><span class="dock-ic ic7d violet">🌐</span><small>Jaringan &amp; Layar Live</small></button>
+      <button class="dock-btn" data-open="win-log"><span class="dock-ic ic7d gold">✍️</span><small>Pusat Catatan Log</small></button>
     </div>
     <button class="dock-big" data-open="win-file">MANAJER FILE</button>
     <div class="dock-col">
-      <button class="dock-btn" data-open="win-scada"><span class="dock-ic">⚙️</span><small>SCADA Core</small></button>
-      <button class="dock-btn" data-open="win-meter"><span class="dock-ic">📊</span><small>Bar Meter</small></button>
-      <button class="dock-btn" data-open="win-gambar"><span class="dock-ic">🖼️</span><small>Gambar &amp; Catatan</small></button>
-      <button class="dock-btn" data-open="win-kalender"><span class="dock-ic">📅</span><small>Kalender PEBA</small></button>
+      <button class="dock-btn" data-open="win-scada"><span class="dock-ic ic7d grey">⚙️</span><small>SCADA Core</small></button>
+      <button class="dock-btn" data-open="win-meter"><span class="dock-ic ic7d pink">📊</span><small>Bar Meter</small></button>
+      <button class="dock-btn" data-open="win-gambar"><span class="dock-ic ic7d violet">🖼️</span><small>Gambar &amp; Catatan</small></button>
+      <button class="dock-btn" data-open="win-kalender"><span class="dock-ic ic7d green">📅</span><small>Kalender PEBA</small></button>
     </div>
   </aside>
 
@@ -281,11 +327,11 @@ input[type=text]:focus,textarea:focus{border-color:var(--acc2)}
     <div class="win-head"><span class="plus">✥</span><span>◎</span><span class="title">BARIS IKON UTAMA</span><button class="win-close" data-close aria-label="Tutup">✕</button></div>
     <div class="win-body">
       <div class="icon-row">
-        <div class="app-tile"><button class="tile t-media" data-open="win-gambar" aria-label="Media">🎬</button><small>Media</small></div>
-        <div class="app-tile"><button class="tile t-ai" data-open="win-jaringan" aria-label="Studio AI">🤖</button><small>Studio AI</small></div>
-        <div class="app-tile"><button class="tile t-git" data-open="win-file" aria-label="Git PEBA">🔀</button><small>Git PEBA</small></div>
-        <div class="app-tile"><button class="tile t-net" data-open="win-jaringan" aria-label="Live Net">📡</button><small>Live Net</small></div>
-        <div class="app-tile"><button class="tile t-admin" data-open="win-scada" aria-label="Admin">⚙️</button><small>Admin</small></div>
+        <div class="app-tile"><button class="tile ic7d violet" data-open="win-gambar" aria-label="Media">🎬</button><small>Media</small></div>
+        <div class="app-tile"><button class="tile ic7d" data-open="win-jaringan" aria-label="Studio AI">🤖</button><small>Studio AI</small></div>
+        <div class="app-tile"><button class="tile ic7d violet" data-open="win-file" aria-label="Git PEBA">🔀</button><small>Git PEBA</small></div>
+        <div class="app-tile"><button class="tile ic7d green" data-open="win-jaringan" aria-label="Live Net">📡</button><small>Live Net</small></div>
+        <div class="app-tile"><button class="tile ic7d grey" data-open="win-scada" aria-label="Admin">⚙️</button><small>Admin</small></div>
       </div>
       <p style="margin:12px 2px 0;color:var(--mut);font-size:12px;line-height:1.6">1500 List Plan · Studio Paket .PTL · Seluruh komponen terhubung ke inti <b style="color:#fff">|√|</b>.</p>
     </div>
@@ -412,7 +458,10 @@ input[type=text]:focus,textarea:focus{border-color:var(--acc2)}
   <section class="win hidden" id="win-file" data-win style="left:300px;top:120px;width:520px">
     <div class="win-head"><span class="plus">✥</span><span>🗂️</span><span class="title">MANAJER FILE · |√|</span><button class="win-close" data-close aria-label="Tutup">✕</button></div>
     <div class="win-body">
+      <div class="row" style="margin-bottom:10px"><span>📍</span><span class="grow" id="filePath">planetbintang/planetbintang · root (.) · branch io</span><span class="chip blue" id="fileCount">…</span></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+        <button class="btn ghost" id="fileUp" title="Naik satu folder">⬆ Naik</button>
+        <button class="btn" id="syncNow">⟳ Sinkronkan Seluruh Sistem</button>
         <input type="text" id="fileSearch" placeholder="Cari berkas…" style="flex:1;min-width:150px">
         <select id="fileSort" aria-label="Urutkan berkas">
           <option value="name">Nama A–Z</option>
@@ -422,7 +471,7 @@ input[type=text]:focus,textarea:focus{border-color:var(--acc2)}
         <button class="btn" id="fileRefresh">↻ Muat Ulang</button>
       </div>
       <div class="list" id="fileList"><div class="row"><span class="grow">Memuat daftar berkas root Planetbintang…</span></div></div>
-      <p style="color:var(--mut);font-size:11.5px;margin:10px 0 0;line-height:1.6">Menampilkan isi root <a href="https://github.com/planetbintang/planetbintang" target="_blank" rel="noopener" style="color:#7dffd9">planetbintang/planetbintang</a> branch <b>io</b> lewat GitHub API. Klik nama berkas untuk membuka/mengunduh.</p>
+      <p style="color:var(--mut);font-size:11.5px;margin:10px 0 0;line-height:1.6">Menjelajahi SELURUH folder dan berkas di root <a href="https://github.com/planetbintang/planetbintang" target="_blank" rel="noopener" style="color:#7dffd9">planetbintang/planetbintang</a> branch <b>io</b> lewat GitHub API. Klik nama berkas untuk membuka/mengunduh.</p>
     </div>
   </section>
 
@@ -481,9 +530,11 @@ input[type=text]:focus,textarea:focus{border-color:var(--acc2)}
     <div class="win-head"><span class="plus">✥</span><span>🧭</span><span class="title">SISTEM KOMPONEN LENGKAP · √OS |√|</span><button class="win-close" data-close aria-label="Tutup">✥</button></div>
     <div class="win-body">
       <p style="margin:0 0 10px;color:#cfe2ff;font-size:13px;line-height:1.65">Sistem Operasi yang berfungsi baik memiliki <b>sistem komponen lengkap</b>. Berikut seluruh komponen √OS berintikan <b>|√|</b> beserta fungsinya:</p>
+      <div class="row" style="margin-bottom:10px"><span id="syncIcon">√</span><span class="grow" id="syncStatus">Sinkronisasi dari seluruh folder dan berkas belum dijalankan — klik “Sinkronkan Sekarang”.</span><span class="chip blue" id="syncCount">0 berkas</span></div>
       <div class="list" id="componentList"></div>
       <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
         <a class="btn" href="https://github.com/planetbintang/planetbintang" target="_blank" rel="noopener">Repo Planetbintang</a>
+        <button class="btn green" id="syncNow2">⟳ Sinkronkan Sekarang</button>
         <a class="btn ghost" href="https://planetbintang.github.io/planetbintang/" target="_blank" rel="noopener">GitHub Pages Planetbintang</a>
       </div>
     </div>
@@ -491,14 +542,14 @@ input[type=text]:focus,textarea:focus{border-color:var(--acc2)}
 </main>
 
 <nav class="taskbar" aria-label="Taskbar √OS">
-  <button class="tbtn" data-open="win-sistem" title="Sistem Komponen Lengkap" aria-label="Sistem Komponen Lengkap">🧭</button>
-  <button class="tbtn" data-open="win-file" title="Manajer File" aria-label="Manajer File">🗂️</button>
-  <button class="tbtn" data-open="win-meter" title="Bar Meter Meter" aria-label="Bar Meter Meter">📊</button>
-  <button class="tbtn" data-open="win-scada" title="Tabel Matrix SCADA" aria-label="Tabel Matrix SCADA">🧩</button>
-  <button class="tbtn" data-open="win-kalender" title="Kalender PEBA" aria-label="Kalender PEBA">📅</button>
-  <button class="tbtn" data-open="win-waktu" title="Waktu PEBA" aria-label="Waktu PEBA">🕐</button>
-  <button class="tbtn" data-open="win-cuaca" title="Cuaca PEBA" aria-label="Cuaca PEBA">☀️</button>
-  <button class="tbtn" data-open="win-gambar" title="Gambar &amp; Catatan" aria-label="Gambar dan Catatan">🖼️</button>
+  <button class="tbtn ic7d gold" data-open="win-sistem" title="Sistem Komponen Lengkap" aria-label="Sistem Komponen Lengkap">🧭</button>
+  <button class="tbtn ic7d" data-open="win-file" title="Manajer File" aria-label="Manajer File">🗂️</button>
+  <button class="tbtn ic7d pink" data-open="win-meter" title="Bar Meter Meter" aria-label="Bar Meter Meter">📊</button>
+  <button class="tbtn ic7d violet" data-open="win-scada" title="Tabel Matrix SCADA" aria-label="Tabel Matrix SCADA">🧩</button>
+  <button class="tbtn ic7d green" data-open="win-kalender" title="Kalender PEBA" aria-label="Kalender PEBA">📅</button>
+  <button class="tbtn ic7d" data-open="win-waktu" title="Waktu PEBA" aria-label="Waktu PEBA">🕐</button>
+  <button class="tbtn ic7d gold" data-open="win-cuaca" title="Cuaca PEBA" aria-label="Cuaca PEBA">☀️</button>
+  <button class="tbtn ic7d violet" data-open="win-gambar" title="Gambar &amp; Catatan" aria-label="Gambar dan Catatan">🖼️</button>
   <span class="task-clock" id="taskClock">--:--</span>
 </nav>
 
@@ -690,36 +741,63 @@ function fileIcon(it){
   if(/\.(zip|tar|gz)$/.test(n)) return "🗜️";
   return "📄";
 }
+let currentPath = "";
+function fileIcon(it){
+  if(it.type==="dir") return ["📁",""];
+  const n = it.name.toLowerCase();
+  if(/\.(html?|md)$/.test(n)) return ["🌐",""];
+  if(/\.(png|jpe?g|gif|svg|webp)$/.test(n)) return ["🖼️","violet"];
+  if(/\.(js|mjs|json|css)$/.test(n)) return ["🧩","green"];
+  if(/\.(zip|tar|gz)$/.test(n)) return ["🗜️","gold"];
+  if(/\.(txt|pdf|doc)$/.test(n)) return ["📄","grey"];
+  return ["📄",""];
+}
 function renderFiles(){
   const q = $("#fileSearch").value.toLowerCase();
   const sort = $("#fileSort").value;
   let items = fileItems.filter(it=>it.name.toLowerCase().includes(q));
   items.sort((a,b)=>{
+    if(a.type!==b.type) return a.type==="dir" ? -1 : 1;
     if(sort==="size") return (b.size||0)-(a.size||0);
     if(sort==="type") return a.type.localeCompare(b.type) || a.name.localeCompare(b.name);
     return a.name.localeCompare(b.name);
   });
-  $("#fileList").innerHTML = items.length ? items.map(it=>
-    `<div class="row"><span>${fileIcon(it)}</span>
-       <a class="grow" href="${it.html_url||it.download_url||"#"}" target="_blank" rel="noopener">${it.name}</a>
-       <small>${it.type==="dir"?"folder":fmtSize(it.size)}</small></div>`).join("")
-    : `<div class="row"><span class="grow">Tidak ada berkas yang cocok.</span></div>`;
+  $("#fileCount").textContent = items.length + " item";
+  $("#filePath").textContent = REPO + " · " + (currentPath ? currentPath : "root (.)") + " · branch " + BRANCH;
+  $("#fileList").innerHTML = items.length ? items.map(it=>{
+    const [ic, tone] = fileIcon(it);
+    const href = it.type==="dir" ? "#" : (it.html_url||it.download_url||"#");
+    const act = it.type==="dir" ? `data-dir="${it.path}"` : `href="${href}" target="_blank" rel="noopener"`;
+    return `<div class="row"><span class="ic7d file-ic ${tone}">${ic}</span>
+       <a class="grow" ${act}>${it.name}${it.type==="dir"?"/":""}</a>
+       <small>${it.type==="dir"?"folder":fmtSize(it.size)}</small></div>`;
+  }).join("") : `<div class="row"><span class="grow">Folder ini kosong / tidak ada berkas yang cocok.</span></div>`;
 }
-async function loadFiles(){
-  $("#fileList").innerHTML = `<div class="row"><span class="grow">Memuat dari github.com/${REPO} branch ${BRANCH}…</span></div>`;
+async function loadFiles(path){
+  currentPath = path || "";
+  $("#fileList").innerHTML = `<div class="row"><span class="grow">Memuat ${currentPath?currentPath:"root"} dari github.com/${REPO} branch ${BRANCH}…</span></div>`;
   try{
-    const res = await fetch(`https://api.github.com/repos/${REPO}/contents/?ref=${BRANCH}`);
+    const u = `https://api.github.com/repos/${REPO}/contents/${currentPath}?ref=${BRANCH}`;
+    const res = await fetch(u);
     if(!res.ok) throw new Error("HTTP "+res.status);
     fileItems = await res.json();
     renderFiles();
   }catch(err){
-    $("#fileList").innerHTML = `<div class="row"><span class="grow">Gagal memuat daftar berkas (${err.message}). <a href="https://github.com/${REPO}" target="_blank" rel="noopener" style="color:#7dffd9">Buka repo langsung</a></div>`;
+    $("#fileList").innerHTML = `<div class="row"><span class="grow">Gagal memuat (${err.message}). <a href="https://github.com/${REPO}" target="_blank" rel="noopener" style="color:#7dffd9">Buka repo langsung</a></span></div>`;
   }
 }
+$("#fileList").addEventListener("click", (e)=>{
+  const a = e.target.closest("[data-dir]"); if(!a) return;
+  e.preventDefault(); loadFiles(a.dataset.dir);
+});
+$("#fileUp").addEventListener("click", ()=>{
+  const parts = currentPath.split("/").filter(Boolean); parts.pop();
+  loadFiles(parts.join("/"));
+});
 $("#fileSearch").addEventListener("input", renderFiles);
 $("#fileSort").addEventListener("change", renderFiles);
 $("#fileRefresh").addEventListener("click", loadFiles);
-loadFiles();
+loadFiles("");
 
 function downloadBlob(name, content, type){
   const a = document.createElement("a");
@@ -860,6 +938,80 @@ const COMPONENTS = [
 ];
 $("#componentList").innerHTML = COMPONENTS.map(([ic,name,desc])=>
   `<div class="row"><span style="font-size:19px">${ic}</span><span class="grow"><b>${name}</b><br><small>${desc}</small></span></div>`).join("");
+
+
+/* ---------- sinkronisasi seluruh folder & berkas ---------- */
+function setSyncStatus(txt, busy){
+  const st = $("#syncStatus"), ic = $("#syncIcon");
+  if(st) st.textContent = txt;
+  if(ic){ ic.classList.toggle("sync-spin", !!busy); ic.textContent = busy ? "⟳" : "√"; }
+}
+async function syncEntireSystem(){
+  setSyncStatus("Memetakan SELURUH folder dan berkas planetbintang/planetbintang (branch io)…", true);
+  try{
+    const metaRes = await fetch(`https://api.github.com/repos/${REPO}`);
+    if(!metaRes.ok) throw new Error("HTTP "+metaRes.status+" (metadata repo)");
+    const meta = await metaRes.json();
+    const br = meta.default_branch || BRANCH;
+    const treeRes = await fetch(`https://api.github.com/repos/${REPO}/git/trees/${encodeURIComponent(br)}?recursive=1`);
+    if(!treeRes.ok) throw new Error("HTTP "+treeRes.status+" (pohon berkas)");
+    const tree = await treeRes.json();
+    const entries = tree.tree || [];
+    const files = entries.filter(e=>e.type==="blob");
+    const dirs = entries.filter(e=>e.type==="tree");
+    const totalSize = files.reduce((a,f)=>a+(f.size||0),0);
+    const exts = {};
+    files.forEach(f=>{
+      const m = f.path.match(/\.([A-Za-z0-9]+)$/);
+      const k = m ? m[1].toLowerCase() : "(tanpa ekstensi)";
+      exts[k] = (exts[k]||0)+1;
+    });
+    const topExts = Object.entries(exts).sort((a,b)=>b[1]-a[1]).slice(0,5);
+    const rootDirs = new Set(dirs.map(d=>d.path.split("/")[0])).size;
+    const when = new Date().toLocaleString("id-ID");
+    $("#scadaDb").textContent = files.length.toLocaleString("id-ID") + " berkas";
+    $("#scadaStorage").textContent = fmtSize(totalSize) + " · Optimal";
+    $("#scadaSync").textContent = "Tersinkron " + new Date().toLocaleTimeString("id-ID");
+    $("#scadaKernel").textContent = "|√| " + rootDirs + " folder root";
+    const cap = 2*1024*1024*1024;
+    meterLoad = Math.max(5, Math.min(97, totalSize/cap*100));
+    tickMeter();
+    const c1 = $("#syncCount"); if(c1) c1.textContent = files.length.toLocaleString("id-ID") + " berkas";
+    setSyncStatus(`Tersinkron dari seluruh isi repo: ${files.length.toLocaleString("id-ID")} berkas · ${dirs.length.toLocaleString("id-ID")} folder · ${fmtSize(totalSize)} · ${when}` + (tree.truncated ? " · (pohon sangat besar — API memotong sebagian; jelajahi folder di Manajer File untuk rincian)" : ""), false);
+    const comp = $("#componentList");
+    if(comp){
+      const rows = [
+        ["√","Inti |√|","Kernel √OS — akar seluruh sistem; semua komponen berpusat padanya."],
+        ["🖥️","Desktop PEBA","Tampilan utama √OS: jendela kaca 7D yang bisa digeser, dok, dan taskbar."],
+        ["🗂️","Manajer File — " + files.length.toLocaleString("id-ID") + " berkas", dirs.length.toLocaleString("id-ID") + " folder di seluruh repo; klik folder untuk menelusuri."],
+        ["📄","Pembuat Dokumen","Membuat, mengunduh (.txt/.html), dan mencetak dokumen dari browser."],
+        ["🌐","Jaringan & Layar Live","Status koneksi, GitHub, Pages Planetbintang, dan uji kecepatan."],
+        ["✍️","Pusat Catatan Log","Catatan log lokal yang tersimpan di browser dan dapat diekspor."],
+        ["🧩","Tabel Matrix SCADA","DB kini menunjuk " + files.length.toLocaleString("id-ID") + " berkas · storage " + fmtSize(totalSize) + "."],
+        ["📊","Bar Meter Meter","Beban dihitung dari total ukuran repo terhadap kapasitas 2 GB."],
+        ["📅","Kalender PEBA","Kalender bulan berjalan dengan penanda hari ini."],
+        ["🕐","Waktu PEBA","Jam dan tanggal real-time mengikuti perangkat."],
+        ["☀️","Cuaca & Lokasi PEBA","Cuaca Open-Meteo: suhu, kelembapan, angin, dan lokasi."],
+        ["🖼️","Gambar & Catatan","Unggah gambar (klik/drag-drop, zoom) dan catatan tersimpan."],
+        ["🔍","Pencarian √OS","Mencari dan membuka aplikasi/komponen dengan cepat."],
+        ["☁️","VPS Planetbintang","Server virtual sebagai rumah sistem √OS dan layanan PEBA."],
+        ["🔗","URL Planetbintang","https://github.com/planetbintang/planetbintang"],
+        ["🧬","Jenis berkas terbanyak", topExts.map(([k,v])=>"."+k+" ("+v.toLocaleString("id-ID")+")").join(" · ") || "—"]
+      ];
+      comp.innerHTML = rows.map(([ic,name,desc])=>
+        `<div class="row"><span class="ic7d file-ic">${ic}</span><span class="grow"><b>${name}</b><br><small>${desc}</small></span></div>`).join("");
+    }
+    toast("√OS tersinkron: " + files.length.toLocaleString("id-ID") + " berkas dari seluruh folder.");
+    loadFiles(currentPath);
+  }catch(err){
+    setSyncStatus("Sinkronisasi gagal ("+err.message+"). Periksa koneksi lalu coba lagi.", false);
+    toast("Sinkronisasi gagal: "+err.message);
+  }
+}
+["syncNow","syncNow2"].forEach(id=>{
+  const b = document.getElementById(id);
+  if(b) b.addEventListener("click", syncEntireSystem);
+});
 
 const SEARCH_TARGETS = {
   "manajer file":"win-file","file":"win-file","dokumen":"win-dokumen","pembuat":"win-dokumen",
