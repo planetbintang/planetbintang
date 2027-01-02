@@ -24,107 +24,101 @@ Repositori utama dan pusat dokumentasi sistem Planetbintang.
 
 ## Hirarki Terpadu |√PLANETBINTANG|
 
-Hirarki ini menggantikan diagram hirarki sebelumnya. Susunannya menggunakan satu pusat induk, jalur awalan, tingkat penghubung, cabang sistem, jalur akhiran, dan sambungan kembali. Semua cabang berada di bawah identitas pusat yang sama.
+Struktur berikut memperlihatkan pusat induk, jalur masuk, cabang kepemilikan, repositori, sistem, integrasi, direktori aktif, dan jalur kembali. Seluruh bagian terhubung dalam satu hirarki.
 
-### Peta induk, awalan, dan akhiran
+### Peta pusat dan jalur terhubung
 
 ```text
-                         |√AWALAN|
-                             |
-                             v
                     |√PLANETBINTANG|
-                             |
-                             v
+                            |
+                            v
                          |_.PB/_|
-                             |
-             +---------------+----------------+
-             |               |                |
-             v               v                v
-       |√KEPEMILIKAN|   |√REPOSITORI|    |√SISTEM|
-             |               |                |
-             v               v                v
-       organisasi       GitHub/planetbintang  √OS / PEBA
-       administrator    /repositori/          navigasi
-       pengelola        planetbintang/        manajer_file
-       pemelihara       ./ (branch io)        terminal
-             |               |                |
-             +---------------+----------------+
-                             |
-                             v
-                     |√INTEGRASI|
-                             |
-              +--------------+--------------+
-              |              |              |
-              v              v              v
-        dokumentasi      penyimpanan     layanan_dan
-        REadme.md        berkas          pengembangan
-        daftar_folder    struktur        modul
-        pemetaan         direktori       aplikasi
-              |              |              |
-              +--------------+--------------+
-                             |
-                             v
-                        |√AKHIRAN|
-                             |
-                             v
-                     |√PLANETBINTANG|
-                             |
-                             +------> kembali ke |√AWALAN|
-                                      sebagai siklus acuan
+                            |
+            +---------------+----------------+
+            |               |                |
+            v               v                v
+      |√KEPEMILIKAN|   |√REPOSITORI|    |√SISTEM|
+            |               |                |
+            v               v                v
+      organisasi       GitHub/planetbintang  √OS / PEBA
+      administrator    /repositori/          navigasi
+      pengelola        planetbintang/        manajer_file
+      pemelihara       ./ (branch io)        terminal
+            |               |                |
+            +---------------+----------------+
+                            |
+                            v
+                    |√INTEGRASI|
+                            |
+             +--------------+--------------+
+             |              |              |
+             v              v              v
+       dokumentasi      penyimpanan     layanan_dan
+       REadme.md        berkas          pengembangan
+       daftar_folder    struktur        modul
+       pemetaan         direktori       aplikasi
+             |              |              |
+             +--------------+--------------+
+                            |
+                            v
+                  DIREKTORI AKTIF ./
+                            |
+                            v
+                          |√|
+                            |
+                            +----------> |√PLANETBINTANG|
+                                             |
+                                             +----> |√_.PB/_|
 ```
 
 ### Susunan tingkat hirarki
 
 | Tingkat | Unsur | Tanggung jawab |
 |---|---|---|
-| 1 | `|√AWALAN|` | Titik masuk dan penanda awal seluruh jalur. |
-| 2 | `|√PLANETBINTANG|` | Identitas induk dan pusat kendali konseptual. |
-| 3 | `|_.PB/_|` | Lapisan penghubung seluruh kelompok sistem. |
-| 4 | Kepemilikan dan pengelolaan | Organisasi induk, administrator, pengelola tim, dan pemelihara repositori. |
-| 5 | Repositori | Pengelompokan GitHub dan repositori utama `planetbintang/planetbintang`. |
-| 6 | Sistem | √OS, PEBA, navigasi, manajer file, terminal, dan modul aplikasi. |
-| 7 | Integrasi | Hubungan data, dokumentasi, penyimpanan, layanan, dan pengembangan. |
-| 8 | Direktori aktif | `./` sebagai penanda root repositori pada branch `io`, bukan folder fisik tambahan. |
-| 9 | `|√AKHIRAN|` | Penanda akhir alur yang mengembalikan referensi ke pusat induk. |
+| 1 | `|√PLANETBINTANG|` | Identitas induk dan pusat kendali konseptual. |
+| 2 | `|_.PB/_|` | Lapisan penghubung seluruh kelompok sistem. |
+| 3 | Kepemilikan dan pengelolaan | Organisasi induk, administrator, pengelola tim, dan pemelihara repositori. |
+| 4 | Repositori | Pengelompokan GitHub dan repositori utama `planetbintang/planetbintang`. |
+| 5 | Sistem | √OS, PEBA, navigasi, manajer file, terminal, dan modul aplikasi. |
+| 6 | Integrasi | Hubungan data, dokumentasi, penyimpanan, layanan, dan pengembangan. |
+| 7 | Direktori aktif | `./` sebagai penanda root repositori pada branch `io`, bukan folder fisik tambahan. |
+| 8 | `|√|` | Penanda ujung lintasan yang terhubung kembali ke pusat sistem. |
 
-### Jalur awalan dan akhiran
+### Rangkaian jalur sistem
 
 ```text
-AWALAN
-|√AWALAN|
-   |
-   v
 |√PLANETBINTANG|
-   |
-   v
-|_.PB/_|
-   |
-   v
+       |
+       v
+   |_.PB/_|
+       |
+       v
 KEPEMILIKAN -> REPOSITORI -> SISTEM
-   |              |           |
-   +--------------+-----------+
-                  |
-                  v
-              INTEGRASI
-                  |
-                  v
-          DIREKTORI AKTIF ./
-                  |
-                  v
-              |√AKHIRAN|
-                  |
-                  +----------> |√PLANETBINTANG|
-                                  |
-                                  +----> |√AWALAN|
+       |            |          |
+       +------------+----------+
+                    |
+                    v
+                INTEGRASI
+                    |
+                    v
+            DIREKTORI AKTIF ./
+                    |
+                    v
+                  |√|
+                    |
+                    +----------> |√PLANETBINTANG|
+                                      |
+                                      v
+                                  |_.PB/_|
 ```
 
 **Ketentuan hubungan jalur:**
-- **Awalan** membuka jalur dari identitas induk; tidak berdiri sebagai repositori atau folder terpisah.
-- **Pusat** menjadi induk bagi semua cabang kepemilikan, repositori, sistem, dan integrasi.
-- **Cabang** memiliki tingkat dan fungsi masing-masing, tetapi tetap terhubung ke pusat yang sama.
-- **Akhiran** menutup satu lintasan dan mengarahkan referensi kembali ke pusat, sehingga jalur dapat ditelusuri berulang.
+- Pusat `|√PLANETBINTANG|` menaungi seluruh cabang dan menjadi titik rujukan bersama.
+- `|_.PB/_|` menghubungkan pusat dengan kelompok kepemilikan, repositori, sistem, dan integrasi.
+- Setiap cabang memiliki tingkat dan fungsi masing-masing, tetapi tetap terhubung ke pusat yang sama.
+- Simbol `|√|` menandai ujung lintasan dan mengarahkan hubungan kembali ke pusat.
 - **Jalur repositori yang diketahui** adalah `GitHub/planetbintang/repositori/planetbintang/./`, dengan `./` menunjuk root repositori branch `io`.
-- Nama kelompok seperti `|√KEPEMILIKAN|`, `|√INTEGRASI|`, dan `|√AKHIRAN|` adalah label struktur konseptual; bukan pernyataan bahwa folder fisiknya telah dibuat.
+- Nama kelompok seperti `|√KEPEMILIKAN|` dan `|√INTEGRASI|` adalah label struktur konseptual; bukan pernyataan bahwa folder fisiknya telah dibuat.
 - Diagram ini menetapkan model navigasi dan hubungan sistem. Keberadaan folder, isi berkas, sinkronisasi, serta pemindahan repositori tetap harus diperiksa pada pohon Git sebelum dinyatakan selesai.
 
 ## Fungsi Utama
