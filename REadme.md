@@ -22,6 +22,42 @@ Repositori utama dan pusat dokumentasi sistem Planetbintang.
 | Situs GitHub Pages | https://planetbintang.github.io/planetbintang/ |
 | Bahasa | Indonesia |
 
+## Hirarki Pusat Sistem
+
+```text
+|√PLANETBINTANG|
+└── |_.PB/_|
+    ├── GitHub/
+    │   └── planetbintang/
+    │       └── repositori/
+    │           └── planetbintang/
+    │               └── ./  ← root repositori branch io
+    │
+    ├── planetbintang/
+    │
+    ├── PLANETBINTANG/
+    │   └── ./  ← direktori aktif
+    │
+    └── ./
+        ├── REadme.md
+        ├── Readme.planetbintang
+        ├── |√☑️teksangkasimbol_|
+        ├── |√PB|
+        └── |√pb|
+```
+
+### Tingkatan dan fungsi
+
+| Tingkat | Nama | Fungsi |
+|---|---|---|
+| 1 | `|√PLANETBINTANG|` | Identitas dan pusat sistem induk. |
+| 2 | `|_.PB/_|` | Jalur induk dokumentasi dan integrasi. |
+| 3 | `GitHub/planetbintang/repositori/` | Pengelompokan repositori yang terhubung. |
+| 4 | `planetbintang/planetbintang/./` | Root repositori utama pada branch `io`. |
+| 5 | `./` | Penanda direktori aktif atau root, bukan folder fisik tambahan. |
+
+**Catatan:** diagram ini adalah hirarki konseptual dan peta navigasi. Diagram tidak menyatakan bahwa seluruh jalur tersebut sudah dibuat sebagai folder fisik atau bahwa repositori lain telah dipindahkan. Status keberadaan dan pemindahan harus diverifikasi dari pohon Git.
+
 ## Fungsi Utama
 
 - **√OS Desktop** — tampilan utama dan peluncur aplikasi sistem.
