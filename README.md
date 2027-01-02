@@ -172,3 +172,10 @@ Statistik berikut berasal dari pohon Git pada repositori **`planetbintang/planet
 - [Buka Manajer File dan tampilan sistem](https://planetbintang.github.io/planetbintang/)
 
 **Catatan data:** angka-angka di atas adalah hasil inventarisasi pohon Git branch `io` yang tercantum pada dokumen daftar folder. Statistik dapat berubah ketika isi repositori diperbarui; angka ini bukan klaim penghitungan langsung pada setiap pembukaan README.
+
+
+## √ Pemetaan Repositori A_pb sampai Z_pb
+
+Manifest lokasi tujuan dan status verifikasi 26 repositori alfabetis disimpan pada [DAFTAR_PEMETAAN_REPOSITORI_A_Z_PB.md](DAFTAR_PEMETAAN_REPOSITORI_A_Z_PB.md).
+
+Lokasi tujuan yang direncanakan berada di root `.`, yaitu `./A_pb/` sampai `./Z_pb/`. Manifest membedakan lokasi tujuan dari repositori sumber dan mencatat bahwa isi sumber belum dinyatakan tersalin sebelum keberadaan repositori, cabang, pohon Git, serta integritas berkas diverifikasi. Berkas yang sudah ada wajib dipertahankan dan tidak boleh ditimpa atau dihapus.
