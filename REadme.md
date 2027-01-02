@@ -86,9 +86,8 @@ MILIKAN TORI
 |---|---|
 | `_.PB/GitHub` | Jalur PB yang terhubung langsung dengan GitHub. |
 | `planetbintang` | Jalur organisasi atau ruang repositori bernama planetbintang. |
-| `PLANETBINTANG/.` | Jalur langsung menuju direktori titik `.` pada cabang PLANETBINTANG. |
-
-Direktori `.` pada jalur `PLANETBINTANG/.` ditampilkan berisi tiga berkas berikut:
+| `PLANETBINTANG/` | Jalur direktori PLANETBINTANG sebagai cabang ketiga. |
+| `.` | Jalur keempat yang sejajar dengan tiga jalur lainnya dan berisi tiga berkas berikut:
 
 1. `|√☑️teksangkasimbol_|`
 2. `|√PB|`
