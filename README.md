@@ -1,3 +1,25 @@
+# Readme.planetbintang
+
+<div align="center">
+
+## R_R  E_E  a_A  d_D  m_M  e_E
+
+**REadme — STATIK**
+
+```text
+R E a d m e
+R = 01010010
+E = 01000101
+a = 01100001
+d = 01100100
+m = 01101101
+e = 01100101
+```
+
+</div>
+
+---
+
 <div align="center">
 
 # √
