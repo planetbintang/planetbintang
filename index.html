@@ -525,7 +525,7 @@ body{
   <p class="pb-cctv-note">Jika tayangan tidak muncul, buka portal CCTV publik melalui tautan di atas. Ketersediaan gambar mengikuti sumber kamera.</p>
 </section>
 <style>
-.pb-cctv-panel{position:absolute;top:18px;right:18px;z-index:55;width:min(390px,calc(100% - 160px));box-sizing:border-box;padding:12px;border:1px solid rgba(160,195,255,.7);border-radius:16px;background:linear-gradient(155deg,rgba(20,48,105,.98),rgba(5,18,48,.98));box-shadow:0 14px 36px rgba(0,0,25,.48);color:#edf5ff;backdrop-filter:blur(12px)}
+.pb-cctv-panel{position:fixed;top:82px;right:18px;z-index:99999;width:min(560px,calc(100vw - 36px));box-sizing:border-box;padding:12px;border:1px solid rgba(160,195,255,.7);border-radius:16px;background:linear-gradient(155deg,rgba(20,48,105,.98),rgba(5,18,48,.98));box-shadow:0 14px 36px rgba(0,0,25,.48);color:#edf5ff;backdrop-filter:blur(12px)}
 .pb-cctv-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 9px;font-size:12px;letter-spacing:.35px}
 .pb-cctv-status{display:flex;align-items:center;gap:6px;color:#b8f5d8;font-size:10px;font-weight:800}
 .pb-cctv-status i{width:8px;height:8px;border-radius:50%;background:#39dc91;box-shadow:0 0 9px #39dc91}
@@ -534,7 +534,7 @@ body{
 .pb-cctv-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:9px;font-size:10px;color:#c5d9f7}
 .pb-cctv-foot a{color:#b9d8ff;font-weight:800;text-decoration:underline;text-underline-offset:3px}
 .pb-cctv-note{margin:8px 0 0;color:#aebfda;font-size:9px;line-height:1.45}
-@media(max-width:760px){.pb-cctv-panel{top:auto;right:8px;bottom:76px;width:min(340px,calc(100% - 16px));padding:9px}.pb-cctv-screen iframe{min-height:150px}.pb-cctv-head{font-size:11px}}
+@media(max-width:760px){.pb-cctv-panel{position:fixed;top:auto;right:8px;bottom:76px;width:min(440px,calc(100vw - 16px));padding:9px}.pb-cctv-screen iframe{min-height:150px}.pb-cctv-head{font-size:11px}}
 @media(max-width:420px){.pb-cctv-panel{bottom:72px}.pb-cctv-foot{font-size:9px}.pb-cctv-note{font-size:8px}}
 </style>
 
