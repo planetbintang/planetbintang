@@ -803,30 +803,46 @@ Agar persentase keaslian dapat diterbitkan, audit lanjutan harus:
 
 ---
 
-## √ Struktur Pusat |√PLANETBINTANG| — Tiga Jalur Langsung
+## √ Struktur Pusat |√PLANETBINTANG| — Empat Jalur Langsung
 
-Pusat sistem `|√PLANETBINTANG|` memiliki tiga jalur langsung yang ditulis sebagai nama direktori pada tingkat yang sama. Tidak ada folder perantara bernama `JALUR_01`, `JALUR_02`, atau `JALUR_03`.
+Pusat sistem `|√PLANETBINTANG|` mendokumentasikan empat jalur langsung pada tingkat yang sama. Tidak ada folder perantara bernama `JALUR_01`, `JALUR_02`, atau `JALUR_03`.
 
 ```text
 |√PLANETBINTANG|_.PB/
 ├── GitHub/
 │   └── planetbintang/
+│       └── repositori/
 │
 ├── planetbintang/
 │
 ├── PLANETBINTANG/
 │
 └── ./
+    │
+    ├── |√☑️teksangkasimbol_|
+    │
+    ├── |√PB|
+    │
+    └── |√pb|
 ```
 
-### Keterangan jalur
+### Keterangan jalur utama
 
 | Jalur | Fungsi |
 |---|---|
+| `GitHub/planetbintang/` | Jalur integrasi dan pengelompokan repositori GitHub milik atau terkait planetbintang. |
 | `planetbintang/` | Jalur langsung menuju direktori `planetbintang`. |
 | `PLANETBINTANG/` | Jalur langsung menuju direktori utama `PLANETBINTANG`. |
 | `./` | Penanda direktori aktif atau root pada lokasi pusat sistem; bukan folder terpisah. |
 
-Direktori `GitHub/` berada pada tingkat yang sama dengan jalur `planetbintang/` dan `PLANETBINTANG/`, serta ditampilkan lebih dahulu sebagai jalur integrasi repositori GitHub.
+### Daftar menu pada jalur `./`
+
+| Urutan | Nama menu | Fungsi yang ditetapkan |
+|---:|---|---|
+| 1 | `|√☑️teksangkasimbol_|` | Tombol menu langsung yang membuka Manajer File root. |
+| 2 | `|√PB|` | Tombol menu langsung yang membuka Manajer File root. |
+| 3 | `|√pb|` | Tombol menu langsung yang membuka Manajer File root. |
+
+Ketiga menu ditampilkan berjajar ke bawah (vertikal) pada area dock √OS. Nama-nama tersebut adalah label menu, bukan nama folder atau berkas baru.
 
 **Ketentuan pemeliharaan:** bagian ini mendokumentasikan rancangan struktur dan hubungan jalur. Penulisan struktur di README tidak dengan sendirinya memindahkan repositori, membuat direktori baru, atau mengubah lokasi berkas. Seluruh berkas dan kode yang sudah ada wajib dipertahankan; perubahan fisik hanya dilakukan melalui proses pemindahan yang diverifikasi dan disetujui.
