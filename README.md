@@ -810,23 +810,22 @@ Pusat sistem `|√PLANETBINTANG|` mendokumentasikan empat jalur langsung pada ti
 ```text
 |√PLANETBINTANG|
 │              │
-└──────────────┘
-       |
-       └──|_.PB/_|
-           |
-           ├── GitHub/
-           │   └── planetbintang/
-           │       └── repositori/
-           │
-           ├── planetbintang/
-           │
-           ├── PLANETBINTANG/
-           │   └── ./
-           │
-           └── ./
-               ├── |√☑️teksangkasimbol_|
-               ├── |√PB|
-               └── |√pb|
+└────────┬─────┘
+         |
+         └──|_.PB/_|
+             ├── GitHub/
+             │   └── planetbintang/
+             │       └── repositori/
+             │
+             ├── planetbintang/
+             │
+             ├── PLANETBINTANG/
+             │   └── ./
+             │
+             └── ./
+                 ├── |√☑️teksangkasimbol_|
+                 ├── |√PB|
+                 └── |√pb|
 ```
 
 ### Keterangan jalur utama
