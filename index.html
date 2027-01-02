@@ -303,6 +303,39 @@ input[type=text]:focus,textarea:focus{border-color:var(--acc2)}
 .win[data-launch]:focus-visible{ outline:3px solid var(--acc2); outline-offset:2px; }
 .hero .core:focus-visible, .hero h1:focus-visible{ outline:3px solid var(--acc2); outline-offset:4px; border-radius:12px; }
 
+
+/* ===== LAYAR PENUH |√| + KOLOM URL + MIRROR API (Solusi X-Frame) ===== */
+.LAYARPENUH{
+  position:fixed; inset:0; z-index:200; display:none; flex-direction:column;
+  background:radial-gradient(900px 500px at 20% 0%, rgba(64,130,255,.35), transparent 60%),linear-gradient(160deg,#0b2a6b,#051238 60%);
+}
+.LAYARPENUH.open{display:flex}
+.LAYARPENUH .desktop{inset:0}
+.urlbar{
+  display:flex; gap:8px; align-items:center; flex-wrap:wrap; padding:10px 12px;
+  background:linear-gradient(180deg, rgba(16,44,110,.95), rgba(10,28,76,.95));
+  border-bottom:1px solid var(--line);
+}
+.url-pill{
+  flex:1; min-width:220px; display:flex; align-items:center; gap:8px;
+  background:rgba(4,12,36,.8); border:1px solid rgba(140,180,255,.5); border-radius:999px; padding:7px 14px;
+}
+.url-pill input{flex:1; min-width:0; background:none; border:0; outline:0; color:#7dffd9; font-size:13.5px}
+.layar-note{padding:7px 14px; font-size:11.5px; color:#ffd28a; background:rgba(60,36,6,.45); border-bottom:1px solid rgba(255,182,72,.35); line-height:1.5}
+.layar-area{flex:1; position:relative; overflow:hidden; min-height:0}
+.layar-area .desktop{position:absolute}
+.frameview{width:100%; height:100%; border:0; background:#fff; display:block}
+.mirror-wrap{position:absolute; inset:0; overflow:auto; padding:16px}
+.mirror-head{background:rgba(3,10,30,.6); border:1px solid rgba(140,180,255,.3); border-radius:14px; padding:14px 16px; margin-bottom:12px}
+.mirror-head h2{margin:0 0 6px; font-size:20px}
+.mirror-head p{margin:4px 0; color:var(--mut); font-size:13px; line-height:1.6}
+.mirror-stats{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px}
+.filepreview{
+  background:#020617; border:1px solid rgba(140,180,255,.35); border-radius:12px; padding:12px 14px;
+  font-size:12.5px; line-height:1.6; white-space:pre-wrap; word-break:break-word; max-height:46vh; overflow:auto; color:#dbe9ff;
+}
+.layar-msg{position:absolute; inset:0; display:grid; place-items:center; text-align:center; padding:24px; color:#dbe9ff; font-size:14px; line-height:1.7}
+
 </style>
 </head>
 <body>
@@ -332,6 +365,7 @@ input[type=text]:focus,textarea:focus{border-color:var(--acc2)}
     <a class="url" href="https://github.com/planetbintang/planetbintang" target="_blank" rel="noopener">https://github.com/planetbintang/planetbintang</a>
     <div class="hero-hub" aria-label="Hub peluncur √OS">
       <button class="hub-btn" data-open="win-sistem" title="Klik untuk meluncurkan Sistem Komponen Lengkap"><span class="ic7d hub-ic gold">🧭</span><small>Sistem |√|</small></button>
+      <button class="hub-btn" id="btnLayarPenuh" title="Klik untuk membuka |√| LAYAR PENUH"><span class="ic7d hub-ic gold">|√|</span><small>LAYAR PENUH</small></button>
       <button class="hub-btn" data-open="win-file" title="Klik untuk meluncurkan Manajer File"><span class="ic7d hub-ic">🗂️</span><small>Manajer File</small></button>
       <button class="hub-btn" data-open="win-dokumen" title="Klik untuk meluncurkan Pembuat Dokumen"><span class="ic7d hub-ic green">📄</span><small>Dokumen</small></button>
       <button class="hub-btn" data-open="win-jaringan" title="Klik untuk meluncurkan Jaringan &amp; Layar Live"><span class="ic7d hub-ic violet">🌐</span><small>Jaringan Live</small></button>
@@ -579,7 +613,40 @@ input[type=text]:focus,textarea:focus{border-color:var(--acc2)}
   </section>
 </main>
 
+
+<section class="LAYARPENUH" id="layarPenuhBox" aria-label="Layar penuh √OS">
+  <div class="urlbar">
+    <span class="ic7d gold" style="width:38px;height:38px;font-size:17px" title="|√|">√</span>
+    <label class="url-pill" title="Kolom URL — ketik alamat Pages, URL github.com, atau nama folder repo ini (mis. katalog/css)">
+      <span aria-hidden="true">🔗</span>
+      <input id="urlInput" type="text" value="https://planetbintang.github.io/planetbintang/" autocomplete="off" spellcheck="false">
+    </label>
+    <button class="btn" id="urlLoad">Muat</button>
+    <button class="btn ghost" id="urlReload" title="Muat ulang dari API">⟳ Muat Ulang</button>
+    <button class="btn ghost" id="urlDesktop" title="Tampilkan desktop √OS di dalam box">🖥️ Desktop √OS</button>
+    <a class="btn ghost" id="urlOpenNew" href="https://planetbintang.github.io/planetbintang/" target="_blank" rel="noopener">Buka di Tab Baru ↗</a>
+    <button class="win-close" id="layarClose" title="Keluar layar penuh" aria-label="Keluar layar penuh">✕</button>
+  </div>
+  <div class="layar-note">github.com melarang ditampilkan dalam bingkai (X-Frame-Options: deny) — repo ditampilkan lewat <b>Mirror API</b> resmi GitHub di dalam box .LAYARPENUH; halaman asli selalu bisa dibuka di tab baru.</div>
+  <div class="layar-area" id="layarArea">
+    <iframe id="layarFrame" class="frameview hidden" title="Pratinjau URL di dalam box" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+    <div id="mirrorBox" class="mirror-wrap hidden">
+      <div class="mirror-head" id="mirrorHead">Memuat pratinjau repo…</div>
+      <div class="row" style="margin-bottom:10px"><span>📍</span><span class="grow" id="mirrorPath">—</span><span class="chip blue" id="mirrorCount">…</span></div>
+      <div class="list" id="mirrorList"></div>
+      <pre class="filepreview hidden" id="mirrorPreview"></pre>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <a class="btn" id="mirrorOpenGh" href="https://github.com/planetbintang/planetbintang" target="_blank" rel="noopener">Buka di github.com ↗</a>
+        <a class="btn ghost" id="mirrorZip" href="https://github.com/planetbintang/planetbintang/archive/refs/heads/io.zip">⬇ Unduh ZIP Repo</a>
+        <button class="btn ghost" id="mirrorUp">⬆ Naik Folder</button>
+      </div>
+    </div>
+    <div id="layarMsg" class="layar-msg hidden"></div>
+  </div>
+</section>
+
 <nav class="taskbar" aria-label="Taskbar √OS">
+  <button class="tbtn ic7d gold" id="btnLayarPenuh2" title="|√| LAYAR PENUH" aria-label="Buka layar penuh">|√|</button>
   <button class="tbtn ic7d gold" data-open="win-sistem" title="Sistem Komponen Lengkap" aria-label="Sistem Komponen Lengkap">🧭</button>
   <button class="tbtn ic7d" data-open="win-file" title="Manajer File" aria-label="Manajer File">🗂️</button>
   <button class="tbtn ic7d pink" data-open="win-meter" title="Bar Meter Meter" aria-label="Bar Meter Meter">📊</button>
@@ -1086,6 +1153,197 @@ document.addEventListener("keydown", (e)=>{
     launchWin(isCore ? "win-sistem" : t.dataset.launch);
   }
 });
+
+
+/* ===== |√| LAYAR PENUH + KOLOM URL + MIRROR API (Solusi X-Frame) ===== */
+const layarBox = $("#layarPenuhBox"), layarArea = $("#layarArea");
+const layarFrame = $("#layarFrame"), mirrorBox = $("#mirrorBox"), layarMsg = $("#layarMsg");
+let desktopHome = null; // parent asal desktop √OS
+function fsElement(){ return document.fullscreenElement || document.webkitFullscreenElement || null; }
+function enterLayarPenuh(){
+  layarBox.classList.add("open");
+  if(!desktopHome){ desktopHome = desktop.parentNode; }
+  layarArea.appendChild(desktop);
+  desktop.style.display="";
+  desktop.style.inset = "0";
+  const el = layarBox;
+  const req = el.requestFullscreen || el.webkitRequestFullscreen || el.mozRequestFullScreen;
+  if(req){
+    try{
+      const r = req.call(el);
+      if(r && r.catch) r.catch(()=>{ layarBox.classList.add("pseudo"); toast("Browser menolak layar penuh — mode layar penuh semu aktif (100% viewport)."); });
+    }catch(e){ layarBox.classList.add("pseudo"); }
+  } else {
+    layarBox.classList.add("pseudo");
+  }
+  setTimeout(()=>{ try{ layoutWindows(); }catch(e){} }, 60);
+}
+function exitLayarPenuh(){
+  if(fsElement()){ (document.exitFullscreen||document.webkitExitFullscreen).call(document); }
+  layarBox.classList.remove("open","pseudo");
+  if(desktopHome){ desktopHome.appendChild(desktop); desktop.style.display=""; desktop.style.inset=""; }
+  setTimeout(()=>{ try{ layoutWindows(); }catch(e){} }, 60);
+}
+document.addEventListener("fullscreenchange", ()=>{
+  if(!fsElement() && layarBox.classList.contains("open") && !layarBox.classList.contains("pseudo")){
+    // pengguna keluar dengan Esc bawaan browser
+    exitLayarPenuh();
+  }
+});
+["btnLayarPenuh","btnLayarPenuh2"].forEach(id=>{
+  const b=document.getElementById(id);
+  if(b) b.addEventListener("click", enterLayarPenuh);
+});
+$("#layarClose").addEventListener("click", exitLayarPenuh);
+$("#urlDesktop").addEventListener("click", ()=>{
+  desktop.style.display="";
+  hideFrameMirrorMsg();
+  toast("Desktop √OS tampil di dalam box .LAYARPENUH.");
+});
+function hideFrameMirrorMsg(){
+  layarFrame.classList.add("hidden"); mirrorBox.classList.add("hidden"); layarMsg.classList.add("hidden");
+}
+function showMirror(){ desktop.style.display="none"; layarFrame.classList.add("hidden"); layarMsg.classList.add("hidden"); mirrorBox.classList.remove("hidden"); }
+function showLayarMsg(html){ desktop.style.display="none"; hideFrameMirrorMsg(); layarMsg.innerHTML = html; layarMsg.classList.remove("hidden"); }
+
+let mirrorOwner = "planetbintang", mirrorRepo = "planetbintang", mirrorBranch = "io", mirrorPath = "";
+async function ghApi(url){
+  const r = await fetch(url);
+  if(!r.ok) throw new Error("HTTP "+r.status);
+  return r.json();
+}
+async function renderMirrorHead(){
+  const head = $("#mirrorHead");
+  try{
+    const m = await ghApi(`https://api.github.com/repos/${mirrorOwner}/${mirrorRepo}`);
+    mirrorBranch = m.default_branch || "io";
+    const lic = m.license ? m.license.spdx_id : "—";
+    head.innerHTML = `<h2>${m.full_name}</h2>
+      <p>${(m.description||"Repositori Planetbintang — √OS |√| PEBA.").replace(/</g,"&lt;")}</p>
+      <div class="mirror-stats">
+        <span class="chip blue">★ ${m.stargazers_count} bintang</span>
+        <span class="chip blue">⑂ ${m.forks_count} fork</span>
+        <span class="chip blue">👁 ${m.watchers_count} watcher</span>
+        <span class="chip gold">🌿 branch: ${mirrorBranch}</span>
+        <span class="chip">Lisensi: ${lic}</span>
+      </div>`;
+    $("#mirrorOpenGh").href = `https://github.com/${mirrorOwner}/${mirrorRepo}`;
+    $("#mirrorZip").href = `https://github.com/${mirrorOwner}/${mirrorRepo}/archive/refs/heads/${mirrorBranch}.zip`;
+  }catch(e){
+    head.innerHTML = `<h2>${mirrorOwner}/${mirrorRepo}</h2><p>Pratinjau API gagal dimuat (${e.message}). Halaman asli tetap bisa dibuka di tab baru.</p>`;
+  }
+}
+async function loadMirrorFolder(path){
+  mirrorPath = path || "";
+  showMirror();
+  $("#mirrorPreview").classList.add("hidden");
+  $("#mirrorPath").textContent = `${mirrorOwner}/${mirrorRepo} · ${mirrorPath || "root (.)"} · ${mirrorBranch}`;
+  $("#mirrorList").innerHTML = `<div class="row"><span class="grow">Memuat dari GitHub API…</span></div>`;
+  try{
+    const items = await ghApi(`https://api.github.com/repos/${mirrorOwner}/${mirrorRepo}/contents/${mirrorPath}?ref=${mirrorBranch}`);
+    const arr = Array.isArray(items) ? items : [items];
+    arr.sort((a,b)=> a.type!==b.type ? (a.type==="dir"?-1:1) : a.name.localeCompare(b.name));
+    $("#mirrorCount").textContent = arr.length + " item";
+    $("#mirrorList").innerHTML = arr.length ? arr.map(it=>{
+      const tone = it.type==="dir" ? "" : "green";
+      const act = it.type==="dir" ? `data-mdir="${it.path}"` : `data-mfile="${it.path}"`;
+      return `<div class="row"><span class="ic7d file-ic ${tone}">${it.type==="dir"?"📁":"📄"}</span>
+        <a class="grow" href="#" ${act}>${it.name}${it.type==="dir"?"/":""}</a>
+        <small>${it.type==="dir"?"folder":fmtSize(it.size)}</small></div>`;
+    }).join("") : `<div class="row"><span class="grow">Folder kosong.</span></div>`;
+  }catch(e){
+    $("#mirrorList").innerHTML = `<div class="row"><span class="grow">Gagal memuat folder (${e.message}).</span></div>`;
+  }
+}
+async function previewMirrorFile(path){
+  const pre = $("#mirrorPreview");
+  pre.classList.remove("hidden");
+  pre.textContent = "Memuat pratinjau berkas…";
+  try{
+    const f = await ghApi(`https://api.github.com/repos/${mirrorOwner}/${mirrorRepo}/contents/${path}?ref=${mirrorBranch}`);
+    if(f.content && f.encoding==="base64"){
+      const bin = atob(f.content.replace(/\n/g,""));
+      const bytes = Uint8Array.from(bin, c=>c.charCodeAt(0));
+      const text = new TextDecoder("utf-8",{fatal:false}).decode(bytes);
+      pre.textContent = text.length>20000 ? text.slice(0,20000)+"\n\n… (dipotong — buka di github.com untuk isi penuh)" : text;
+    } else {
+      pre.textContent = "Berkas ini tidak dapat dipratinjau sebagai teks. Gunakan tombol Unduh ZIP / Buka di github.com.";
+    }
+  }catch(e){ pre.textContent = "Gagal memuat pratinjau ("+e.message+")."; }
+}
+$("#mirrorList").addEventListener("click", (e)=>{
+  const d = e.target.closest("[data-mdir]"), f = e.target.closest("[data-mfile]");
+  if(d){ e.preventDefault(); loadMirrorFolder(d.dataset.mdir); }
+  else if(f){ e.preventDefault(); previewMirrorFile(f.dataset.mfile); }
+});
+$("#mirrorUp").addEventListener("click", ()=>{
+  const parts = mirrorPath.split("/").filter(Boolean); parts.pop();
+  loadMirrorFolder(parts.join("/"));
+});
+async function openMirror(owner, repo){
+  mirrorOwner = owner || "planetbintang"; mirrorRepo = repo || "planetbintang";
+  mirrorPath = "";
+  await renderMirrorHead();
+  await loadMirrorFolder("");
+}
+let frameTimer = null;
+function loadUrl(raw){
+  let v = (raw||"").trim();
+  if(!v) return;
+  $("#urlInput").value = v;
+  $("#urlOpenNew").href = v.startsWith("http") ? v : "https://"+v;
+  // Format singkat: nama folder di repo ini, mis. katalog/css
+  if(!/^https?:\/\//i.test(v) && !v.includes("github.com") && !v.includes("github.io")){
+    mirrorOwner="planetbintang"; mirrorRepo="planetbintang"; mirrorBranch="io";
+    renderMirrorHead();
+    loadMirrorFolder(v.replace(/^\/+|\/+$/g,""));
+    return;
+  }
+  let u;
+  try{ u = new URL(v.startsWith("http") ? v : "https://"+v); }catch(e){
+    showLayarMsg("URL tidak valid: <b>"+v.replace(/</g,"&lt;")+"</b><br>Coba alamat Pages Planetbintang atau URL repo github.com."); return;
+  }
+  const host = u.hostname.toLowerCase();
+  if(host === "github.com" || host === "www.github.com"){
+    // Solusi X-Frame: github.com menolak iframe -> Mirror API, jangan pasang iframe kosong.
+    const seg = u.pathname.split("/").filter(Boolean);
+    openMirror(seg[0]||"planetbintang", seg[1]||"planetbintang");
+    toast("github.com melarang iframe (X-Frame-Options: deny) — menampilkan Mirror API di dalam box.");
+    return;
+  }
+  if(host.endsWith("github.io")){
+    desktop.style.display="none";
+    hideFrameMirrorMsg();
+    layarFrame.classList.remove("hidden");
+    layarFrame.src = u.href;
+    clearTimeout(frameTimer);
+    frameTimer = setTimeout(()=>{
+      if(layarFrame.classList.contains("hidden")) return;
+      // iframe Pages sendiri seharusnya termuat; bila masih kosong, tawarkan desktop
+      toast("Pratinjau Pages dimuat di dalam box .LAYARPENUH.");
+    }, 1200);
+    return;
+  }
+  // Host lain: coba iframe, fallback jujur bila gagal
+  desktop.style.display="none";
+  hideFrameMirrorMsg();
+  layarFrame.classList.remove("hidden");
+  layarFrame.src = u.href;
+  clearTimeout(frameTimer);
+  frameTimer = setTimeout(()=>{
+    showLayarMsg("Situs <b>"+host.replace(/</g,"&lt;")+"</b> tidak dapat ditampilkan di dalam bingkai (kemungkinan diblokir X-Frame-Options / CSP), atau belum selesai dimuat.<br>Silakan klik <b>Buka di Tab Baru</b> di bilah URL, atau ketik URL repo github.com untuk melihatnya lewat Mirror API.");
+    layarFrame.classList.add("hidden");
+  }, 4000);
+}
+$("#urlLoad").addEventListener("click", ()=>loadUrl($("#urlInput").value));
+$("#urlInput").addEventListener("keydown", (e)=>{ if(e.key==="Enter") loadUrl($("#urlInput").value); });
+$("#urlReload").addEventListener("click", ()=>{
+  if(!mirrorBox.classList.contains("hidden")){ loadMirrorFolder(mirrorPath); toast("Mirror API dimuat ulang dari GitHub."); }
+  else loadUrl($("#urlInput").value);
+});
+if(location.hash === "#layarpunuh"){
+  setTimeout(enterLayarPenuh, 150);
+}
 
 const SEARCH_TARGETS = {
   "manajer file":"win-file","file":"win-file","dokumen":"win-dokumen","pembuat":"win-dokumen",
