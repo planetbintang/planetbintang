@@ -24,7 +24,7 @@ Repositori utama dan pusat dokumentasi sistem Planetbintang.
 
 ## Hirarki Terpadu |√PLANETBINTANG|
 
-Dua bagan ditampilkan bersampingan. Bagan 1 memuat hirarki empat jalur dari pusat `|√PLANETBINTANG|` melalui `|_.PB/_|`. Bagan 2 adalah bagan hirarki pusat dan integrasi yang sebelumnya berada di sebelah kiri, dipindahkan ke sebelah kanan.
+Dua bagan ditampilkan bersampingan. Bagan 1 memuat hirarki tiga jalur langsung dari pusat `|√PLANETBINTANG|` melalui `|_.PB/_|`, tanpa melewati GitHub. Bagan 2 adalah bagan hirarki pusat dan integrasi yang sebelumnya berada di sebelah kiri, dipindahkan ke sebelah kanan.
 
 <table>
 <tr>
@@ -34,31 +34,23 @@ Dua bagan ditampilkan bersampingan. Bagan 1 memuat hirarki empat jalur dari pusa
 <tr>
 <td>
 <pre>
-|√PLANETBINTANG|
-       |
-       _
-|_.PB/_|
-       |
-       _
-_.PB/
-       |
-       _
-GitHub
-       |
-       _
-planetbintang
-       |
-       _
-PLANETBINTANG/.
-       |
-       _
-       .
-       |
-       _
-+-------------------------------+
-|               |               |
-_               _               _
-|√☑️teksangkasimbol_| |√PB| |√pb|
+       |√PLANETBINTANG|
+                |
+                _
+           |_.PB/_|
+                |
+       +--------+--------+
+       |        |        |
+       _        _        _
+     _.PB/  planetbintang PLANETBINTANG/.
+                              |
+                              _
+                              .
+                              |
+                    +---------+---------+
+                    |         |         |
+                    _         _         _
+       |√☑️teksangkasimbol_| |√PB| |√pb|
 </pre>
 </td>
 <td>
@@ -91,14 +83,13 @@ MILIKAN TORI
 </tr>
 </table>
 
-### Rincian empat jalur Bagan 1
+### Rincian tiga jalur Bagan 1
 
 | Jalur | Keterangan |
 |---|---|
 | `_.PB/` | Jalur direktori sistem PB. |
-| `GitHub` | Jalur layanan dan penyimpanan repositori GitHub. |
 | `planetbintang` | Jalur organisasi atau ruang repositori bernama planetbintang. |
-| `PLANETBINTANG/.` | Jalur repositori PLANETBINTANG menuju direktori titik `.`. |
+| `PLANETBINTANG/.` | Jalur langsung menuju direktori titik `.` pada cabang PLANETBINTANG. |
 
 Direktori `.` pada jalur `PLANETBINTANG/.` ditampilkan berisi tiga berkas berikut:
 
@@ -119,8 +110,8 @@ Direktori `.` pada jalur `PLANETBINTANG/.` ditampilkan berisi tiga berkas beriku
 | Tingkat | Unsur | Tanggung jawab |
 |---|---|---|
 | 1 | `|√PLANETBINTANG|` | Identitas induk dan pusat kendali konseptual. |
-| 2 | `|_.PB/_|` | Lapisan penghubung empat jalur pada Bagan 1. |
-| 3 | Empat jalur | `_.PB/`, `GitHub`, `planetbintang`, dan `PLANETBINTANG/.`. |
+| 2 | `|_.PB/_|` | Lapisan penghubung tiga jalur pada Bagan 1. |
+| 3 | Tiga jalur | `_.PB/`, `planetbintang`, dan `PLANETBINTANG/.`. Ketiganya terhubung langsung tanpa perantara GitHub. |
 | 4 | Direktori `.` | Cabang pada `PLANETBINTANG/.` yang digambarkan berisi tiga nama berkas di atas. |
 | 5 | Kepemilikan, repositori, dan sistem | Tiga jalur utama pada Bagan 2. |
 | 6 | Integrasi | Hubungan data, dokumentasi, penyimpanan, layanan, dan pengembangan. |
@@ -128,8 +119,9 @@ Direktori `.` pada jalur `PLANETBINTANG/.` ditampilkan berisi tiga berkas beriku
 | 8 | `|√|` | Penanda ujung lintasan yang terhubung kembali ke pusat sistem. |
 
 **Ketentuan struktur:**
-- Bagan 1 menjadi bagan empat jalur; Bagan 2 memuat bagan hirarki pusat yang dipindahkan dari posisi kiri ke posisi kanan.
-- Empat jalur digambarkan berasal dari `|_.PB/_|` dan tetap berada di bawah pusat `|√PLANETBINTANG|`.
+- Bagan 1 menjadi bagan tiga jalur langsung; Bagan 2 memuat bagan hirarki pusat yang dipindahkan dari posisi kiri ke posisi kanan.
+- Tiga jalur digambarkan berasal langsung dari `|_.PB/_|` dan tetap berada di bawah pusat `|√PLANETBINTANG|`.
+- Jalur `|√PLANETBINTANG|` tidak melewati GitHub. GitHub bukan simpul maupun perantara dalam tiga jalur Bagan 1.
 - Tiga nama berkas di dalam `.` ditulis persis sesuai penamaan yang diminta.
 - Bagan ini merupakan pemetaan struktur yang diminta, bukan bukti bahwa direktori dan ketiga berkas tersebut telah dibuat secara fisik di GitHub. Status fisiknya perlu diverifikasi pada pohon repositori.
 
