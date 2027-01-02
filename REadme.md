@@ -34,23 +34,23 @@ Dua bagan ditampilkan bersampingan. Bagan 1 memuat hirarki tiga jalur langsung d
 <tr>
 <td>
 <pre>
-       |√PLANETBINTANG|
-                |
-                _
-           |_.PB/_|
-                |
-       +--------+--------+
-       |        |        |
-       _        _        _
-     _.PB/GitHub  planetbintang PLANETBINTANG/.
-                              |
-                              _
-                              .
-                              |
-                    +---------+---------+
-                    |         |         |
-                    _         _         _
-       |√☑️teksangkasimbol_| |√PB| |√pb|
+                    |√PLANETBINTANG|
+                            |
+                            _
+                       |_.PB/_|
+                            |
+             +--------------+--------------+
+             |              |              |
+             _              _              _
+       _.PB/GitHub     planetbintang   PLANETBINTANG/.
+                                             |
+                                             _
+                                             .
+                                             |
+                                  +----------+----------+
+                                  |          |          |
+                                  _          _          _
+                    |√☑️teksangkasimbol_|   |√PB|      |√pb|
 </pre>
 </td>
 <td>
