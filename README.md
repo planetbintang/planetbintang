@@ -604,3 +604,79 @@ Direktori numerik utama menggunakan pola nama `N_ANGKA_PB`, dengan `N` sebagai d
 Isi direktori lama `0_pb/` sampai `9_pb/` digabungkan ke direktori angka PB yang bersesuaian. Seluruh subdirektori dan berkas dipertahankan. Berkas indeks tujuan yang telah tersedia tetap dipertahankan; berkas indeks asal disimpan sebagai `INDEX_LAMA_N_PB.html` agar tidak ada isi yang tertimpa. Nama direktori lama pada tingkat teratas tidak lagi digunakan.
 
 Pusat pengelolaan dan dokumentasi struktur tetap berada pada repositori `planetbintang/planetbintang`, branch `io`, dengan acuan inti sistem `|√|`.
+
+
+---
+
+## √ Rekapitulasi Persentase Standarisasi Produksi dan Keaslian Produk
+
+**Ruang lingkup inventaris:** repositori `planetbintang/planetbintang`, branch `io`, root `.`. Acuan jumlah inventaris terakhir yang tercantum dalam README ini adalah **4.669.254 berkas**. Rekapitulasi ini memisahkan hasil hitung inventaris dari hasil pemeriksaan keaslian. Jumlah berkas tidak otomatis sama dengan jumlah produk; berkas kode, aset, dokumentasi, konfigurasi, data, dan berkas pendukung harus dikenali jenisnya sebelum dinilai sebagai produk.
+
+### 1. Rekapitulasi inventaris yang sudah tercatat
+
+| Kelompok inventaris | Jumlah berkas | Persentase dari 4.669.254 |
+|---|---:|---:|
+| Seluruh berkas dalam root `.` | 4.669.254 | 100,00% |
+| Berkas pada 9 folder terbesar (masing-masing sedikitnya 100.000 berkas) | 3.834.204 | 82,11% |
+| Berkas di luar 9 folder terbesar | 835.050 | 17,89% |
+
+Persentase di atas adalah persentase sebaran inventaris folder, **bukan** persentase produk asli atau produk tiruan.
+
+### 2. Klasifikasi pemeriksaan keaslian produksi
+
+Setiap kandidat produk diperiksa dan ditempatkan ke salah satu kategori berikut. Satu unit yang sama tidak boleh dihitung dua kali.
+
+| Kategori | Kriteria pemeriksaan | Hasil saat pencatatan |
+|---|---|---:|
+| **ASLI — terverifikasi** | Memiliki bukti proses penciptaan, riwayat perubahan, identitas pembuat, sumber bahan, dan dokumentasi produksi yang dapat ditelusuri; tidak ditemukan penyalinan substansial tanpa izin. | Belum diaudit |
+| **SALINAN / TIRUAN — terverifikasi** | Memiliki kecocokan substansial dengan karya atau produk terdahulu dan pemeriksaan sumber menunjukkan penyalinan atau peniruan tanpa atribusi/izin yang memadai. | Belum diaudit |
+| **BELUM DAPAT DIPASTIKAN** | Bukti asal-usul, lisensi, riwayat, atau pembanding belum cukup untuk menyimpulkan keaslian. | Belum diaudit |
+
+Kemiripan nama, tampilan, fungsi umum, atau penggunaan pola teknologi yang lazim **tidak cukup** untuk menyatakan suatu produk sebagai tiruan. Pemeriksaan harus mempertimbangkan tanggal dan riwayat penciptaan, sumber kode/aset, lisensi, atribusi, dokumentasi, serta perbandingan bagian yang benar-benar substansial. Penggunaan pustaka, standar terbuka, komponen berlisensi, atau inspirasi yang sah harus dicatat sebagai dependensi/sumber, bukan otomatis dikategorikan sebagai tiruan.
+
+### 3. Persentase hasil audit keaslian
+
+**Status awal: belum ada hasil audit per berkas yang tercatat pada inventaris README.** Karena itu, persentase produk asli dan salinan/tiruan belum dapat dihitung secara jujur. Nilai kosong di bawah bukan berarti 0% produk asli atau 0% tiruan; artinya belum ada klasifikasi yang didukung bukti.
+
+| Indikator audit | Jumlah | Persentase |
+|---|---:|---:|
+| Total berkas inventaris | 4.669.254 | 100,00% |
+| Berkas yang sudah diperiksa dan memiliki keputusan audit | 0* | 0,00%* |
+| Produk ASLI terverifikasi | Belum diketahui | Belum dapat dihitung |
+| Produk SALINAN / TIRUAN terverifikasi | Belum diketahui | Belum dapat dihitung |
+| Belum diperiksa / belum dapat dipastikan | 4.669.254* | 100,00%* |
+
+*Angka 0 pemeriksaan dan 4.669.254 belum diperiksa merupakan **status dokumentasi awal**, bukan hasil pemindaian teknis baru atas seluruh berkas. Angka tersebut wajib diperbarui setelah audit nyata dijalankan. Jumlah produk yang menjadi objek audit juga harus dilaporkan terpisah dari jumlah seluruh berkas.
+
+### 4. Rumus penghitungan
+
+- **Cakupan audit (%)** = (jumlah unit yang selesai diperiksa ÷ jumlah unit sasaran audit) × 100.
+- **Produk asli (%)** = (jumlah produk asli terverifikasi ÷ jumlah produk yang sudah memperoleh keputusan) × 100.
+- **Salinan/tiruan (%)** = (jumlah produk salinan/tiruan terverifikasi ÷ jumlah produk yang sudah memperoleh keputusan) × 100.
+- **Belum pasti (%)** = (jumlah produk yang belum memperoleh keputusan ÷ jumlah seluruh kandidat produk) × 100.
+
+Penyebut untuk persentase keaslian adalah **jumlah produk yang telah diklasifikasikan**, bukan seluruh berkas repositori. Jika belum ada keputusan audit, persentase asli dan salinan/tiruan ditampilkan sebagai **belum dapat dihitung**, bukan dipaksakan menjadi 0%.
+
+### 5. Standar proses audit dan bukti minimum
+
+1. Inventarisasi jalur, jenis berkas, ukuran, hash, riwayat commit, dan hubungan antarberkas tanpa menghapus atau menimpa berkas sumber.
+2. Kelompokkan berkas menjadi produk, komponen produk, dependensi pihak ketiga, dokumentasi, aset, data, konfigurasi, dan berkas nonproduk.
+3. Telusuri pencipta, waktu pembuatan, riwayat revisi, sumber bahan, lisensi, atribusi, dan catatan kontribusi.
+4. Bandingkan kode, desain, teks, aset, struktur, dan perilaku produk dengan sumber pembanding yang sah serta catat metode dan batas pemeriksaannya.
+5. Simpan bukti keputusan: jalur berkas, hash/versi, pemeriksa, tanggal, sumber pembanding, lisensi, alasan klasifikasi, dan tingkat keyakinan.
+6. Minta pemeriksaan manusia untuk hasil yang ambigu; jangan menyatakan pelanggaran hanya berdasarkan skor kemiripan otomatis.
+7. Terbitkan rekapitulasi baru dengan jumlah sasaran, jumlah selesai, jumlah tertunda, hasil per kategori, persentase, tanggal audit, dan versi pohon Git yang diperiksa.
+
+### 6. Format catatan hasil per unit
+
+| Kolom | Isi yang wajib dicatat |
+|---|---|
+| Identitas | ID audit, jalur berkas, nama produk, jenis berkas |
+| Versi | Hash berkas, commit, tanggal versi |
+| Asal-usul | Pembuat/kontributor, sumber bahan, riwayat penciptaan |
+| Hak penggunaan | Lisensi, izin, atribusi, dependensi |
+| Pemeriksaan | Metode, pembanding, temuan, tautan bukti |
+| Keputusan | ASLI, SALINAN/TIRUAN, atau BELUM DAPAT DIPASTIKAN |
+| Penanggung jawab | Pemeriksa, tanggal, catatan peninjauan |
+
+**Prinsip pelaporan:** tidak mengklaim seluruh 4 juta lebih berkas sebagai produk, tidak mengarang persentase keaslian, tidak menghapus berkas karena kemiripan, serta mempertahankan riwayat dan bukti. Bagian ini adalah kerangka rekapitulasi dan status awal; hasil persentase keaslian baru sah diterbitkan setelah proses pemeriksaan terhadap kandidat produk selesai dan dapat ditelusuri.
