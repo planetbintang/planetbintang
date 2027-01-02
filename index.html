@@ -451,6 +451,15 @@ body{
 .titik-item b{display:block}
 .titik-item small{opacity:.75}
 .titik-detail{white-space:pre-wrap;word-break:break-word;background:rgba(0,20,40,.5);border:1px solid rgba(96,220,255,.25);border-radius:10px;padding:10px;max-height:220px;overflow:auto;margin-top:10px}
+
+/* LIST FOLDER JUTAAN FILE */
+.win-jutaan{width:460px}
+.jutaan-list{display:grid;gap:6px;max-height:320px;overflow:auto}
+.jutaan-item{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;padding:9px 11px;border-radius:10px;border:1px solid rgba(96,220,255,.35);background:rgba(10,40,70,.55);color:#eaf7ff;cursor:pointer;font:inherit}
+.jutaan-item:hover{border-color:#38e1ff}
+.jutaan-item b{overflow-wrap:anywhere}
+.jutaan-jml{font-weight:800;color:#7ee9ff;white-space:nowrap}
+.jutaan-kategori{font-size:12px;opacity:.8}
 </style>
 </head>
 <body>
@@ -738,6 +747,25 @@ body{
       <div id="titikDaftar" class="titik-list" role="listbox" aria-label="Daftar menu root"></div>
       <div id="titikDetail" class="titik-detail">Klik item menu untuk melihat isinya di sini.</div>
       <p><a href="sistem_titik/index.html" target="_blank" rel="noopener">Buka halaman Sistem Titik ↗</a> · <a href="PANDUAN_SISTEM.md" target="_blank" rel="noopener">Panduan Sistem (root '.') ↗</a></p>
+    </div>
+  </section>
+
+  <section class="win win-jutaan" id="win-jutaan" data-win="win-jutaan" data-launch="win-jutaan" tabindex="0" role="button" title="Klik untuk meluncurkan List Folder Jutaan File" style="left:1020px;top:430px;width:460px">
+    <header class="win-head"><span class="win-ic">🗂️</span><h2>LIST FOLDER JUTAAN FILE · ROOT '.'</h2><button class="launch-btn ic7d" data-launch-btn="win-jutaan" title="Luncurkan List Folder Jutaan File">🚀</button><button class="win-close" data-close="win-jutaan" aria-label="Tutup List Folder Jutaan File">✕</button></header>
+    <div class="win-body">
+      <p>Folder-folder di root <code>.</code> yang menampung berkas dalam jumlah sangat besar — dihitung langsung dari pohon git branch <code>io</code> (total <b>4.669.254 berkas</b> di seluruh root). Klik folder untuk membukanya di Manajer File.</p>
+      <div class="jutaan-list">
+<button type="button" class="jutaan-item" data-jutaan="AL.L"><b>AL.L/</b><span class="jutaan-jml">1.000.003 berkas</span></button><div class="jutaan-kategori">SEJUTA BERKAS · klik untuk menjelajahi folder ini di Manajer File</div>
+<button type="button" class="jutaan-item" data-jutaan="webaplikasi"><b>webaplikasi/</b><span class="jutaan-jml">852.706 berkas</span></button><div class="jutaan-kategori">RATUSAN RIBU BERKAS · klik untuk menjelajahi folder ini di Manajer File</div>
+<button type="button" class="jutaan-item" data-jutaan="katalog"><b>katalog/</b><span class="jutaan-jml">757.644 berkas</span></button><div class="jutaan-kategori">RATUSAN RIBU BERKAS · klik untuk menjelajahi folder ini di Manajer File</div>
+<button type="button" class="jutaan-item" data-jutaan="vmdesktopreic"><b>vmdesktopreic/</b><span class="jutaan-jml">658.068 berkas</span></button><div class="jutaan-kategori">RATUSAN RIBU BERKAS · klik untuk menjelajahi folder ini di Manajer File</div>
+<button type="button" class="jutaan-item" data-jutaan="dashboard_pbm"><b>dashboard_pbm/</b><span class="jutaan-jml">130.742 berkas</span></button><div class="jutaan-kategori">RATUSAN RIBU BERKAS · klik untuk menjelajahi folder ini di Manajer File</div>
+<button type="button" class="jutaan-item" data-jutaan="√"><b>√/</b><span class="jutaan-jml">129.557 berkas</span></button><div class="jutaan-kategori">RATUSAN RIBU BERKAS · klik untuk menjelajahi folder ini di Manajer File</div>
+<button type="button" class="jutaan-item" data-jutaan="osmedia"><b>osmedia/</b><span class="jutaan-jml">105.484 berkas</span></button><div class="jutaan-kategori">RATUSAN RIBU BERKAS · klik untuk menjelajahi folder ini di Manajer File</div>
+<button type="button" class="jutaan-item" data-jutaan="ptlnz"><b>ptlnz/</b><span class="jutaan-jml">100.000 berkas</span></button><div class="jutaan-kategori">RATUSAN RIBU BERKAS · klik untuk menjelajahi folder ini di Manajer File</div>
+<button type="button" class="jutaan-item" data-jutaan="resolusi_internal"><b>resolusi_internal/</b><span class="jutaan-jml">100.000 berkas</span></button><div class="jutaan-kategori">RATUSAN RIBU BERKAS · klik untuk menjelajahi folder ini di Manajer File</div>
+      </div>
+      <p><a href="LIST_FOLDER_JUTAAN_FILE.md" target="_blank" rel="noopener">Buka berkas daftar lengkap LIST_FOLDER_JUTAAN_FILE.md ↗</a> · <a href="JELAJAH_FOLDER.html" target="_blank" rel="noopener">Penjelajah Folder ↗</a></p>
     </div>
   </section>
 </main>
@@ -1543,6 +1571,16 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{
   if(e.target.id==='titikCari') renderSistemTitik(e.target.value);
+});
+
+/* ===== LIST FOLDER JUTAAN FILE: klik folder -> buka di Manajer File ===== */
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-jutaan]'); if(!el) return;
+  e.stopPropagation();
+  const folder=el.dataset.jutaan;
+  if(typeof loadFiles==='function'){ loadFiles(folder); }
+  if(typeof openWin==='function'){ openWin('win-file'); }
+  else if(typeof launchWin==='function'){ launchWin('win-file'); }
 });
 </script>
 </body>
