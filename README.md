@@ -680,3 +680,60 @@ Penyebut untuk persentase keaslian adalah **jumlah produk yang telah diklasifika
 | Penanggung jawab | Pemeriksa, tanggal, catatan peninjauan |
 
 **Prinsip pelaporan:** tidak mengklaim seluruh 4 juta lebih berkas sebagai produk, tidak mengarang persentase keaslian, tidak menghapus berkas karena kemiripan, serta mempertahankan riwayat dan bukti. Bagian ini adalah kerangka rekapitulasi dan status awal; hasil persentase keaslian baru sah diterbitkan setelah proses pemeriksaan terhadap kandidat produk selesai dan dapat ditelusuri.
+
+
+### 7. Hasil pemeriksaan teknis awal — pohon Git yang dapat dibaca
+
+**Tanggal pemeriksaan:** 2 Januari 2027  
+**Repositori:** `planetbintang/planetbintang` · **branch:** `io`  
+**Pohon Git yang diminta:** `f2507ef2a298ad53e164059cfdc8fe6cc5fcfcd9`
+
+GitHub mengembalikan pohon rekursif dengan penanda **`truncated: true`**. Karena itu pemeriksaan struktural yang dapat dihitung dari respons ini hanya mencakup 62.173 entri (62.023 berkas dan 150 folder), bukan seluruh 4.669.254 berkas. Angka berikut adalah hasil nyata pada bagian pohon yang dikembalikan, dan **tidak boleh digeneralisasi ke seluruh repositori**.
+
+| Pemeriksaan pada bagian pohon yang terbaca | Hasil |
+|---|---:|
+| Entri pohon yang diterima | 62.173 |
+| Berkas yang diterima | 62.023 |
+| Folder yang diterima | 150 |
+| Hash blob berbeda | 2.037 |
+| Berkas yang berada dalam kelompok hash berulang | 61.019 (98,38%) |
+| Kelebihan kemunculan setelah satu blob unik dihitung sekali | 59.986 (96,72%) |
+| Berkas kosong | 1 |
+| Entri respons pohon terpotong | Ya |
+
+**Makna hasil hash:** hash blob Git yang sama menunjukkan isi blob identik byte demi byte pada berkas yang terwakili dalam respons. Ini adalah temuan duplikasi isi, bukan bukti otomatis bahwa suatu produk meniru karya pihak lain. Berkas pointer, berkas konfigurasi, teks rujukan, dan berkas penghubung memang dapat sengaja memiliki isi identik pada banyak lokasi.
+
+#### Contoh duplikasi isi yang diperiksa
+
+| Pola/lokasi contoh | Temuan | Penilaian |
+|---|---|---|
+| `0_pb/√/angka_*` | Sejumlah nama berkas berbeda memiliki blob 33 byte yang sama, berisi dua alamat protokol `pb://`. | Duplikasi pointer/rujukan; bukan bukti tiruan produk. |
+| `AL.L/sistem-pelaporan-alur/` dan `AL.L/sistem-pelaporan-data/` | Banyak berkas `.nz` berbagi isi pointer yang sama, termasuk rujukan korpus, rentang poin, jumlah poin, dan format. | Pola berkas pointer berulang; perlu validasi apakah setiap jalur memang dimaksudkan merujuk rentang yang sama. |
+| Ekstensi `.nz` | 60.077 dari 62.023 berkas pada bagian pohon yang terbaca. | Dominasi format khusus pada cuplikan; belum membuktikan isi korpus atau mutu produk. |
+
+Contoh blob yang diperiksa:
+- `755fa6040a0168bb019f5e65daa59cb4974b89ad` — isi pointer `pb://`.
+- `d72cfdff0aa0d1c78fef8eed0afcd296dc838d86` — pointer korpus dengan rentang poin 1–10.
+- `4ea7c0ecd164e7e1ac4d137bf8900b5f4b650b00` — pointer korpus dengan rentang poin 11–20.
+
+#### Keputusan klasifikasi keaslian setelah pemeriksaan awal
+
+| Kategori | Hasil yang dapat dipertanggungjawabkan |
+|---|---|
+| Produk ASLI terverifikasi | Belum dapat ditetapkan dari pemeriksaan pohon dan hash saja. |
+| Produk SALINAN/TIRUAN terverifikasi | Tidak ada yang dapat dinyatakan terbukti dari bukti pemeriksaan ini. |
+| Duplikasi blob identik | Teramati pada 61.019 berkas dalam cuplikan; klasifikasi teknis, bukan putusan keaslian. |
+| Belum dapat dipastikan | Seluruh kandidat produk yang belum ditelusuri asal-usul, lisensi, riwayat, dan pembandingnya. |
+
+**Persentase keaslian produk ASLI dan SALINAN/TIRUAN: BELUM DAPAT DIHITUNG.** Pemeriksaan ini tidak membaca dan membandingkan seluruh isi 4,6 juta berkas, tidak memverifikasi seluruh riwayat kontribusi atau lisensi, dan tidak menguji kemiripan semantik/kode terhadap sumber eksternal. Oleh sebab itu persentase 98,38% atau 96,72% di atas hanya menggambarkan pengulangan hash dalam cuplikan pohon, bukan persentase produk tiruan.
+
+#### Langkah pemeriksaan lanjutan yang diperlukan
+
+1. Ambil seluruh pohon repositori melalui pemindaian bertahap per folder agar batas respons rekursif tidak memotong hasil.
+2. Pisahkan produk, modul, berkas pointer, data, aset, dokumentasi, dependensi, dan konfigurasi.
+3. Hitung hash seluruh berkas serta kelompokkan duplikasi identik dan duplikasi lintas versi.
+4. Periksa isi kandidat produk, riwayat commit, asal-usul, lisensi, atribusi, dan sumber dependensi.
+5. Bandingkan bagian substansial dengan sumber pembanding yang sah; tinjau manual hasil yang ambigu.
+6. Perbarui persentase hanya setelah jumlah sasaran audit dan jumlah keputusan klasifikasi dapat dibuktikan.
+
+**Batas kesimpulan:** pemeriksaan awal ini menemukan banyak pengulangan blob dan pola berkas pointer. Temuan tersebut layak ditindaklanjuti untuk pemeriksaan konsistensi, tetapi tidak cukup untuk menuduh peniruan, mengesahkan keaslian, atau menyatakan tingkat orisinalitas seluruh produk. Tidak ada berkas atau folder yang dihapus maupun diubah selama pemeriksaan ini.
