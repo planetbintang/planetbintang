@@ -1176,6 +1176,7 @@ function tampilkan(daftar){
  const nama=[...new Set(daftar.filter(Boolean))];
  const utama=prioritas.filter(x=>nama.includes(x));
  const sisa=nama.filter(x=>!utama.includes(x));
+ atas.append(buatTautan("PUSAT SISTEM","PB_SISTEM/PB_PUSAT_SISTEM.html"));
  utama.forEach(x=>atas.append(buatMenu(x)));
  sisa.forEach(x=>bawah.append(buatMenu(x)));
 }
