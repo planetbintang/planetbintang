@@ -43,6 +43,25 @@
   <tr><td><b>🧰 Sandbox</b></td><td>Seluruh isi 102 repositori lama telah digabungkan ke root `.` repo ini dan kini menjadi satu sandbox sistem yang utuh.</td></tr>
 </table>
 
+## Direktori Angka PB — Root `.`
+
+Direktori angka pada root repositori menggunakan pola penamaan baku `N_ANGKA_PB`, dengan `N` bernilai 0 sampai 9. Nama ini menjadi identitas direktori kelompok angka dan digunakan pada penjelajah folder, daftar inventaris, serta tautan internal.
+
+| Nama direktori | Lokasi |
+|---|---|
+| `0_ANGKA_PB` | [Buka folder 0](https://github.com/planetbintang/planetbintang/tree/io/0_ANGKA_PB) |
+| `1_ANGKA_PB` | [Buka folder 1](https://github.com/planetbintang/planetbintang/tree/io/1_ANGKA_PB) |
+| `2_ANGKA_PB` | [Buka folder 2](https://github.com/planetbintang/planetbintang/tree/io/2_ANGKA_PB) |
+| `3_ANGKA_PB` | [Buka folder 3](https://github.com/planetbintang/planetbintang/tree/io/3_ANGKA_PB) |
+| `4_ANGKA_PB` | [Buka folder 4](https://github.com/planetbintang/planetbintang/tree/io/4_ANGKA_PB) |
+| `5_ANGKA_PB` | [Buka folder 5](https://github.com/planetbintang/planetbintang/tree/io/5_ANGKA_PB) |
+| `6_ANGKA_PB` | [Buka folder 6](https://github.com/planetbintang/planetbintang/tree/io/6_ANGKA_PB) |
+| `7_ANGKA_PB` | [Buka folder 7](https://github.com/planetbintang/planetbintang/tree/io/7_ANGKA_PB) |
+| `8_ANGKA_PB` | [Buka folder 8](https://github.com/planetbintang/planetbintang/tree/io/8_ANGKA_PB) |
+| `9_ANGKA_PB` | [Buka folder 9](https://github.com/planetbintang/planetbintang/tree/io/9_ANGKA_PB) |
+
+**Aturan pemeliharaan:** seluruh isi, subfolder, dan berkas di dalam direktori angka harus dipertahankan ketika nama atau lokasi diperbarui. Direktori bernama `0_pb` sampai `9_pb` merupakan kelompok terpisah dan tidak diganti namanya oleh aturan ini. Nama direktori angka di atas telah terdaftar pada pohon Git branch `io`; bagian ini mendokumentasikan nama kanonisnya.
+
 <div align="center">
 
 <p align="center">🗂️ <b>Seluruh folder &amp; isinya di root <code>.</code>:</b> <a href="https://github.com/planetbintang/planetbintang/blob/io/DAFTAR_FOLDER.md"><b>DAFTAR_FOLDER.md</b></a> · jelajahi langsung di <a href="https://planetbintang.github.io/planetbintang/JELAJAH_FOLDER.html"><b>JELAJAH_FOLDER.html</b></a> (klik folder untuk masuk sedalam apa pun).</p>
