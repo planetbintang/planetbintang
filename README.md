@@ -737,3 +737,65 @@ Contoh blob yang diperiksa:
 6. Perbarui persentase hanya setelah jumlah sasaran audit dan jumlah keputusan klasifikasi dapat dibuktikan.
 
 **Batas kesimpulan:** pemeriksaan awal ini menemukan banyak pengulangan blob dan pola berkas pointer. Temuan tersebut layak ditindaklanjuti untuk pemeriksaan konsistensi, tetapi tidak cukup untuk menuduh peniruan, mengesahkan keaslian, atau menyatakan tingkat orisinalitas seluruh produk. Tidak ada berkas atau folder yang dihapus maupun diubah selama pemeriksaan ini.
+
+
+
+---
+
+## √ Laporan Pemeriksaan Aktual — Inventaris dan Keaslian Produksi
+
+**Tanggal pemeriksaan:** 2 Januari 2027  
+**Repositori yang diperiksa:** `planetbintang/planetbintang`  
+**Branch:** `io`  
+**Batas pemeriksaan:** dokumen README, dokumen inventaris root, dan manifest pemetaan A_pb sampai Z_pb yang dapat dibaca melalui GitHub. Pemeriksaan ini bukan pemindaian byte demi byte atas 4.669.254 berkas.
+
+### 1. Bukti dokumen yang berhasil dibaca
+
+| Sumber | Hasil pembacaan | Temuan |
+|---|---|---|
+| `README.md` | Berhasil dibaca pada branch `io` | Mencatat 4.669.254 berkas rekursif, 5.039 berkas langsung, dan 316 folder tingkat atas. |
+| `DAFTAR_FOLDER.md` | Berhasil dibaca pada branch `io` | Mencatat 4.650 berkas langsung, 315 folder tingkat atas, dan 4.965 item root. |
+| `DAFTAR_PEMETAAN_REPOSITORI_A_Z_PB.md` | Berhasil dibaca pada branch `io` | Menyatakan manifest adalah peta tujuan; repositori sumber dan isi A_pb sampai Z_pb belum diverifikasi/ belum dipetakan. |
+| `PB.NZ LIST` | Tidak ditemukan pada jalur root yang diperiksa | Tidak dapat dijadikan bukti audit. |
+
+### 2. Ketidaksesuaian inventaris yang ditemukan
+
+| Indikator | README | DAFTAR_FOLDER.md | Selisih |
+|---|---:|---:|---:|
+| Berkas langsung di root | 5.039 | 4.650 | 389 |
+| Folder tingkat atas | 316 | 315 | 1 |
+| Total item root menurut DAFTAR_FOLDER.md | — | 4.965 | — |
+
+**Kesimpulan:** dua dokumen inventaris belum konsisten. Angka 4.669.254 tetap merupakan angka yang tercantum dalam README, tetapi belum dapat dinyatakan sebagai jumlah terkini yang telah dihitung ulang dalam pemeriksaan ini. Lakukan regenerasi inventaris dari satu snapshot commit yang sama, lalu samakan metode penghitungan dan pengecualian metadata.
+
+### 3. Temuan struktur dan pemetaan
+
+- Dokumen `DAFTAR_FOLDER.md` menampilkan `.git/` sebagai folder root dengan 15 item internal. Metadata internal Git bukan produk aplikasi dan harus dikeluarkan dari penghitungan produk. Keberadaan entri ini juga perlu ditelusuri untuk memastikan inventaris tidak mencampur metadata lingkungan kerja dengan isi repositori yang diterbitkan.
+- Manifest `DAFTAR_PEMETAAN_REPOSITORI_A_Z_PB.md` secara eksplisit menyebut dirinya sebagai manifest pemetaan, bukan bukti penyalinan. Status sumber dan isi A_pb sampai Z_pb masih tercatat belum diverifikasi/belum dipetakan.
+- Dokumen inventaris dan manifest yang berhasil dibaca tidak menyediakan catatan audit per produk berupa hash, pembuat, riwayat sumber, lisensi, atribusi, dan pembanding independen.
+
+### 4. Hasil klasifikasi keaslian yang dapat dipertanggungjawabkan
+
+| Kategori | Jumlah terverifikasi dari pemeriksaan ini | Persentase |
+|---|---:|---:|
+| Produk ASLI | Belum dapat ditetapkan | Belum dapat dihitung |
+| Produk SALINAN / TIRUAN | Belum dapat ditetapkan | Belum dapat dihitung |
+| Produk BELUM DAPAT DIPASTIKAN | Belum dapat dihitung | Belum dapat dihitung |
+| Berkas yang telah diaudit keasliannya satu per satu | 0 | 0% dari target audit berkas |
+
+**Penting:** angka 0 di baris terakhir berarti belum ada audit keaslian per berkas yang diselesaikan dan direkam dalam laporan ini. Angka tersebut bukan bukti bahwa seluruh berkas asli, bukan pula bukti bahwa tidak ada salinan. Karena jumlah kandidat produk belum dipisahkan dari jumlah berkas, persentase ASLI dan SALINAN/TIRUAN tidak boleh dihitung menggunakan total berkas sebagai penyebut.
+
+### 5. Batas teknis pemeriksaan dan pekerjaan yang masih diperlukan
+
+Pemeriksaan dokumen ini belum membaca seluruh isi 4,6 juta berkas, belum menghitung hash setiap berkas, belum membandingkan kode/aset dengan sumber eksternal, dan belum memeriksa riwayat seluruh repositori sumber. Pencarian kode yang tersedia pada koneksi GitHub tidak memberikan hasil yang dapat dipakai untuk menyimpulkan keaslian branch `io`; pencarian tersebut tidak menjadi bukti bahwa duplikasi tidak ada.
+
+Agar persentase keaslian dapat diterbitkan, audit lanjutan harus:
+1. Mengunci SHA commit branch `io` sebagai snapshot pemeriksaan.
+2. Membuat inventaris yang mengecualikan metadata Git, hasil bangun sementara, cache, dan berkas nonproduk; semua pengecualian dicatat.
+3. Mengelompokkan berkas menjadi kandidat produk, komponen, dependensi pihak ketiga, dokumentasi, aset, data, konfigurasi, dan nonproduk.
+4. Menghitung hash dan mendeteksi duplikasi identik di dalam repositori; duplikasi identik hanya merupakan indikasi salinan internal, bukan otomatis pelanggaran atau tiruan.
+5. Memeriksa lisensi, atribusi, riwayat commit, sumber kode/aset, dan pembanding yang sah untuk setiap kandidat produk.
+6. Meminta tinjauan manusia untuk kemiripan substansial dan hasil yang ambigu.
+7. Menerbitkan jumlah selesai, belum diperiksa, asli terverifikasi, salinan/tiruan terverifikasi, serta persentase dengan penyebut yang jelas.
+
+**Status akhir pemeriksaan tanggal 2 Januari 2027:** pemeriksaan dokumentasi dan konsistensi inventaris telah dilakukan; ditemukan selisih 389 berkas langsung dan 1 folder antara dua dokumen. Audit keaslian produk untuk keseluruhan jutaan berkas **belum selesai**. Tidak ada klaim persentase asli/tiruan yang dibuat tanpa bukti. Tidak ada berkas produk yang dihapus atau diubah sebagai bagian dari pemeriksaan ini.
