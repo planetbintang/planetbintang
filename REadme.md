@@ -22,7 +22,7 @@ Repositori utama dan pusat dokumentasi sistem Planetbintang.
 | Situs GitHub Pages | https://planetbintang.github.io/planetbintang/ |
 | Bahasa | Indonesia |
 
-## Hirarki Terpadu |√PLANETBINTANG|
+## Hirarki |√PLANETBINTANG|
 
 Dua bagan ditampilkan bersampingan. Bagan 1 memuat hirarki empat jalur langsung dari pusat `|√PLANETBINTANG|` melalui `|_.PB/_|`. Jalur pertama ditulis `_.PB/GitHub`, sehingga GitHub menjadi bagian dari jalur PB, bukan jalur cabang tersendiri. Bagan 2 adalah bagan hirarki pusat dan integrasi yang sebelumnya berada di sebelah kiri, dipindahkan ke sebelah kanan.
 
