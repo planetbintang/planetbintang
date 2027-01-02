@@ -278,6 +278,31 @@ input[type=text]:focus,textarea:focus{border-color:var(--acc2)}
 @keyframes vospin{ to{ transform:rotate(360deg);} }
 @media (max-width:900px){ .dock-ic{ width:46px; height:46px; font-size:22px; } }
 
+
+/* ===== ACTIVE LAUNCHER ===== */
+.hero{ pointer-events:none; }
+.hero .core, .hero h1{ pointer-events:auto; cursor:pointer; }
+.hero .core:hover, .hero h1:hover{ filter:brightness(1.25); }
+.hero-hub{
+  margin:16px auto 0; pointer-events:auto; width:min(640px,94vw);
+  display:flex; flex-wrap:wrap; gap:9px; justify-content:center;
+  padding:12px; border-radius:20px;
+  background:linear-gradient(180deg, rgba(30,64,140,.55), rgba(12,30,76,.55));
+  border:1px solid rgba(150,190,255,.4); box-shadow:var(--shadow); backdrop-filter:blur(8px);
+}
+.hub-btn{ display:flex; flex-direction:column; align-items:center; gap:5px; width:74px; padding:4px 2px; border-radius:14px; }
+.hub-btn:hover{ background:rgba(120,170,255,.18); }
+.hub-btn small{ font-size:10px; color:#dbe9ff; text-align:center; line-height:1.15; }
+.hub-ic{ width:50px; height:50px; font-size:23px; }
+.launch-btn{
+  display:inline-grid; place-items:center; width:26px; height:26px; border-radius:9px;
+  font-size:13px; flex:0 0 auto;
+}
+.win-head .launch-btn:hover{ filter:brightness(1.2); }
+.win[data-launch]{ cursor:pointer; }
+.win[data-launch]:focus-visible{ outline:3px solid var(--acc2); outline-offset:2px; }
+.hero .core:focus-visible, .hero h1:focus-visible{ outline:3px solid var(--acc2); outline-offset:4px; border-radius:12px; }
+
 </style>
 </head>
 <body>
@@ -301,10 +326,23 @@ input[type=text]:focus,textarea:focus{border-color:var(--acc2)}
 
 <main class="desktop" id="desktop">
   <section class="hero" aria-label="Inti sistem">
-    <div class="core" aria-hidden="true">√</div>
-    <h1>√OS</h1>
+    <div class="core" tabindex="0" role="button" title="Klik untuk meluncurkan Sistem Komponen Lengkap √OS |√|" aria-label="Buka Sistem Komponen Lengkap">√</div>
+    <h1 tabindex="0" role="button" title="Klik untuk meluncurkan Sistem Komponen Lengkap √OS |√|" aria-label="Buka Sistem Komponen Lengkap">√OS</h1>
     <p>Sistem Operasi berintikan <b>|√|</b> — sistemnya adalah <b>Sistem √OS</b> dan VPS dengan komponen-komponen lengkap sesuai seluruh isi sistem. Sistem operasi yang berfungsi baik memiliki sistem komponen lengkap.</p>
     <a class="url" href="https://github.com/planetbintang/planetbintang" target="_blank" rel="noopener">https://github.com/planetbintang/planetbintang</a>
+    <div class="hero-hub" aria-label="Hub peluncur √OS">
+      <button class="hub-btn" data-open="win-sistem" title="Klik untuk meluncurkan Sistem Komponen Lengkap"><span class="ic7d hub-ic gold">🧭</span><small>Sistem |√|</small></button>
+      <button class="hub-btn" data-open="win-file" title="Klik untuk meluncurkan Manajer File"><span class="ic7d hub-ic">🗂️</span><small>Manajer File</small></button>
+      <button class="hub-btn" data-open="win-dokumen" title="Klik untuk meluncurkan Pembuat Dokumen"><span class="ic7d hub-ic green">📄</span><small>Dokumen</small></button>
+      <button class="hub-btn" data-open="win-jaringan" title="Klik untuk meluncurkan Jaringan &amp; Layar Live"><span class="ic7d hub-ic violet">🌐</span><small>Jaringan Live</small></button>
+      <button class="hub-btn" data-open="win-log" title="Klik untuk meluncurkan Pusat Catatan Log"><span class="ic7d hub-ic gold">✍️</span><small>Catatan Log</small></button>
+      <button class="hub-btn" data-open="win-scada" title="Klik untuk meluncurkan Tabel Matrix SCADA"><span class="ic7d hub-ic grey">⚙️</span><small>SCADA</small></button>
+      <button class="hub-btn" data-open="win-meter" title="Klik untuk meluncurkan Bar Meter Meter"><span class="ic7d hub-ic pink">📊</span><small>Bar Meter</small></button>
+      <button class="hub-btn" data-open="win-kalender" title="Klik untuk meluncurkan Kalender PEBA"><span class="ic7d hub-ic green">📅</span><small>Kalender</small></button>
+      <button class="hub-btn" data-open="win-waktu" title="Klik untuk meluncurkan Waktu PEBA"><span class="ic7d hub-ic">🕐</span><small>Waktu</small></button>
+      <button class="hub-btn" data-open="win-cuaca" title="Klik untuk meluncurkan Cuaca &amp; Lokasi PEBA"><span class="ic7d hub-ic gold">☀️</span><small>Cuaca</small></button>
+      <button class="hub-btn" data-open="win-gambar" title="Klik untuk meluncurkan Gambar &amp; Catatan"><span class="ic7d hub-ic violet">🖼️</span><small>Gambar</small></button>
+    </div>
   </section>
 
   <aside class="dock" aria-label="Dok aplikasi">
@@ -323,8 +361,8 @@ input[type=text]:focus,textarea:focus{border-color:var(--acc2)}
     </div>
   </aside>
 
-  <section class="win" id="win-ikon" data-win style="left:170px;top:18px;width:360px">
-    <div class="win-head"><span class="plus">✥</span><span>◎</span><span class="title">BARIS IKON UTAMA</span><button class="win-close" data-close aria-label="Tutup">✕</button></div>
+  <section class="win" id="win-ikon" data-win data-launch="win-ikon" tabindex="0" role="button" title="Klik untuk meluncurkan BARIS IKON UTAMA" aria-label="Luncurkan BARIS IKON UTAMA" style="left:170px;top:18px;width:360px">
+    <div class="win-head"><span class="plus">✥</span><span>◎</span><span class="title">BARIS IKON UTAMA</span><button class="launch-btn ic7d" data-launch-btn="win-ikon" title="Klik untuk meluncurkan BARIS IKON UTAMA" aria-label="Luncurkan BARIS IKON UTAMA">🚀</button><button class="win-close" data-close aria-label="Tutup">✕</button></div>
     <div class="win-body">
       <div class="icon-row">
         <div class="app-tile"><button class="tile ic7d violet" data-open="win-gambar" aria-label="Media">🎬</button><small>Media</small></div>
@@ -337,8 +375,8 @@ input[type=text]:focus,textarea:focus{border-color:var(--acc2)}
     </div>
   </section>
 
-  <section class="win" id="win-meter" data-win style="left:560px;top:16px;width:330px">
-    <div class="win-head"><span class="plus">✥</span><span>📊</span><span class="title">BAR METER METER</span><button class="win-close" data-close aria-label="Tutup">✕</button></div>
+  <section class="win" id="win-meter" data-win data-launch="win-meter" tabindex="0" role="button" title="Klik untuk meluncurkan BAR METER METER" aria-label="Luncurkan BAR METER METER" style="left:560px;top:16px;width:330px">
+    <div class="win-head"><span class="plus">✥</span><span>📊</span><span class="title">BAR METER METER</span><button class="launch-btn ic7d" data-launch-btn="win-meter" title="Klik untuk meluncurkan BAR METER METER" aria-label="Luncurkan BAR METER METER">🚀</button><button class="win-close" data-close aria-label="Tutup">✕</button></div>
     <div class="win-body">
       <div class="meter-wrap">
         <div>
@@ -352,8 +390,8 @@ input[type=text]:focus,textarea:focus{border-color:var(--acc2)}
     </div>
   </section>
 
-  <section class="win" id="win-gambar" data-win style="left:900px;top:90px;width:390px">
-    <div class="win-head"><span class="plus">✥</span><span>🖼️</span><span class="title">GAMBAR &amp; CATATAN</span><button class="win-close" data-close aria-label="Tutup">✕</button></div>
+  <section class="win" id="win-gambar" data-win data-launch="win-gambar" tabindex="0" role="button" title="Klik untuk meluncurkan GAMBAR &amp; CATATAN" aria-label="Luncurkan GAMBAR &amp; CATATAN" style="left:900px;top:90px;width:390px">
+    <div class="win-head"><span class="plus">✥</span><span>🖼️</span><span class="title">GAMBAR &amp; CATATAN</span><button class="launch-btn ic7d" data-launch-btn="win-gambar" title="Klik untuk meluncurkan GAMBAR &amp; CATATAN" aria-label="Luncurkan GAMBAR &amp; CATATAN">🚀</button><button class="win-close" data-close aria-label="Tutup">✕</button></div>
     <div class="win-body">
       <div class="seg" role="tablist" aria-label="Gambar atau Catatan">
         <button id="segGambar" class="on" role="tab">🖼️ Gambar</button>
@@ -383,8 +421,8 @@ input[type=text]:focus,textarea:focus{border-color:var(--acc2)}
     </div>
   </section>
 
-  <section class="win" id="win-scada" data-win style="left:230px;top:250px;width:480px">
-    <div class="win-head"><span class="plus">✥</span><span>🧩</span><span class="title">TABEL MATRIX SCADA</span><span class="mini">PEBA</span><button class="win-close" data-close aria-label="Tutup">✕</button></div>
+  <section class="win" id="win-scada" data-win data-launch="win-scada" tabindex="0" role="button" title="Klik untuk meluncurkan TABEL MATRIX SCADA" aria-label="Luncurkan TABEL MATRIX SCADA" style="left:230px;top:250px;width:480px">
+    <div class="win-head"><span class="plus">✥</span><span>🧩</span><span class="title">TABEL MATRIX SCADA</span><span class="mini">PEBA</span><button class="launch-btn ic7d" data-launch-btn="win-scada" title="Klik untuk meluncurkan TABEL MATRIX SCADA" aria-label="Luncurkan TABEL MATRIX SCADA">🚀</button><button class="win-close" data-close aria-label="Tutup">✕</button></div>
     <div class="win-body">
       <div class="tabs" id="scadaTabs">
         <button class="tab on" data-tab="semua">+ Tab</button>
@@ -412,8 +450,8 @@ input[type=text]:focus,textarea:focus{border-color:var(--acc2)}
     </div>
   </section>
 
-  <section class="win" id="win-kalender" data-win style="left:620px;top:320px;width:340px">
-    <div class="win-head"><span class="plus">✥</span><span>📅</span><span class="title">KALENDER PEBA</span><button class="win-close" data-close aria-label="Tutup">✕</button></div>
+  <section class="win" id="win-kalender" data-win data-launch="win-kalender" tabindex="0" role="button" title="Klik untuk meluncurkan KALENDER PEBA" aria-label="Luncurkan KALENDER PEBA" style="left:620px;top:320px;width:340px">
+    <div class="win-head"><span class="plus">✥</span><span>📅</span><span class="title">KALENDER PEBA</span><button class="launch-btn ic7d" data-launch-btn="win-kalender" title="Klik untuk meluncurkan KALENDER PEBA" aria-label="Luncurkan KALENDER PEBA">🚀</button><button class="win-close" data-close aria-label="Tutup">✕</button></div>
     <div class="win-body">
       <div class="cal-title" id="calTitle">—</div>
       <div class="cal" id="calGrid" aria-label="Kalender bulan ini"></div>
@@ -421,8 +459,8 @@ input[type=text]:focus,textarea:focus{border-color:var(--acc2)}
     </div>
   </section>
 
-  <section class="win" id="win-waktu" data-win style="left:150px;top:520px;width:360px">
-    <div class="win-head"><span class="plus">✥</span><span>🕐</span><span class="title">WAKTU PEBA</span><button class="win-close" data-close aria-label="Tutup">✕</button></div>
+  <section class="win" id="win-waktu" data-win data-launch="win-waktu" tabindex="0" role="button" title="Klik untuk meluncurkan WAKTU PEBA" aria-label="Luncurkan WAKTU PEBA" style="left:150px;top:520px;width:360px">
+    <div class="win-head"><span class="plus">✥</span><span>🕐</span><span class="title">WAKTU PEBA</span><button class="launch-btn ic7d" data-launch-btn="win-waktu" title="Klik untuk meluncurkan WAKTU PEBA" aria-label="Luncurkan WAKTU PEBA">🚀</button><button class="win-close" data-close aria-label="Tutup">✕</button></div>
     <div class="win-body" style="text-align:center;padding-top:16px;padding-bottom:16px">
       <div class="clock-big"><span id="clockHMS">--:--</span><small id="clockSec">:--</small></div>
       <div class="clock-date" id="clockDate">—</div>
@@ -430,8 +468,8 @@ input[type=text]:focus,textarea:focus{border-color:var(--acc2)}
     </div>
   </section>
 
-  <section class="win" id="win-cuaca" data-win style="left:760px;top:560px;width:380px">
-    <div class="win-head"><span class="plus">✥</span><span>☀️</span><span class="title">CUACA &amp; LOKASI PEBA</span><button class="win-close" data-close aria-label="Tutup">✕</button></div>
+  <section class="win" id="win-cuaca" data-win data-launch="win-cuaca" tabindex="0" role="button" title="Klik untuk meluncurkan CUACA &amp; LOKASI PEBA" aria-label="Luncurkan CUACA &amp; LOKASI PEBA" style="left:760px;top:560px;width:380px">
+    <div class="win-head"><span class="plus">✥</span><span>☀️</span><span class="title">CUACA &amp; LOKASI PEBA</span><button class="launch-btn ic7d" data-launch-btn="win-cuaca" title="Klik untuk meluncurkan CUACA &amp; LOKASI PEBA" aria-label="Luncurkan CUACA &amp; LOKASI PEBA">🚀</button><button class="win-close" data-close aria-label="Tutup">✕</button></div>
     <div class="win-body">
       <div class="wx">
         <div style="flex:1;min-width:0">
@@ -455,8 +493,8 @@ input[type=text]:focus,textarea:focus{border-color:var(--acc2)}
     </div>
   </section>
 
-  <section class="win hidden" id="win-file" data-win style="left:300px;top:120px;width:520px">
-    <div class="win-head"><span class="plus">✥</span><span>🗂️</span><span class="title">MANAJER FILE · |√|</span><button class="win-close" data-close aria-label="Tutup">✕</button></div>
+  <section class="win hidden" id="win-file" data-win data-launch="win-file" tabindex="0" role="button" title="Klik untuk meluncurkan MANAJER FILE" aria-label="Luncurkan MANAJER FILE" style="left:300px;top:120px;width:520px">
+    <div class="win-head"><span class="plus">✥</span><span>🗂️</span><span class="title">MANAJER FILE · |√|</span><button class="launch-btn ic7d" data-launch-btn="win-file" title="Klik untuk meluncurkan MANAJER FILE" aria-label="Luncurkan MANAJER FILE">🚀</button><button class="win-close" data-close aria-label="Tutup">✕</button></div>
     <div class="win-body">
       <div class="row" style="margin-bottom:10px"><span>📍</span><span class="grow" id="filePath">planetbintang/planetbintang · root (.) · branch io</span><span class="chip blue" id="fileCount">…</span></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
@@ -475,8 +513,8 @@ input[type=text]:focus,textarea:focus{border-color:var(--acc2)}
     </div>
   </section>
 
-  <section class="win hidden" id="win-dokumen" data-win style="left:340px;top:150px;width:500px">
-    <div class="win-head"><span class="plus">✥</span><span>📄</span><span class="title">PEMBUAT DOKUMEN PEBA</span><button class="win-close" data-close aria-label="Tutup">✕</button></div>
+  <section class="win hidden" id="win-dokumen" data-win data-launch="win-dokumen" tabindex="0" role="button" title="Klik untuk meluncurkan PEMBUAT DOKUMEN PEBA" aria-label="Luncurkan PEMBUAT DOKUMEN PEBA" style="left:340px;top:150px;width:500px">
+    <div class="win-head"><span class="plus">✥</span><span>📄</span><span class="title">PEMBUAT DOKUMEN PEBA</span><button class="launch-btn ic7d" data-launch-btn="win-dokumen" title="Klik untuk meluncurkan PEMBUAT DOKUMEN PEBA" aria-label="Luncurkan PEMBUAT DOKUMEN PEBA">🚀</button><button class="win-close" data-close aria-label="Tutup">✕</button></div>
     <div class="win-body">
       <input type="text" id="docTitle" placeholder="Judul dokumen" style="width:100%;margin-bottom:9px">
       <textarea class="note-area" id="docBody" placeholder="Tulis isi dokumen…"></textarea>
@@ -490,8 +528,8 @@ input[type=text]:focus,textarea:focus{border-color:var(--acc2)}
     </div>
   </section>
 
-  <section class="win hidden" id="win-jaringan" data-win style="left:380px;top:180px;width:500px">
-    <div class="win-head"><span class="plus">✥</span><span>🌐</span><span class="title">JARINGAN &amp; LAYAR LIVE · PEBA</span><button class="win-close" data-close aria-label="Tutup">✕</button></div>
+  <section class="win hidden" id="win-jaringan" data-win data-launch="win-jaringan" tabindex="0" role="button" title="Klik untuk meluncurkan JARINGAN &amp; LAYAR LIVE" aria-label="Luncurkan JARINGAN &amp; LAYAR LIVE" style="left:380px;top:180px;width:500px">
+    <div class="win-head"><span class="plus">✥</span><span>🌐</span><span class="title">JARINGAN &amp; LAYAR LIVE · PEBA</span><button class="launch-btn ic7d" data-launch-btn="win-jaringan" title="Klik untuk meluncurkan JARINGAN &amp; LAYAR LIVE" aria-label="Luncurkan JARINGAN &amp; LAYAR LIVE">🚀</button><button class="win-close" data-close aria-label="Tutup">✕</button></div>
     <div class="win-body">
       <div class="list" id="netList">
         <div class="row"><span>🌐</span><span class="grow">GitHub Planetbintang <small>· github.com/planetbintang</small></span><span class="chip" id="netGithub">…</span></div>
@@ -510,8 +548,8 @@ input[type=text]:focus,textarea:focus{border-color:var(--acc2)}
     </div>
   </section>
 
-  <section class="win hidden" id="win-log" data-win style="left:420px;top:210px;width:500px">
-    <div class="win-head"><span class="plus">✥</span><span>✍️</span><span class="title">PUSAT CATATAN LOG · PEBA</span><button class="win-close" data-close aria-label="Tutup">✕</button></div>
+  <section class="win hidden" id="win-log" data-win data-launch="win-log" tabindex="0" role="button" title="Klik untuk meluncurkan PUSAT CATATAN LOG" aria-label="Luncurkan PUSAT CATATAN LOG" style="left:420px;top:210px;width:500px">
+    <div class="win-head"><span class="plus">✥</span><span>✍️</span><span class="title">PUSAT CATATAN LOG · PEBA</span><button class="launch-btn ic7d" data-launch-btn="win-log" title="Klik untuk meluncurkan PUSAT CATATAN LOG" aria-label="Luncurkan PUSAT CATATAN LOG">🚀</button><button class="win-close" data-close aria-label="Tutup">✕</button></div>
     <div class="win-body">
       <div style="display:flex;gap:8px;margin-bottom:10px">
         <input type="text" id="logInput" placeholder="Tulis catatan log baru…" style="flex:1;min-width:120px">
@@ -526,8 +564,8 @@ input[type=text]:focus,textarea:focus{border-color:var(--acc2)}
     </div>
   </section>
 
-  <section class="win hidden" id="win-sistem" data-win style="left:260px;top:110px;width:560px">
-    <div class="win-head"><span class="plus">✥</span><span>🧭</span><span class="title">SISTEM KOMPONEN LENGKAP · √OS |√|</span><button class="win-close" data-close aria-label="Tutup">✥</button></div>
+  <section class="win hidden" id="win-sistem" data-win data-launch="win-sistem" tabindex="0" role="button" title="Klik untuk meluncurkan SISTEM KOMPONEN LENGKAP" aria-label="Luncurkan SISTEM KOMPONEN LENGKAP" style="left:260px;top:110px;width:560px">
+    <div class="win-head"><span class="plus">✥</span><span>🧭</span><span class="title">SISTEM KOMPONEN LENGKAP · √OS |√|</span><button class="launch-btn ic7d" data-launch-btn="win-sistem" title="Klik untuk meluncurkan SISTEM KOMPONEN LENGKAP" aria-label="Luncurkan SISTEM KOMPONEN LENGKAP">🚀</button><button class="win-close" data-close aria-label="Tutup">✥</button></div>
     <div class="win-body">
       <p style="margin:0 0 10px;color:#cfe2ff;font-size:13px;line-height:1.65">Sistem Operasi yang berfungsi baik memiliki <b>sistem komponen lengkap</b>. Berikut seluruh komponen √OS berintikan <b>|√|</b> beserta fungsinya:</p>
       <div class="row" style="margin-bottom:10px"><span id="syncIcon">√</span><span class="grow" id="syncStatus">Sinkronisasi dari seluruh folder dan berkas belum dijalankan — klik “Sinkronkan Sekarang”.</span><span class="chip blue" id="syncCount">0 berkas</span></div>
@@ -1011,6 +1049,42 @@ async function syncEntireSystem(){
 ["syncNow","syncNow2"].forEach(id=>{
   const b = document.getElementById(id);
   if(b) b.addEventListener("click", syncEntireSystem);
+});
+
+
+/* ---------- ACTIVE LAUNCHER: klik box = luncurkan/fokuskan fiturnya ---------- */
+const LAUNCH_NAMES = {
+  "win-meter":"Bar Meter Meter","win-gambar":"Gambar & Catatan","win-scada":"Tabel Matrix SCADA",
+  "win-kalender":"Kalender PEBA","win-waktu":"Waktu PEBA","win-cuaca":"Cuaca & Lokasi PEBA",
+  "win-file":"Manajer File","win-dokumen":"Pembuat Dokumen","win-jaringan":"Jaringan & Layar Live",
+  "win-log":"Pusat Catatan Log","win-sistem":"Sistem Komponen Lengkap","win-ikon":"Baris Ikon Utama"
+};
+function launchWin(id){
+  const win = document.getElementById(id);
+  if(!win) return;
+  const wasHidden = win.classList.contains("hidden");
+  openWin(id);
+  if(wasHidden) toast("Meluncurkan " + (LAUNCH_NAMES[id]||id) + " · √OS |√|");
+}
+document.addEventListener("click", (e)=>{
+  const lb = e.target.closest("[data-launch-btn]");
+  if(lb){ e.stopPropagation(); launchWin(lb.dataset.launchBtn); return; }
+  const core = e.target.closest(".hero .core, .hero h1");
+  if(core){ launchWin("win-sistem"); return; }
+  const box = e.target.closest(".win[data-launch]");
+  if(box){
+    if(e.target.closest("[data-close],input,textarea,select,a,button")) return;
+    launchWin(box.dataset.launch);
+  }
+});
+document.addEventListener("keydown", (e)=>{
+  const t = e.target;
+  const isCore = t.classList && (t.classList.contains("core") || t.tagName==="H1");
+  const isBox = t.classList && t.classList.contains("win") && t.dataset.launch;
+  if((e.key==="Enter" || e.key===" ") && (isCore || isBox)){
+    e.preventDefault();
+    launchWin(isCore ? "win-sistem" : t.dataset.launch);
+  }
 });
 
 const SEARCH_TARGETS = {
