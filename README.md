@@ -823,6 +823,7 @@ Pusat sistem `|√PLANETBINTANG|` mendokumentasikan empat jalur langsung pada ti
              │   └── ./
              │
              └── ./
+                 ├── Readme.planetbintang
                  ├── |√☑️teksangkasimbol_|
                  ├── |√PB|
                  └── |√pb|
