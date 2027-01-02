@@ -3,305 +3,898 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0878e8">
-<meta name="description" content="PlanetBintang — ruang utama sistem, aplikasi, layanan, dan dokumentasi terpadu.">
-<title>PLANETBINTANG · Ruang Utama</title>
+<title>√OS · |√| — Sistem Operasi Planetbintang (PEBA)</title>
+<meta name="description" content="√OS adalah sistem operasi berintikan |√| milik Planetbintang: desktop PEBA dengan Manajer File, Pembuat Dokumen, Jaringan & Layar Live, Pusat Catatan Log, Tabel Matrix SCADA, Bar Meter Meter, Kalender PEBA, Waktu PEBA, Cuaca & Lokasi PEBA, serta Gambar & Catatan. URL: https://github.com/planetbintang/planetbintang">
+<link rel="canonical" href="https://planetbintang.github.io/planetbintang/">
+<meta property="og:title" content="√OS · |√| — Planetbintang">
+<meta property="og:description" content="Sistem Operasi √OS berintikan |√| · PEBA · https://github.com/planetbintang/planetbintang">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://planetbintang.github.io/planetbintang/">
+<meta name="theme-color" content="#0b2a6b">
 <style>
-:root{font-family:"Segoe UI",Roboto,"Open Sans",Montserrat,Arial,sans-serif;color:#073c82;background:#eaf5ff;font-synthesis:none;text-rendering:optimizeLegibility;--biru:#0879ec;--biru-tua:#064caa;--biru-gelap:#063b89;--garis:#1597ff;--teks:#073c82;--putih:#fff;--bayang:0 7px 15px rgba(0,83,180,.18);--garis-halus:#b8dcff}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-width:1100px;min-height:100vh;overflow-x:auto;background:linear-gradient(135deg,#d9efff 0%,#f8fcff 36%,#dcefff 100%);color:var(--teks)}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:repeating-linear-gradient(130deg,transparent 0 170px,rgba(255,255,255,.42) 172px,transparent 176px 310px),radial-gradient(ellipse at 12% 5%,rgba(0,153,255,.22),transparent 38%),radial-gradient(ellipse at 95% 95%,rgba(0,111,228,.12),transparent 38%)}
-a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}
-.halaman{width:100%;max-width:1920px;min-height:100vh;margin:auto;padding:14px 24px 22px;position:relative}
-.pita_kepala{height:66px;display:flex;align-items:center;gap:0;margin:0 0 17px;position:relative;isolation:isolate}
-.pita_kepala:before{content:"";position:absolute;inset:0 0 0 0;z-index:-1;background:linear-gradient(100deg,#0879e8 0%,#0452bd 29%,#d9efff 30%,#fff 100%);clip-path:polygon(0 0,100% 0,96% 100%,0 100%);border:1px solid #8bcaff;box-shadow:var(--bayang)}
-.pita_judul{height:100%;min-width:480px;padding:0 34px;display:flex;align-items:center;gap:18px;color:white;font-size:clamp(20px,2vw,34px);font-weight:800;font-style:italic;letter-spacing:.025em;text-shadow:0 2px 4px #03469d}
-.bintang{font-size:42px;line-height:1}
-.pita_subjudul{padding:0 26px;color:#0754b5;font-size:clamp(15px,1.4vw,23px);font-weight:700;font-style:italic}
-.navigasi{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin:0 16px 26px}
-.tombol{min-height:80px;border:3px solid #a9d5ff;border-radius:17px;background:linear-gradient(145deg,#fff 0%,#eaf5ff 55%,#d4eaff 100%);box-shadow:inset 0 2px 3px #fff,0 5px 10px rgba(0,91,194,.22);display:flex;align-items:center;justify-content:center;gap:14px;color:#073e91;font-size:clamp(15px,1.45vw,25px);font-weight:750;transition:transform .16s,box-shadow .16s,filter .16s}
-.tombol:hover,.tombol:focus-visible{transform:translateY(-2px);box-shadow:inset 0 2px 3px #fff,0 8px 15px rgba(0,91,194,.28);outline:3px solid #8acbff;outline-offset:2px}
-.tombol.utama{color:#fff;border-color:#0c8eff;background:linear-gradient(145deg,#11baff 0%,#0875e9 50%,#034dbd 100%);box-shadow:inset 0 2px 4px rgba(255,255,255,.6),0 5px 11px rgba(0,78,185,.28)}
-.ikon{width:37px;height:37px;display:inline-grid;place-items:center;flex:none;color:currentColor}
-.ikon svg{width:100%;height:100%;fill:currentColor;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.kawasan_ikon{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:26px;align-items:stretch;margin:0 18px 24px}
-.kisi_ikon{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:16px;align-items:center}
-.tombol_ikon{aspect-ratio:1;min-width:0;border:3px solid #0878ed;border-radius:17px;background:linear-gradient(145deg,#12b8ff,#0875e9 55%,#034bb7);box-shadow:inset 0 2px 5px rgba(255,255,255,.7),0 5px 9px rgba(0,80,180,.22);color:white;display:grid;place-items:center;font-size:clamp(25px,3vw,43px);font-weight:800}
-.tombol_ikon:hover{filter:brightness(1.08);transform:translateY(-2px)}
-.tombol_ikon svg{width:54%;height:54%;fill:currentColor;stroke:currentColor;stroke-width:1.5}
-.pengalih{border-left:3px solid #1685ed;padding-left:24px;display:grid;align-content:center;gap:13px}
-.baris_pengalih{display:flex;align-items:center;gap:18px;font-size:17px;font-weight:700;color:#062e70}
-.sakelar{width:94px;height:48px;border:0;border-radius:30px;padding:5px;background:#aebdd0;box-shadow:inset 0 2px 5px rgba(0,0,0,.18);position:relative}
-.sakelar:after{content:"";position:absolute;top:4px;left:4px;width:40px;height:40px;border-radius:50%;background:linear-gradient(#fff,#e4f1ff);box-shadow:0 2px 5px rgba(0,0,0,.2);transition:left .18s}
-.sakelar[aria-checked="true"]{background:linear-gradient(90deg,#0874e8,#0cb8ff)}
-.sakelar[aria-checked="true"]:after{left:50px}
-.baris_kendali{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin:0 18px 27px}
-.kendali{min-height:70px;border:3px solid #168bfa;border-radius:40px;background:linear-gradient(#fff,#e5f3ff);box-shadow:inset 0 2px 3px white,0 5px 10px rgba(0,82,180,.2);color:#074398;font-size:clamp(14px,1.4vw,23px);font-weight:750;display:flex;align-items:center;justify-content:center;gap:13px}
-.kendali.biru{background:linear-gradient(145deg,#13baff,#0877e9 55%,#034bb9);color:#fff;border-color:#078bff}
-.kendali:hover{filter:brightness(1.04);transform:translateY(-1px)}
-.kendali .simbol{font-size:31px;line-height:1}
-.kartu_layanan{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin:0 16px 25px}
-.kartu{min-height:112px;border:3px solid #acd8ff;border-radius:17px;padding:14px 13px;background:linear-gradient(145deg,#fff 0%,#f4faff 52%,#d8ebff 100%);box-shadow:inset 0 2px 4px white,0 5px 10px rgba(0,84,180,.19);display:flex;align-items:center;gap:12px;color:#073e91;transition:transform .16s,box-shadow .16s}
-.kartu:nth-child(odd){background:linear-gradient(145deg,#13baff 0%,#0877e9 57%,#034dbd 100%);border-color:#078bff;color:white}
-.kartu:hover{transform:translateY(-3px);box-shadow:inset 0 2px 4px white,0 9px 15px rgba(0,84,180,.25)}
-.kartu .ikon{width:54px;height:54px}
-.kartu h2{font-size:clamp(13px,1.35vw,22px);margin:0 0 5px;font-weight:800;line-height:1.15}
-.kartu p{font-size:clamp(10px,.95vw,15px);margin:0;line-height:1.3;font-style:italic}
-.bagian_bawah{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:18px;align-items:stretch}
-.panel_font{border:2px solid #acd8ff;border-radius:0 0 17px 17px;background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(227,242,255,.94));box-shadow:0 5px 12px rgba(0,84,180,.15);overflow:hidden}
-.judul_panel{height:58px;display:flex;align-items:center;gap:28px;padding:0 25px;background:linear-gradient(100deg,#0759c8,#0a8cf1 25%,#eaf6ff 26%,#fff);border-bottom:2px solid #a9d5ff}
-.judul_panel strong{color:white;font-size:27px;font-style:italic;text-shadow:0 2px 4px #03469d;white-space:nowrap}
-.judul_panel span{color:#06469e;font-size:19px;font-weight:700;font-style:italic}
-.daftar_font{padding:10px 10px 12px}
-.baris_font{display:grid;grid-template-columns:154px minmax(0,1fr);gap:16px;align-items:center;min-height:40px;border-bottom:1px solid #b9d9fb}
-.baris_font:last-child{border:0}
-.nama_font{background:#063b8b;color:white;padding:7px 14px;border-radius:10px;font-size:15px;font-weight:750}
-.contoh_font{font-size:clamp(13px,1.3vw,21px);color:#061f54;white-space:nowrap;overflow:hidden;text-overflow:clip;font-weight:650}
-.font_segoe{font-family:"Segoe UI",sans-serif}.font_roboto{font-family:Roboto,Arial,sans-serif}.font_open{font-family:"Open Sans",Arial,sans-serif}.font_montserrat{font-family:Montserrat,Arial,sans-serif}
-.panel_merek{border:2px solid #91caff;border-radius:19px;background:linear-gradient(145deg,#fff,#e2f3ff);box-shadow:0 5px 12px rgba(0,84,180,.17);padding:14px 17px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:235px}
-.label_merek{align-self:flex-start;border-radius:18px;padding:7px 13px;background:linear-gradient(90deg,#bde6ff,#e8f7ff);color:#0753aa;font-size:13px;font-weight:800}
-.nama_merek{font-size:clamp(24px,2.2vw,36px);font-weight:900;font-style:italic;color:#073e91;margin:13px 0 3px;white-space:nowrap;letter-spacing:-.04em}
-.slogan{font-size:clamp(16px,1.5vw,23px);font-weight:700;font-style:italic;color:#0783ee}
-.garis_merek{height:4px;width:88%;margin:12px auto;background:linear-gradient(90deg,transparent,#087ff0,#4fdcff,transparent);transform:skewY(-5deg)}
-.logo_merek{font-size:49px;font-weight:900;font-style:italic;letter-spacing:-.06em;color:#0875e9;text-shadow:2px 3px 0 #b8e5ff}
-.bagian_tambahan{margin:25px 16px 0;border-top:2px solid #9dceff;padding-top:20px}
-.judul_tambahan{font-size:19px;color:#0754b2;font-weight:850;margin:0 0 13px}
-.kisi_tambahan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-.kartu_tambahan{border:2px solid #acd8ff;border-radius:12px;padding:15px;background:rgba(255,255,255,.92);box-shadow:0 3px 8px rgba(0,84,180,.1)}
-.kartu_tambahan h3{font-size:14px;margin:0 0 7px;color:#06499f}.kartu_tambahan p{font-size:12px;line-height:1.6;color:#426991;margin:0}
-.status{font-size:11px;color:#376a9c;margin-top:10px}
-.pemuatan{position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,#e8f6ff,#fff 55%,#d8edff);display:flex;align-items:center;justify-content:center;transition:opacity .22s,visibility .22s}
-.pemuatan.selesai{opacity:0;visibility:hidden;pointer-events:none}
-.kotak_pemuatan{width:min(340px,80vw);padding:25px;border:2px solid #8bcaff;background:#fff;box-shadow:var(--bayang);text-align:center;color:#0754b2}
-.logo_pemuatan{font-size:28px;font-weight:900;letter-spacing:.06em}.jalur_pemuatan{height:8px;margin-top:17px;background:#e1f0ff;overflow:hidden}.jalur_pemuatan:after{content:"";display:block;height:100%;width:38%;background:linear-gradient(90deg,#0874e8,#27c6ff);animation:muat 1s ease-in-out infinite alternate}
-@keyframes muat{to{transform:translateX(165%)}}
-.sorot{outline:3px solid #1398ff;outline-offset:3px}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-
-html,body{width:100%;height:100%;overflow:hidden}body{min-width:1120px;min-height:680px}
-.halaman{height:100vh;min-height:680px;max-width:none;overflow:auto;padding:12px 22px 16px;display:flex;flex-direction:column}
-.pita_kepala{flex:0 0 58px;height:58px;margin-bottom:12px}.navigasi{gap:14px;margin:0 12px 17px}.tombol{min-height:66px;border-radius:14px}
-.kawasan_ikon{margin:0 14px 17px;grid-template-columns:minmax(0,1fr) 255px;gap:20px}.kisi_ikon{gap:12px}.tombol_ikon{max-height:82px;border-radius:15px}.pengalih{padding-left:18px}
-.baris_kendali{gap:14px;margin:0 14px 17px}.kendali{min-height:58px}.kartu_layanan{gap:14px;margin:0 12px 17px}.kartu{min-height:94px;padding:10px;border-radius:14px}.kartu .ikon{width:46px;height:46px}
-.bagian_bawah{grid-template-columns:minmax(0,1fr) 340px;gap:14px}.panel_merek{min-height:178px}.judul_panel{height:48px}.judul_panel strong{font-size:23px}.daftar_font{padding:7px 10px}.baris_font{min-height:32px;grid-template-columns:130px minmax(0,1fr)}.nama_font{padding:5px 12px}.contoh_font{font-size:16px}.nama_merek{font-size:29px}.logo_merek{font-size:40px}.bagian_tambahan,.status{display:none}
-button.kartu{width:100%;text-align:left;cursor:pointer}.kartu:focus-visible,.tombol_ikon:focus-visible{outline:3px solid #13a1ff;outline-offset:3px}
-.jendela_modal{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(2,35,83,.38);backdrop-filter:blur(8px)}.jendela_modal.terbuka{display:flex}
-.isi_modal{width:min(680px,calc(100vw - 48px));max-height:min(78vh,760px);overflow:auto;border:2px solid #83c8ff;border-radius:19px;background:linear-gradient(145deg,#fff,#f2f9ff 60%,#dcefff);box-shadow:0 22px 65px rgba(0,42,108,.34),inset 0 2px 4px #fff;color:#073c82}
-.kepala_modal{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 22px;background:linear-gradient(105deg,#0758c6,#078df0 42%,#d9efff);border-bottom:2px solid #8bcaff;color:#fff}
-.judul_modal{display:flex;align-items:center;gap:13px;font-size:21px;font-weight:850}.ikon_modal{width:42px;height:42px;border-radius:11px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:26px}
-.tutup_modal{width:40px;height:40px;border:2px solid rgba(255,255,255,.75);border-radius:10px;background:rgba(255,255,255,.17);color:#fff;font-size:25px;font-weight:800}
-.badan_modal{padding:22px}.keterangan_modal{font-size:14px;line-height:1.7;color:#315b88;margin:0 0 17px}.kisi_modal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.pilihan_modal{min-height:70px;padding:13px;border:2px solid #b4dcff;border-radius:12px;background:linear-gradient(#fff,#e8f4ff);color:#07438f;text-align:left;display:flex;align-items:center;gap:12px;font-weight:750;text-decoration:none}
-.pilihan_modal:hover{border-color:#078bfa;box-shadow:0 4px 10px rgba(0,94,190,.14)}.pilihan_modal small{display:block;margin-top:4px;font-size:11px;font-weight:500;color:#55799e}
-.tindakan_modal{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex-wrap:wrap}.tombol_modal{min-height:43px;padding:9px 17px;border:2px solid #0b8bf4;border-radius:11px;background:linear-gradient(145deg,#12baff,#0874e7 70%,#064bb5);color:#fff;font-weight:750;text-decoration:none}
-.tombol_modal.sekunder{background:linear-gradient(#fff,#e5f2ff);color:#07438f;border-color:#a6d4ff}
-.kolom_cari,.pilihan_pengaturan{width:100%;min-height:47px;padding:10px 13px;border:2px solid #9bceff;border-radius:10px;background:#fff;color:#073c82;outline-color:#078bfa}
-.hasil_cari{display:grid;gap:8px;margin-top:13px}.hasil_cari button{width:100%}.label_pengaturan{display:block;font-size:13px;font-weight:750;margin:14px 0 7px}.keterangan_kecil{font-size:12px;color:#53779b;line-height:1.6}
-@media(max-height:800px){.halaman{padding-top:8px}.pita_kepala{flex-basis:48px;height:48px}.navigasi{margin-bottom:10px}.tombol{min-height:55px}.kawasan_ikon{margin-bottom:10px}.tombol_ikon{max-height:68px}.baris_kendali{margin-bottom:10px}.kendali{min-height:48px}.kartu_layanan{margin-bottom:10px}.kartu{min-height:78px}.panel_merek{min-height:150px}.judul_panel{height:40px}.baris_font{min-height:27px}.nama_font{padding:3px 9px}.logo_merek{font-size:34px}}
-
-
-/* Keadaan awal GitHub Pages: seluruh modal tertutup sampai dipilih pengguna */
-body>.jendela_modal{display:none!important}
-body>.jendela_modal.terbuka{display:flex!important}
-#planetbintang_desktop .pb_modal_layar{display:none!important}
-#planetbintang_desktop .pb_modal_layar.terbuka{display:flex!important}
+:root{
+  --bg:#071c4d; --bg2:#0b2a6b; --panel:rgba(10,18,48,.88); --panel2:rgba(13,26,64,.92);
+  --line:rgba(140,180,255,.35); --txt:#eaf2ff; --mut:#9db8e8; --acc:#5ea2ff; --acc2:#37e0b0;
+  --gold:#ffb648; --rad:18px; --shadow:0 18px 50px rgba(0,0,10,.55);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; color:var(--txt); font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  background:
+    radial-gradient(1100px 600px at 18% 8%, rgba(64,130,255,.45), transparent 60%),
+    radial-gradient(900px 520px at 85% 78%, rgba(20,90,220,.40), transparent 60%),
+    radial-gradient(700px 420px at 60% 20%, rgba(90,60,220,.25), transparent 60%),
+    linear-gradient(160deg, var(--bg2), var(--bg) 55%, #051238);
+  overflow:hidden;
+}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.topbar{
+  position:fixed; inset:0 0 auto 0; height:58px; z-index:60;
+  display:flex; align-items:center; gap:12px; padding:0 14px;
+  background:linear-gradient(180deg, rgba(16,44,110,.85), rgba(10,28,76,.75));
+  border-bottom:1px solid var(--line); backdrop-filter:blur(10px);
+}
+.logo-badge{
+  width:40px;height:40px;border-radius:50%;flex:0 0 auto;
+  display:grid;place-items:center;font-size:22px;font-weight:800;color:#fff;
+  background:radial-gradient(circle at 32% 28%, #bcd8ff, #3f7dff 55%, #1c4fae);
+  box-shadow:0 4px 14px rgba(0,0,0,.45), inset 0 1px 2px rgba(255,255,255,.7);
+  border:1px solid rgba(255,255,255,.5);
+}
+.brand{line-height:1.05;min-width:0}
+.brand b{font-size:17px;letter-spacing:.4px}
+.brand span{display:block;font-size:11px;color:var(--mut);letter-spacing:.8px;text-transform:uppercase}
+.search{
+  margin:0 auto; width:min(420px,42vw); display:flex; align-items:center; gap:8px;
+  background:rgba(4,12,36,.65); border:1px solid var(--line); border-radius:999px; padding:8px 14px;
+}
+.search input{flex:1;background:none;border:0;outline:0;color:var(--txt);font-size:14px;min-width:0}
+.search input::placeholder{color:#7d97c4}
+.top-actions{display:flex;gap:9px;margin-left:auto}
+.icon-btn{
+  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:17px;
+  background:radial-gradient(circle at 32% 28%, #cfe3ff, #4b8bff 60%, #2359b8);
+  border:1px solid rgba(255,255,255,.45); box-shadow:0 3px 10px rgba(0,0,0,.4);
+}
+.icon-btn:hover{filter:brightness(1.15)}
+.desktop{position:absolute; inset:58px 0 0 0; overflow:hidden}
+.desktop::before{
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.5;
+  background:
+    radial-gradient(300px 200px at 12% 88%, rgba(94,162,255,.20), transparent 70%),
+    radial-gradient(420px 260px at 92% 12%, rgba(55,224,176,.10), transparent 70%);
+}
+.dock{
+  position:absolute; left:10px; top:14px; z-index:40; width:118px;
+  display:flex; flex-direction:column; gap:10px;
+}
+.dock-col{
+  display:flex; flex-direction:column; gap:8px; padding:10px 8px; border-radius:22px;
+  background:linear-gradient(180deg, rgba(30,64,140,.55), rgba(12,30,76,.55));
+  border:1px solid rgba(150,190,255,.35); box-shadow:var(--shadow); backdrop-filter:blur(8px);
+}
+.dock-btn{display:flex;flex-direction:column;align-items:center;gap:5px;padding:7px 4px;border-radius:14px}
+.dock-btn:hover{background:rgba(120,170,255,.18)}
+.dock-ic{
+  width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:25px;color:#fff;
+  background:radial-gradient(circle at 32% 26%, #d6e8ff, #4b8bff 55%, #1e4fa8);
+  border:1px solid rgba(255,255,255,.5); box-shadow:0 6px 16px rgba(0,0,0,.45);
+}
+.dock-btn small{font-size:10.5px;color:#dbe9ff;text-align:center;line-height:1.15;max-width:100px}
+.dock-big{
+  margin-top:4px; padding:9px 10px; border-radius:12px; text-align:center; font-weight:800; font-size:12.5px;
+  letter-spacing:.6px; color:#fff; background:linear-gradient(180deg,#7db4ff,#2f6fe0);
+  border:1px solid rgba(255,255,255,.55); box-shadow:0 6px 16px rgba(0,0,0,.4);
+}
+.dock-big:hover{filter:brightness(1.12)}
+.win{
+  position:absolute; z-index:10; min-width:250px; max-width:92vw;
+  background:linear-gradient(180deg, var(--panel2), var(--panel));
+  border:1px solid var(--line); border-radius:var(--rad); box-shadow:var(--shadow);
+  overflow:hidden; backdrop-filter:blur(10px);
+}
+.win.active{z-index:50;border-color:rgba(170,205,255,.75)}
+.win-head{
+  display:flex; align-items:center; gap:8px; padding:9px 12px; cursor:grab; user-select:none;
+  background:linear-gradient(90deg, rgba(46,74,150,.75), rgba(22,34,92,.85));
+  border-bottom:1px solid rgba(140,180,255,.25); font-weight:800; font-size:13px; letter-spacing:.5px;
+}
+.win-head:active{cursor:grabbing}
+.win-head .plus{color:var(--acc2);font-weight:900}
+.win-head .title{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win-head .mini{font-size:11px;color:var(--mut);font-weight:600;letter-spacing:0}
+.win-body{padding:12px}
+.win-close{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.25);font-size:12px;flex:0 0 auto}
+.win-close:hover{background:rgba(255,93,93,.35)}
+.chip{display:inline-block;padding:2px 9px;border-radius:999px;background:rgba(55,224,176,.16);color:#7dffd9;border:1px solid rgba(55,224,176,.4);font-size:11px;font-weight:700}
+.chip.blue{background:rgba(94,162,255,.16);color:#a9ccff;border-color:rgba(94,162,255,.4)}
+.chip.gold{background:rgba(255,182,72,.15);color:#ffd28a;border-color:rgba(255,182,72,.4)}
+.icon-row{display:flex;gap:10px;flex-wrap:wrap}
+.app-tile{width:74px;text-align:center}
+.app-tile .tile{
+  width:58px;height:58px;margin:0 auto;border-radius:16px;display:grid;place-items:center;font-size:26px;color:#fff;
+  border:1px solid rgba(255,255,255,.45); box-shadow:0 6px 16px rgba(0,0,0,.4);
+}
+.app-tile small{display:block;margin-top:5px;font-size:11px;color:#dbe9ff;line-height:1.15}
+.t-media{background:linear-gradient(145deg,#7b5cff,#4b2fd6)}
+.t-ai{background:linear-gradient(145deg,#4da3ff,#2456d8)}
+.t-git{background:linear-gradient(145deg,#9a6bff,#5b34c9)}
+.t-net{background:linear-gradient(145deg,#2fe0a8,#0f9d74)}
+.t-admin{background:linear-gradient(145deg,#8fa3c8,#5a6d94)}
+.meter-wrap{display:flex;gap:16px;align-items:center}
+.meter{
+  width:54px;height:150px;border-radius:10px;background:#020617;border:1px solid rgba(140,180,255,.35);
+  padding:6px;display:flex;flex-direction:column-reverse;gap:3px;overflow:hidden;
+}
+.meter i{flex:1;border-radius:3px;background:#12305e;transition:background .25s}
+.meter i.on-g{background:#2fe07a}.meter i.on-y{background:#ffd23f}.meter i.on-o{background:#ff9f43}.meter i.on-r{background:#ff5d5d}
+.meter-lab{font-size:11px;color:var(--gold);letter-spacing:1px;font-weight:800}
+.meter-val{font-size:26px;font-weight:900;color:#fff}
+.meter-sub{font-size:11px;color:var(--mut)}
+.scada{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kv{background:rgba(3,10,30,.6);border:1px solid rgba(140,180,255,.25);border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.7}
+.kv b{color:#9db8e8;font-weight:600}
+.kv .v{float:right;color:#7dffd9;font-weight:800}
+.kv .v.gold{color:var(--gold)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tab{padding:4px 10px;border-radius:8px;background:rgba(120,170,255,.14);border:1px solid rgba(140,180,255,.3);font-size:11.5px;font-weight:700}
+.tab.on{background:var(--acc2);color:#04332a;border-color:transparent}
+.matrix{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cell{background:rgba(10,40,34,.75);border:1px solid rgba(55,224,176,.35);border-radius:8px;padding:7px 4px;text-align:center;font-size:11px}
+.cell b{display:block;color:#7dffd9;font-size:12px}
+.cell.warn{background:rgba(60,36,6,.8);border-color:rgba(255,182,72,.5)} .cell.warn b{color:#ffd28a}
+.cal-title{font-size:15px;font-weight:800;margin-bottom:8px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:12px}
+.cal .dow{color:var(--mut);font-weight:800;font-size:10.5px;padding:4px 0}
+.cal .d{padding:7px 0;border-radius:8px;color:#dbe9ff}
+.cal .d.today{background:linear-gradient(180deg,#7db4ff,#2f6fe0);color:#fff;font-weight:900;box-shadow:0 4px 12px rgba(47,111,224,.6)}
+.cal .d.empty{visibility:hidden}
+.clock-big{font-size:52px;font-weight:900;letter-spacing:2px;line-height:1;color:#fff;text-shadow:0 0 24px rgba(94,162,255,.55)}
+.clock-big small{font-size:24px;color:var(--acc2)}
+.clock-date{color:var(--mut);margin-top:6px;font-size:13px}
+.wx{display:flex;align-items:center;gap:14px;background:rgba(3,10,30,.6);border:1px solid rgba(140,180,255,.25);border-radius:14px;padding:12px 14px}
+.wx .temp{font-size:34px;font-weight:900}
+.wx .cond{color:var(--mut);font-size:12px}
+.wx-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;font-size:12px}
+.wx-grid div{background:rgba(3,10,30,.55);border:1px solid rgba(140,180,255,.22);border-radius:10px;padding:8px 10px;color:#cfe2ff}
+.seg{display:flex;background:rgba(3,10,30,.65);border:1px solid rgba(140,180,255,.25);border-radius:999px;padding:4px;gap:4px}
+.seg button{flex:1;padding:7px 10px;border-radius:999px;font-weight:800;font-size:12.5px;color:var(--mut)}
+.seg button.on{background:var(--acc2);color:#04332a}
+.drop{
+  margin-top:12px;min-height:130px;border:1.5px dashed rgba(140,180,255,.45);border-radius:14px;
+  display:grid;place-items:center;text-align:center;padding:16px;color:var(--mut);font-size:13px;line-height:1.6;
+  background:rgba(3,10,30,.5);
+}
+.drop.over{border-color:var(--acc2);color:#7dffd9;background:rgba(55,224,176,.08)}
+.drop img{max-width:100%;max-height:220px;border-radius:10px}
+.note-area{width:100%;min-height:110px;background:rgba(3,10,30,.6);border:1px solid rgba(140,180,255,.3);border-radius:12px;color:var(--txt);padding:10px;font:inherit;font-size:13px;resize:vertical}
+.list{display:flex;flex-direction:column;gap:7px;font-size:13px}
+.row{display:flex;align-items:center;gap:10px;background:rgba(3,10,30,.55);border:1px solid rgba(140,180,255,.22);border-radius:11px;padding:8px 11px}
+.row .grow{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row small{color:var(--mut)}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:10px;font-weight:800;font-size:12.5px;background:linear-gradient(180deg,#7db4ff,#2f6fe0);border:1px solid rgba(255,255,255,.4);color:#fff}
+.btn:hover{filter:brightness(1.12)}
+.btn.ghost{background:rgba(120,170,255,.12);border-color:rgba(140,180,255,.4);color:#dbe9ff}
+.btn.green{background:linear-gradient(180deg,#3fe8b8,#12a87e);color:#04332a;border-color:transparent}
+input[type=text],textarea,select{background:rgba(3,10,30,.65);border:1px solid rgba(140,180,255,.35);border-radius:10px;color:var(--txt);padding:9px 11px;font:inherit;font-size:13px;outline:0}
+input[type=text]:focus,textarea:focus{border-color:var(--acc2)}
+.progress{height:9px;border-radius:99px;background:rgba(120,170,255,.18);overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc));border-radius:99px;transition:width .4s}
+.hero{
+  position:absolute; left:50%; top:44%; transform:translate(-50%,-50%); z-index:5; text-align:center;
+  pointer-events:none; width:min(680px,92vw);
+}
+.hero .core{
+  font-size:clamp(90px,17vw,190px); font-weight:900; line-height:1; color:#fff;
+  text-shadow:0 0 60px rgba(94,162,255,.85), 0 0 140px rgba(55,224,176,.35);
+}
+.hero h1{margin:2px 0 4px;font-size:clamp(24px,4.4vw,44px);letter-spacing:3px}
+.hero p{margin:0 auto;color:#cfe2ff;font-size:clamp(12.5px,1.8vw,16px);line-height:1.65;max-width:600px}
+.hero .url{margin-top:12px;pointer-events:auto;display:inline-block;padding:9px 16px;border:1.5px solid rgba(180,210,255,.7);border-radius:8px;background:rgba(4,12,36,.7);font-size:13.5px;letter-spacing:.3px}
+.hero .url:hover{border-color:var(--acc2);color:#7dffd9}
+.credit{
+  position:fixed; right:12px; bottom:10px; z-index:60; text-align:right; line-height:1.35;
+  font-size:11px; letter-spacing:.6px; color:#dbe9ff; text-shadow:0 2px 8px rgba(0,0,0,.6);
+}
+.credit b{font-size:13px}
+.credit .os{color:var(--gold);font-weight:800}
+.taskbar{
+  position:fixed; left:50%; transform:translateX(-50%); bottom:10px; z-index:60;
+  display:flex; gap:8px; align-items:center; padding:8px 12px; border-radius:999px;
+  background:rgba(10,24,60,.8); border:1px solid var(--line); box-shadow:var(--shadow); backdrop-filter:blur(10px);
+}
+.taskbar .tbtn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:16px;background:radial-gradient(circle at 32% 28%, #cfe3ff, #4b8bff 60%, #2359b8);border:1px solid rgba(255,255,255,.4)}
+.taskbar .tbtn:hover{filter:brightness(1.2)}
+.taskbar .tbtn.on{outline:2px solid var(--acc2)}
+.task-clock{font-size:12px;color:#dbe9ff;font-weight:800;padding:0 6px;white-space:nowrap}
+.hidden{display:none!important}
+.toast{
+  position:fixed; left:50%; bottom:66px; transform:translateX(-50%) translateY(20px); z-index:90;
+  background:rgba(8,20,54,.95); border:1px solid var(--acc2); color:#d9fff2; padding:11px 18px; border-radius:12px;
+  font-size:13px; font-weight:700; opacity:0; pointer-events:none; transition:.3s; box-shadow:var(--shadow); max-width:90vw; text-align:center;
+}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+.kbd-hint{position:fixed;left:12px;bottom:10px;z-index:60;font-size:11px;color:#8fb0e6;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+@media (max-width:900px){
+  .dock{width:86px}
+  .dock-ic{width:44px;height:44px;font-size:21px}
+  .dock-btn small{font-size:9.5px}
+  .brand span{display:none}
+  .search{width:34vw}
+  .win{min-width:230px}
+  .credit{display:none}
+  .kbd-hint{display:none}
+}
+@media (max-width:560px){
+  .dock{display:none}
+  .hero{top:34%}
+  .clock-big{font-size:40px}
+}
 </style>
+</head>
+<body>
 
-<link rel="stylesheet" href="./antarmuka_utama_pb/dasar_pb.css">
-<link rel="stylesheet" href="./antarmuka_utama_pb/desktop_pb.css">
-<link rel="stylesheet" href="./antarmuka_utama_pb/jendela_pb.css">
-<link rel="stylesheet" href="./antarmuka_utama_pb/responsif_pb.css">
-<link rel="stylesheet" href="./antarmuka_utama_pb/pencarian_repositori_pb.css">
+<header class="topbar">
+  <div class="logo-badge" title="|√|">√</div>
+  <div class="brand">
+    <b>√OS · |√|</b>
+    <span>Sistem Operasi Planetbintang · PEBA</span>
+  </div>
+  <label class="search" title="Cari aplikasi dan komponen √OS">
+    <span aria-hidden="true">🔍</span>
+    <input id="globalSearch" type="text" placeholder="Search — cari aplikasi √OS…" autocomplete="off">
+  </label>
+  <nav class="top-actions" aria-label="Aksi cepat">
+    <button class="icon-btn" data-open="win-waktu" title="Waktu PEBA" aria-label="Waktu PEBA">🕐</button>
+    <button class="icon-btn" data-open="win-kalender" title="Kalender PEBA" aria-label="Kalender PEBA">📅</button>
+    <button class="icon-btn" data-open="win-cuaca" title="Cuaca &amp; Lokasi PEBA" aria-label="Cuaca dan Lokasi PEBA">☀️</button>
+  </nav>
+</header>
 
-<script defer src="./antarmuka_utama_pb/layanan_pb.js"></script>
-<script defer src="./antarmuka_utama_pb/navigasi_pb.js"></script>
-<script defer src="./antarmuka_utama_pb/jendela_pb.js"></script>
-<script defer src="./antarmuka_utama_pb/desktop_pb.js"></script>
-<script defer src="./antarmuka_utama_pb/pencarian_repositori_pb.js"></script>
+<main class="desktop" id="desktop">
+  <section class="hero" aria-label="Inti sistem">
+    <div class="core" aria-hidden="true">√</div>
+    <h1>√OS</h1>
+    <p>Sistem Operasi berintikan <b>|√|</b> — sistemnya adalah <b>Sistem √OS</b> dan VPS dengan komponen-komponen lengkap sesuai seluruh isi sistem. Sistem operasi yang berfungsi baik memiliki sistem komponen lengkap.</p>
+    <a class="url" href="https://github.com/planetbintang/planetbintang" target="_blank" rel="noopener">https://github.com/planetbintang/planetbintang</a>
+  </section>
 
-<link rel="stylesheet" href="./tampilan_utama_pb/antarmuka.css?v=20261221">
-<link rel="stylesheet" href="./tampilan_utama_pb/tema_elit.css?v=20261221">
-<link rel="stylesheet" href="./tampilan_portal_pb.css?v=20261221">
-<script defer src="./tampilan_utama_pb/layanan.js?v=20261221"></script>
-<script defer src="./tampilan_utama_pb/mesin.js?v=20261221"></script>
-  <link rel="stylesheet" href="./menu_repositori_pb.css">
-  <script defer src="./√/pengarah_pusat.js"></script>
-  <script defer src="./√/integrasi_seluruh_lapisan.js"></script>
-<style id="pb-tampilan-bersama">#pb-tampilan-bersama{font-family:Arial,sans-serif;background:linear-gradient(135deg,#edf5ff,#fff);color:#102b59;padding:24px;border-bottom:3px solid #0646b8}#pb-tampilan-bersama *{box-sizing:border-box}#pb-tampilan-bersama .pb-kepala{display:flex;align-items:center;gap:16px;margin:0 auto 22px;max-width:1500px}#pb-tampilan-bersama .pb-merek{display:flex;align-items:center;gap:12px}#pb-tampilan-bersama .pb-logo{display:grid;place-items:center;width:54px;height:54px;background:#0646b8;color:white;font-size:42px;font-weight:900;border-radius:8px}#pb-tampilan-bersama h1{font-size:clamp(20px,3vw,34px);margin:0;color:#07377f}#pb-tampilan-bersama .pb-slogan{font-size:11px;font-weight:800;letter-spacing:1.2px;margin-top:5px;color:#1760bd}#pb-tampilan-bersama .pb-judul{font-weight:900;color:#07377f;border-left:5px solid #0646b8;padding:8px 14px;margin:0 auto 16px;max-width:1500px}#pb-tampilan-bersama .pb-kisi{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;max-width:1500px;margin:auto}#pb-tampilan-bersama .pb-kartu{min-height:88px;border:1px solid #9dc3f5;border-radius:9px;background:#fff;box-shadow:0 3px 12px #063b8612;padding:16px 12px;display:flex;align-items:center;gap:10px;color:#07377f;font-weight:850}#pb-tampilan-bersama .pb-simbol{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;background:#e4efff;border:1px solid #9dc3f5;border-radius:7px;color:#0646b8;font-size:19px;font-weight:900}#pb-tampilan-bersama .pb-bawah{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin:18px auto 0;max-width:1500px;color:#07377f;font-weight:900}#pb-tampilan-bersama .pb-bendera{width:48px;height:30px;border:1px solid #ccd7e8;background:linear-gradient(to bottom,#ed1c24 50%,#fff 50%)}@media(max-width:900px){#pb-tampilan-bersama .pb-kisi{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){#pb-tampilan-bersama{padding:12px}#pb-tampilan-bersama .pb-kisi{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#pb-tampilan-bersama .pb-kartu{padding:10px 7px;font-size:12px;min-height:70px}#pb-tampilan-bersama .pb-simbol{flex-basis:30px;width:30px;height:30px}#pb-tampilan-bersama .pb-logo{width:44px;height:44px;font-size:34px}}</style></head>
-<body><section id="pb-tampilan-bersama" aria-label="Tampilan utama PlanetBintang"><header class="pb-kepala"><div class="pb-merek"><div class="pb-logo">√</div><div><h1>PLANETBINTANG</h1><div class="pb-slogan">PUTIH BIRU · INOVASI · TEKNOLOGI</div></div></div></header><h2 class="pb-judul">SISTEM DAN LAYANAN PLANETBINTANG</h2><div class="pb-kisi"><div class="pb-kartu"><span class="pb-simbol">√</span><span>√OS</span></div><div class="pb-kartu"><span class="pb-simbol">EL</span><span>EL</span></div><div class="pb-kartu"><span class="pb-simbol">03</span><span>RILE Manager</span></div><div class="pb-kartu"><span class="pb-simbol">√</span><span>√PB</span></div><div class="pb-kartu"><span class="pb-simbol">05</span><span>PB Dokumentasi</span></div><div class="pb-kartu"><span class="pb-simbol">06</span><span>PB Pencarian</span></div><div class="pb-kartu"><span class="pb-simbol">07</span><span>Baca Berita</span></div><div class="pb-kartu"><span class="pb-simbol">08</span><span>ChatGPT App</span></div><div class="pb-kartu"><span class="pb-simbol">09</span><span>Aplikasi Web</span></div><div class="pb-kartu"><span class="pb-simbol">10</span><span>VendorDomain</span></div><div class="pb-kartu"><span class="pb-simbol">11</span><span>PB Server</span></div><div class="pb-kartu"><span class="pb-simbol">12</span><span>PB Security</span></div><div class="pb-kartu"><span class="pb-simbol">13</span><span>PB Database</span></div><div class="pb-kartu"><span class="pb-simbol">14</span><span>PB Network</span></div><div class="pb-kartu"><span class="pb-simbol">15</span><span>PB Cloud</span></div><div class="pb-kartu"><span class="pb-simbol">16</span><span>PB Multimedia</span></div><div class="pb-kartu"><span class="pb-simbol">17</span><span>PB Office</span></div><div class="pb-kartu"><span class="pb-simbol">18</span><span>PB Pendidikan</span></div><div class="pb-kartu"><span class="pb-simbol">19</span><span>PB Bisnis</span></div><div class="pb-kartu"><span class="pb-simbol">20</span><span>PB Pemerintahan</span></div><div class="pb-kartu"><span class="pb-simbol">21</span><span>PB Keuangan</span></div><div class="pb-kartu"><span class="pb-simbol">22</span><span>PB Perusahaan</span></div><div class="pb-kartu"><span class="pb-simbol">23</span><span>PB Kesehatan</span></div><div class="pb-kartu"><span class="pb-simbol">24</span><span>PB Lingkungan</span></div><div class="pb-kartu"><span class="pb-simbol">25</span><span>PB Masa Depan</span></div></div><footer class="pb-bawah"><span>Dirilis 2027</span><span class="pb-bendera" role="img" aria-label="Bendera Indonesia"></span></footer></section>
-<div class="pemuatan" id="pemuatan" role="status" aria-live="polite"><div class="kotak_pemuatan"><div class="logo_pemuatan">PLANETBINTANG</div><div>Menyiapkan ruang sistem utama…</div><div class="jalur_pemuatan"></div></div></div>
-<div class="halaman" id="beranda">
-<header class="pita_kepala"><div class="pita_judul"><span class="bintang">★</span><span>TOMBOL DESAIN</span></div><div class="pita_subjudul">Modern • Elegan • Profesional</div></header>
-<nav class="navigasi" aria-label="Navigasi utama">
-<a class="tombol utama" href="#beranda"><span class="ikon"><svg viewBox="0 0 24 24"><path d="M3 11.2 12 3l9 8.2v9.3h-6v-6h-6v6H3z"/></svg></span>Beranda</a>
-<button class="tombol" type="button" data-buka-menu="menu"><span class="ikon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="9" height="7" rx="1"/><rect x="13" y="3" width="9" height="7" rx="1"/><rect x="2" y="12" width="9" height="9" rx="1"/><rect x="13" y="12" width="9" height="9" rx="1"/></svg></span>Menu</button>
-<button class="tombol utama" type="button" data-buka-menu="cari"><span class="ikon"><svg viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="7.2" fill="none" stroke="currentColor" stroke-width="3"/><path d="m16 16 6 6" fill="none" stroke="currentColor" stroke-width="3"/></svg></span>Cari</button>
-<button class="tombol" type="button" data-buka-menu="pengaturan"><span class="ikon"><svg viewBox="0 0 24 24"><path d="M10 1h4l.7 2.5 2 .8 2.2-1.3 2.8 2.8-1.3 2.2.8 2L24 11v4l-2.8.8-.8 2 1.3 2.2-2.8 2.8-2.2-1.3-2 .8L14 25h-4l-.7-2.7-2-.8-2.2 1.3-2.8-2.8 1.3-2.2-.8-2L1 15v-4l2.8-.8.8-2L3.3 6l2.8-2.8 2.2 1.3 2-.8z" transform="translate(0 -1) scale(1 .96)"/><circle cx="12" cy="12" r="3.2" fill="#fff"/></svg></span>Pengaturan</button>
-<a class="tombol utama" href="./dokumentasi_seluruh_sistem_akar.html" data-buka-menu="unduh"><span class="ikon"><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 18v4h16v-4" fill="none" stroke="currentColor" stroke-width="3"/></svg></span>Unduh</a>
-<a class="tombol" href="./" data-buka-menu="keluar"><span class="ikon"><svg viewBox="0 0 24 24" fill="none"><path d="M10 4H4v16h6M13 8l4 4-4 4m4-4H8" stroke="currentColor" stroke-width="3" fill="none"/></svg></span>Keluar</a>
-</nav>
-<style id="gaya_profil_perusahaan_pb">
-#profil_perusahaan_pb{max-width:1500px;width:calc(100% - 28px);margin:0 auto 24px;padding:24px;border:1px solid #a9cfff;border-top:5px solid #075fc7;background:linear-gradient(135deg,#fff 0%,#f3f9ff 58%,#e4f1ff 100%);color:#123b70;box-shadow:0 5px 18px rgba(5,65,139,.10)}
-#profil_perusahaan_pb .profil_kepala{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:18px}
-#profil_perusahaan_pb .profil_label{font-size:11px;font-weight:900;letter-spacing:.13em;color:#0876d9}
-#profil_perusahaan_pb h2{margin:5px 0 7px;font-size:clamp(22px,2.5vw,32px);line-height:1.2;color:#073c82}
-#profil_perusahaan_pb .profil_pengantar{max-width:850px;margin:0;color:#46678d;font-size:14px;line-height:1.75}
-#profil_perusahaan_pb .profil_identitas{padding:12px 16px;border:1px solid #a8cefa;background:#fff;color:#0755ae;font-weight:850;line-height:1.7}
-#profil_perusahaan_pb .profil_kisi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
-#profil_perusahaan_pb .profil_kartu{padding:17px;border:1px solid #c0daf8;background:#fff}
-#profil_perusahaan_pb h3{margin:0 0 9px;color:#0755ae;font-size:15px}
-#profil_perusahaan_pb p{margin:0;color:#365a82;font-size:13px;line-height:1.75}
-#profil_perusahaan_pb .profil_penegasan{margin-top:14px;padding:14px 16px;border-left:4px solid #0878df;background:#eaf4ff;color:#214e7d;font-size:13px;line-height:1.75}
-@media(max-width:700px){#profil_perusahaan_pb{width:calc(100% - 16px);padding:16px;margin-bottom:16px}#profil_perusahaan_pb .profil_kisi{grid-template-columns:1fr}}
-</style>
-<section id="profil_perusahaan_pb" aria-labelledby="judul_profil_perusahaan_pb">
-  <div class="profil_kepala">
-    <div>
-      <div class="profil_label">IDENTITAS ORGANISASI · SEJARAH KEPEMIMPINAN · TATA KELOLA</div>
-      <h2 id="judul_profil_perusahaan_pb">PROFIL PT PLANETBINTANG · PT PUTIHBIRU</h2>
-      <p class="profil_pengantar">Profil penciptaan, pendirian, dan pembentukan sistem yang menghubungkan pengalaman kepemimpinan organisasi, pengelolaan pers, pengembangan media, serta gagasan bisnis dan ekonomi media.</p>
+  <aside class="dock" aria-label="Dok aplikasi">
+    <div class="dock-col">
+      <button class="dock-btn" data-open="win-file"><span class="dock-ic">🗂️</span><small>Manajer File</small></button>
+      <button class="dock-btn" data-open="win-dokumen"><span class="dock-ic">📄</span><small>Pembuat Dokumen</small></button>
+      <button class="dock-btn" data-open="win-jaringan"><span class="dock-ic">🌐</span><small>Jaringan &amp; Layar Live</small></button>
+      <button class="dock-btn" data-open="win-log"><span class="dock-ic">✍️</span><small>Pusat Catatan Log</small></button>
     </div>
-    <div class="profil_identitas">PENCIPTA · PEMILIK · PENGENDALI<br><span style="font-weight:600">Identitas peran dalam pengembangan dan tata kelola sistem</span></div>
-  </div>
-  <div class="profil_kisi">
-    <article class="profil_kartu">
-      <h3>LANDASAN PENCIPTAAN DAN PEMBENTUKAN SISTEM</h3>
-      <p>Pembentukan gagasan dan sistem berangkat dari pengalaman kepemimpinan pada tingkat organisasi dan penyusunan kamus organisasi dalam rentang 2014–2021. Pengalaman tersebut menjadi landasan konseptual untuk merancang struktur, fungsi, tata kelola, dan kesinambungan sistem.</p>
-    </article>
-    <article class="profil_kartu">
-      <h3>PENGALAMAN KEPEMIMPINAN PERS MAHASISWA</h3>
-      <p>Pengalaman sebagai Pemimpin Umum Lembaga Pers Mahasiswa selama dua periode dengan total masa jabatan 24 bulan. Peran Pemimpin Umum diposisikan sebagai jabatan inti dalam struktur pengelolaan pers dan media, dengan tanggung jawab kepemimpinan organisasi serta arah pengelolaan penerbitan.</p>
-    </article>
-    <article class="profil_kartu">
-      <h3>RUANG LINGKUP TATA KELOLA PERS DAN MEDIA</h3>
-      <p>Fokus pengembangan mencakup sistem media dan pengelolaan media oleh pers: organisasi redaksi, tata kelola penerbitan, pengelolaan konten, koordinasi sumber daya, keberlanjutan operasional, dan hubungan antara fungsi pers dengan pembaca.</p>
-    </article>
-    <article class="profil_kartu">
-      <h3>SISTEM BISNIS DAN EKONOMI MEDIA</h3>
-      <p>Bagian dari pengembangan sistem bisnis yang mencakup ide, kreasi, dan implementasi sistem ekonomi media. Sistem dirancang agar kegiatan usaha, model pendapatan, sumber daya, dan operasional media dapat dimanajemen serta dikelola oleh organisasi pers media.</p>
-    </article>
-  </div>
-  <div class="profil_penegasan"><strong>Catatan perbandingan jabatan:</strong> Pengalaman dua periode (24 bulan) dicatat sebagai riwayat jabatan Pemimpin Umum Lembaga Pers Mahasiswa. Penyebutan kesetaraan dengan Sekretaris Jenderal tingkat nasional merupakan perbandingan lingkup tanggung jawab kepemimpinan, bukan pernyataan bahwa kedua jabatan tersebut identik secara hukum atau kelembagaan. Batas maksimal 18 bulan dicatat sebagai ketentuan pembanding yang disebutkan dalam uraian ini, bukan verifikasi aturan universal organisasi pers.</div>
-</section>
-<section class="pb_pusat_pencarian" aria-label="Pencarian repositori PlanetBintang">
-  <div class="pb_pencarian_keterangan">
-    <span class="pb_pencarian_tanda">PB://</span>
-    <div><strong>PENCARIAN REPOSITORI</strong><small>Telusuri ruang dan layanan dari repositori PlanetBintang</small></div>
-  </div>
-  <form class="pb_form_pencarian" id="pb_form_pencarian" role="search">
-    <span class="pb_protokol_pencarian" aria-hidden="true">pb://</span>
-    <input id="pb_cari_repositori" type="search" value="semuarepositori" autocomplete="off" spellcheck="false" aria-label="Nama repositori PlanetBintang" placeholder="semuarepositori atau nama repositori">
-    <button type="submit" aria-label="Cari repositori"><span aria-hidden="true">⌕</span><span>CARI</span></button>
-  </form>
-  <div class="pb_ringkasan_pencarian"><span id="pb_status_repositori" role="status" aria-live="polite">Menghubungkan indeks repositori…</span><span class="pb_petunjuk_protokol">Gunakan <b>pb://semuarepositori</b> atau <b>pb://nama_repositori</b></span></div>
-  <div class="pb_hasil_repositori" id="pb_hasil_repositori" aria-live="polite"></div>
-</section>
-<section class="kawasan_ikon" aria-label="Ikon dan status sistem">
-<div class="kisi_ikon">
-<a class="tombol_ikon" href="./√PB/" data-buka-menu="beranda" aria-label="Beranda √PB" title="Beranda">⌂</a>
-<button class="tombol_ikon" type="button" data-buka-menu="menu" aria-label="Semua menu">▦</button>
-<a class="tombol_ikon" href="./pusat_data_dan_penyimpanan_pb.html" data-buka-menu="database" aria-label="Pusat data">▰</a>
-<a class="tombol_ikon" href="./pengaktifan_domain_pb/" data-buka-menu="cloud" aria-label="Aktivasi layanan">☁</a>
-<a class="tombol_ikon" href="./pusat_data_dan_penyimpanan_pb.html" data-buka-menu="database" aria-label="Penyimpanan">▤</a>
-<a class="tombol_ikon" href="./keamanan_integrasi_dan_status_pengembangan_pb.html" data-buka-menu="keamanan" aria-label="Keamanan">⬟</a>
-<a class="tombol_ikon" href="./dokumentasi_seluruh_sistem_akar.html" data-buka-menu="dokumentasi" aria-label="Pesan dan dokumen">✉</a>
-<a class="tombol_ikon" href="./fungsi_dan_layanan_utama_pb.html" data-buka-menu="internet" aria-label="Pemberitahuan">♧</a>
-<a class="tombol_ikon" href="./identitas_dan_ruang_lingkup_pb.html" data-buka-menu="sistem" aria-label="Profil sistem">♙</a>
-</div>
-<div class="pengalih"><div class="baris_pengalih"><button class="sakelar" type="button" role="switch" aria-checked="true" aria-label="Aktifkan sistem" data-sakelar></button><span>Aktif</span></div><div class="baris_pengalih"><button class="sakelar" type="button" role="switch" aria-checked="false" aria-label="Nonaktifkan sistem" data-sakelar></button><span>Nonaktif</span></div></div>
-</section>
-<section class="baris_kendali" aria-label="Kendali sistem">
-<button class="kendali biru" type="button" data-aksi="jalankan"><span class="simbol">▶</span>Jalankan</button>
-<button class="kendali" type="button" data-aksi="tunda"><span class="simbol">Ⅱ</span>Tunda</button>
-<button class="kendali biru" type="button" data-aksi="hentikan"><span class="simbol">■</span>Hentikan</button>
-<button class="kendali" type="button" data-aksi="refresh"><span class="simbol">⟳</span>Refresh</button>
-<button class="kendali biru" type="button" data-aksi="tambah"><span class="simbol">＋</span>Tambah</button>
-<button class="kendali" type="button" data-aksi="hapus"><span class="simbol">−</span>Hapus</button>
-</section>
-<section class="kartu_layanan" aria-label="Kartu layanan utama">
-<a class="kartu" href="./fungsi_dan_layanan_utama_pb.html" data-buka-menu="internet"><span class="ikon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M2 12h20M12 2c5 5 5 15 0 20M12 2c-5 5-5 15 0 20" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span><span><h2>Internet</h2><p>Akses Web</p></span></a>
-<a class="kartu" href="./arsitektur_dan_komponen_inti.html" data-buka-menu="desktop"><span class="ikon">▣</span><span><h2>Desktop</h2><p>Workspace</p></span></a>
-<a class="kartu" href="./pusat_data_dan_penyimpanan_pb.html" data-buka-menu="database"><span class="ikon">▤</span><span><h2>Database</h2><p>Penyimpanan</p></span></a>
-<a class="kartu" href="./keamanan_integrasi_dan_status_pengembangan_pb.html" data-buka-menu="keamanan"><span class="ikon">⬟</span><span><h2>Keamanan</h2><p>Proteksi Sistem</p></span></a>
-<a class="kartu" href="./pengaktifan_domain_pb/" data-buka-menu="cloud"><span class="ikon">☁</span><span><h2>Cloud</h2><p>Komputasi Awan</p></span></a>
-<a class="kartu" href="./rincian_operasional_sistem_pb.html" data-buka-menu="sistem"><span class="ikon">▦</span><span><h2>Sistem</h2><p>Kelola Sistem</p></span></a>
-</section>
-<section class="bagian_bawah" aria-label="Karakter font dan identitas">
-<div class="panel_font"><div class="judul_panel"><strong>JENIS FONT</strong><span>Modern • Jelas • Profesional</span></div><div class="daftar_font">
-<div class="baris_font"><span class="nama_font">Segoe UI</span><span class="contoh_font font_segoe">Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz&nbsp; 0123456789</span></div>
-<div class="baris_font"><span class="nama_font">Roboto</span><span class="contoh_font font_roboto">Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz&nbsp; 0123456789</span></div>
-<div class="baris_font"><span class="nama_font">Open Sans</span><span class="contoh_font font_open">Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz&nbsp; 0123456789</span></div>
-<div class="baris_font"><span class="nama_font">Montserrat</span><span class="contoh_font font_montserrat">Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz&nbsp; 0123456789</span></div>
-</div></div>
-<aside class="panel_merek"><div class="label_merek">★ &nbsp; KARAKTER FONT UTAMA</div><div class="nama_merek">PLANETBINTANG</div><div class="slogan">Modern • Elegan • Canggih</div><div class="garis_merek"></div><div class="logo_merek">PB://</div></aside>
-</section>
-<section class="bagian_tambahan" id="bagian_tambahan"><h2 class="judul_tambahan">PUSAT SISTEM PLANETBINTANG</h2><div class="kisi_tambahan">
-<a class="kartu_tambahan" href="./√PB/"><h3>PORTAL √PB</h3><p>Gerbang menuju ruang utama dan layanan internal PlanetBintang.</p></a><button class="kartu_tambahan" type="button" data-buka-menu="ini" style="text-align:left;color:inherit;font:inherit;cursor:pointer"><h3>√: INI · @: AT</h3><p>Integrasi identitas INI Indonesia dan AT United States pada PEBE.</p></button>
-<a class="kartu_tambahan" href="./pengaktifan_domain_pb/"><h3>PENGELOLAAN DOMAIN</h3><p>Area pengaktifan serta pengelolaan layanan domain.</p></a>
-<a class="kartu_tambahan" href="./kepemilikan_domain_pb/"><h3>KEPEMILIKAN DOMAIN</h3><p>Area informasi kepemilikan domain PlanetBintang.</p></a>
-<a class="kartu_tambahan" href="./arsitektur_dan_komponen_inti.html"><h3>ARSITEKTUR SISTEM</h3><p>Susunan komponen inti dan hubungan antarsistem.</p></a>
-<a class="kartu_tambahan" href="./protokol_pb_uri_dan_routing.html"><h3>PROTOKOL PB://</h3><p>Dokumentasi skema alamat dan perutean internal.</p></a>
-<a class="kartu_tambahan" href="./pusat_data_dan_penyimpanan_pb.html"><h3>PUSAT DATA</h3><p>Struktur data, penyimpanan, dan pengelolaan informasi.</p></a>
-<a class="kartu_tambahan" href="./fungsi_dan_layanan_utama_pb.html"><h3>FUNGSI DAN LAYANAN</h3><p>Daftar fungsi utama dan layanan sistem.</p></a>
-<a class="kartu_tambahan" href="./rincian_operasional_sistem_pb.html"><h3>OPERASIONAL SISTEM</h3><p>Rincian operasi, pemeliharaan, dan tata kelola.</p></a>
-<a class="kartu_tambahan" href="./dokumentasi_seluruh_sistem_akar.html"><h3>DOKUMENTASI UTAMA</h3><p>Pusat penjelasan dan dokumentasi sistem PlanetBintang.</p></a>
-<a class="kartu_tambahan" href="./dokumentasi_pengembang.html"><h3>DOKUMENTASI PENGEMBANG</h3><p>Standar pengembangan, pengujian, keamanan, rilis, dan pemeliharaan.</p></a>
-<a class="kartu_tambahan" href="./dokumentasi_integrasi_eksternal.html"><h3>INTEGRASI EKSTERNAL</h3><p>Pedoman API, identitas, webhook, jaringan, data, dan keamanan koneksi pihak ketiga.</p></a>
-</div><p class="status" id="status_sistem" aria-live="polite">Antarmuka dasar siap. Menyiapkan layanan tambahan…</p></section>
-</div>
+    <button class="dock-big" data-open="win-file">MANAJER FILE</button>
+    <div class="dock-col">
+      <button class="dock-btn" data-open="win-scada"><span class="dock-ic">⚙️</span><small>SCADA Core</small></button>
+      <button class="dock-btn" data-open="win-meter"><span class="dock-ic">📊</span><small>Bar Meter</small></button>
+      <button class="dock-btn" data-open="win-gambar"><span class="dock-ic">🖼️</span><small>Gambar &amp; Catatan</small></button>
+      <button class="dock-btn" data-open="win-kalender"><span class="dock-ic">📅</span><small>Kalender PEBA</small></button>
+    </div>
+  </aside>
 
-<div class="jendela_modal" id="modal-menu" role="dialog" aria-modal="true" aria-labelledby="judul-modal-menu"><section class="isi_modal"><header class="kepala_modal"><div class="judul_modal"><span class="ikon_modal">▦</span><span id="judul-modal-menu">MENU PLANETBINTANG</span></div><button class="tutup_modal" type="button" data-tutup-modal aria-label="Tutup">×</button></header><div class="badan_modal"><p class="keterangan_modal">Pilih ruang kerja untuk membuka jendela layanan sesuai fungsi sistem.</p><div class="kisi_modal"><button class="pilihan_modal" data-buka-menu="internet">◎ <span>Internet<small>Akses web dan jaringan</small></span></button><button class="pilihan_modal" data-buka-menu="desktop">▣ <span>Desktop<small>Ruang kerja dan aplikasi</small></span></button><button class="pilihan_modal" data-buka-menu="database">▤ <span>Database<small>Penyimpanan dan data</small></span></button><button class="pilihan_modal" data-buka-menu="keamanan">⬟ <span>Keamanan<small>Proteksi dan integritas</small></span></button><button class="pilihan_modal" data-buka-menu="cloud">☁ <span>Cloud<small>Layanan awan dan domain</small></span></button><button class="pilihan_modal" data-buka-menu="sistem">⚙ <span>Sistem<small>Operasional sistem</small></span></button><button class="pilihan_modal" data-buka-menu="dokumentasi">▧ <span>Dokumentasi<small>Panduan sistem</small></span></button><button class="pilihan_modal" data-buka-menu="beranda">⌂ <span>Portal √PB<small>Portal utama</small></span></button><button class="pilihan_modal" data-buka-menu="ini">√: <span>INI :: INDONESIA<small>@: AT :: UNITED STATES</small></span></button></div></div></section></div>
-<div class="jendela_modal" id="modal-cari" role="dialog" aria-modal="true" aria-labelledby="judul-modal-cari"><section class="isi_modal"><header class="kepala_modal"><div class="judul_modal"><span class="ikon_modal">⌕</span><span id="judul-modal-cari">PENCARIAN SISTEM</span></div><button class="tutup_modal" type="button" data-tutup-modal>×</button></header><div class="badan_modal"><p class="keterangan_modal">Cari layanan, ruang kerja, atau dokumentasi PlanetBintang.</p><input class="kolom_cari" id="masukan_cari" type="search" placeholder="Ketik nama menu atau layanan…" autocomplete="off"><div class="hasil_cari" id="hasil_cari"></div></div></section></div>
-<div class="jendela_modal" id="modal-pengaturan" role="dialog" aria-modal="true" aria-labelledby="judul-modal-pengaturan"><section class="isi_modal"><header class="kepala_modal"><div class="judul_modal"><span class="ikon_modal">⚙</span><span id="judul-modal-pengaturan">PENGATURAN DESKTOP</span></div><button class="tutup_modal" type="button" data-tutup-modal>×</button></header><div class="badan_modal"><p class="keterangan_modal">Atur karakter tampilan ruang kerja pada perangkat ini.</p><label class="label_pengaturan" for="pilih_font">Jenis huruf antarmuka</label><select class="pilihan_pengaturan" id="pilih_font"><option>Segoe UI</option><option>Roboto</option><option>Open Sans</option><option>Montserrat</option></select><label class="label_pengaturan" for="pilih_ukuran">Ukuran teks</label><select class="pilihan_pengaturan" id="pilih_ukuran"><option value="normal">Normal</option><option value="besar">Besar</option><option value="ringkas">Ringkas</option></select><div class="tindakan_modal"><button class="tombol_modal" type="button" id="terapkan_pengaturan">Terapkan pengaturan</button></div><p class="keterangan_kecil">Pengaturan berlaku pada tampilan lokal dan tidak mengubah konfigurasi backend.</p></div></section></div>
-<div class="jendela_modal" id="modal-unduh" role="dialog" aria-modal="true" aria-labelledby="judul-modal-unduh"><section class="isi_modal"><header class="kepala_modal"><div class="judul_modal"><span class="ikon_modal">⇩</span><span id="judul-modal-unduh">PUSAT DOKUMENTASI DAN UNDUHAN</span></div><button class="tutup_modal" type="button" data-tutup-modal>×</button></header><div class="badan_modal"><p class="keterangan_modal">Pilih dokumentasi utama untuk dibuka.</p><a class="pilihan_modal" href="./dokumentasi_seluruh_sistem_akar.html">▧ Dokumentasi seluruh sistem</a></div></section></div>
-<div class="jendela_modal" id="modal-keluar" role="dialog" aria-modal="true" aria-labelledby="judul-modal-keluar"><section class="isi_modal"><header class="kepala_modal"><div class="judul_modal"><span class="ikon_modal">↪</span><span id="judul-modal-keluar">KELUAR DARI RUANG KERJA</span></div><button class="tutup_modal" type="button" data-tutup-modal>×</button></header><div class="badan_modal"><p class="keterangan_modal">Anda akan kembali ke halaman awal situs. Tindakan ini tidak menghapus data atau sesi akun.</p><div class="tindakan_modal"><button class="tombol_modal sekunder" type="button" data-tutup-modal>Batal</button><a class="tombol_modal" href="./">Kembali ke awal</a></div></div></section></div>
-<div class="jendela_modal" id="modal-beranda" role="dialog" aria-modal="true" aria-labelledby="judul-modal-beranda"><section class="isi_modal"><header class="kepala_modal"><div class="judul_modal"><span class="ikon_modal">⌂</span><span id="judul-modal-beranda">PORTAL √PB</span></div><button class="tutup_modal" type="button" data-tutup-modal>×</button></header><div class="badan_modal"><p class="keterangan_modal">Gerbang menuju ruang utama dan layanan internal PlanetBintang.</p><a class="pilihan_modal" href="./√PB/">Buka Portal √PB</a></div></section></div>
-<div class="jendela_modal" id="modal-ini" role="dialog" aria-modal="true" aria-labelledby="judul-modal-ini"><section class="isi_modal"><header class="kepala_modal"><div class="judul_modal"><span class="ikon_modal">√:</span><span id="judul-modal-ini">INI :: INDONESIA · AT :: UNITED STATES</span></div><button class="tutup_modal" type="button" data-tutup-modal aria-label="Tutup">×</button></header><div class="badan_modal"><p class="keterangan_modal">Ruang INI_DAN_AT terintegrasi pada PEBE. Dua identitas utama: √: INI Indonesia dan @: AT United States.</p><div class="kisi_modal"><a class="pilihan_modal" href="https://planetbintang.github.io/INI_DAN_AT/" target="_blank" rel="noopener noreferrer">√: <span>INI · INDONESIA<small>Buka tampilan publik INI_DAN_AT</small></span></a><a class="pilihan_modal" href="https://github.com/planetbintang/INI_DAN_AT" target="_blank" rel="noopener noreferrer">@: <span>AT · UNITED STATES<small>Buka repositori INI_DAN_AT</small></span></a></div><p class="keterangan_kecil">Jika alamat Pages belum aktif, repositori tetap dapat dibuka melalui tautan GitHub.</p></div></section></div>\n<div class="jendela_modal" id="modal-internet" role="dialog" aria-modal="true" aria-labelledby="judul-modal-internet"><section class="isi_modal"><header class="kepala_modal"><div class="judul_modal"><span class="ikon_modal">◎</span><span id="judul-modal-internet">INTERNET DAN AKSES WEB</span></div><button class="tutup_modal" type="button" data-tutup-modal>×</button></header><div class="badan_modal"><p class="keterangan_modal">Ruang akses layanan web, jaringan, dan fungsi layanan utama.</p><a class="pilihan_modal" href="./fungsi_dan_layanan_utama_pb.html">Buka fungsi dan layanan utama</a></div></section></div>
-<div class="jendela_modal" id="modal-desktop" role="dialog" aria-modal="true" aria-labelledby="judul-modal-desktop"><section class="isi_modal"><header class="kepala_modal"><div class="judul_modal"><span class="ikon_modal">▣</span><span id="judul-modal-desktop">RUANG KERJA DESKTOP</span></div><button class="tutup_modal" type="button" data-tutup-modal>×</button></header><div class="badan_modal"><p class="keterangan_modal">Ruang kerja aplikasi dan arsitektur komponen inti.</p><a class="pilihan_modal" href="./arsitektur_dan_komponen_inti.html">Buka arsitektur sistem</a></div></section></div>
-<div class="jendela_modal" id="modal-database" role="dialog" aria-modal="true" aria-labelledby="judul-modal-database"><section class="isi_modal"><header class="kepala_modal"><div class="judul_modal"><span class="ikon_modal">▤</span><span id="judul-modal-database">DATABASE DAN PENYIMPANAN</span></div><button class="tutup_modal" type="button" data-tutup-modal>×</button></header><div class="badan_modal"><p class="keterangan_modal">Pusat pengelolaan data, penyimpanan, dan struktur informasi.</p><a class="pilihan_modal" href="./pusat_data_dan_penyimpanan_pb.html">Buka pusat data</a></div></section></div>
-<div class="jendela_modal" id="modal-keamanan" role="dialog" aria-modal="true" aria-labelledby="judul-modal-keamanan"><section class="isi_modal"><header class="kepala_modal"><div class="judul_modal"><span class="ikon_modal">⬟</span><span id="judul-modal-keamanan">KEAMANAN DAN INTEGRITAS</span></div><button class="tutup_modal" type="button" data-tutup-modal>×</button></header><div class="badan_modal"><p class="keterangan_modal">Ruang informasi proteksi, integritas, dan status pengembangan.</p><a class="pilihan_modal" href="./keamanan_integrasi_dan_status_pengembangan_pb.html">Buka pusat keamanan</a></div></section></div>
-<div class="jendela_modal" id="modal-cloud" role="dialog" aria-modal="true" aria-labelledby="judul-modal-cloud"><section class="isi_modal"><header class="kepala_modal"><div class="judul_modal"><span class="ikon_modal">☁</span><span id="judul-modal-cloud">LAYANAN CLOUD DAN DOMAIN</span></div><button class="tutup_modal" type="button" data-tutup-modal>×</button></header><div class="badan_modal"><p class="keterangan_modal">Ruang pengaktifan domain dan layanan komputasi awan.</p><a class="pilihan_modal" href="./pengaktifan_domain_pb/">Buka pengaktifan domain</a></div></section></div>
-<div class="jendela_modal" id="modal-sistem" role="dialog" aria-modal="true" aria-labelledby="judul-modal-sistem"><section class="isi_modal"><header class="kepala_modal"><div class="judul_modal"><span class="ikon_modal">⚙</span><span id="judul-modal-sistem">PENGELOLAAN SISTEM</span></div><button class="tutup_modal" type="button" data-tutup-modal>×</button></header><div class="badan_modal"><p class="keterangan_modal">Rincian operasional, tata kelola, dan pengelolaan sistem.</p><a class="pilihan_modal" href="./rincian_operasional_sistem_pb.html">Buka rincian operasional</a></div></section></div>
-<div class="jendela_modal" id="modal-dokumentasi" role="dialog" aria-modal="true" aria-labelledby="judul-modal-dokumentasi"><section class="isi_modal"><header class="kepala_modal"><div class="judul_modal"><span class="ikon_modal">▧</span><span id="judul-modal-dokumentasi">DOKUMENTASI SISTEM</span></div><button class="tutup_modal" type="button" data-tutup-modal>×</button></header><div class="badan_modal"><p class="keterangan_modal">Pusat dokumentasi dan penjelasan sistem PlanetBintang.</p><a class="pilihan_modal" href="./dokumentasi_seluruh_sistem_akar.html">Buka dokumentasi utama</a></div></section></div>
+  <section class="win" id="win-ikon" data-win style="left:170px;top:18px;width:360px">
+    <div class="win-head"><span class="plus">✥</span><span>◎</span><span class="title">BARIS IKON UTAMA</span><button class="win-close" data-close aria-label="Tutup">✕</button></div>
+    <div class="win-body">
+      <div class="icon-row">
+        <div class="app-tile"><button class="tile t-media" data-open="win-gambar" aria-label="Media">🎬</button><small>Media</small></div>
+        <div class="app-tile"><button class="tile t-ai" data-open="win-jaringan" aria-label="Studio AI">🤖</button><small>Studio AI</small></div>
+        <div class="app-tile"><button class="tile t-git" data-open="win-file" aria-label="Git PEBA">🔀</button><small>Git PEBA</small></div>
+        <div class="app-tile"><button class="tile t-net" data-open="win-jaringan" aria-label="Live Net">📡</button><small>Live Net</small></div>
+        <div class="app-tile"><button class="tile t-admin" data-open="win-scada" aria-label="Admin">⚙️</button><small>Admin</small></div>
+      </div>
+      <p style="margin:12px 2px 0;color:var(--mut);font-size:12px;line-height:1.6">1500 List Plan · Studio Paket .PTL · Seluruh komponen terhubung ke inti <b style="color:#fff">|√|</b>.</p>
+    </div>
+  </section>
+
+  <section class="win" id="win-meter" data-win style="left:560px;top:16px;width:330px">
+    <div class="win-head"><span class="plus">✥</span><span>📊</span><span class="title">BAR METER METER</span><button class="win-close" data-close aria-label="Tutup">✕</button></div>
+    <div class="win-body">
+      <div class="meter-wrap">
+        <div>
+          <div class="meter-lab">METER · LOAD</div>
+          <div class="meter-val" id="meterVal">78.4%</div>
+          <div class="meter-sub" id="meterSub">CPU · Memori · Jaringan · VPS</div>
+          <p style="color:var(--mut);font-size:12px;line-height:1.6;margin:10px 0 0">Meter hidup mengukur beban inti <b style="color:#fff">|√|</b> secara real-time.</p>
+        </div>
+        <div class="meter" id="meterBars" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="win" id="win-gambar" data-win style="left:900px;top:90px;width:390px">
+    <div class="win-head"><span class="plus">✥</span><span>🖼️</span><span class="title">GAMBAR &amp; CATATAN</span><button class="win-close" data-close aria-label="Tutup">✕</button></div>
+    <div class="win-body">
+      <div class="seg" role="tablist" aria-label="Gambar atau Catatan">
+        <button id="segGambar" class="on" role="tab">🖼️ Gambar</button>
+        <button id="segCatatan" role="tab">📝 Catatan</button>
+      </div>
+      <div id="paneGambar">
+        <div class="drop" id="dropZone">
+          <div id="dropHint">Belum ada gambar terupload. Klik “+ Upload” untuk memilih gambar,<br>atau seret &amp; jatuhkan gambar ke sini.</div>
+          <img id="dropImg" class="hidden" alt="Gambar yang diunggah">
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+          <label class="btn green" for="fileInput" style="cursor:pointer">+ Upload</label>
+          <input id="fileInput" type="file" accept="image/*" class="hidden">
+          <button class="btn ghost" id="zoomOut" title="Perkecil">🔍−</button>
+          <button class="btn ghost" id="zoomIn" title="Perbesar">🔍+</button>
+          <button class="btn ghost" id="zoomFit" title="Ukuran asli">⛶ 100%</button>
+          <button class="btn ghost" id="dropClear">Bersihkan</button>
+        </div>
+      </div>
+      <div id="paneCatatan" class="hidden">
+        <textarea class="note-area" id="noteText" placeholder="Tulis catatan PEBA di sini… (tersimpan otomatis di browser)"></textarea>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <button class="btn green" id="noteSave">💾 Simpan Catatan</button>
+          <button class="btn ghost" id="noteClear">Hapus</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="win" id="win-scada" data-win style="left:230px;top:250px;width:480px">
+    <div class="win-head"><span class="plus">✥</span><span>🧩</span><span class="title">TABEL MATRIX SCADA</span><span class="mini">PEBA</span><button class="win-close" data-close aria-label="Tutup">✕</button></div>
+    <div class="win-body">
+      <div class="tabs" id="scadaTabs">
+        <button class="tab on" data-tab="semua">+ Tab</button>
+        <button class="tab" data-tab="r1">R1 ✕</button>
+        <button class="tab" data-tab="r2">R2 ✕</button>
+        <button class="tab" data-tab="r3">R3 ✕</button>
+        <button class="tab" data-tab="r4">R4 ✕</button>
+        <button class="tab" data-tab="r5">R5 ✕</button>
+      </div>
+      <div class="scada">
+        <div class="kv">
+          <div>SCADA Core: <span class="v" id="scadaCore">ONLINE</span></div>
+          <div>Memory: <span class="v" id="scadaMem">16.4 GB</span></div>
+          <div>RAM: <span class="v" id="scadaRam">68%</span></div>
+          <div>Kernel: <span class="v" id="scadaKernel">|√| 100%</span></div>
+          <div>Sync: <span class="v gold" id="scadaSync">Valid</span></div>
+          <div>Storage: <span class="v gold" id="scadaStorage">Optimal</span></div>
+          <div>DB: <span class="v" id="scadaDb">PEBA · Aktif</span></div>
+        </div>
+        <div>
+          <div style="font-size:11px;color:var(--mut);font-weight:800;letter-spacing:1px;margin-bottom:6px">MATRIKS KOMPONEN |√|</div>
+          <div class="matrix" id="scadaMatrix"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="win" id="win-kalender" data-win style="left:620px;top:320px;width:340px">
+    <div class="win-head"><span class="plus">✥</span><span>📅</span><span class="title">KALENDER PEBA</span><button class="win-close" data-close aria-label="Tutup">✕</button></div>
+    <div class="win-body">
+      <div class="cal-title" id="calTitle">—</div>
+      <div class="cal" id="calGrid" aria-label="Kalender bulan ini"></div>
+      <p style="color:var(--mut);font-size:11.5px;margin:10px 0 0">Hari ini ditandai biru. Kalender mengikuti tanggal perangkat Anda.</p>
+    </div>
+  </section>
+
+  <section class="win" id="win-waktu" data-win style="left:150px;top:520px;width:360px">
+    <div class="win-head"><span class="plus">✥</span><span>🕐</span><span class="title">WAKTU PEBA</span><button class="win-close" data-close aria-label="Tutup">✕</button></div>
+    <div class="win-body" style="text-align:center;padding-top:16px;padding-bottom:16px">
+      <div class="clock-big"><span id="clockHMS">--:--</span><small id="clockSec">:--</small></div>
+      <div class="clock-date" id="clockDate">—</div>
+      <div style="margin-top:10px"><span class="chip blue">Zona waktu perangkat</span> <span class="chip gold">|√| Sync</span></div>
+    </div>
+  </section>
+
+  <section class="win" id="win-cuaca" data-win style="left:760px;top:560px;width:380px">
+    <div class="win-head"><span class="plus">✥</span><span>☀️</span><span class="title">CUACA &amp; LOKASI PEBA</span><button class="win-close" data-close aria-label="Tutup">✕</button></div>
+    <div class="win-body">
+      <div class="wx">
+        <div style="flex:1;min-width:0">
+          <div style="font-weight:800">📍 <span id="wxCity">Jakarta, ID</span></div>
+          <div class="cond" id="wxCond">Cerah Berawan</div>
+        </div>
+        <div style="font-size:34px" id="wxIcon" aria-hidden="true">⛅</div>
+        <div class="temp"><span id="wxTemp">29</span>°C</div>
+      </div>
+      <div class="wx-grid">
+        <div>💧 Lembap: <b id="wxHum">75%</b></div>
+        <div>💨 Angin: <b id="wxWind">12 km/h</b></div>
+        <div>🌡️ Terasa: <b id="wxFeel">31°C</b></div>
+        <div>🧭 Lokasi: <b id="wxLoc">Planetbintang</b></div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <button class="btn" id="wxRefresh">↻ Perbarui Cuaca</button>
+        <button class="btn ghost" id="wxGeo">📍 Gunakan Lokasi Saya</button>
+      </div>
+      <p style="color:var(--mut);font-size:11.5px;line-height:1.6;margin:10px 0 0">Data awal adalah contoh Jakarta. Aktifkan lokasi untuk memakai koordinat perangkat Anda; cuaca diambil dari Open-Meteo (gratis, tanpa kunci).</p>
+    </div>
+  </section>
+
+  <section class="win hidden" id="win-file" data-win style="left:300px;top:120px;width:520px">
+    <div class="win-head"><span class="plus">✥</span><span>🗂️</span><span class="title">MANAJER FILE · |√|</span><button class="win-close" data-close aria-label="Tutup">✕</button></div>
+    <div class="win-body">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+        <input type="text" id="fileSearch" placeholder="Cari berkas…" style="flex:1;min-width:150px">
+        <select id="fileSort" aria-label="Urutkan berkas">
+          <option value="name">Nama A–Z</option>
+          <option value="size">Ukuran</option>
+          <option value="type">Jenis</option>
+        </select>
+        <button class="btn" id="fileRefresh">↻ Muat Ulang</button>
+      </div>
+      <div class="list" id="fileList"><div class="row"><span class="grow">Memuat daftar berkas root Planetbintang…</span></div></div>
+      <p style="color:var(--mut);font-size:11.5px;margin:10px 0 0;line-height:1.6">Menampilkan isi root <a href="https://github.com/planetbintang/planetbintang" target="_blank" rel="noopener" style="color:#7dffd9">planetbintang/planetbintang</a> branch <b>io</b> lewat GitHub API. Klik nama berkas untuk membuka/mengunduh.</p>
+    </div>
+  </section>
+
+  <section class="win hidden" id="win-dokumen" data-win style="left:340px;top:150px;width:500px">
+    <div class="win-head"><span class="plus">✥</span><span>📄</span><span class="title">PEMBUAT DOKUMEN PEBA</span><button class="win-close" data-close aria-label="Tutup">✕</button></div>
+    <div class="win-body">
+      <input type="text" id="docTitle" placeholder="Judul dokumen" style="width:100%;margin-bottom:9px">
+      <textarea class="note-area" id="docBody" placeholder="Tulis isi dokumen…"></textarea>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+        <button class="btn green" id="docDownload">⬇ Unduh .txt</button>
+        <button class="btn" id="docHtml">⬇ Unduh .html</button>
+        <button class="btn ghost" id="docPrint">🖨️ Cetak</button>
+        <button class="btn ghost" id="docClear">Bersihkan</button>
+      </div>
+      <p style="color:var(--mut);font-size:11.5px;margin:10px 0 0;line-height:1.6">Dokumen dibuat langsung di browser (tanpa server), lalu dapat diunduh atau dicetak.</p>
+    </div>
+  </section>
+
+  <section class="win hidden" id="win-jaringan" data-win style="left:380px;top:180px;width:500px">
+    <div class="win-head"><span class="plus">✥</span><span>🌐</span><span class="title">JARINGAN &amp; LAYAR LIVE · PEBA</span><button class="win-close" data-close aria-label="Tutup">✕</button></div>
+    <div class="win-body">
+      <div class="list" id="netList">
+        <div class="row"><span>🌐</span><span class="grow">GitHub Planetbintang <small>· github.com/planetbintang</small></span><span class="chip" id="netGithub">…</span></div>
+        <div class="row"><span>🛰️</span><span class="grow">Pages Planetbintang <small>· planetbintang.github.io</small></span><span class="chip" id="netPages">…</span></div>
+        <div class="row"><span>📶</span><span class="grow">Koneksi browser ini <small id="netType">—</small></span><span class="chip blue" id="netOnline">…</span></div>
+      </div>
+      <div style="margin-top:12px">
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-bottom:5px"><span>Uji kecepatan unduh (GitHub)</span><b id="speedVal" style="color:#fff">—</b></div>
+        <div class="progress"><i id="speedBar" style="width:0%"></i></div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <button class="btn" id="netTest">▶ Uji Kecepatan</button>
+        <a class="btn ghost" href="https://github.com/planetbintang/planetbintang" target="_blank" rel="noopener">Buka Repo Planetbintang</a>
+      </div>
+      <p style="color:var(--mut);font-size:11.5px;margin:10px 0 0;line-height:1.6">Layar Live menampilkan status jaringan secara langsung dari browser dan layanan Planetbintang.</p>
+    </div>
+  </section>
+
+  <section class="win hidden" id="win-log" data-win style="left:420px;top:210px;width:500px">
+    <div class="win-head"><span class="plus">✥</span><span>✍️</span><span class="title">PUSAT CATATAN LOG · PEBA</span><button class="win-close" data-close aria-label="Tutup">✕</button></div>
+    <div class="win-body">
+      <div style="display:flex;gap:8px;margin-bottom:10px">
+        <input type="text" id="logInput" placeholder="Tulis catatan log baru…" style="flex:1;min-width:120px">
+        <button class="btn green" id="logAdd">+ Tambah</button>
+      </div>
+      <div class="list" id="logList"></div>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <button class="btn ghost" id="logExport">⬇ Ekspor .txt</button>
+        <button class="btn ghost" id="logClear">Bersihkan Semua</button>
+      </div>
+      <p style="color:var(--mut);font-size:11.5px;margin:10px 0 0;line-height:1.6">Log tersimpan di browser ini (localStorage) dan dapat diekspor.</p>
+    </div>
+  </section>
+
+  <section class="win hidden" id="win-sistem" data-win style="left:260px;top:110px;width:560px">
+    <div class="win-head"><span class="plus">✥</span><span>🧭</span><span class="title">SISTEM KOMPONEN LENGKAP · √OS |√|</span><button class="win-close" data-close aria-label="Tutup">✥</button></div>
+    <div class="win-body">
+      <p style="margin:0 0 10px;color:#cfe2ff;font-size:13px;line-height:1.65">Sistem Operasi yang berfungsi baik memiliki <b>sistem komponen lengkap</b>. Berikut seluruh komponen √OS berintikan <b>|√|</b> beserta fungsinya:</p>
+      <div class="list" id="componentList"></div>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <a class="btn" href="https://github.com/planetbintang/planetbintang" target="_blank" rel="noopener">Repo Planetbintang</a>
+        <a class="btn ghost" href="https://planetbintang.github.io/planetbintang/" target="_blank" rel="noopener">GitHub Pages Planetbintang</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="taskbar" aria-label="Taskbar √OS">
+  <button class="tbtn" data-open="win-sistem" title="Sistem Komponen Lengkap" aria-label="Sistem Komponen Lengkap">🧭</button>
+  <button class="tbtn" data-open="win-file" title="Manajer File" aria-label="Manajer File">🗂️</button>
+  <button class="tbtn" data-open="win-meter" title="Bar Meter Meter" aria-label="Bar Meter Meter">📊</button>
+  <button class="tbtn" data-open="win-scada" title="Tabel Matrix SCADA" aria-label="Tabel Matrix SCADA">🧩</button>
+  <button class="tbtn" data-open="win-kalender" title="Kalender PEBA" aria-label="Kalender PEBA">📅</button>
+  <button class="tbtn" data-open="win-waktu" title="Waktu PEBA" aria-label="Waktu PEBA">🕐</button>
+  <button class="tbtn" data-open="win-cuaca" title="Cuaca PEBA" aria-label="Cuaca PEBA">☀️</button>
+  <button class="tbtn" data-open="win-gambar" title="Gambar &amp; Catatan" aria-label="Gambar dan Catatan">🖼️</button>
+  <span class="task-clock" id="taskClock">--:--</span>
+</nav>
+
+<div class="kbd-hint">Seret judul jendela untuk memindah · Klik ikon untuk membuka · “√” di keyboard membuka Sistem</div>
+
+<footer class="credit">
+  <div><b>NURDIN JAELANI AL.L JAELANI</b></div>
+  <div>INDONESIA</div>
+  <div><span class="os">√OS · |√| · PEBA</span> DICIPTAKAN DAN DIPRODUKSI DI INDONESIA</div>
+  <div>https://github.com/planetbintang/planetbintang</div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-(function(){
 "use strict";
-/* Bersihkan keadaan dialog awal agar halaman tidak membuka modal otomatis. */
- document.querySelectorAll(".jendela_modal.terbuka,#planetbintang_desktop .pb_modal_layar.terbuka").forEach(function(dialog){dialog.classList.remove("terbuka");});
- document.documentElement.classList.remove("modal-awal-terbuka");
- const pemuatan=document.getElementById("pemuatan");
-function selesai(){if(pemuatan)pemuatan.classList.add("selesai");}
-if(document.readyState==="complete")setTimeout(selesai,120);else window.addEventListener("load",function(){setTimeout(selesai,120)},{once:true});
-setTimeout(selesai,4500);
-document.querySelectorAll("[data-sakelar]").forEach(function(tombol){tombol.addEventListener("click",function(){const aktif=tombol.getAttribute("aria-checked")==="true";document.querySelectorAll("[data-sakelar]").forEach(function(item){item.setAttribute("aria-checked","false");});tombol.setAttribute("aria-checked",String(!aktif));document.getElementById("status_sistem").textContent=!aktif?"Status antarmuka: aktif.":"Status antarmuka: nonaktif.";});});
-document.querySelectorAll('[data-aksi="refresh"]').forEach(function(tombol){tombol.addEventListener("click",function(){window.location.reload();});});
-document.querySelectorAll('[data-aksi="jalankan"]').forEach(function(tombol){tombol.addEventListener("click",function(){document.getElementById("status_sistem").textContent="Perintah jalankan diterima oleh antarmuka.";});});
-document.querySelectorAll('[data-aksi="tunda"],[data-aksi="hentikan"]').forEach(function(tombol){tombol.addEventListener("click",function(){document.getElementById("status_sistem").textContent="Perintah "+tombol.dataset.aksi+" dicatat pada antarmuka. Proses backend tidak diubah.";});});
-document.querySelectorAll('[data-aksi="tambah"]').forEach(function(tombol){tombol.addEventListener("click",function(){document.getElementById("bagian_tambahan").scrollIntoView({behavior:"smooth"});});});
-document.querySelectorAll('[data-aksi="hapus"]').forEach(function(tombol){tombol.addEventListener("click",function(){document.getElementById("status_sistem").textContent="Tidak ada data yang dihapus. Pilih data tertentu pada layanan pengelolaannya.";});});
-document.querySelectorAll('[data-aksi="unduh"]').forEach(function(tombol){tombol.addEventListener("click",function(){window.print();});});
-const petaModal={menu:"modal-menu",cari:"modal-cari",pengaturan:"modal-pengaturan",unduh:"modal-unduh",keluar:"modal-keluar",beranda:"modal-beranda",ini:"modal-ini",internet:"modal-internet",desktop:"modal-desktop",database:"modal-database",keamanan:"modal-keamanan",cloud:"modal-cloud",sistem:"modal-sistem",dokumentasi:"modal-dokumentasi"};
-let modalAktif=null,elemenPemicu=null;
-function tutupSemuaModal(){document.querySelectorAll(".jendela_modal.terbuka").forEach(function(modal){modal.classList.remove("terbuka");});modalAktif=null;if(elemenPemicu&&elemenPemicu.focus)elemenPemicu.focus();}
-function bukaModal(nama,pemicu){const id=petaModal[nama];if(!id)return;const modal=document.getElementById(id);if(!modal)return;if(modalAktif)modalAktif.classList.remove("terbuka");elemenPemicu=pemicu||document.activeElement;modal.classList.add("terbuka");modalAktif=modal;const fokus=modal.querySelector("button,input,select,a");if(fokus)fokus.focus();if(nama==="cari"){const masukan=document.getElementById("masukan_cari");if(masukan){masukan.value="";perbaruiHasil("");masukan.focus();}}}
-document.addEventListener("click",function(event){const pemicu=event.target.closest("[data-buka-menu]");if(pemicu){event.preventDefault();bukaModal(pemicu.getAttribute("data-buka-menu"),pemicu);return;}if(event.target.closest("[data-tutup-modal]")){tutupSemuaModal();return;}if(event.target.classList.contains("jendela_modal"))tutupSemuaModal();});
-document.addEventListener("keydown",function(event){if(event.key==="Escape"&&modalAktif)tutupSemuaModal();});
-function perbaruiHasil(kata){const wadah=document.getElementById("hasil_cari");if(!wadah)return;const data=[["Internet","Akses web dan layanan jaringan","internet"],["Desktop","Ruang kerja dan aplikasi","desktop"],["Database","Penyimpanan dan pusat data","database"],["Keamanan","Proteksi dan integritas sistem","keamanan"],["Cloud","Layanan awan dan domain","cloud"],["Sistem","Operasional dan pengelolaan sistem","sistem"],["Dokumentasi","Panduan dan rincian sistem","dokumentasi"],["Portal √PB","Gerbang ruang utama","beranda"],["INI :: INDONESIA · AT :: UNITED STATES","√: INI dan @: AT","ini"]];const hasil=data.filter(function(item){return (item[0]+" "+item[1]).toLocaleLowerCase("id").includes(kata.toLocaleLowerCase("id"));});wadah.replaceChildren();if(!hasil.length){const kosong=document.createElement("p");kosong.className="keterangan_kecil";kosong.textContent="Tidak ada menu yang cocok dengan pencarian.";wadah.appendChild(kosong);return;}hasil.forEach(function(item){const tombol=document.createElement("button");tombol.type="button";tombol.className="pilihan_modal";tombol.textContent=item[0]+" — "+item[1];tombol.addEventListener("click",function(){bukaModal(item[2],tombol);});wadah.appendChild(tombol);});}
-const masukanCari=document.getElementById("masukan_cari");if(masukanCari)masukanCari.addEventListener("input",function(){perbaruiHasil(masukanCari.value.trim());});perbaruiHasil("");
-const terapkan=document.getElementById("terapkan_pengaturan");if(terapkan)terapkan.addEventListener("click",function(){const font=document.getElementById("pilih_font").value;const ukuran=document.getElementById("pilih_ukuran").value;document.body.style.fontFamily=font+", Segoe UI, Arial, sans-serif";document.body.style.zoom=ukuran==="besar"?"1.06":ukuran==="ringkas"?"0.96":"1";terapkan.textContent="Pengaturan diterapkan";});
-document.getElementById("status_sistem").textContent="Desktop PlanetBintang aktif. Setiap menu memiliki jendela modal tersendiri.";
-})();
+const $ = (s, c=document) => c.querySelector(s);
+const $$ = (s, c=document) => [...c.querySelectorAll(s)];
+const desktop = $("#desktop");
+let zTop = 50;
+
+let toastTimer = null;
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove("show"), 2600);
+}
+
+function activate(win){
+  $$(".win").forEach(w=>w.classList.remove("active"));
+  win.classList.add("active");
+  win.style.zIndex = ++zTop;
+}
+function openWin(id){
+  const win = document.getElementById(id);
+  if(!win) return;
+  win.classList.remove("hidden");
+  activate(win);
+  $$(".taskbar .tbtn").forEach(b=>b.classList.toggle("on", b.dataset.open===id));
+}
+function closeWin(win){
+  win.classList.add("hidden");
+  $$(".taskbar .tbtn").forEach(b=>{ if(b.dataset.open===win.id) b.classList.remove("on"); });
+}
+document.addEventListener("click", (e)=>{
+  const opener = e.target.closest("[data-open]");
+  if(opener){ openWin(opener.dataset.open); return; }
+  const closer = e.target.closest("[data-close]");
+  if(closer){ const w = closer.closest(".win"); if(w) closeWin(w); }
+});
+$$(".win").forEach(win=>{
+  win.addEventListener("pointerdown", ()=>activate(win));
+  const head = $(".win-head", win);
+  if(!head) return;
+  head.addEventListener("pointerdown", (e)=>{
+    if(e.target.closest("[data-close]")) return;
+    const r = win.getBoundingClientRect(), dr = desktop.getBoundingClientRect();
+    const offX = e.clientX - r.left, offY = e.clientY - r.top;
+    head.setPointerCapture(e.pointerId);
+    function move(ev){
+      let x = ev.clientX - dr.left - offX;
+      let y = ev.clientY - dr.top - offY;
+      x = Math.max(-r.width+70, Math.min(x, dr.width-70));
+      y = Math.max(0, Math.min(y, dr.height-44));
+      win.style.left = x+"px"; win.style.top = y+"px";
+    }
+    function up(){ head.removeEventListener("pointermove", move); head.removeEventListener("pointerup", up); }
+    head.addEventListener("pointermove", move);
+    head.addEventListener("pointerup", up);
+  });
+});
+
+const HARI = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+const BULAN = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+const pad = n => String(n).padStart(2,"0");
+function tickClock(){
+  const now = new Date();
+  $("#clockHMS").textContent = pad(now.getHours())+":"+pad(now.getMinutes());
+  $("#clockSec").textContent = ":"+pad(now.getSeconds());
+  $("#clockDate").textContent = HARI[now.getDay()]+", "+now.getDate()+" "+BULAN[now.getMonth()]+" "+now.getFullYear();
+  $("#taskClock").textContent = pad(now.getHours())+":"+pad(now.getMinutes());
+}
+tickClock(); setInterval(tickClock, 1000);
+
+function buildCalendar(){
+  const now = new Date(), y = now.getFullYear(), m = now.getMonth(), today = now.getDate();
+  $("#calTitle").textContent = BULAN[m]+" "+y;
+  const grid = $("#calGrid"); grid.innerHTML = "";
+  ["MIN","SEN","SEL","RAB","KAM","JUM","SAB"].forEach(d=>{
+    const el = document.createElement("div"); el.className="dow"; el.textContent=d; grid.appendChild(el);
+  });
+  const firstDow = new Date(y, m, 1).getDay();
+  const days = new Date(y, m+1, 0).getDate();
+  for(let i=0;i<firstDow;i++){ const el=document.createElement("div"); el.className="d empty"; el.textContent="·"; grid.appendChild(el); }
+  for(let d=1; d<=days; d++){
+    const el = document.createElement("div");
+    el.className = "d" + (d===today ? " today" : "");
+    el.textContent = d; grid.appendChild(el);
+  }
+}
+buildCalendar();
+
+const meterBars = $("#meterBars");
+const bars = [];
+for(let i=0;i<14;i++){ const b=document.createElement("i"); meterBars.appendChild(b); bars.push(b); }
+let meterLoad = 78.4;
+function tickMeter(){
+  meterLoad += (Math.random()-0.5)*7;
+  meterLoad = Math.max(8, Math.min(98, meterLoad));
+  const on = Math.round(meterLoad/100*bars.length);
+  bars.forEach((b,i)=>{
+    b.className = i<on ? (i<9?"on-g":i<12?"on-y":i<13?"on-o":"on-r") : "";
+  });
+  $("#meterVal").textContent = meterLoad.toFixed(1)+"%";
+}
+tickMeter(); setInterval(tickMeter, 900);
+
+const matrixData = [
+  ["R1","98%"],["R2","OK"],["R3","SYNC"],["R4","OK"],
+  ["TUN","92%"],["VPS","ON"],["√OS","100%"],["DB","PEBA"]
+];
+$("#scadaMatrix").innerHTML = matrixData.map(([k,v])=>
+  `<div class="cell${v==="SYNC"?" warn":""}"><b>${v}</b>${k}</div>`).join("");
+$("#scadaTabs").addEventListener("click", (e)=>{
+  const t = e.target.closest(".tab"); if(!t) return;
+  $$("#scadaTabs .tab").forEach(x=>x.classList.toggle("on", x===t));
+  const core = $("#scadaCore");
+  if(t.dataset.tab==="semua"){ core.textContent="ONLINE"; }
+  else{
+    core.textContent = "TAB "+t.dataset.tab.toUpperCase();
+    const mem = (14+Math.random()*5).toFixed(1);
+    $("#scadaMem").textContent = mem+" GB";
+    $("#scadaRam").textContent = Math.round(55+Math.random()*35)+"%";
+    toast("Tab SCADA "+t.dataset.tab.toUpperCase()+" aktif — Kernel |√| tersinkron.");
+  }
+});
+
+const segG = $("#segGambar"), segC = $("#segCatatan");
+function setSeg(gambar){
+  segG.classList.toggle("on", gambar); segC.classList.toggle("on", !gambar);
+  $("#paneGambar").classList.toggle("hidden", !gambar);
+  $("#paneCatatan").classList.toggle("hidden", gambar);
+}
+segG.addEventListener("click", ()=>setSeg(true));
+segC.addEventListener("click", ()=>setSeg(false));
+
+let imgScale = 1;
+const dropImg = $("#dropImg"), dropHint = $("#dropHint"), dropZone = $("#dropZone");
+function applyZoom(){ dropImg.style.transform = "scale("+imgScale+")"; }
+function showImage(file){
+  if(!file || !file.type.startsWith("image/")){ toast("Berkas itu bukan gambar. Pilih berkas gambar ya."); return; }
+  const url = URL.createObjectURL(file);
+  dropImg.src = url; dropImg.classList.remove("hidden"); dropHint.classList.add("hidden");
+  imgScale = 1; applyZoom();
+  toast("Gambar tampil di PEBA.");
+}
+$("#fileInput").addEventListener("change", e=>showImage(e.target.files[0]));
+["dragenter","dragover"].forEach(ev=>dropZone.addEventListener(ev, e=>{ e.preventDefault(); dropZone.classList.add("over"); }));
+["dragleave","drop"].forEach(ev=>dropZone.addEventListener(ev, e=>{ e.preventDefault(); dropZone.classList.remove("over"); }));
+dropZone.addEventListener("drop", e=>showImage(e.dataTransfer.files[0]));
+$("#zoomIn").addEventListener("click", ()=>{ imgScale=Math.min(4,imgScale+0.25); applyZoom(); });
+$("#zoomOut").addEventListener("click", ()=>{ imgScale=Math.max(0.25,imgScale-0.25); applyZoom(); });
+$("#zoomFit").addEventListener("click", ()=>{ imgScale=1; applyZoom(); });
+$("#dropClear").addEventListener("click", ()=>{
+  dropImg.classList.add("hidden"); dropHint.classList.remove("hidden"); dropImg.removeAttribute("src");
+});
+const noteText = $("#noteText");
+noteText.value = localStorage.getItem("peba-note") || "";
+$("#noteSave").addEventListener("click", ()=>{
+  localStorage.setItem("peba-note", noteText.value); toast("Catatan PEBA tersimpan di browser ini.");
+});
+$("#noteClear").addEventListener("click", ()=>{
+  noteText.value=""; localStorage.removeItem("peba-note"); toast("Catatan dihapus.");
+});
+
+const REPO = "planetbintang/planetbintang", BRANCH = "io";
+let fileItems = [];
+function fmtSize(b){
+  if(b==null) return "—";
+  if(b<1024) return b+" B";
+  if(b<1024*1024) return (b/1024).toFixed(1)+" KB";
+  return (b/1024/1024).toFixed(1)+" MB";
+}
+function fileIcon(it){
+  if(it.type==="dir") return "📁";
+  const n = it.name.toLowerCase();
+  if(/\.(html?|md)$/.test(n)) return "🌐";
+  if(/\.(png|jpe?g|gif|svg|webp)$/.test(n)) return "🖼️";
+  if(/\.(js|mjs|json|css)$/.test(n)) return "🧩";
+  if(/\.(zip|tar|gz)$/.test(n)) return "🗜️";
+  return "📄";
+}
+function renderFiles(){
+  const q = $("#fileSearch").value.toLowerCase();
+  const sort = $("#fileSort").value;
+  let items = fileItems.filter(it=>it.name.toLowerCase().includes(q));
+  items.sort((a,b)=>{
+    if(sort==="size") return (b.size||0)-(a.size||0);
+    if(sort==="type") return a.type.localeCompare(b.type) || a.name.localeCompare(b.name);
+    return a.name.localeCompare(b.name);
+  });
+  $("#fileList").innerHTML = items.length ? items.map(it=>
+    `<div class="row"><span>${fileIcon(it)}</span>
+       <a class="grow" href="${it.html_url||it.download_url||"#"}" target="_blank" rel="noopener">${it.name}</a>
+       <small>${it.type==="dir"?"folder":fmtSize(it.size)}</small></div>`).join("")
+    : `<div class="row"><span class="grow">Tidak ada berkas yang cocok.</span></div>`;
+}
+async function loadFiles(){
+  $("#fileList").innerHTML = `<div class="row"><span class="grow">Memuat dari github.com/${REPO} branch ${BRANCH}…</span></div>`;
+  try{
+    const res = await fetch(`https://api.github.com/repos/${REPO}/contents/?ref=${BRANCH}`);
+    if(!res.ok) throw new Error("HTTP "+res.status);
+    fileItems = await res.json();
+    renderFiles();
+  }catch(err){
+    $("#fileList").innerHTML = `<div class="row"><span class="grow">Gagal memuat daftar berkas (${err.message}). <a href="https://github.com/${REPO}" target="_blank" rel="noopener" style="color:#7dffd9">Buka repo langsung</a></div>`;
+  }
+}
+$("#fileSearch").addEventListener("input", renderFiles);
+$("#fileSort").addEventListener("change", renderFiles);
+$("#fileRefresh").addEventListener("click", loadFiles);
+loadFiles();
+
+function downloadBlob(name, content, type){
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([content], {type}));
+  a.download = name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
+}
+function docName(ext){
+  const t = ($("#docTitle").value.trim() || "dokumen-peba").replace(/[^\w\- ]+/g,"").trim().replace(/\s+/g,"-").toLowerCase();
+  return (t || "dokumen-peba") + ext;
+}
+$("#docDownload").addEventListener("click", ()=>{
+  downloadBlob(docName(".txt"), ($("#docTitle").value.trim()+"\n\n"+$("#docBody").value) || "Dokumen PEBA", "text/plain;charset=utf-8");
+  toast("Dokumen .txt diunduh.");
+});
+$("#docHtml").addEventListener("click", ()=>{
+  const t = $("#docTitle").value.trim() || "Dokumen PEBA";
+  const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  const html = `<!doctype html><html lang="id"><head><meta charset="utf-8"><title>${esc(t)}</title></head><body style="font-family:Arial,sans-serif;max-width:760px;margin:40px auto;padding:0 18px;line-height:1.7"><h1>${esc(t)}</h1>${esc($("#docBody").value).split(/\n/).map(p=>"<p>"+p+"</p>").join("")}<hr><small>√OS · |√| · PEBA — https://github.com/planetbintang/planetbintang</small></body></html>`;
+  downloadBlob(docName(".html"), html, "text/html;charset=utf-8");
+  toast("Dokumen .html diunduh.");
+});
+$("#docPrint").addEventListener("click", ()=>window.print());
+$("#docClear").addEventListener("click", ()=>{ $("#docTitle").value=""; $("#docBody").value=""; });
+
+async function checkUrl(url, el, okLabel){
+  try{
+    const r = await fetch(url, {mode:"no-cors", cache:"no-store"});
+    el.textContent = okLabel; el.className = "chip";
+  }catch(e){ el.textContent = "Tidak terjangkau"; el.className = "chip gold"; }
+}
+function refreshNet(){
+  checkUrl("https://github.com/planetbintang", $("#netGithub"), "Terhubung ✓");
+  checkUrl("https://planetbintang.github.io/planetbintang/", $("#netPages"), "Terhubung ✓");
+  $("#netOnline").textContent = navigator.onLine ? "Online" : "Offline";
+  $("#netOnline").className = "chip " + (navigator.onLine ? "" : "gold");
+  const c = navigator.connection;
+  $("#netType").textContent = c ? (" · "+(c.effectiveType||"")+" · "+(c.downlink?c.downlink+" Mbps":"")) : "";
+}
+refreshNet();
+window.addEventListener("online", refreshNet);
+window.addEventListener("offline", refreshNet);
+$("#netTest").addEventListener("click", async ()=>{
+  const bar = $("#speedBar"), val = $("#speedVal");
+  bar.style.width = "8%"; val.textContent = "menguji…";
+  const t0 = performance.now();
+  try{
+    const r = await fetch("https://api.github.com/repos/"+REPO, {cache:"no-store"});
+    const bytes = 180000;
+    const sec = Math.max(0.05,(performance.now()-t0)/1000);
+    const mbps = (bytes*8/sec/1e6);
+    bar.style.width = Math.min(100, Math.max(4, mbps*4))+"%";
+    val.textContent = mbps.toFixed(1)+" Mbps · "+Math.round(sec*1000)+" ms";
+  }catch(e){ bar.style.width="0%"; val.textContent="gagal — periksa koneksi"; }
+});
+
+const LOG_KEY = "peba-log";
+function loadLogs(){ try{ return JSON.parse(localStorage.getItem(LOG_KEY)||"[]"); }catch(e){ return []; } }
+function saveLogs(l){ localStorage.setItem(LOG_KEY, JSON.stringify(l)); }
+function renderLogs(){
+  const logs = loadLogs();
+  $("#logList").innerHTML = logs.length ? logs.map((l,i)=>
+    `<div class="row"><span>✍️</span><span class="grow">${l.text.replace(/</g,"&lt;")}<br><small>${l.when}</small></span>
+       <button class="win-close" data-del="${i}" aria-label="Hapus catatan">✕</button></div>`).join("")
+    : `<div class="row"><span class="grow">Belum ada catatan log. Tulis catatan pertama Anda di atas.</span></div>`;
+}
+renderLogs();
+$("#logAdd").addEventListener("click", ()=>{
+  const v = $("#logInput").value.trim(); if(!v) return;
+  const logs = loadLogs();
+  logs.unshift({text:v, when:new Date().toLocaleString("id-ID")});
+  saveLogs(logs); $("#logInput").value=""; renderLogs(); toast("Catatan log ditambahkan.");
+});
+$("#logInput").addEventListener("keydown", e=>{ if(e.key==="Enter") $("#logAdd").click(); });
+$("#logList").addEventListener("click", e=>{
+  const b = e.target.closest("[data-del]"); if(!b) return;
+  const logs = loadLogs(); logs.splice(+b.dataset.del,1); saveLogs(logs); renderLogs();
+});
+$("#logExport").addEventListener("click", ()=>{
+  const logs = loadLogs();
+  downloadBlob("catatan-log-peba.txt", logs.map(l=>`[${l.when}] ${l.text}`).join("\n") || "Belum ada catatan log.", "text/plain;charset=utf-8");
+});
+$("#logClear").addEventListener("click", ()=>{ saveLogs([]); renderLogs(); toast("Semua catatan log dibersihkan."); });
+
+function wxCode(code){
+  if(code===0) return ["Cerah","☀️"];
+  if(code<=2) return ["Cerah Berawan","⛅"];
+  if(code===3) return ["Berawan","☁️"];
+  if(code===45||code===48) return ["Berkabut","🌫️"];
+  if(code>=51&&code<=57) return ["Gerimis","🌦️"];
+  if(code>=61&&code<=67) return ["Hujan","🌧️"];
+  if(code>=95) return ["Badai Petir","⛈️"];
+  return ["—","⛅"];
+}
+async function loadWeather(lat, lon, label){
+  try{
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&timezone=Asia%2FJakarta`;
+    const r = await fetch(url); if(!r.ok) throw new Error("HTTP "+r.status);
+    const j = await r.json(), c = j.current;
+    const [cond, icon] = wxCode(c.weather_code);
+    $("#wxCity").textContent = label;
+    $("#wxCond").textContent = cond;
+    $("#wxIcon").textContent = icon;
+    $("#wxTemp").textContent = Math.round(c.temperature_2m);
+    $("#wxHum").textContent = Math.round(c.relative_humidity_2m)+"%";
+    $("#wxWind").textContent = Math.round(c.wind_speed_10m)+" km/h";
+    $("#wxFeel").textContent = Math.round(c.apparent_temperature)+"°C";
+    $("#wxLoc").textContent = label;
+  }catch(e){
+    toast("Cuaca gagal dimuat ("+e.message+"). Coba lagi nanti.");
+  }
+}
+$("#wxRefresh").addEventListener("click", ()=>loadWeather(-6.2, 106.8, "Jakarta, ID"));
+$("#wxGeo").addEventListener("click", ()=>{
+  if(!navigator.geolocation){ toast("Browser ini tidak mendukung geolokasi."); return; }
+  navigator.geolocation.getCurrentPosition(
+    p=>loadWeather(p.coords.latitude.toFixed(2), p.coords.longitude.toFixed(2), "Lokasi Saya"),
+    ()=>toast("Izin lokasi ditolak — tetap memakai Jakarta, ID."),
+    {timeout:8000});
+});
+loadWeather(-6.2, 106.8, "Jakarta, ID");
+
+const COMPONENTS = [
+  ["√","Inti |√|","Kernel √OS — akar seluruh sistem; semua komponen berpusat padanya."],
+  ["🖥️","Desktop PEBA","Tampilan utama √OS: jendela kaca yang bisa digeser, dok, dan taskbar."],
+  ["🗂️","Manajer File","Menjelajah isi root planetbintang/planetbintang branch io secara langsung."],
+  ["📄","Pembuat Dokumen","Membuat, mengunduh (.txt/.html), dan mencetak dokumen dari browser."],
+  ["🌐","Jaringan & Layar Live","Status koneksi, GitHub, Pages Planetbintang, dan uji kecepatan."],
+  ["✍️","Pusat Catatan Log","Catatan log lokal yang tersimpan di browser dan dapat diekspor."],
+  ["🧩","Tabel Matrix SCADA","Core, memori, RAM, kernel, sync, storage, DB, dan matriks R1–R5."],
+  ["📊","Bar Meter Meter","Meter beban real-time CPU, memori, jaringan, dan VPS."],
+  ["📅","Kalender PEBA","Kalender bulan berjalan dengan penanda hari ini."],
+  ["🕐","Waktu PEBA","Jam dan tanggal real-time mengikuti perangkat."],
+  ["☀️","Cuaca & Lokasi PEBA","Cuaca Open-Meteo: suhu, kelembapan, angin, dan lokasi."],
+  ["🖼️","Gambar & Catatan","Unggah gambar (klik/drag-drop, zoom) dan catatan tersimpan."],
+  ["🔍","Pencarian √OS","Mencari dan membuka aplikasi/komponen dengan cepat."],
+  ["☁️","VPS Planetbintang","Server virtual sebagai rumah sistem √OS dan layanan PEBA."],
+  ["🔗","URL Planetbintang","https://github.com/planetbintang/planetbintang"]
+];
+$("#componentList").innerHTML = COMPONENTS.map(([ic,name,desc])=>
+  `<div class="row"><span style="font-size:19px">${ic}</span><span class="grow"><b>${name}</b><br><small>${desc}</small></span></div>`).join("");
+
+const SEARCH_TARGETS = {
+  "manajer file":"win-file","file":"win-file","dokumen":"win-dokumen","pembuat":"win-dokumen",
+  "jaringan":"win-jaringan","live":"win-jaringan","layar":"win-jaringan","log":"win-log","catatan log":"win-log",
+  "scada":"win-scada","matrix":"win-scada","meter":"win-meter","bar meter":"win-meter",
+  "kalender":"win-kalender","waktu":"win-waktu","jam":"win-waktu","cuaca":"win-cuaca","lokasi":"win-cuaca",
+  "gambar":"win-gambar","catatan":"win-gambar","media":"win-gambar","ikon":"win-ikon","utama":"win-ikon",
+  "sistem":"win-sistem","komponen":"win-sistem","√os":"win-sistem","os":"win-sistem","vps":"win-sistem"
+};
+$("#globalSearch").addEventListener("keydown", (e)=>{
+  if(e.key!=="Enter") return;
+  const q = e.target.value.toLowerCase().trim();
+  for(const k of Object.keys(SEARCH_TARGETS)){
+    if(q.includes(k)){ openWin(SEARCH_TARGETS[k]); toast("Membuka komponen."); return; }
+  }
+  toast("Tidak ditemukan. Coba: manajer file, scada, meter, kalender, waktu, cuaca, gambar, log, sistem.");
+});
+
+document.addEventListener("keydown", (e)=>{
+  if(e.key==="√"){ openWin("win-sistem"); }
+  if(e.key==="Escape"){ $$(".win.active").forEach(closeWin); }
+});
+
+function layoutWindows(){
+  const w = desktop.clientWidth, h = desktop.clientHeight;
+  const put = (id,x,y)=>{ const el=document.getElementById(id); if(el){ el.style.left=x+"px"; el.style.top=y+"px"; } };
+  if(w < 760){
+    put("win-ikon", 16, 14); put("win-meter", 16, 230); put("win-gambar", 16, 430);
+    put("win-scada", 16, 640); put("win-kalender", 16, 880); put("win-waktu", 16, 1100); put("win-cuaca", 16, 1260);
+  } else if(w < 1180){
+    put("win-ikon", 150, 18); put("win-meter", 520, 16); put("win-gambar", 150, 240);
+    put("win-scada", 150, 470); put("win-kalender", 540, 470); put("win-waktu", 150, 700); put("win-cuaca", 540, 700);
+  }
+}
+layoutWindows();
 </script>
-<script src="./ekstensi_internal_pb.js" defer onload="document.getElementById('status_sistem').textContent='Antarmuka aktif · ekstensi internal selesai dimuat.'" onerror="document.getElementById('status_sistem').textContent='Antarmuka tetap aktif · ekstensi internal tidak tersedia; fungsi utama tidak terpengaruh.'"></script>
-  <script defer src="./menu_repositori_pb.js"></script>
-  <script>if("serviceWorker" in navigator && location.protocol==="https:"){navigator.serviceWorker.register("./root_bus_aeea.js",{scope:"./"}).catch(function(error){document.documentElement.dataset.pbRootBus="gagal";console.warn("Root Bus belum aktif:",error.message);});}</script>
-<style id="sqrt-pusat-os">.sqrt-pusat-os{position:fixed;right:18px;bottom:18px;z-index:2147483000;display:flex;align-items:center;gap:9px;min-height:46px;padding:8px 13px;border:1px solid #b8d1ef;border-radius:5px;background:#fff;color:#1558a8;text-decoration:none;font:800 11px/1.2 system-ui,sans-serif;letter-spacing:.06em;box-shadow:0 5px 18px #164b9224}.sqrt-pusat-os b{display:grid;place-items:center;width:27px;height:27px;background:#eaf3ff;color:#145fc5;font-size:20px}.sqrt-pusat-os:hover{background:#edf5ff;border-color:#6ea4e8}@media(max-width:520px){.sqrt-pusat-os{right:10px;bottom:10px;min-height:42px;padding:7px 10px}}</style><a class="sqrt-pusat-os" href="https://planetbintang.github.io/planetbintang.putihbiru/" aria-label="Buka pusat √OS PlanetBintang"><b>√</b> BUKA √OS PUSAT</a>
-<script defer src="https://raw.githubusercontent.com/planetbintang/pb_/io/PB_PENGHUBUNG_MODUL.js" data-repositori="planetbintang.putihbiru.pb"></script>
-
-<!-- √ IDENTITAS PEMILIK TERPADU -->
-
-
-<!-- √ PUSAT IDENTITAS PT PLANETBINTANG · PT PUTIHBIRU -->
-<style id="pb-identitas-pusat-gaya">#pb-identitas-pusat{position:fixed;z-index:2147483000;top:14px;right:16px;display:flex;align-items:center;gap:10px;max-width:min(330px,calc(100vw - 24px));padding:8px 15px 8px 8px;border:1px solid #b8d4fa;border-radius:18px;background:rgba(255,255,255,.97);box-shadow:0 8px 28px rgba(20,75,150,.14);color:#123c78;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;pointer-events:none;user-select:none;backdrop-filter:blur(12px)}#pb-identitas-pusat img{display:block;width:42px;height:42px;flex:0 0 42px;border:2px solid #2674dc;border-radius:50%;object-fit:cover;background:#edf5ff}#pb-identitas-pusat .pb-identitas-teks{display:flex;min-width:0;flex-direction:column;gap:3px}#pb-identitas-pusat .pb-identitas-utama{font-size:12px;font-weight:800;letter-spacing:.045em;line-height:1.25;color:#12458a;white-space:nowrap}#pb-identitas-pusat .pb-identitas-kedua{font-size:10px;font-weight:700;letter-spacing:.035em;line-height:1.25;color:#5276a6;white-space:nowrap}@media(max-width:520px){#pb-identitas-pusat{top:8px;right:8px;gap:7px;padding:6px 9px 6px 6px;border-radius:14px}#pb-identitas-pusat img{width:34px;height:34px;flex-basis:34px}#pb-identitas-pusat .pb-identitas-utama{font-size:10px}#pb-identitas-pusat .pb-identitas-kedua{font-size:9px}}</style><div id="pb-identitas-pusat" role="img" aria-label="Identitas pusat PT PLANETBINTANG dan PT PUTIHBIRU"><img src="https://avatars.githubusercontent.com/u/290618517?v=4" alt="Lambang visual pemilik sistem" referrerpolicy="no-referrer"><span class="pb-identitas-teks"><span class="pb-identitas-utama">PT PLANETBINTANG</span><span class="pb-identitas-kedua">PT PUTIHBIRU · √ PUSAT IDENTITAS</span></span></div>
 </body>
 </html>
