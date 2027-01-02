@@ -808,35 +808,36 @@ Agar persentase keaslian dapat diterbitkan, audit lanjutan harus:
 Pusat sistem `|√PLANETBINTANG|` mendokumentasikan empat jalur langsung pada tingkat yang sama. Tidak ada folder perantara bernama `JALUR_01`, `JALUR_02`, atau `JALUR_03`.
 
 ```text
-|√PLANETBINTANG|/
-└── _.PB/
-    ├── GitHub/
-    │   └── planetbintang/
-    │       └── repositori/
-    │
-    ├── planetbintang/
-    │
-    ├── PLANETBINTANG/
-    │   └── ./
-    │
-    └── ./
-        │
-        ├── |√☑️teksangkasimbol_|
-        │
-        ├── |√PB|
-        │
-        └── |√pb|
+|√PLANETBINTANG|
+                |
+                └── _.PB/_
+                    ├── GitHub/
+                    │   └── planetbintang/
+                    │       └── repositori/
+                    │
+                    ├── planetbintang/
+                    │
+                    ├── PLANETBINTANG/
+                    │   └── ./
+                    │
+                    └── ./
+                        │
+                        ├── |√☑️teksangkasimbol_|
+                        │
+                        ├── |√PB|
+                        │
+                        └── |√pb|
 ```
 
 ### Keterangan jalur utama
 
 | Jalur | Fungsi |
 |---|---|
-| `_.PB/GitHub/planetbintang/` | Jalur integrasi dan pengelompokan repositori GitHub milik atau terkait planetbintang di dalam folder induk `_.PB/`. |
-| `planetbintang/` | Jalur langsung menuju direktori `planetbintang`. |
-| `PLANETBINTANG/` | Jalur langsung menuju direktori utama `PLANETBINTANG`. |
-| `PLANETBINTANG/./` | Penulisan direktori aktif `./` dari dalam direktori `PLANETBINTANG/`; bukan subfolder fisik tambahan dan tidak berisi berkas. |
-| `./` | Penanda direktori aktif atau root pada lokasi pusat sistem; bukan folder terpisah. |
+| `_.PB/_/GitHub/planetbintang/` | Jalur integrasi dan pengelompokan repositori GitHub milik atau terkait planetbintang di dalam jalur induk `_.PB/_/`.  |
+| `_.PB/_/planetbintang/` | Jalur menuju direktori `planetbintang`. |
+| `_.PB/_/PLANETBINTANG/` | Jalur menuju direktori utama `PLANETBINTANG`. |
+| `_.PB/_/PLANETBINTANG/./` | Penulisan direktori aktif `./` dari dalam direktori `PLANETBINTANG/`; bukan subfolder fisik tambahan dan tidak berisi berkas. |
+| `_.PB/_/./` | Penanda direktori aktif atau root pada lokasi `_.PB/_/`; bukan folder terpisah. |
 
 ### Daftar menu pada jalur `./`
 
