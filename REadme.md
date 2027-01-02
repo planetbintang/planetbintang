@@ -35,6 +35,11 @@ Dua bagan ditampilkan bersampingan. Bagan 1 memuat hirarki empat jalur langsung 
 </tr>
 <tr>
 <td>
+<p align="center">
+  <a href="https://planetbintang.github.io/planetbintang/BAGAN_1_HIRARKI_INTERAKTIF.html" style="display:inline-block;padding:12px 22px;background:#1769d2;color:#ffffff;border:2px solid #8fc5ff;border-radius:10px;text-decoration:none;font-weight:bold;box-shadow:0 4px 0 #0b3d78;">
+    |√| PB · BUKA MENU BAGAN 1
+  </a>
+</p>
 <pre>
                     |√PLANETBINTANG|
                             |
