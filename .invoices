@@ -2,8 +2,8 @@ PLANETBINTANG MENU
 Nama: Invoices
 Kategori: account_settings
 URI: pb://PUTIHBIRU/account_settings/invoices
-Rute: ./:/.invoices
-File menu: :/.invoices
-Registry: ../pb-menu-registry.json
-Tampilan: ../pb-menu-index.html
+Rute: ./.invoices
+File menu: ./.invoices
+Registry: ./pb-menu-registry.json
+Tampilan: ./pb-menu-index.html
 ID: 225

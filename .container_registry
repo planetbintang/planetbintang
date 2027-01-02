@@ -2,8 +2,8 @@ PLANETBINTANG MENU
 Nama: Container Registry
 Kategori: packages
 URI: pb://PUTIHBIRU/packages/container_registry
-Rute: ./:/.container_registry
-File menu: :/.container_registry
-Registry: ../pb-menu-registry.json
-Tampilan: ../pb-menu-index.html
+Rute: ./.container_registry
+File menu: ./.container_registry
+Registry: ./pb-menu-registry.json
+Tampilan: ./pb-menu-index.html
 ID: 302

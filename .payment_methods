@@ -2,8 +2,8 @@ PLANETBINTANG MENU
 Nama: Payment Methods
 Kategori: account_settings
 URI: pb://PUTIHBIRU/account_settings/payment_methods
-Rute: ./:/.payment_methods
-File menu: :/.payment_methods
-Registry: ../pb-menu-registry.json
-Tampilan: ../pb-menu-index.html
+Rute: ./.payment_methods
+File menu: ./.payment_methods
+Registry: ./pb-menu-registry.json
+Tampilan: ./pb-menu-index.html
 ID: 224

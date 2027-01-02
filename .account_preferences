@@ -2,8 +2,8 @@ PLANETBINTANG MENU
 Nama: Account Preferences
 Kategori: account_settings
 URI: pb://PUTIHBIRU/account_settings/account_preferences
-Rute: ./:/.account_preferences
-File menu: :/.account_preferences
-Registry: ../pb-menu-registry.json
-Tampilan: ../pb-menu-index.html
+Rute: ./.account_preferences
+File menu: ./.account_preferences
+Registry: ./pb-menu-registry.json
+Tampilan: ./pb-menu-index.html
 ID: 207

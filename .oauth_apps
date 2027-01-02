@@ -2,8 +2,8 @@ PLANETBINTANG MENU
 Nama: Oauth Apps
 Kategori: account_settings
 URI: pb://PUTIHBIRU/account_settings/oauth_apps
-Rute: ./:/.oauth_apps
-File menu: :/.oauth_apps
-Registry: ../pb-menu-registry.json
-Tampilan: ../pb-menu-index.html
+Rute: ./.oauth_apps
+File menu: ./.oauth_apps
+Registry: ./pb-menu-registry.json
+Tampilan: ./pb-menu-index.html
 ID: 243

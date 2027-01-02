@@ -2,8 +2,8 @@ PLANETBINTANG MENU
 Nama: Import Repository
 Kategori: administration
 URI: pb://PUTIHBIRU/administration/import_repository
-Rute: ./:/.import_repository
-File menu: :/.import_repository
-Registry: ../pb-menu-registry.json
-Tampilan: ../pb-menu-index.html
+Rute: ./.import_repository
+File menu: ./.import_repository
+Registry: ./pb-menu-registry.json
+Tampilan: ./pb-menu-index.html
 ID: 43

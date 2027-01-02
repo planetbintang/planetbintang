@@ -2,8 +2,8 @@ PLANETBINTANG MENU
 Nama: Search Packages
 Kategori: search
 URI: pb://PUTIHBIRU/search/search_packages
-Rute: ./:/.search_packages
-File menu: :/.search_packages
-Registry: ../pb-menu-registry.json
-Tampilan: ../pb-menu-index.html
+Rute: ./.search_packages
+File menu: ./.search_packages
+Registry: ./pb-menu-registry.json
+Tampilan: ./pb-menu-index.html
 ID: 32

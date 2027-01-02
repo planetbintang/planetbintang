@@ -2,8 +2,8 @@ PLANETBINTANG MENU
 Nama: Api Management
 Kategori: administration
 URI: pb://PUTIHBIRU/administration/api_management
-Rute: ./:/.api_management
-File menu: :/.api_management
-Registry: ../pb-menu-registry.json
-Tampilan: ../pb-menu-index.html
+Rute: ./.api_management
+File menu: ./.api_management
+Registry: ./pb-menu-registry.json
+Tampilan: ./pb-menu-index.html
 ID: 371

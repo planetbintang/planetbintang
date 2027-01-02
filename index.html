@@ -440,6 +440,17 @@ body{
 .file-ic img{width:100%;height:100%;object-fit:cover;display:block}
 .hero .core{font-size:clamp(64px,11vw,130px); text-shadow:0 0 70px rgba(56,225,255,.9), 0 0 150px rgba(55,224,176,.35)}
 
+
+/* SISTEM TITIK dari folder ':' lama -> root '.' */
+.win-titik{width:420px}
+.titik-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.titik-tools input[type="search"]{flex:1 1 160px}
+.titik-list{max-height:300px;overflow:auto;display:grid;gap:6px}
+.titik-item{text-align:left;padding:8px 10px;border-radius:10px;border:1px solid rgba(96,220,255,.35);background:rgba(10,40,70,.55);color:#eaf7ff;cursor:pointer;font:inherit}
+.titik-item:hover{border-color:#38e1ff}
+.titik-item b{display:block}
+.titik-item small{opacity:.75}
+.titik-detail{white-space:pre-wrap;word-break:break-word;background:rgba(0,20,40,.5);border:1px solid rgba(96,220,255,.25);border-radius:10px;padding:10px;max-height:220px;overflow:auto;margin-top:10px}
 </style>
 </head>
 <body>
@@ -713,6 +724,20 @@ body{
         <button class="btn green" id="syncNow2">⟳ Sinkronkan Sekarang</button>
         <a class="btn ghost" href="https://planetbintang.github.io/planetbintang/" target="_blank" rel="noopener">GitHub Pages Planetbintang</a>
       </div>
+    </div>
+  </section>
+
+  <section class="win win-titik" id="win-titik" data-win="win-titik" data-launch="win-titik" tabindex="0" role="button" title="Klik untuk meluncurkan Sistem Titik Planetbintang dari root '.'" style="left:520px;top:170px;width:420px">
+    <header class="win-head"><span class="win-ic">:</span><h2>SISTEM TITIK · ROOT '.'</h2><button class="launch-btn ic7d" data-launch-btn="win-titik" title="Luncurkan Sistem Titik">🚀</button><button class="win-close" data-close="win-titik" aria-label="Tutup Sistem Titik">✕</button></header>
+    <div class="win-body">
+      <p>Berkas menu Planetbintang yang semula di folder <code>:</code> kini berada di root <code>.</code> repositori — sama seperti berkas lain. Jendela ini membaca langsung daftar berkas menu itu dari root <code>.</code> lewat GitHub Contents API (satu sumber data dengan Manajer File), dan setiap item menampilkan isi berkas menunya.</p>
+      <div class="titik-tools">
+        <input type="search" id="titikCari" placeholder="Cari menu… mis. actions, billing, pages" aria-label="Cari menu Sistem Titik">
+        <button type="button" id="titikMuat" class="ic7d">⟳ Muat dari root '.'</button>
+      </div>
+      <div id="titikDaftar" class="titik-list" role="listbox" aria-label="Daftar menu root"></div>
+      <div id="titikDetail" class="titik-detail">Klik item menu untuk melihat isinya di sini.</div>
+      <p><a href="sistem_titik/index.html" target="_blank" rel="noopener">Buka halaman Sistem Titik ↗</a> · <a href="PANDUAN_SISTEM.md" target="_blank" rel="noopener">Panduan Sistem (root '.') ↗</a></p>
     </div>
   </section>
 </main>
@@ -1483,6 +1508,42 @@ function layoutWindows(){
   }
 }
 layoutWindows();
+
+/* ===== SISTEM TITIK: berkas menu root '.' (dulu folder ':') ===== */
+let titikSemua=[];
+async function muatSistemTitik(){
+  const box=document.getElementById('titikDaftar'); if(!box) return;
+  box.textContent='Memuat berkas menu dari root…';
+  try{
+    const data=await ghApi('repos/planetbintang/planetbintang/contents/?ref=io');
+    // berkas menu = berkas kecil di root yang namanya diawali titik dan bukan berkas sistem git
+    titikSemua=(Array.isArray(data)?data:[]).filter(x=>x.type==='file'&&x.name.startsWith('.')&&!['.gitignore','.nojekyll','.htaccess','.env.example'].includes(x.name)&&x.size<20000);
+    renderSistemTitik(document.getElementById('titikCari')?.value||'');
+  }catch(e){ box.textContent='Gagal memuat dari GitHub API: '+e.message; }
+}
+function renderSistemTitik(q){
+  const box=document.getElementById('titikDaftar'); if(!box) return;
+  const kata=(q||'').toLowerCase();
+  const hasil=titikSemua.filter(x=>!kata||x.name.toLowerCase().includes(kata)).slice(0,300);
+  box.innerHTML=hasil.map(x=>`<button type="button" class="titik-item" data-titik="${x.name.replace(/"/g,'&quot;')}"><b>${x.name}</b><small>root '.' · ${(x.size/1024).toFixed(1)} KB · klik untuk isi</small></button>`).join('')||'<p>Tidak ada menu yang cocok.</p>';
+  box.querySelectorAll('[data-titik]').forEach(el=>el.addEventListener('click',ev=>{ev.stopPropagation();bukaMenuTitik(el.dataset.titik);}));
+}
+async function bukaMenuTitik(nama){
+  const det=document.getElementById('titikDetail'); if(!det) return;
+  det.textContent='Memuat '+nama+' …';
+  try{
+    const data=await ghApi('repos/planetbintang/planetbintang/contents/'+encodeURIComponent(nama)+'?ref=io');
+    let isi='';
+    if(data && data.content){ try{ isi=decodeURIComponent(escape(atob(data.content.replace(/\n/g,'')))); }catch(e){ isi=data.content; } }
+    det.textContent=isi||'(isi kosong)';
+  }catch(e){ det.textContent='Gagal membaca '+nama+': '+e.message; }
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('#titikMuat'); if(b){ muatSistemTitik(); }
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='titikCari') renderSistemTitik(e.target.value);
+});
 </script>
 </body>
 </html>

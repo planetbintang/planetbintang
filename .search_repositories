@@ -2,8 +2,8 @@ PLANETBINTANG MENU
 Nama: Search Repositories
 Kategori: search
 URI: pb://PUTIHBIRU/search/search_repositories
-Rute: ./:/.search_repositories
-File menu: :/.search_repositories
-Registry: ../pb-menu-registry.json
-Tampilan: ../pb-menu-index.html
+Rute: ./.search_repositories
+File menu: ./.search_repositories
+Registry: ./pb-menu-registry.json
+Tampilan: ./pb-menu-index.html
 ID: 24

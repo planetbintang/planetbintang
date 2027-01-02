@@ -2,8 +2,8 @@ PLANETBINTANG MENU
 Nama: Public Profile
 Kategori: account_settings
 URI: pb://PUTIHBIRU/account_settings/public_profile
-Rute: ./:/.public_profile
-File menu: :/.public_profile
-Registry: ../pb-menu-registry.json
-Tampilan: ../pb-menu-index.html
+Rute: ./.public_profile
+File menu: ./.public_profile
+Registry: ./pb-menu-registry.json
+Tampilan: ./pb-menu-index.html
 ID: 199

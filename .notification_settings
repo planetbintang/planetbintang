@@ -2,8 +2,8 @@ PLANETBINTANG MENU
 Nama: Notification Settings
 Kategori: notifications
 URI: pb://PUTIHBIRU/notifications/notification_settings
-Rute: ./:/.notification_settings
-File menu: :/.notification_settings
-Registry: ../pb-menu-registry.json
-Tampilan: ../pb-menu-index.html
+Rute: ./.notification_settings
+File menu: ./.notification_settings
+Registry: ./pb-menu-registry.json
+Tampilan: ./pb-menu-index.html
 ID: 41

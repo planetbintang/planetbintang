@@ -2,8 +2,8 @@ PLANETBINTANG MENU
 Nama: Search Organizations
 Kategori: search
 URI: pb://PUTIHBIRU/search/search_organizations
-Rute: ./:/.search_organizations
-File menu: :/.search_organizations
-Registry: ../pb-menu-registry.json
-Tampilan: ../pb-menu-index.html
+Rute: ./.search_organizations
+File menu: ./.search_organizations
+Registry: ./pb-menu-registry.json
+Tampilan: ./pb-menu-index.html
 ID: 29

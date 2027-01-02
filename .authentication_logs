@@ -2,8 +2,8 @@ PLANETBINTANG MENU
 Nama: Authentication Logs
 Kategori: account_settings
 URI: pb://PUTIHBIRU/account_settings/authentication_logs
-Rute: ./:/.authentication_logs
-File menu: :/.authentication_logs
-Registry: ../pb-menu-registry.json
-Tampilan: ../pb-menu-index.html
+Rute: ./.authentication_logs
+File menu: ./.authentication_logs
+Registry: ./pb-menu-registry.json
+Tampilan: ./pb-menu-index.html
 ID: 237
