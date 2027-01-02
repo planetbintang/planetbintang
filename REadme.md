@@ -35,10 +35,10 @@ Struktur berikut memperlihatkan pusat induk, jalur masuk, cabang kepemilikan, re
  
             +---------------+----------------+
             |               |                |
-            v               v                v
+            _               _                _
       |√KEPEMILIKAN|   |√REPOSITORI|    |√SISTEM|
             |               |                |
-            v               v                v
+            _               _                _
       organisasi       GitHub/planetbintang  √OS / PEBA
       administrator    /repositori/          navigasi
       pengelola        planetbintang/        manajer_file
@@ -50,7 +50,7 @@ Struktur berikut memperlihatkan pusat induk, jalur masuk, cabang kepemilikan, re
  
              +--------------+--------------+
              |              |              |
-             v              v              v
+             _              _              _
        dokumentasi      penyimpanan     layanan_dan
        REadme.md        berkas          pengembangan
        daftar_folder    struktur        modul
