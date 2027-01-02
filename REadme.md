@@ -26,66 +26,45 @@ Repositori utama dan pusat dokumentasi sistem Planetbintang.
 
 Dua bagan ditampilkan bersampingan. Bagan 1 memuat hirarki empat jalur langsung dari pusat `|√PLANETBINTANG|` melalui `|_.PB/_|`. Jalur pertama ditulis `_.PB/GitHub`, sehingga GitHub menjadi bagian dari jalur PB, bukan jalur cabang tersendiri. Bagan 2 adalah bagan hirarki pusat dan integrasi yang sebelumnya berada di sebelah kiri, dipindahkan ke sebelah kanan.
 
-**Bagan 1 interaktif:** [Buka tampilan tombol |√| PB dan menu modal](BAGAN_1_HIRARKI_INTERAKTIF.html)
-
-<table>
-<tr>
-<th>Bagan 1 · Tiga jalur langsung dan tiga berkas</th>
-<th>Bagan 2 · Hirarki pusat dan integrasi</th>
-</tr>
-<tr>
-<td>
 <p align="center">
-  <a href="https://planetbintang.github.io/planetbintang/BAGAN_1_HIRARKI_INTERAKTIF.html#buka-menu" style="display:inline-block;padding:14px 25px;background:linear-gradient(145deg,#ffffff 0%,#dcecff 18%,#3187ed 46%,#0750a4 72%,#b9dcff 100%);color:#ffffff;border:2px solid #e8f4ff;border-radius:13px;text-decoration:none;font-weight:900;letter-spacing:1px;text-shadow:0 2px 3px #06366f;box-shadow:inset 0 3px 5px #ffffffd9,inset 0 -5px 8px #063b83,0 3px 0 #073b78,0 7px 0 #052b59,0 13px 22px #082d5b66;transform:perspective(500px) rotateX(8deg);>
+  <a href="https://planetbintang.github.io/planetbintang/BAGAN_1_HIRARKI_INTERAKTIF.html#buka-menu" style="display:inline-block;padding:14px 28px;background:linear-gradient(145deg,#ffffff 0%,#dcecff 18%,#3187ed 46%,#0750a4 72%,#b9dcff 100%);color:#ffffff;border:2px solid #e8f4ff;border-radius:14px;text-decoration:none;font-weight:900;letter-spacing:1px;text-shadow:0 2px 3px #06366f;box-shadow:inset 0 3px 5px #ffffffd9,inset 0 -5px 8px #063b83,0 3px 0 #073b78,0 7px 0 #052b59,0 13px 22px #082d5b66;transform:perspective(500px) rotateX(8deg);">
     |√|PB
   </a>
 </p>
-<pre>
-                    |√PLANETBINTANG|
-                            |
-                            _
-                       |_.PB/_|
-                            |
-       +--------------------+--------------------+--------------------+
-       |                    |                    |                    |
-       _                    _                    _                    _
- _.PB/GitHub          planetbintang        PLANETBINTANG/              .
-                                                                       |
-                                                        +--------------+--------------+
-                                                        |              |              |
-                                                        _              _              _
-                                           |√☑️teksangkasimbol_|      |√PB|          |√pb|
-</pre>
-</td>
-<td>
-<pre>
-  |√PLANETBINTANG|
-          |
-          _
-      |_.PB/_|
-          |
-   +------+------+ 
-   |      |      |
-   _      _      _
-KEPE-  REPOSI-  SISTEM
-MILIKAN TORI
-   |      |      |
-   +------+------+ 
-          |
-          _
-    |√INTEGRASI|
-          |
-          _
-   DIREKTORI ./
-          |
-          _
-        |√|
-          |
-          +----> |√PLANETBINTANG|
-</pre>
-</td>
-</tr>
-</table>
+
+<p align="center"><b>Sentuh tombol |√|PB untuk membuka modal menu Bagan 1.</b></p>
+
+### Bagan 1 · Empat jalur langsung
+
+```mermaid
+flowchart TB
+  A["|√PLANETBINTANG|"] --> B["|_.PB/_|"]
+  B --> C["_.PB/GitHub"]
+  B --> D["planetbintang"]
+  B --> E["PLANETBINTANG/"]
+  B --> F["."]
+  F --> G["|√☑️teksangkasimbol_|"]
+  F --> H["|√PB|"]
+  F --> I["|√pb|"]
+```
+
+### Bagan 2 · Hirarki pusat dan integrasi
+
+```mermaid
+flowchart TB
+  A["|√PLANETBINTANG|"] --> B["|_.PB/_|"]
+  B --> C["KEPEMILIKAN"]
+  B --> D["REPOSITORI"]
+  B --> E["SISTEM"]
+  C --> F["|√INTEGRASI|"]
+  D --> F
+  E --> F
+  F --> G["DIREKTORI ./"]
+  G --> H["|√|"]
+  H --> A
+```
+
+[BUKA HALAMAN BAGAN 1 INTERAKTIF](https://planetbintang.github.io/planetbintang/BAGAN_1_HIRARKI_INTERAKTIF.html#buka-menu)
 
 ### Rincian empat jalur Bagan 1
 
