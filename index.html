@@ -461,6 +461,25 @@ body{
 .jutaan-jml{font-weight:800;color:#7ee9ff;white-space:nowrap}
 .jutaan-kategori{font-size:12px;opacity:.8}
 </style>
+
+<style id="pb-sistem-navigasi-style">
+.pb-sistem-atas{position:fixed;z-index:100000;top:58px;left:0;right:0;min-height:34px;display:flex;align-items:center;gap:5px;overflow-x:auto;white-space:nowrap;padding:4px 10px;background:rgba(255,255,255,.97);border-bottom:1px solid #cbdcf2;box-shadow:0 3px 12px rgba(12,55,110,.12);color:#164a88;scrollbar-width:thin}
+.pb-sistem-bawah{position:fixed;z-index:100000;left:0;right:0;bottom:0;min-height:38px;display:flex;align-items:center;gap:5px;overflow-x:auto;white-space:nowrap;padding:4px 10px;background:rgba(255,255,255,.98);border-top:1px solid #cbdcf2;box-shadow:0 -3px 12px rgba(12,55,110,.12);color:#164a88;scrollbar-width:thin}
+.pb-sistem-atas details,.pb-sistem-bawah details{position:relative;flex:0 0 auto}
+.pb-sistem-atas summary,.pb-sistem-bawah summary{list-style:none;cursor:pointer;padding:6px 9px;border:1px solid #d8e6f7;border-radius:7px;background:#f5f9ff;color:#164a88;font-size:10px;font-weight:900}
+.pb-sistem-atas summary::-webkit-details-marker,.pb-sistem-bawah summary::-webkit-details-marker{display:none}
+.pb-sistem-atas details[open] summary,.pb-sistem-bawah details[open] summary{background:#1764c5;color:#fff}
+.pb-sistem-daftar{position:absolute;left:0;bottom:calc(100% + 5px);display:grid;gap:3px;min-width:190px;max-width:min(300px,85vw);max-height:55vh;overflow:auto;padding:8px;background:#fff;border:1px solid #cbdcf2;border-radius:10px;box-shadow:0 12px 30px rgba(10,40,90,.2)}
+.pb-sistem-atas .pb-sistem-daftar{top:calc(100% + 5px);bottom:auto}
+.pb-sistem-daftar a{display:block;padding:7px 9px;border-radius:6px;color:#174b8c;font-size:11px;font-weight:750;text-decoration:none;white-space:normal}
+.pb-sistem-daftar a:hover{background:#eaf3ff;color:#0d5bb4}
+.pb-sistem-label{padding:4px 8px;color:#7890ae;font-size:9px;font-weight:900;letter-spacing:.08em}
+.pb-sistem-kosong{padding:8px;color:#8194ad;font-size:10px}
+.desktop{top:94px!important;bottom:40px!important}
+.taskbar{bottom:46px!important}
+.credit{bottom:46px!important}
+@media(max-width:700px){.pb-sistem-atas{top:58px}.pb-sistem-atas summary,.pb-sistem-bawah summary{font-size:9px;padding:6px 8px}.desktop{top:94px!important;bottom:40px!important}.taskbar{bottom:45px!important}.credit{display:none}}
+</style>
 </head>
 <body>
 
@@ -480,6 +499,9 @@ body{
     <button class="icon-btn ic7d" data-open="win-cuaca" title="Cuaca &amp; Lokasi PEBA — ikon cloud dari io.aplikasi" aria-label="Cuaca dan Lokasi PEBA"><img class="icimg" src="data:image/jpeg;base64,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" alt="Cloud cuaca" loading="lazy"></button>
   </nav>
 </header>
+
+<nav class="pb-sistem-atas" id="pbSistemNavigasiAtas" aria-label="Navigasi atas PB_SISTEM"><span class="pb-sistem-label">|√| MENU UTAMA</span></nav>
+
 
 <main class="desktop" id="desktop">
   <section class="hero" aria-label="Inti sistem">
@@ -851,6 +873,9 @@ body{
   <span class="task-clock" id="taskClock">--:--</span>
 </nav>
 
+
+<nav class="pb-sistem-bawah" id="pbSistemNavigasiFooter" aria-label="Navigasi footer PB_SISTEM"><span class="pb-sistem-label">|√| MENU SISTEM</span></nav>
+
 <div class="kbd-hint">Seret judul jendela untuk memindah · Klik ikon untuk membuka · “√” di keyboard membuka Sistem</div>
 
 <footer class="credit">
@@ -1113,7 +1138,54 @@ $("#docDownload").addEventListener("click", ()=>{
 $("#docHtml").addEventListener("click", ()=>{
   const t = $("#docTitle").value.trim() || "Dokumen PEBA";
   const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-  const html = `<!doctype html><html lang="id"><head><meta charset="utf-8"><title>${esc(t)}</title></head><body style="font-family:Arial,sans-serif;max-width:760px;margin:40px auto;padding:0 18px;line-height:1.7"><h1>${esc(t)}</h1>${esc($("#docBody").value).split(/\n/).map(p=>"<p>"+p+"</p>").join("")}<hr><small>√OS · |√| · PEBA — https://github.com/planetbintang/planetbintang</small></body></html>`;
+  const html = `<!doctype html><html lang="id"><head><meta charset="utf-8"><title>${esc(t)}</title></head><body style="font-family:Arial,sans-serif;max-width:760px;margin:40px auto;padding:0 18px;line-height:1.7"><h1>${esc(t)}</h1>${esc($("#docBody").value).split(/\n/).map(p=>"<p>"+p+"</p>").join("")}<hr><small>√OS · |√| · PEBA — https://github.com/planetbintang/planetbintang</small>
+<script id="pb-sistem-navigasi-script">
+(()=>{
+"use strict";
+const sumber="https://api.github.com/repos/planetbintang/planetbintang/contents/PB_SISTEM?ref=io";
+const prioritas=["PEBA","PBPRODUK","PBFITUR","PBHOSTING","PBDOMAIN","PBLISENSI","PBELANJAMEDIA","PBPERUSAHAAN","PBSISTEMOPERASI"];
+const cadangan=["PBABERITA","PBACCT","PBAEQ","PBAETC","PBAI","PBAINDUSTRI","PBAIQ","PBAMESIN","PBAMNT","PBAPLIAKSI","PBASQ","PBASTORAGE","PBASYS","PBATQ","PBBANK","PBBI","PBBOARD","PBDESAIN","PBDOMAIN","PBDRIVER","PBELANJAMEDIA","PBFITUR","PBHOSTING","PBINDONESIA","PBKEAMANAN","PBKERNEL","PBKESEHATAN","PBKEUANGAN","PBKOMPONEN","PBKONTAK","PBKRYBOARD","PBKURS","PBLAYANAN","PBLAYAR","PBLISENSI","PBLOGODANMEREK","PBMEDIA","PBPERURI","PBPERUSAHAAN","PBPRODUK","PBPROTOKOL","PBSISTEMOPERASI","PBWEB","PEBA","PEBAPARTNER","RUANGAN"];
+const atas=document.getElementById("pbSistemNavigasiAtas");
+const bawah=document.getElementById("pbSistemNavigasiFooter");
+const slug=v=>v.toUpperCase().replace(/[^A-Z0-9]+/g,"_").replace(/^_+|_+$/g,"")||"BAGIAN";
+const buatTautan=(teks,url)=>{const a=document.createElement("a");a.href=url;a.textContent="|√ "+teks;a.rel="noopener";return a};
+function buatMenu(nama){
+ const d=document.createElement("details");
+ const ringkas=document.createElement("summary");ringkas.textContent="|√ "+nama;d.append(ringkas);
+ const isi=document.createElement("div");isi.className="pb-sistem-daftar";
+ const label=document.createElement("span");label.className="pb-sistem-label";label.textContent="PUSAT MENU";isi.append(label);
+ isi.append(buatTautan("BUKA "+nama,"PB_SISTEM/"+encodeURIComponent(nama)+"/PB_"+nama+".html"));
+ const tunggu=document.createElement("span");tunggu.className="pb-sistem-kosong";tunggu.textContent="Memuat subfolder…";isi.append(tunggu);
+ d.append(isi);
+ let dimuat=false;
+ d.addEventListener("toggle",async()=>{
+  if(!d.open||dimuat)return;dimuat=true;
+  try{
+   const r=await fetch("https://api.github.com/repos/planetbintang/planetbintang/contents/PB_SISTEM/"+encodeURIComponent(nama)+"?ref=io",{headers:{"Accept":"application/vnd.github+json"}});
+   if(!r.ok)throw new Error("Daftar subfolder tidak tersedia");
+   const anak=await r.json();tunggu.remove();
+   const sub=anak.filter(x=>x.type==="dir");
+   if(!sub.length){const kosong=document.createElement("span");kosong.className="pb-sistem-kosong";kosong.textContent="Tidak ada subfolder tingkat pertama.";isi.append(kosong);return}
+   const judul=document.createElement("span");judul.className="pb-sistem-label";judul.textContent="SUBMENU DAN FOLDER";isi.append(judul);
+   sub.forEach(x=>isi.append(buatTautan(x.name,"PB_SISTEM/"+encodeURIComponent(nama)+"/"+encodeURIComponent(x.name)+"/PB_"+slug(x.name)+".html")));
+  }catch(e){tunggu.textContent="Subfolder belum dapat dimuat. Buka folder melalui tautan pusat menu."}
+ });
+ return d;
+}
+function tampilkan(daftar){
+ const nama=[...new Set(daftar.filter(Boolean))];
+ const utama=prioritas.filter(x=>nama.includes(x));
+ const sisa=nama.filter(x=>!utama.includes(x));
+ utama.forEach(x=>atas.append(buatMenu(x)));
+ sisa.forEach(x=>bawah.append(buatMenu(x)));
+}
+fetch(sumber,{headers:{"Accept":"application/vnd.github+json"}})
+ .then(r=>{if(!r.ok)throw new Error("PB_SISTEM tidak dapat dibaca");return r.json()})
+ .then(data=>tampilkan(data.filter(x=>x.type==="dir").map(x=>x.name)))
+ .catch(()=>tampilkan(cadangan));
+})();
+</script>
+</body></html>`;
   downloadBlob(docName(".html"), html, "text/html;charset=utf-8");
   toast("Dokumen .html diunduh.");
 });
