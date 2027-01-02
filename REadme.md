@@ -24,7 +24,7 @@ Repositori utama dan pusat dokumentasi sistem Planetbintang.
 
 ## Hirarki Terpadu |√PLANETBINTANG|
 
-Dua bagan ditampilkan bersampingan. Bagan 1 memuat hirarki tiga jalur langsung dari pusat `|√PLANETBINTANG|` melalui `|_.PB/_|`, tanpa melewati GitHub. Bagan 2 adalah bagan hirarki pusat dan integrasi yang sebelumnya berada di sebelah kiri, dipindahkan ke sebelah kanan.
+Dua bagan ditampilkan bersampingan. Bagan 1 memuat hirarki tiga jalur langsung dari pusat `|√PLANETBINTANG|` melalui `|_.PB/_|`. Jalur pertama ditulis `_.PB/GitHub`, sehingga GitHub menjadi bagian dari jalur PB, bukan jalur cabang tersendiri. Bagan 2 adalah bagan hirarki pusat dan integrasi yang sebelumnya berada di sebelah kiri, dipindahkan ke sebelah kanan.
 
 <table>
 <tr>
@@ -121,7 +121,7 @@ Direktori `.` pada jalur `PLANETBINTANG/.` ditampilkan berisi tiga berkas beriku
 **Ketentuan struktur:**
 - Bagan 1 menjadi bagan tiga jalur langsung; Bagan 2 memuat bagan hirarki pusat yang dipindahkan dari posisi kiri ke posisi kanan.
 - Tiga jalur digambarkan berasal langsung dari `|_.PB/_|` dan tetap berada di bawah pusat `|√PLANETBINTANG|`.
-- Jalur `|√PLANETBINTANG|` tidak melewati GitHub. GitHub bukan simpul maupun perantara dalam tiga jalur Bagan 1.
+- Jalur `|√PLANETBINTANG|` tidak melewati GitHub. GitHub menjadi bagian dari jalur pertama `_.PB/GitHub`, bukan cabang keempat.
 - Tiga nama berkas di dalam `.` ditulis persis sesuai penamaan yang diminta.
 - Bagan ini merupakan pemetaan struktur yang diminta, bukan bukti bahwa direktori dan ketiga berkas tersebut telah dibuat secara fisik di GitHub. Status fisiknya perlu diverifikasi pada pohon repositori.
 
