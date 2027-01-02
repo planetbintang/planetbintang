@@ -799,3 +799,34 @@ Agar persentase keaslian dapat diterbitkan, audit lanjutan harus:
 7. Menerbitkan jumlah selesai, belum diperiksa, asli terverifikasi, salinan/tiruan terverifikasi, serta persentase dengan penyebut yang jelas.
 
 **Status akhir pemeriksaan tanggal 2 Januari 2027:** pemeriksaan dokumentasi dan konsistensi inventaris telah dilakukan; ditemukan selisih 389 berkas langsung dan 1 folder antara dua dokumen. Audit keaslian produk untuk keseluruhan jutaan berkas **belum selesai**. Tidak ada klaim persentase asli/tiruan yang dibuat tanpa bukti. Tidak ada berkas produk yang dihapus atau diubah sebagai bagian dari pemeriksaan ini.
+
+
+---
+
+## √ Struktur Pusat |√PLANETBINTANG| — Tiga Jalur Langsung
+
+Pusat sistem `|√PLANETBINTANG|` memiliki tiga jalur langsung yang ditulis sebagai nama direktori pada tingkat yang sama. Tidak ada folder perantara bernama `JALUR_01`, `JALUR_02`, atau `JALUR_03`.
+
+```text
+|√PLANETBINTANG|_.PB/
+├── GitHub/
+│   └── planetbintang/
+│
+├── planetbintang/
+│
+├── PLANETBINTANG/
+│
+└── ./
+```
+
+### Keterangan jalur
+
+| Jalur | Fungsi |
+|---|---|
+| `planetbintang/` | Jalur langsung menuju direktori `planetbintang`. |
+| `PLANETBINTANG/` | Jalur langsung menuju direktori utama `PLANETBINTANG`. |
+| `./` | Penanda direktori aktif atau root pada lokasi pusat sistem; bukan folder terpisah. |
+
+Direktori `GitHub/` berada pada tingkat yang sama dengan jalur `planetbintang/` dan `PLANETBINTANG/`, serta ditampilkan lebih dahulu sebagai jalur integrasi repositori GitHub.
+
+**Ketentuan pemeliharaan:** bagian ini mendokumentasikan rancangan struktur dan hubungan jalur. Penulisan struktur di README tidak dengan sendirinya memindahkan repositori, membuat direktori baru, atau mengubah lokasi berkas. Seluruh berkas dan kode yang sudah ada wajib dipertahankan; perubahan fisik hanya dilakukan melalui proses pemindahan yang diverifikasi dan disetujui.
