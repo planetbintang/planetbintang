@@ -45,7 +45,7 @@
 
 ## Direktori Angka PB — Root `.`
 
-Direktori angka pada root repositori menggunakan pola penamaan baku `N_ANGKA_PB`, dengan `N` bernilai 0 sampai 9. Nama ini menjadi identitas direktori kelompok angka dan digunakan pada penjelajah folder, daftar inventaris, serta tautan internal.
+Direktori angka pada root repositori branch `io` telah menggunakan nama baku `0_ANGKA_PB` sampai `9_ANGKA_PB`. Penamaan ini merupakan perubahan nama dari direktori lama `0` sampai `9`; setiap direktori baru mempertahankan pohon isi, subfolder, dan berkas dari direktori asalnya. Tidak ada isi direktori yang sengaja dihapus atau diganti. Nama kanonis ini menjadi acuan pada penjelajah folder, daftar inventaris, tautan internal, dan seluruh dokumentasi √OS.
 
 | Nama direktori | Lokasi |
 |---|---|
