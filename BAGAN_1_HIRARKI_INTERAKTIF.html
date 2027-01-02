@@ -126,6 +126,7 @@ const modal=document.getElementById('pbModal');
 const openButton=document.getElementById('pbOpen');
 const closeButton=document.getElementById('pbClose');
 function openMenu(){modal.classList.add('open');closeButton.focus()}
+if(window.location.hash==="#buka-menu"){openMenu()}
 function closeMenu(){modal.classList.remove('open');openButton.focus()}
 openButton.addEventListener('click',openMenu);
 closeButton.addEventListener('click',closeMenu);
