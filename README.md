@@ -808,30 +808,31 @@ Agar persentase keaslian dapat diterbitkan, audit lanjutan harus:
 Pusat sistem `|√PLANETBINTANG|` mendokumentasikan empat jalur langsung pada tingkat yang sama. Tidak ada folder perantara bernama `JALUR_01`, `JALUR_02`, atau `JALUR_03`.
 
 ```text
-|√PLANETBINTANG|_.PB/
-├── GitHub/
-│   └── planetbintang/
-│       └── repositori/
-│
-├── planetbintang/
-│
-├── PLANETBINTANG/
-│   └── ./
-│
-└── ./
+|√PLANETBINTANG|/
+└── _.PB/
+    ├── GitHub/
+    │   └── planetbintang/
+    │       └── repositori/
     │
-    ├── |√☑️teksangkasimbol_|
+    ├── planetbintang/
     │
-    ├── |√PB|
+    ├── PLANETBINTANG/
+    │   └── ./
     │
-    └── |√pb|
+    └── ./
+        │
+        ├── |√☑️teksangkasimbol_|
+        │
+        ├── |√PB|
+        │
+        └── |√pb|
 ```
 
 ### Keterangan jalur utama
 
 | Jalur | Fungsi |
 |---|---|
-| `GitHub/planetbintang/` | Jalur integrasi dan pengelompokan repositori GitHub milik atau terkait planetbintang. |
+| `_.PB/GitHub/planetbintang/` | Jalur integrasi dan pengelompokan repositori GitHub milik atau terkait planetbintang di dalam folder induk `_.PB/`. |
 | `planetbintang/` | Jalur langsung menuju direktori `planetbintang`. |
 | `PLANETBINTANG/` | Jalur langsung menuju direktori utama `PLANETBINTANG`. |
 | `PLANETBINTANG/./` | Penulisan direktori aktif `./` dari dalam direktori `PLANETBINTANG/`; bukan subfolder fisik tambahan dan tidak berisi berkas. |
