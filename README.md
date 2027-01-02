@@ -816,6 +816,7 @@ Pusat sistem `|√PLANETBINTANG|` mendokumentasikan empat jalur langsung pada ti
 ├── planetbintang/
 │
 ├── PLANETBINTANG/
+│   └── ./
 │
 └── ./
     │
@@ -833,6 +834,7 @@ Pusat sistem `|√PLANETBINTANG|` mendokumentasikan empat jalur langsung pada ti
 | `GitHub/planetbintang/` | Jalur integrasi dan pengelompokan repositori GitHub milik atau terkait planetbintang. |
 | `planetbintang/` | Jalur langsung menuju direktori `planetbintang`. |
 | `PLANETBINTANG/` | Jalur langsung menuju direktori utama `PLANETBINTANG`. |
+| `PLANETBINTANG/./` | Penulisan direktori aktif `./` dari dalam direktori `PLANETBINTANG/`; bukan subfolder fisik tambahan dan tidak berisi berkas. |
 | `./` | Penanda direktori aktif atau root pada lokasi pusat sistem; bukan folder terpisah. |
 
 ### Daftar menu pada jalur `./`
